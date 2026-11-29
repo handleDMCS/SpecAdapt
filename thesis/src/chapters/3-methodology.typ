@@ -5,13 +5,15 @@
 
 == Overview <sec:overview-method>
 
-SpecAdapt operates entirely on the drafter's side of speculative decoding, leaving the target untouched, and addresses three sources of rejection through three modules. The first module, the vocabulary bridge (M1, @sec:m1), handles pairs whose tokenizers differ. It translates the drafter's guesses into target tokens, remembers prior translations so recurring sequences need not be re-encoded, and proposes repeated continuations directly from a cache without calling the drafter.
+SpecAdapt operates entirely on the drafter's side of speculative decoding, leaving the target untouched, and addresses three sources of rejection through 3 modules.
 
-The second module, logit alignment (M2, @sec:m2), addresses a drafter whose next-token preferences diverge from the target's by distilling the target's own greedy answers into a small adapter. M2 has two adaptation modes that trade off parameter placement against reach: the output adapter (T1), which updates only the final layer that scores the vocabulary, and LoRA (T2), which inserts low-rank updates into every linear projection of every drafter block. After training, both modes fold into the drafter's weights so they add no run-time latency.
+#figure(fig-module-tree, caption: [Hierarchy of SpecAdapt]) <fig:module-tree>
 
-The third module, adaptive draft length (M3, @sec:m3), replaces a fixed guess count per round with a per-token stopping rule. After each guessed token, the rule inspects the drafter's own probability distribution to judge whether to continue drafting, stopping early on uncertain tokens via either a training-free entropy threshold or a learned logistic model. @fig:module-tree groups the components and alternatives by module and shows how they combine in T0 and the full configuration.
+_Vocabulary bridge_ (M1, @sec:m1), handles pairs whose tokenizers differ. It translates the drafter's guesses into target tokens, remembers prior translations so recurring sequences need not be re-encoded, and proposes repeated continuations directly from a cache without calling the drafter.
 
-#figure(fig-module-tree, caption: [Hierarchy of SpecAdapt modules, components and alternatives]) <fig:module-tree>
+_Logit alignment_ (M2, @sec:m2), addresses a drafter whose next-token preferences diverge from the target's by distilling the target's own greedy answers into a small adapter. M2 has two adaptation modes that trade off parameter placement against reach: the output adapter (T1), which updates only the final layer that scores the vocabulary, and LoRA (T2), which inserts low-rank updates into every linear projection of every drafter block. After training, both modes fold into the drafter's weights so they add no run-time latency.
+
+_Adaptive draft length_ (M3, @sec:m3), replaces a fixed guess count per round with a per-token stopping rule. After each guessed token, the rule inspects the drafter's own probability distribution to judge whether to continue drafting, stopping early on uncertain tokens via either a training-free entropy threshold or a learned logistic model.
 
 @fig:system shows how the modules fit into one round. A cache hit (green, top right) skips the drafter. Otherwise the drafter (orange) guesses, either a fixed number of tokens or until the stopping rule ends the round, and its guesses are translated, through a stored translation (green) when the same guess was seen in the same context. Whatever its source, every proposal is checked by the target (blue) in one pass, so the output is always the target's own (@sec:lit-spd). The drafter reads the plain prompt, a blank line and the committed answer, which is decoded from the target's tokens and re-encoded with the drafter's tokenizer in every round, while the target reads the prompt in its own chat template.
 
