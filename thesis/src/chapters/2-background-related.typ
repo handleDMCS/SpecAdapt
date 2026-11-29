@@ -58,16 +58,16 @@ Updating every weight of a drafter for each target can still be costly in memory
 
 @fig:lora illustrates this reparametrization. An input vector $x$ passes in parallel through the frozen pretrained weights $W$ (blue) and a two-step low-rank branch (orange) that compresses $x$ to rank $r$ through $A$ and expands it back through $B$, corresponding to $D$ and $U$ in @eq:lora, before adding the two outputs into $h$. Initialising $A$ randomly and $B$ to zero starts training from the unmodified weights while keeping only the low-rank factors trainable.
 
+Once training finishes, the low-rank product can be added directly into the frozen weights, preserving the original architecture and introducing, in the words of Hu et al., "no additional inference latency" @hu2021lora. Although Hu et al. adapt the query and value projections of attention in most experiments, the same parameterization applies to any linear layer, from individual attention and feed-forward projections to the output layer that scores the vocabulary. Combined with teacher-output distillation, mergeable low-rank adapters offer an offline, zero-overhead way to align a drafter with a fixed target.
+
 #figure(
   {
-    image("../../figures/lora_reparam.svg", width: 45%)
+    image("../../figures/lora_reparam.svg", width: 40%)
     v(-2pt)
     text(size: 11pt)[Source: Hu et al. @hu2021lora.]
   },
   caption: [Low-rank reparametrization of a weight matrix],
 ) <fig:lora>
-
-Once training finishes, the low-rank product can be added directly into the frozen weights, preserving the original architecture and introducing, in the words of Hu et al., "no additional inference latency" @hu2021lora. Although Hu et al. adapt the query and value projections of attention in most experiments, the same parameterization applies to any linear layer, from individual attention and feed-forward projections to the output layer that scores the vocabulary. Combined with teacher-output distillation, mergeable low-rank adapters offer an offline, zero-overhead way to align a drafter with a fixed target.
 
 == Adaptive draft length <sec:bg-adaptive>
 
@@ -94,7 +94,7 @@ The family of this thesis keeps a separate drafter. On Spec-Bench, a 68-million-
 #figure(
   {
     set text(size: 11pt)
-    table(columns: (1.4fr, auto, 1fr, 1.5fr, 1fr), align: (left, center, left, left, left),
+    table(inset: (x: 3.5pt, y: 3pt), columns: (1.55fr, 0.75fr, 1.15fr, 2.10fr, 1.25fr), align: (left, center, left, left, left),
       table.header[*Family*][*Second model*][*Reads target internals*][*Training*][*Different vocabularies*],
       [Target-only], [no], [some (layer skipping)], [none], [not applicable],
       [Modified model], [no], [yes], [a module per target, GPU-days], [not applicable],
