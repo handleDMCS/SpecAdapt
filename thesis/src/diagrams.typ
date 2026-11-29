@@ -155,6 +155,34 @@
   lb((x(4) + 0.05, 0.9), [(2) propose what came next, \ without calling the drafter], anchor: "west")
 })
 
+// Figure: three modules with their components or alternative methods.
+#let fig-module-tree = canvas({
+  let modules = (
+    ([*M1*  Vocabulary bridge], [Text translation \ and memory], [Continuation \ cache]),
+    ([*M2*  Logit alignment], [*T1* \ Output adapter], [*T2* \ LoRA adapter]),
+    ([*M3*  Adaptive draft length], [*Entropy rule* \ Training-free], [*Logistic rule* \ Learned]),
+  )
+  let center = 7.5
+  let pitch = 5.0
+  let leaf-offset = 1.23
+  ln((center, 2.79), (center, 2.5))
+  ln((center - pitch, 2.5), (center + pitch, 2.5))
+  nd((center, 3.1), 3.0, 0.62, [SpecAdapt], fill: drf, size: 10pt, weight: "bold")
+  for (index, (module, left, right)) in modules.enumerate() {
+    let x = center + (index - 1) * pitch
+    ln((x, 2.5), (x, 2.21))
+    ln((x, 1.59), (x, 1.33))
+    ln((x - leaf-offset, 1.33), (x + leaf-offset, 1.33))
+    for (offset, label) in ((-leaf-offset, left), (leaf-offset, right)) {
+      ln((x + offset, 1.33), (x + offset, 1.07))
+      nd((x + offset, 0.65), 2.35, 0.84, label, size: 9pt)
+    }
+    nd((x, 1.9), 4.75, 0.62, module, fill: drf, size: 10pt)
+  }
+  lb((3.75, -0.19), [#note[T0]  Untrained drafter + M1 + entropy rule], style: "normal", size: 9.5pt)
+  lb((11.25, -0.19), [#note[Full configuration]  M1 + T2 + logistic rule], style: "normal", size: 9.5pt)
+})
+
 // Figure: one SpecAdapt round as a flowchart. Three columns and four rows of equal pitch, kept
 // under 4.8 cm high so that it fits below the text of its page (page fill, 2026-11-29).
 #let fig-round-flow = canvas({
@@ -317,9 +345,9 @@
   lb((12.15, 2.8), [guess 4: not drafted], style: "normal")
   nd((12.15, 2.0), 1.9, h, [], dash: "dashed")
   ar((10.3, 2.0), (11.2, 2.0), dash: "dashed")
-  nd((6.0, -0.8), 7.0, 1.05, [Proposal: all three guesses, the unsure one included], fill: hi)
-  nd((12.15, -0.8), 2.9, 1.05, [Target checks it in one pass], fill: tgt)
-  ar((9.35, 0.55), (9.35, -0.275))
-  ar((9.5, -0.8), (10.7, -0.8))
-  lb((6.45, -1.75), [stop once the entropy passes the threshold, at least 1 and at most 8 tokens per round], style: "normal")
+  nd((6.0, -0.45), 7.0, 1.05, [Proposal: all three guesses, the unsure one included], fill: hi)
+  nd((12.15, -0.45), 2.9, 1.05, [Target checks it in one pass], fill: tgt)
+  ar((9.35, 0.55), (9.35, 0.075))
+  ar((9.5, -0.45), (10.7, -0.45))
+  lb((6.45, -1.35), [stop once the entropy passes the threshold, at least 1 and at most 8 tokens per round], style: "normal")
 })
