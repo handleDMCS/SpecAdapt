@@ -35,6 +35,18 @@
   }))
 }
 
+// A decision as a flat hexagon: as tall as a box, so a row of a compact flowchart keeps its height.
+#let hx(c, w, h, body, size: 8.5pt, inset: 0.42) = {
+  let (x, y) = c
+  draw.line((x - w / 2, y), (x - w / 2 + inset, y + h / 2), (x + w / 2 - inset, y + h / 2), (x + w / 2, y),
+       (x + w / 2 - inset, y - h / 2), (x - w / 2 + inset, y - h / 2), close: true, fill: white, stroke: 0.6pt)
+  draw.content((x, y), box(width: (w - 2 * inset - 0.1) * 1cm, {
+    set par(justify: false, first-line-indent: 0pt, leading: 0.4em)
+    set text(size: size, hyphenate: false)
+    align(center, body)
+  }))
+}
+
 #let ar(..pts, dash: none) = draw.line(..pts, stroke: (paint: black, thickness: 0.6pt, dash: dash),
   mark: (end: ">", fill: black, scale: 0.7))
 #let ln(..pts, dash: none) = draw.line(..pts, stroke: (paint: black, thickness: 0.6pt, dash: dash))
@@ -143,49 +155,53 @@
   lb((x(4) + 0.05, 0.9), [(2) propose what came next, \ without calling the drafter], anchor: "west")
 })
 
-// Figure: one SpecAdapt round as a flowchart.
+// Figure: one SpecAdapt round as a flowchart. Three columns and four rows of equal pitch, kept
+// under 4.8 cm high so that it fits below the text of its page (page fill, 2026-11-29).
 #let fig-round-flow = canvas({
   import draw: *
-  let c1 = 2.7
-  let c2 = 7.7
-  let c3 = 12.9
-  let r1 = 3.3
-  let r2 = 2.0
-  let r3 = 0.75
-  let r4 = -0.45
+  let c1 = 2.9
+  let c2 = 8.0
+  let c3 = 13.1
   let h = 0.78
+  let p = 1.33
+  let (r1, r2, r3, r4) = (3 * p, 2 * p, p, 0)
+  let (w1, w2, w3, wd) = (3.8, 4.0, 3.9, 4.4)
+  let left = 0.5
+  let right = 15.55
+  let s = 8.5pt
   // Row 1
-  nd((c1, r1), 3.2, h, [Text committed so far], fill: grey, size: 8.5pt)
-  dm((c2, r1), 4.1, 1.15, [Cache knows this ending?], size: 8pt)
-  nd((c3, r1), 4.0, h, [Propose the cached continuation], fill: hi, size: 8.5pt)
+  nd((c1, r1), w1, h, [Text committed so far], fill: grey, size: s)
+  hx((c2, r1), wd, h, [Cache knows this ending?])
+  nd((c3, r1), w3, h, [Propose the cached continuation], fill: hi, size: s)
   // Row 2
-  nd((c1, r2), 3.6, h, [Drafter guesses, up to $K$ or until the rule stops], fill: drf, size: 8.5pt)
-  dm((c2, r2), 4.1, 1.15, [Same guess in same context?], size: 8pt)
-  nd((c3, r2), 4.0, h, [Reuse the stored translation], fill: hi, size: 8.5pt)
+  nd((c1, r2), w1, h, [Drafter guesses, up to $K$ or until the rule stops], fill: drf, size: s)
+  hx((c2, r2), wd, h, [Same guess in same context?])
+  nd((c3, r2), w3, h, [Reuse the stored translation], fill: hi, size: s)
   // Row 3
-  nd((c1, r3), 3.6, h, [Stop at end of answer or length limit], dash: "dashed", size: 8.5pt)
-  nd((c2, r3), 3.8, h, [Translate through text and store it], size: 8.5pt)
-  nd((c3, r3), 3.8, h, [Proposal of target tokens], fill: grey, size: 8.5pt)
+  nd((c1, r3), w1, h, [Stop at end of answer or length limit], dash: "dashed", size: s)
+  nd((c2, r3), w2, h, [Translate through text and store it], size: s)
+  nd((c3, r3), w3, h, [Proposal of target tokens], fill: grey, size: s)
   // Row 4
-  nd((c3, r4), 3.8, h, [Target checks it in one pass], fill: tgt, size: 8.5pt)
-  nd((c2, r4), 4.1, h, [Keep the agreeing prefix plus one target token], size: 8.5pt)
-  nd((c1, r4), 3.6, h, [Add the new tokens to the answer and cache], size: 8.5pt)
-  // Arrows
-  ar((c1 + 1.6, r1), (c2 - 2.05, r1))
-  ar((c2 + 2.05, r1), (c3 - 2.0, r1)); lb((10.3, r1 + 0.22), [yes], size: 8pt)
-  ar((c2, r1 - 0.575), (c2, 2.57), (c1, 2.57), (c1, r2 + h / 2)); lb((c2 - 0.35, 2.50), [no], anchor: "north", size: 8pt)
-  ar((c1 + 1.8, r2), (c2 - 2.05, r2))
-  ar((c2 + 2.05, r2), (c3 - 2.0, r2)); lb((10.3, r2 + 0.22), [yes], size: 8pt)
-  ar((c2, r2 - 0.575), (c2, r3 + h / 2)); lb((c2 + 0.22, 1.3), [no], anchor: "west", size: 8pt)
-  ar((c2 + 1.9, r3), (c3 - 1.9, r3))
+  nd((c3, r4), w3, h, [Target checks it in one pass], fill: tgt, size: s)
+  nd((c2, r4), w2, h, [Keep the agreeing prefix plus one target token], size: s)
+  nd((c1, r4), w1, h, [Add the new tokens to the answer and cache], size: s)
+  // Arrows. The "no" branch of the first decision turns left in the middle of the gap between rows.
+  let mid = (r1 + r2) / 2
+  ar((c1 + w1 / 2, r1), (c2 - wd / 2, r1))
+  ar((c2 + wd / 2, r1), (c3 - w3 / 2, r1)); lb(((c2 + wd / 2 + c3 - w3 / 2) / 2, r1 + 0.2), [yes], size: 8pt)
+  ar((c2, r1 - h / 2), (c2, mid), (c1, mid), (c1, r2 + h / 2)); lb((c2 + 0.12, (r1 - h / 2 + mid) / 2), [no], anchor: "west", size: 8pt)
+  ar((c1 + w1 / 2, r2), (c2 - wd / 2, r2))
+  ar((c2 + wd / 2, r2), (c3 - w3 / 2, r2)); lb(((c2 + wd / 2 + c3 - w3 / 2) / 2, r2 + 0.2), [yes], size: 8pt)
+  ar((c2, r2 - h / 2), (c2, r3 + h / 2)); lb((c2 + 0.12, (r2 + r3) / 2), [no], anchor: "west", size: 8pt)
+  ar((c2 + w2 / 2, r3), (c3 - w3 / 2, r3))
   ar((c3, r2 - h / 2), (c3, r3 + h / 2))
-  ar((c3 + 2.0, r1), (15.35, r1), (15.35, r3), (c3 + 1.9, r3))
+  ar((c3 + w3 / 2, r1), (right, r1), (right, r3), (c3 + w3 / 2, r3))
   ar((c3, r3 - h / 2), (c3, r4 + h / 2))
-  ar((c3 - 1.9, r4), (c2 + 2.05, r4))
-  ar((c2 - 2.05, r4), (c1 + 1.8, r4))
-  ar((c1, r4 + h / 2), (c1, r3 - h / 2)); lb((c1 + 0.2, 0.15), [done], anchor: "west", size: 8pt)
-  ar((c1 - 1.8, r4), (0.45, r4), (0.45, r1), (c1 - 1.6, r1))
-  lb((0.2, 1.4), [next round], angle: 90deg, size: 8pt)
+  ar((c3 - w3 / 2, r4), (c2 + w2 / 2, r4))
+  ar((c2 - w2 / 2, r4), (c1 + w1 / 2, r4))
+  ar((c1, r4 + h / 2), (c1, r3 - h / 2)); lb((c1 + 0.12, (r3 + r4) / 2), [done], anchor: "west", size: 8pt)
+  ar((c1 - w1 / 2, r4), (left, r4), (left, r1), (c1 - w1 / 2, r1))
+  lb((left - 0.24, (r1 + r4) / 2), [next round], angle: 90deg, size: 8pt)
 })
 
 // Figure: where the two adapters sit in the drafter.
