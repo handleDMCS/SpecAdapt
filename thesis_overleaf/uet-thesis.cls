@@ -178,7 +178,7 @@
 
 % Note under a table: the setting and footnotes that do not fit the one-line caption.
 \newcommand\tnote[1]{\par\vspace{0.35em}%
-  {\fontsize{11bp}{14bp}\selectfont\setlength\parindent{0pt}\justifying\noindent\emph{Note.} #1\par}}
+  {\fontsize{11bp}{14bp}\selectfont\setlength\parindent{0pt}\justifying\noindent#1\par}}
 \providecommand\justifying{\leftskip0pt\rightskip0pt\parfillskip0pt plus1fil\relax}
 
 % Cheat-sheet legend after an equation or pseudo-code listing: symbol, dash, meaning, one per line.

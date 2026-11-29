@@ -328,10 +328,10 @@ Both stopping rules rank accepted guesses above rejected ones far better than ch
 
 #let karms(caption, note, rows) = figure(
   {
-    set text(size: 10pt)
-    table(inset: (x: 3.5pt, y: 3pt), columns: (5.05cm, 1.40cm, 1.45cm, 1.50cm, 1.40cm, 1.55cm, 1.85cm, 1.80cm),
+    show table.cell: set text(size: 11pt)
+    table(inset: (x: 5pt, y: 4pt), columns: (4.75cm, 1.55cm, 1.60cm, 1.55cm, 1.55cm, 1.50cm, 1.75cm, 1.75cm),
       align: (left, right, right, right, right, right, right, right),
-      table.header[*Configuration*][*Accept.*][*Tokens per call*][*Drafter steps*][*Mean draft length*][*Cache rounds*][*Modeled cost*][*Relative to B1*],
+      table.header[*Configuration*][*Accept*][*Tokens per call*][*Drafter steps*][*Mean draft length*][*Cache rounds*][*Modeled cost*][*Relative to B1*],
       ..rows,
     )
     tnote[#note Tokens per call are per target call, and cache rounds are the share from the continuation cache.]

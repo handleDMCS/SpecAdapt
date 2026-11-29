@@ -44,7 +44,7 @@
 #let tnote(body) = block(width: 100%, above: 0.35em, {
   set par(first-line-indent: 0pt, justify: true, leading: 0.5em)
   set text(size: 11pt)
-  align(left)[#emph[Note.] #body]
+  align(left, body)
 })
 
 // Pseudo-code is numbered and listed as a figure (author, 2026-11-28): no separate list of algorithms.
