@@ -1,0 +1,52 @@
+% Source: thesis/src/main.typ
+% !TEX program = xelatex
+% SpecAdapt thesis, review copy on Overleaf. The Typst sources are the source of truth: an edit here
+% is ported back to them. Layout: uet-thesis.cls. Compiler: XeLaTeX (Menu > Settings > Compiler).
+\documentclass{uet-thesis}
+
+\thesistitle{Improving Speculative Decoding via Draft Adapters}
+\thesisauthor{Trương Tuấn Dũng}
+\supervisor{Dr. Nguyễn Văn Vinh}
+\major{K66CB - Information Technology}
+\placeyear{Ha Noi - 2026}
+\logo{assets/logo.png}
+\acknowledgementfile{chapters/0-acknowledgement}
+\abstractfile{chapters/0-abstract}
+\keywords{speculative decoding, cross-tokenizer drafting, low-rank adaptation, adaptive draft length, oracle replay}
+\abbreviation{SpD}{Speculative decoding}
+\abbreviation{LoRA}{Low-rank adaptation}
+\abbreviation{LLM}{Large language model}
+\abbreviation{LM}{Language model}
+\abbreviation{KV}{Key-value (attention cache)}
+\abbreviation{EOS}{End-of-sequence token}
+\abbreviation{FP16}{16-bit floating point}
+\abbreviation{FP32}{32-bit floating point}
+\abbreviation{GPU}{Graphics processing unit}
+\abbreviation{pp}{Percentage points}
+\abbreviation{AUC}{Area under the ROC curve: how well a score ranks accepted guesses above rejected ones}
+\abbreviation{B1}{Untrained drafter with the baseline text bridge, fixed K = 3}
+\abbreviation{T0}{Training-free tier: untrained drafter with the vocabulary bridge and the entropy stopping rule}
+\abbreviation{T1}{Tier 1 adapter: output logit adapter on the drafter's LM head}
+\abbreviation{T2}{Tier 2 adapter: LoRA on all drafter projections}
+\abbreviation{M1}{Module 1: vocabulary bridge with continuation caches}
+\abbreviation{M2}{Module 2: draft-side logit alignment}
+\abbreviation{M3}{Module 3: adaptive draft length}
+
+\begin{document}
+\bstctlcite{uet:BSTcontrol}
+\makefrontmatter
+
+% References are numbered by relevance to this thesis, not by first citation: these invisible
+% citations fix the order, then the chapters cite as usual.
+\nocite{specadapt-repo,ramakrishnan2025omnidraft,timor2025heterogeneous,leviathan2023fast,hu2021lora,agrawal2024adaedl,saxena2023pld,xia2024unlocking,specbench-leaderboard,li2024eagle}
+
+\input{chapters/1-introduction}
+\input{chapters/2-background-related}
+\input{chapters/3-methodology}
+\input{chapters/4-experiments}
+\input{chapters/5-conclusion}
+
+% IEEE style. The control entry in bst-control.bib drops the "[Online]" tag before URLs.
+\bibliographystyle{IEEEtran}
+\bibliography{bst-control,refs}
+\end{document}

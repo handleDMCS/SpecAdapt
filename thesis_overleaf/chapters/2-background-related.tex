@@ -1,0 +1,98 @@
+% Source: thesis/src/chapters/2-background-related.typ
+\chapter{Background and related work}\label{ch:background}
+
+\section{Speculative decoding}\label{sec:lit-spd}
+
+A large language model writes its answer one token at a time, and each new token needs a full forward pass that reads all of the model's weights. For one answer at a time, the cost of generation is therefore set by the number of sequential passes of the large model. Speculative decoding reduces that number~\cite{leviathan2023fast}. A small \emph{drafter} guesses up to $K$ tokens, and the large \emph{target} reads all of them in a single pass, which reveals its own choice at every guessed position and one beyond. Guesses are kept from the left as long as they agree with the target, and the target's own token is written at the first disagreement, so every round writes at least one token.
+
+\cref{fig:round-example} walks through one round with made-up tokens. In this and the later diagrams, blue marks the target, orange the drafter and green the result the figure is about. The first two guesses agree and are kept, the third differs and is replaced by the target's token, so one target pass writes three tokens. Because only tokens that match the target's own choices are kept, the committed text is the target's own greedy answer whatever the drafter proposes. The drafter changes only how many target passes the answer costs.
+
+\begin{figure}
+  \includegraphics{figures/fig-round-example}
+  \caption{One greedy speculative round}\label{fig:round-example}
+\end{figure}
+
+Leviathan et al. model the gain under the assumption that each guess is accepted independently with probability $\alpha$. With $K$ guesses per round, the expected number of tokens per target pass then grows with both $\alpha$ and $K$, and the time saved also depends on the cost $c$ of a drafter step relative to a target step. Their T5-small drafter for the T5-XXL target reached $\alpha$ of 0.53 to 0.75 and measured speed-ups of 2.3 to 3.4, with a cost ratio that “was always less than 0.05”~\cite{leviathan2023fast}. That drafter shares the target's family, tokenizer and training data, which is the easy case this thesis departs from.
+
+This thesis measures the same quantities by counting. \emph{Acceptance} is the share of proposed tokens the target accepted, where every token after the first rejection in a round counts as rejected (\cref{eq:acceptance}). It is a per-block rate, lower than the per-token $\alpha$: at $\alpha = 0.6$ and three guesses, the model above gives a block acceptance of about 39\%. \emph{Tokens per target call} and \emph{modeled cost per token} (\cref{eq:cost}) count what the speed-up formula assumes, with $c$ measured for each pair. Modeled cost is in target steps per generated token: the target alone costs one and lower is better. It is built from counts and a measured ratio, not from a timing.
+
+\begin{formula}
+\begin{equation}
+\text{acceptance} = \frac{A}{P}
+\label{eq:acceptance}
+\end{equation}
+\begin{symbols}
+\sym{$A$}{tokens the target accepted, summed over all prompts}
+\sym{$P$}{tokens proposed to the target, from the drafter or the cache}
+\end{symbols}
+\end{formula}
+
+\begin{formula}
+\begin{equation}
+\text{tokens per target call} = \frac{G}{R} \hspace{3em} \text{modeled cost per token} = \frac{R + c \cdot S}{G}
+\label{eq:cost}
+\end{equation}
+\begin{symbols}
+\sym{$G$}{tokens generated in the answers, summed over all prompts}
+\sym{$R$}{rounds, each one call of the target}
+\sym{$S$}{drafter steps (forward passes of the drafter)}
+\sym{$c$}{cost of one drafter step as a fraction of a target step}
+\end{symbols}
+\end{formula}
+
+\section{Families of methods}\label{sec:rw-families}
+
+The survey of Xia et al. sorts speculative decoding methods by where the draft comes from: from the target itself, out of text it has already seen or part of its own network, or from a separate, smaller drafter~\cite{xia2024unlocking}. The simplest target-only method, prompt lookup decoding, looks for the last few written tokens in the prompt and proposes whatever followed them there~\cite{saxena2023pld}. Other methods of this family retrieve continuations from a datastore or skip some of the target's layers~\cite{xia2024unlocking}. They need no training, but their gain depends on how much the answer repeats its input: on the Spec-Bench benchmark, prompt lookup reaches 2.46x on summarization and 1.15x on translation~\cite{specbench-leaderboard}.
+
+The fastest methods train new modules on the target itself. EAGLE trains a small autoregressive head on the target's internal features and reports 2.7x to 3.5x on LLaMA2-Chat 70B~\cite{li2024eagle}. The price is what this thesis rules out: the head reads the target's hidden states at every step, it is trained for one target (for the 70B model, a decoder layer “with fewer than 1B parameters”, trained “in 1-2 days on 4x A100 (40G) GPUs”~\cite{li2024eagle}), and the serving system must run it. These methods answer a different question and do not compete with the results reported here.
+
+The family of this thesis keeps a separate drafter. On Spec-Bench, a 68-million-parameter drafter for Vicuna-7B gives 1.79x on an RTX 3090, with 2.28 tokens per decoding step~\cite{specbench-leaderboard}. The survey names the weakness of the family: it “necessitates extra effort to either train or identify a draft model that closely aligns with the target LLM”~\cite{xia2024unlocking}. That effort usually means distilling the target into the whole drafter, with a shared tokenizer. \cref{tab:rw-position} compares the families by what they require.
+
+\begin{table}
+\caption{Requirements of the method families}\label{tab:rw-position}
+\tablefont[11]
+\begin{tabularx}{\linewidth}{L{1.143} c L{0.816} L{1.225} L{0.816}}
+\toprule
+\textbf{Family} & \textbf{Second model} & \textbf{Reads target internals} & \textbf{Training} & \textbf{Different vocabularies} \\
+\midrule
+Target-only & no & some (layer skipping) & none & not applicable \\
+Modified model & no & yes & a module per target, GPU-days & not applicable \\
+Separate drafter, fully aligned & yes & no & the whole drafter & rarely \\
+This thesis & yes & no & 0.57M to 3.4M parameters, one T4 session per pair & yes \\
+\bottomrule
+\end{tabularx}
+\tnote{Training for this thesis: the LoRA adapter on the 68M and 160M drafters (\cref{sec:training}).}
+\end{table}
+
+\section{Drafters for a different target}\label{sec:rw-adapt}
+
+Every model has its own subword tokenizer. The 68M Llama drafter uses a SentencePiece vocabulary of 32,000 pieces, while the Qwen targets use byte-level byte-pair encoding with 151,643 regular tokens. The two split the same text differently, number the pieces differently and even mark a space differently (\cref{fig:tokenizers}), so a drafter's guess means nothing to the target until it is translated. The translation needs care: the right split of a guess can depend on the characters already written, and a careless one could rewrite tokens the target has already committed.
+
+\begin{figure}
+  \includegraphics{figures/fig-tokenizers}
+  \caption{The same text in the drafter's and the target's vocabularies}\label{fig:tokenizers}
+\end{figure}
+
+Timor et al. give lossless algorithms for drafters with another vocabulary that need no training~\cite{timor2025heterogeneous}. The simplest decodes the drafter's tokens to text and re-encodes the text with the target's tokenizer, and it is the baseline bridge of this thesis (\cref{sec:m1}). They report speed-ups of up to 2.8x, but 6 of the 24 configurations in their main table are slower than plain decoding, down to 0.63x, and they note that “for cases with insufficiently fast or accurate drafters, our methods might fail”. Bridging the vocabulary is needed, but with an unaligned drafter it is not enough.
+
+The closest work is OmniDraft, which pairs the same Llama-68M drafter with targets of other vocabularies and uses the same four task families as this thesis~\cite{ramakrishnan2025omnidraft}. It combines a cross-vocabulary n-gram cache, online distillation from the target and a learned head that decides when to stop drafting, and reports speed-ups of 1.22x to 1.70x after adaptation against 0.91x to 1.04x before. Its acceptance with a Qwen2 target is in \cref{tab:rw-omnidraft}, next to this thesis's results with Qwen2.5. Target versions, prompts and draft lengths differ, so the table shows only that an offline adapter reaches the same range as an online adaptive drafter with the same small model.
+
+\begin{table}
+\caption{Acceptance of the same drafter with a Qwen target}\label{tab:rw-omnidraft}
+\tablefont[11]
+\begin{tabularx}{\linewidth}{L{1} r r r r}
+\toprule
+\textbf{Llama-68M drafter, Qwen 7B target} & \textbf{Maths} & \textbf{Code} & \textbf{Instruction} & \textbf{Summarization} \\
+\midrule
+OmniDraft, before adaptation (Qwen2) & 0.14 & 0.09 & 0.13 & 0.12 \\
+OmniDraft, after adaptation (Qwen2) & 0.37 & 0.26 & 0.20 & 0.22 \\
+This thesis, untrained (Qwen2.5) & 0.22 & 0.16 & 0.18 & 0.17 \\
+This thesis, LoRA (Qwen2.5) & \textbf{0.40} & \textbf{0.33} & \textbf{0.22} & \textbf{0.22} \\
+\bottomrule
+\end{tabularx}
+\tnote{OmniDraft: its own test prompts, draft length not stated for this table~\cite{ramakrishnan2025omnidraft}. This thesis: pair P2, 80 validation prompts per task, three guesses per round, text bridge, oracle replay. Not a matched comparison.}
+\end{table}
+
+This thesis uses two lighter tools instead of full distillation. Low-rank adaptation (LoRA) learns a small correction next to each frozen weight matrix, and because the correction can be added to the weights after training, it adds “no additional inference latency”~\cite{hu2021lora}. For the draft length, AdaEDL stops drafting when the drafter's entropy signals a likely rejection, with no training, and reports gains of 10\% to 57\% over fixed lengths of 3, 7 or 16~\cite{agrawal2024adaedl}. Against a fixed length of 3, the baseline used here, its own token rates show 2\% to 10\%.
+
+The setting of this thesis is the gap these works leave: a target that is fixed and seen only through its tokens, a drafter with another tokenizer, and an adaptation budget of one free GPU session per pair. Within it, the thesis combines a string-level bridge with copying caches, a folded LoRA alignment of the drafter and an adaptive draft length. Its improvement is claimed over the untrained two-model baseline in that setting: the string-level bridge of Timor et al. where tokenizers differ, and plain speculative decoding where they do not.

@@ -1,0 +1,10 @@
+% Source: none (LaTeX only). Settings for IEEEtran.bst, read through \bstctlcite in main.tex.
+% They make the reference list read like the Typst one: no "[Online]" tag before a URL, and
+% "et al." after the first author when an entry has seven names or more.
+
+@IEEEtranBSTCTL{uet:BSTcontrol,
+  CTLname_url_prefix       = "Available:",
+  CTLuse_forced_etal       = "yes",
+  CTLmax_names_forced_etal = "6",
+  CTLnames_show_etal       = "1",
+}
