@@ -2,41 +2,44 @@
 
 = Introduction <ch:intro>
 
-== Motivation <sec:motivation>
+== Problem statement <sec:motivation>
 
-A large language model writes its answer one token at a time. Each new token needs a full forward pass through the model, so a long answer means a long chain of expensive passes, one after another.
+A large language model writes its answer one token at a time, and every new token costs a full forward pass through the model. A long answer is therefore a long chain of expensive passes, each waiting for the one before it.
 
-Speculative decoding (SpD) shortens this chain by letting a much smaller model do the guessing. The small _draft_ model quickly proposes the next few tokens. The large _target_ model then checks all of them in a single pass and keeps the longest run of guesses that agrees with what it would have written itself, plus one token of its own. When the guesses are good, one expensive pass produces several tokens. When they are poor, the pass produces only one, and the time spent drafting is wasted.
+Speculative decoding shortens this chain @leviathan2023fast. A small _draft_ model quickly guesses the next few tokens, and the large _target_ model checks all of the guesses in a single pass. It keeps the longest run of guesses that agrees with what it would have written itself, plus one token of its own. When the guesses are good, one expensive pass produces several tokens. When they are poor, the pass produces a single token and the drafting time is wasted.
 
-Everything therefore depends on how often the drafter's guesses are accepted. That is easiest when the two models are close relatives: trained on similar data and splitting text into the same tokens. In practice the most convenient small model is often not a relative of the large one. Its vocabulary can differ, so its guesses must first be translated into the target's tokens, and its sense of what comes next can differ, so even well-translated guesses are often rejected.
+The method works best when the two models are close relatives that split text into the same tokens. In practice the most convenient small model is often a stranger to the large one. Its vocabulary can differ, so its guesses must first be translated into the target's tokens, and its sense of what comes next can differ, so even well-translated guesses are rejected. In this project, a 68-million-parameter Llama drafter paired with the Qwen2.5-7B-Instruct target has fewer than one in five of its proposed tokens accepted. Most of the drafting work is thrown away.
 
-This project gives a concrete example. A 68-million-parameter Llama drafter paired with the Qwen2.5-7B-Instruct target, which uses a different tokenizer, has fewer than one in five of its proposed tokens accepted (@tab:alignment-headline). Most of the drafting work is thrown away. The question this thesis takes up is how much of that loss can be won back by changing only the drafter's side.
+== Overview of related research <sec:intro-related>
 
-== Problem statement and research question <sec:problem>
+Research on speculative decoding has taken three broad directions @xia2024unlocking, surveyed in @ch:background. The first needs no second model at all: drafts are copied from the prompt, retrieved from a store, or produced by skipping some of the target's own layers. These methods are cheap and need no training, but their gains depend on how much the answer repeats text the system has already seen.
 
-The setting is draft-side adaptation. The target model is treated as fixed: its weights, its tokenizer and its outputs are never changed, and every proposal is still checked by it, so the final text is the target's own. All changes happen on the small model's side, in the drafter itself and in the code that translates and caches its proposals. Because that code runs in every drafting round, it must also be cheap; the project set itself a budget of at most a tenth of the time of one draft step for all adapter overhead.
+The second direction changes the target. Extra prediction heads or early-exit layers are trained on the target's internal states, and they give the largest speed-ups reported so far. The price is a module trained for one specific target, access to that target's internals, and a changed serving stack.
+
+The third direction keeps a separate drafter and makes it agree better with the target, usually by distilling the target into the whole drafter, and more recently by bridging drafters and targets that use different vocabularies. Most of this work assumes a shared tokenizer, a full training run of the drafter, or both. What is missing is a study of how far the drafter can be improved with very little training, or none, when the target is fixed and the two models do not share a vocabulary.
+
+== Objectives and scope <sec:problem>
+
+This thesis studies draft-side adaptation. The target model is treated as fixed. Its weights, its tokenizer and its outputs are never changed, and every proposal is still checked by it, so the final text is always the target's own. All changes happen on the small model's side, in the drafter itself and in the code that translates and caches its proposals. Because that code runs in every drafting round, it must also be cheap, and the project set a budget of at most a tenth of one draft step for all of it.
 
 The research question is:
 
 #quote(block: true)[_How much of the acceptance-rate and speedup improvement of adaptive speculative decoding can be recovered using training-free or very lightweight draft-side adaptation?_]
 
-The project started from the hypothesis that the training-free and lightweight options would recover most of the gain. The thesis does not assume this; it measures it. Two clarifications shape the answer. First, of the options studied, only the vocabulary bridge with its caches is truly training-free; the lightweight output adapter is small and touches only the drafter's final layer, but it is still trained with gradients offline. Second, the speed-up half of the question requires timing a live target with the trained drafters, which has not been done yet, so the answer given in @sec:answer concerns acceptance.
+The scope is set by the resources available. Three draft and target pairs are studied, one sharing a tokenizer and two not, on four kinds of task. All results are measured by replaying the targets' recorded answers on validation prompts, so they count accepted tokens and model the cost of each configuration rather than time it. Live speed measurements and the held-out test set are left for the next stage of the work.
 
-== Contributions <sec:contributions>
+== Contributions of the thesis <sec:contributions>
 
-The thesis makes four contributions.
+The first contribution is an evaluation method. The target writes its answer to every prompt once and the answer is stored. Any drafter can then be scored against the stored answer without running the target again, and the output text is identical in every replay, so only the acceptance counts change. This makes it cheap and exact to compare many drafters on one free GPU.
 
-+ *Oracle replay for evaluating drafters.* The target writes its answer to every prompt once, and the answer is stored. Any drafter can then be scored against the stored answer without running the target again. Because the stored answer decides what is committed, the output text is identical in every replay and only the acceptance counts change. This makes comparing many drafters cheap and exact.
-+ *A vocabulary bridge with continuation caches* for pairs whose tokenizers differ. It translates proposals through text without disturbing tokens already committed, remembers translations it has already made, and proposes likely continuations straight from the prompt and from verified output, skipping the drafter when it can.
-+ *Draft-side logit alignment in two sizes.* A small output adapter on the drafter's final layer and a LoRA adapter spread over all of its layers are trained to imitate the target's own answers, then merged into the drafter so that they cost nothing extra at run time.
-+ *A reproducible, low-cost experimental pipeline.* Every model, dataset and package version is pinned, every result records where it came from, and the whole study runs on free or low-cost cloud GPUs. The code is available in the project repository @specadapt-repo.
+The second contribution is a set of three draft-side modules. A vocabulary bridge with continuation caches translates the drafter's guesses for targets with another tokenizer and proposes repeated text directly from a cache. Two alignment adapters, one on the drafter's output layer and one spread through all of its layers with LoRA, teach the drafter to imitate the target and are folded into it afterwards, so they cost nothing at run time. A stopping rule lets the drafter decide after every guessed token whether it is confident enough to guess another.
 
-== Thesis overview <sec:overview>
+The third contribution is the measurement of these modules on three pairs. LoRA raises the share of accepted guesses by 13 to 17 percentage points on every pair, the stopping rule lowers the modeled cost of the trained drafter on every pair, and the full combination is the cheapest configuration on both pairs whose tokenizers differ, at two thirds to three quarters of the untrained baseline's cost. A training-free combination recovers a third to seven tenths of that saving. All of it runs on free or low-cost cloud GPUs, and the code is available in the project repository @specadapt-repo.
 
-@ch:literature describes the background the method builds on: how greedy speculative decoding works, and why draft and target models with different vocabularies are hard to combine.
+== Structure of the thesis <sec:overview>
 
-@ch:method presents the method and the experimental design: the vocabulary bridge, the two alignment adapters, the model pairs and data, the oracle replay, and the way configurations are trained, selected and measured.
+@ch:background recalls briefly how speculative decoding works and what it costs, explains the techniques the method is built from (bridges between tokenizers, n-gram caches, distillation with low-rank adaptation and adaptive draft length), and places the thesis among related methods.
 
-@ch:results-alignment reports the measurements for the untrained drafters and for the two alignment adapters. @ch:results-bridge reports the vocabulary bridge, alone and together with the best adapter, as well as an earlier demonstration in a different setup. These two chapters report what was measured without interpreting it.
+@ch:method describes the method: the vocabulary bridge and its caches, the two alignment adapters and the stopping rule. @ch:experiments describes the datasets, the oracle replay that stands in for the live target, the model pairs and their training, and the measures, then reports the results and answers the research question.
 
-@ch:discussion interprets the results, answers the research question as far as the evidence allows, and lists the threats to validity. @ch:conclusion summarises the findings and the work that remains. The appendices give the run register, the full tables, the software environment, and the prompt formats and data splits.
+@ch:conclusion summarises the contributions, states the limitations of the evidence and outlines the remaining work. The code, the run register and the full result tables are in the project repository.

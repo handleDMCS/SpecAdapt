@@ -134,19 +134,6 @@ z = W h + U (D h) + b
 \end{symbols}
 \end{formula}
 
-\begin{formula}
-\begin{equation}
-W' = W + U D
-\label{eq:lora}
-\end{equation}
-\begin{symbols}
-\sym{$W'$}{the adapted weight matrix used in the layer}
-\sym{$W$}{the layer's original weight matrix, kept frozen}
-\sym{$D$}{learned matrix compressing the layer's input to the rank}
-\sym{$U$}{learned matrix expanding back to the layer's output, starts at zero}
-\end{symbols}
-\end{formula}
-
 \cref{fig:adapters} shows the two placements in the 68M drafter, which has two blocks, with frozen parts in orange and adapted parts in blue. The output adapter (a) touches only the layer that scores the vocabulary, while LoRA (b) corrects each of the seven linear projections in both blocks.
 
 \begin{figure}
@@ -154,7 +141,7 @@ W' = W + U D
   \caption{Where the two adapters act in the 68M drafter}\label{fig:adapters}
 \end{figure}
 
-Because $U$ starts at zero, training begins from the untrained drafter. After training, both corrections are added to the frozen weights once and for all (\cref{sec:rw-adapt}), so the adapted drafter has the same shape as the original and runs at the same speed. The training job compares the drafter's outputs before and after folding and stops if they differ by more than a small tolerance. The adapter sizes and the folding check are reported with the training settings in \cref{sec:training}.
+Because $U$ starts at zero, training begins from the untrained drafter. After training, both corrections are added to the frozen weights once and for all (\cref{sec:bg-lora}), so the adapted drafter has the same shape as the original and runs at the same speed. The training job compares the drafter's outputs before and after folding and stops if they differ by more than a small tolerance. The adapter sizes and the folding check are reported with the training settings in \cref{sec:training}.
 
 \section{Adaptive draft length}\label{sec:m3}
 

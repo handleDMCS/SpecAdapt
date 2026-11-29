@@ -20,9 +20,37 @@
 // A visible marker for content that is not available yet. build.py lists every one.
 #let pending(body) = text(fill: rgb("#a3302a"), weight: "bold")[\[PENDING: #body\]]
 
+// Cheat-sheet legend after an equation or pseudo-code listing: one line per symbol.
+#let symbols(size: 12pt, ..rows) = block(above: 0.5em, below: 1em, inset: (left: 1cm), breakable: false, {
+  set par(first-line-indent: 0pt, justify: false, leading: 0.45em)
+  set text(size: size)
+  grid(columns: (auto, auto, 1fr), column-gutter: 0.5em, row-gutter: 0.55em,
+    ..rows.pos().map(r => (r.at(0), [–], r.at(1))).flatten())
+})
+
+// Vertical padding between running text and any figure, table, algorithm or displayed equation.
+// About one blank line of white space; build.py checks the visible gap.
+#let figure-gap = 26pt
+
+// A displayed equation with its cheat-sheet legend, kept on one page and padded like a figure:
+//   #formula([$ a = b / c $ <eq:x>], ($b$, [meaning]), ($c$, [meaning]))
+#let formula(eq, size: 12pt, ..rows) = block(breakable: false, above: figure-gap, below: figure-gap, {
+  eq
+  symbols(size: size, ..rows)
+})
+
+// Note under a table: the setting (pair, prompts, decoding) and footnotes that do not fit the
+// one-line caption. Used inside the figure body, after the table.
+#let tnote(body) = block(width: 100%, above: 0.35em, {
+  set par(first-line-indent: 0pt, justify: true, leading: 0.5em)
+  set text(size: 11pt)
+  align(left)[#emph[Note.] #body]
+})
+
+// Pseudo-code is numbered and listed as a figure (author, 2026-11-28): no separate list of algorithms.
 #let algorithm(caption: none, body) = figure(
-  kind: "algorithm",
-  supplement: [Algorithm],
+  kind: image,
+  supplement: [Figure],
   caption: caption,
   block(width: 100%, stroke: (top: 0.8pt, bottom: 0.8pt), inset: (y: 6pt), align(left, body)),
 )
@@ -65,6 +93,9 @@
   university: ("Vietnam National University, Hanoi", "University of Engineering and Technology"),
   place-year: [Ha Noi - 20\_\_],
   degree: [\[TO FILL: degree name\]],
+  supervisor-approval: false, // only the international-standard programmes require this page
+  // Place and date over the signature on the authorship page, filled in by hand when signing by default.
+  declaration-date: [Ha Noi, #box(width: 4.5cm, repeat[.])],
   thesis-type: none,          // optional cover line, see "Open points" in format-rules.md
   logo: none,                 // content, for example image("../assets/logo.png", width: 2.6cm)
   preface: none,
@@ -113,14 +144,16 @@
   show heading.where(level: 4): set text(size: 13pt, style: "italic")
 
   set figure(numbering: chapter-item("1.1", "A.1"))
-  set figure.caption(separator: [ – ])
+  // Label and caption are separated by a full stop, "Figure 2.1. Caption" (author, 2026-11-28).
+  set figure.caption(separator: [. ])
   show figure.caption: it => context {
     set par(first-line-indent: 0pt, justify: false)
     [*#it.supplement #it.counter.display(it.numbering)*#it.separator#it.body]
   }
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: "algorithm"): set figure.caption(position: top)
-  show figure: set block(above: 1.3em, below: 1.3em)
+  show figure: set block(above: figure-gap, below: figure-gap)
+  set figure(gap: 12pt)
   show table: set text(size: 12pt)
   show table: set par(justify: false, leading: 0.6em, first-line-indent: 0pt)
   show figure: set par(first-line-indent: 0pt)
@@ -137,15 +170,30 @@
                if co-supervisor != none { v(1.6cm); [Co-Supervisor: #co-supervisor] }
              })
 
+  // A personal, signed oath in the form of UET's "Lời cam đoan" (author, 2026-11-28): the title, the
+  // supervisor, honesty, no copying, and responsibility under the university's rules, then place, date
+  // and the student's signature and name on the right.
   front-heading[Authorship]
-  ["I hereby declare that the work contained in this thesis is of my own and has not been previously submitted for a degree or diploma at this or any other higher education institution. To the best of my knowledge and belief, the thesis contains no materials previously published or written by another person except where due reference or acknowledgement is made."]
+  [I declare that this graduation thesis, entitled "#title", is my own work, carried out under the supervision of #supervisor. Everything written in it is honest and accurate. It copies nothing from other documents and uses no result of another person without citing it. The software and experiments were built by me for this project, and the code, models and data of others that they rely on are credited. If any of these commitments is broken, I accept full responsibility under the regulations of the University of Engineering and Technology, Vietnam National University, Hanoi.]
   v(1.5cm)
-  [Signature: #box(width: 7cm, repeat[.])]
+  align(right, block(width: 8cm, {
+    set align(center)
+    set par(first-line-indent: 0pt, justify: false)
+    declaration-date
+    v(0.4cm)
+    [Student]
+    v(2.6cm)
+    author
+  }))
 
-  front-heading[Supervisor's approval]
-  ["I hereby approve that the thesis in its current form is ready for committee examination as a requirement for the #degree degree at the University of Engineering and Technology."]
-  v(1.5cm)
-  [Signature: #box(width: 7cm, repeat[.])]
+  // UET's regulation for standard and high-quality (CLC) programmes requires the signed declaration
+  // above but no supervisor's approval page. That page comes from the international-standard template only.
+  if supervisor-approval {
+    front-heading[Supervisor's approval]
+    ["I hereby approve that the thesis in its current form is ready for committee examination as a requirement for the #degree degree at the University of Engineering and Technology."]
+    v(1.5cm)
+    [Signature: #box(width: 7cm, repeat[.])]
+  }
 
   front-heading[Acknowledgement]
   acknowledgement
@@ -175,8 +223,9 @@
     if list-of-algorithms { outline(title: [List of algorithms], target: figure.where(kind: "algorithm")) }
     if abbreviations.len() > 0 {
       front-heading(outlined: true)[Abbreviations]
-      set par(first-line-indent: 0pt)
-      grid(columns: (3.5cm, 1fr), row-gutter: 0.9em,
+      set par(first-line-indent: 0pt, justify: false)
+      table(columns: (3cm, 1fr), align: (left, left), inset: (x: 6pt, y: 5pt),
+        table.header[*Abbreviation*][*Meaning*],
         ..abbreviations.sorted(key: pair => lower(pair.at(0))).map(pair => (strong(pair.at(0)), pair.at(1))).flatten())
     }
   }
