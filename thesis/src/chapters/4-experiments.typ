@@ -11,9 +11,11 @@ This chapter first describes the experimental setup: the datasets (@sec:data), t
 
 The prompts cover four kinds of task, so that the results are not tied to one style of text: grade-school maths word problems (GSM8K), programming (HumanEval and MBPP), general instructions (Alpaca) and one-sentence news summaries (XSum). Each dataset row is turned into a prompt in a fixed way (@tab:formats). The prompt is all the models see of a row: the reference answers that come with the datasets are never used, because the drafter is trained and scored on the target's own answers.
 
+For every prompt, each target writes its greedy answer once, of at most 256 tokens, and that answer is what the drafters learn from and are scored against (@sec:oracle). The two Qwen pairs share one target and therefore the same answers: on the validation prompts, 54,075 answer tokens, against 46,349 for the shorter answers of Vicuna on P1.
+
 #figure(
   {
-  table(columns: (auto, 1fr), align: left,
+  table(inset: (x: 5pt, y: 4pt), columns: (auto, 1fr), align: left,
     table.header[*Source*][*How the prompt is formed*],
     [GSM8K], [the question],
     [HumanEval], [the given code stub with its docstring],
@@ -26,13 +28,13 @@ The prompts cover four kinds of task, so that the results are not tied to one st
   caption: [How each dataset row becomes a prompt],
 ) <tab:formats>
 
-For every prompt, each target writes its greedy answer once, of at most 256 tokens, and that answer is what the drafters learn from and are scored against (@sec:oracle). The two Qwen pairs share one target and therefore the same answers: on the validation prompts, 54,075 answer tokens, against 46,349 for the shorter answers of Vicuna on P1. The prompts of each task are split into five sets with distinct jobs (@tab:splits). The training set teaches the adapters and the stopping rule, the validation set chooses between settings and is the set on which every result in this thesis is reported, the test set is held back untouched, and the smoke and development sets serve only for live checks and the early demonstration.
+The prompts of each task are split into five sets with distinct jobs (@tab:splits). The training set teaches the adapters and the stopping rule, the validation set chooses between settings and is the set on which every result in this thesis is reported, the test set is held back untouched, and the smoke and development sets serve only for live checks and the early demonstration.
 
 #figure(
   {
     set text(size: 11pt)
     // Explicit widths summing to the 16 cm text width: fractional columns wrapped "80 validation" mid-cell.
-    table(inset: (x: 4pt, y: 6pt), columns: (4.4cm, 1.9cm, 2.55cm, 1.8cm, 2.55cm, 2.8cm), align: (left, center, center, center, center, center),
+    table(inset: (x: 4pt, y: 4pt), columns: (4.4cm, 1.9cm, 2.55cm, 1.8cm, 2.55cm, 2.8cm), align: (left, center, center, center, center, center),
       table.header[*Task (source)*][*Training*][*Validation*][*Test*][*Smoke*][*Development*],
       [Maths (GSM8K)], [360 train], [80 train], [100 test], [10 train], [12 test],
       [Code (MBPP)], [360 train], [80 validation], [50 test], [10 prompt], [none],
@@ -173,8 +175,8 @@ Without any adaptation, about one in four proposals is accepted on P1 and P4, an
 
 #figure(
   {
-    set text(size: 11pt)
-    table(columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr), align: (left, right, right, right, right, right),
+    set text(size: 10.5pt)
+    table(inset: (x: 4pt, y: 4pt), columns: (auto, 1fr, 1fr, 1fr, 1.05fr, 1.2fr), align: (left, right, right, right, right, right),
       table.header[*Pair*][*All tasks*][*Maths*][*Code*][*Instruction*][*Summarization*],
       [P1], [24.90% \ (19,817 / 79,588)], [28.40% \ (5,155 / 18,152)], [19.37% \ (6,454 / 33,313)], [30.76% \ (4,667 / 15,174)], [27.35% \ (3,541 / 12,949)],
       [P2], [18.63% \ (18,316 / 98,317)], [21.91% \ (7,000 / 31,948)], [16.25% \ (6,006 / 36,951)], [18.33% \ (4,118 / 22,468)], [17.15% \ (1,192 / 6,950)],
@@ -185,11 +187,12 @@ Without any adaptation, about one in four proposals is accepted on P1 and P4, an
   caption: [Untrained drafters (B1) per task on the three pairs],
 ) <tab:b1-task>
 
-Before the current pipeline existed, the bridge was demonstrated in a smaller and different setup, which is reported apart because nearly everything differs: 12 maths test prompts, a 4-bit target, a T4 GPU, answers of at most 128 tokens and a seed cache built from 16 training questions (@tab:october). Both modes ran with the live target, so this is the only experiment with a measured speed. The full bridge raised acceptance, with a paired 95% bootstrap confidence interval for the gain of 0.73 to 3.15 percentage points, generation became about 5% faster, and every answer matched the target's own. The bridge itself took a large fraction of a draft step's time. Two replays on the same prompts, with answers of up to 512 tokens, reproduced every one of the 3,423 recorded target tokens, with replay acceptance (27.89%) almost identical to live acceptance (27.87%).
+Before the current pipeline existed, the bridge was demonstrated in a different live setup: 12 maths test prompts, a 4-bit target on a T4 GPU, answers up to 128 tokens and a seed cache from 16 training questions (@tab:october). This is the only experiment with a measured speed. The full bridge raised acceptance (paired 95% bootstrap confidence interval 0.73 to 3.15 percentage points), sped up generation by about 5%, matched every target-alone answer, and spent a large share of a draft step in the bridge. Two replays up to 512 tokens reproduced all 3,423 recorded tokens, with replay acceptance (27.89%) matching live acceptance (27.87%).
 
 #figure(
   {
-  table(columns: (1.4fr, 1fr, 1fr), align: (left, right, right),
+  set text(size: 11pt)
+  table(inset: (x: 5pt, y: 4pt), columns: (1.7fr, 1fr, 1.25fr), align: (left, right, right),
     table.header[*Measure*][*Simple bridge*][*Full bridge with seed cache*],
     [Accepted / proposed], [580 / 2,651], [623 / 2,615],
     [Acceptance], [21.88%], [23.82%],
@@ -208,7 +211,7 @@ Before the current pipeline existed, the bridge was demonstrated in a smaller an
 Both adapters raise acceptance on every pair, and LoRA raises it between two and a half and three times as much as the output adapter (@tab:alignment-headline). In @fig:acceptance-pairs the LoRA bars (blue) stand well above the untrained drafter (orange) and the output adapter (green) on every pair, and the callout above each gives LoRA's gain.
 
 #figure(
-  image("../../figures/acceptance_pairs.svg", width: 100%),
+  image("../../figures/acceptance_pairs.svg", width: 86%),
   caption: [Acceptance of the three drafters on the three pairs],
 ) <fig:acceptance-pairs>
 
@@ -216,7 +219,8 @@ With LoRA, P1 and P4 end close to two in five accepted proposals and P2 close to
 
 #figure(
   {
-  table(columns: (auto, auto, 1fr, auto, auto), align: (left, left, right, right, right),
+  set text(size: 11pt)
+  table(inset: (x: 5pt, y: 3pt), columns: (auto, auto, 1fr, auto, auto), align: (left, left, right, right, right),
     table.header[*Pair*][*Drafter*][*Accepted / proposed*][*Acceptance*][*Gain*],
     [P1], [B1], [19,817 / 79,588], [24.90%], [–],
     [], [T1], [21,614 / 72,883], [29.66%], [+4.76 pp],
@@ -228,7 +232,7 @@ With LoRA, P1 and P4 end close to two in five accepted proposals and P2 close to
     [], [T1], [24,186 / 80,124], [30.19%], [+6.26 pp],
     [], [T2], [28,167 / 69,590], [40.48%], [+16.55 pp],
   )
-    tnote[Simple text bridge. Gains are in percentage points (pp) over the untrained drafter of the same pair. Selected settings on every pair: LoRA at rank 16, learning rate $10^(-3)$, 4 epochs, and the output adapter at rank 16, learning rate $10^(-2)$, 2 epochs.]
+    tnote[Simple text bridge. Gains are in pp over each pair's untrained drafter. Selected settings: LoRA (rank 16, learning rate $10^(-3)$, 4 epochs) and output adapter (rank 16, learning rate $10^(-2)$, 2 epochs).]
   },
   caption: [Acceptance of the two adapters on the three pairs],
 ) <tab:alignment-headline>
@@ -318,19 +322,19 @@ Both stopping rules rank accepted guesses above rejected ones far better than ch
 @fig:k-arms shows the modeled cost of the seven configurations on each pair, and @tab:k-arms-p1, @tab:k-arms-p2 and @tab:k-arms-p4 give the measures behind it. The figure is read from top to bottom along the ladder of @tab:tiers. Orange bars use the untrained drafter, blue bars the LoRA drafter, hatched bars the bridge, and the green outline marks the cheapest configuration of each pair. On P4 the orange bar of the untrained baseline crosses the dashed line, so that configuration is modeled as slower than the target alone.
 
 #figure(
-  image("../../figures/k_arms_cost.svg", width: 100%),
+  image("../../figures/k_arms_cost.svg", width: 86%),
   caption: [Modeled cost per token of the seven configurations on each pair],
 ) <fig:k-arms>
 
 #let karms(caption, note, rows) = figure(
   {
     set text(size: 10pt)
-    table(inset: (x: 4pt, y: 4pt), columns: (4.3cm,) + (1.67cm,) * 7,
+    table(inset: (x: 3.5pt, y: 3pt), columns: (5.05cm, 1.40cm, 1.45cm, 1.50cm, 1.40cm, 1.55cm, 1.85cm, 1.80cm),
       align: (left, right, right, right, right, right, right, right),
       table.header[*Configuration*][*Accept.*][*Tokens per call*][*Drafter steps*][*Mean draft length*][*Cache rounds*][*Modeled cost*][*Relative to B1*],
       ..rows,
     )
-    tnote[#note Tokens per call are per target call, and cache rounds are the share of rounds served by the continuation cache.]
+    tnote[#note Tokens per call are per target call, and cache rounds are the share from the continuation cache.]
   },
   caption: caption,
 )
@@ -359,7 +363,7 @@ Both stopping rules rank accepted guesses above rejected ones far better than ch
   [T2 + logistic rule + M1], [26.98%], [1.950], [67,779], [2.93], [17.0%], [*0.591*], [*0.752*],
 )) <tab:k-arms-p2>
 
-*The rule adapts to the cost of a drafter step.* Where drafter steps are cheap (P1, P2), the chosen rule keeps proposals at about three tokens on average and spends them better, so each target call yields more tokens. Where they are expensive (P4, @tab:k-arms-p4), it cuts proposals to fewer than two tokens and saves about a third of the drafter's steps, at the price of slightly fewer tokens per target call. Its saving on P4 is therefore about twice that on the other pairs, and the bridge's effect is larger too, since every drafter step it removes weighs almost four times as much. The full method is again the cheapest, at two thirds of the baseline's cost.
+*The rule adapts to the cost of a drafter step.* Where drafter steps are cheap (P1, P2), the chosen rule keeps proposals near three tokens on average and spends them better, raising tokens per target call. Where they are expensive (P4, @tab:k-arms-p4), it cuts proposals below two tokens and saves about a third of the drafter's steps, at slightly fewer tokens per call. Its saving on P4 is therefore about twice as large, and the bridge's effect is larger too because each removed drafter step weighs nearly four times as much. The full method is again cheapest, at two thirds of the baseline's cost.
 
 #karms([The seven configurations on pair P4], [Different tokenizers, 160M drafter, $c = 0.2315$, 54,075 generated tokens. The cheapest configuration is in bold.], (
   [B1, fixed #box[$K = 3$]], [23.93%], [1.652], [98,032], [3.00], [0.0%], [1.025], [1.000],
@@ -390,7 +394,7 @@ The ceiling of @sec:training sets the rule's saving in proportion (@tab:k-ceilin
 With a stopping rule, a cache hit may propose up to eight tokens instead of three. @fig:cache-match plots, for each pair (P1 blue, P2 orange, P4 green), how often the cache's proposed tokens were accepted against the length of the matched ending, with three-token proposals in (a) and up to eight in (b). Acceptance is highest for the longest matches on every pair, and two-token matches are the least reliable, as the callout in @fig:cache-match(b) marks.
 
 #figure(
-  image("../../figures/cache_match.svg", width: 100%),
+  image("../../figures/cache_match.svg", width: 96%),
   caption: [Acceptance of cache proposals by the length of the matched ending],
 ) <fig:cache-match>
 
@@ -399,7 +403,7 @@ Two-token matches are also the most common: they make up about half of all cache
 #figure(
   {
     set text(size: 11pt)
-    table(columns: (auto, 1.2fr, 1fr, 1fr, 1fr), align: (left, left, right, right, right),
+    table(inset: (x: 4pt, y: 3.5pt), columns: (auto, 1.2fr, 1fr, 1fr, 1fr), align: (left, left, right, right, right),
       table.header[*Pair*][*Cache proposes*][*Two-token match: rounds, accepted*][*Eight-token match: accepted*][*Drafter rounds: accepted*],
       [P1], [3 tokens], [3,331, 31.78%], [68.30%], [27.49%],
       [], [8 tokens], [3,344, 17.23%], [48.70%], [30.93%],

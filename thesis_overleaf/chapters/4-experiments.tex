@@ -12,6 +12,8 @@ This chapter first describes the experimental setup: the datasets (\cref{sec:dat
 
 The prompts cover four kinds of task, so that the results are not tied to one style of text: grade-school maths word problems (GSM8K), programming (HumanEval and MBPP), general instructions (Alpaca) and one-sentence news summaries (XSum). Each dataset row is turned into a prompt in a fixed way (\cref{tab:formats}). The prompt is all the models see of a row: the reference answers that come with the datasets are never used, because the drafter is trained and scored on the target's own answers.
 
+For every prompt, each target writes its greedy answer once, of at most 256 tokens, and that answer is what the drafters learn from and are scored against (\cref{sec:oracle}). The two Qwen pairs share one target and therefore the same answers: on the validation prompts, 54,075 answer tokens, against 46,349 for the shorter answers of Vicuna on P1.
+
 \begin{table}
 \caption{How each dataset row becomes a prompt}\label{tab:formats}
 \begin{tabularx}{\linewidth}{l L{1}}
@@ -28,7 +30,7 @@ XSum & the line “Summarize the following article in one sentence.”, a blank 
 \tnote{The target reads the prompt in its own chat template (for Vicuna, the standard Vicuna v1.1 system prompt). The drafter reads the plain prompt, a blank line and the answer committed so far.}
 \end{table}
 
-For every prompt, each target writes its greedy answer once, of at most 256 tokens, and that answer is what the drafters learn from and are scored against (\cref{sec:oracle}). The two Qwen pairs share one target and therefore the same answers: on the validation prompts, 54,075 answer tokens, against 46,349 for the shorter answers of Vicuna on P1. The prompts of each task are split into five sets with distinct jobs (\cref{tab:splits}). The training set teaches the adapters and the stopping rule, the validation set chooses between settings and is the set on which every result in this thesis is reported, the test set is held back untouched, and the smoke and development sets serve only for live checks and the early demonstration.
+The prompts of each task are split into five sets with distinct jobs (\cref{tab:splits}). The training set teaches the adapters and the stopping rule, the validation set chooses between settings and is the set on which every result in this thesis is reported, the test set is held back untouched, and the smoke and development sets serve only for live checks and the early demonstration.
 
 \begin{table}
 \caption{Prompt sets per task and their sources}\label{tab:splits}
@@ -205,7 +207,7 @@ P4 & 23.93\% \newline (21,411 / 89,483) & 27.40\% \newline (8,001 / 29,205) & 21
 \tnote{80 validation prompts per task. Cells give acceptance and accepted / proposed tokens.}
 \end{table}
 
-Before the current pipeline existed, the bridge was demonstrated in a smaller and different setup, which is reported apart because nearly everything differs: 12 maths test prompts, a 4-bit target, a T4 GPU, answers of at most 128 tokens and a seed cache built from 16 training questions (\cref{tab:october}). Both modes ran with the live target, so this is the only experiment with a measured speed. The full bridge raised acceptance, with a paired 95\% bootstrap confidence interval for the gain of 0.73 to 3.15 percentage points, generation became about 5\% faster, and every answer matched the target's own. The bridge itself took a large fraction of a draft step's time. Two replays on the same prompts, with answers of up to 512 tokens, reproduced every one of the 3,423 recorded target tokens, with replay acceptance (27.89\%) almost identical to live acceptance (27.87\%).
+Before the current pipeline existed, the bridge was demonstrated in a different live setup: 12 maths test prompts, a 4-bit target on a T4 GPU, answers up to 128 tokens and a seed cache from 16 training questions (\cref{tab:october}). This is the only experiment with a measured speed. The full bridge raised acceptance (paired 95\% bootstrap confidence interval 0.73 to 3.15 percentage points), sped up generation by about 5\%, matched every target-alone answer, and spent a large share of a draft step in the bridge. Two replays up to 512 tokens reproduced all 3,423 recorded tokens, with replay acceptance (27.89\%) matching live acceptance (27.87\%).
 
 \begin{table}
 \caption{Early demonstration of the bridge (October setup)}\label{tab:october}
@@ -252,7 +254,7 @@ P4 & B1 & 21,411 / 89,483 & 23.93\% & – \\
  & T2 & 28,167 / 69,590 & 40.48\% & +16.55 pp \\
 \bottomrule
 \end{tabularx}
-\tnote{Simple text bridge. Gains are in percentage points (pp) over the untrained drafter of the same pair. Selected settings on every pair: LoRA at rank 16, learning rate $10^{-3}$, 4 epochs, and the output adapter at rank 16, learning rate $10^{-2}$, 2 epochs.}
+\tnote{Simple text bridge. Gains are in pp over each pair's untrained drafter. Selected settings: LoRA (rank 16, learning rate $10^{-3}$, 4 epochs) and output adapter (rank 16, learning rate $10^{-2}$, 2 epochs).}
 \end{table}
 
 The improvement holds on every task, but its size varies a great deal. On pair P2, both adapters improve maths and code far more than instruction following and summarization, as the callout in \cref{fig:acceptance-task} marks, and the labels above the LoRA bars give its gain per task.
@@ -367,7 +369,7 @@ T2 + logistic rule & 42.16\% & 2.270 & 62,268 & 3.02 & 0.0\% & \textbf{0.518} & 
 T2 + logistic rule + M1 & 26.80\% & 2.082 & 48,356 & 2.82 & 23.2\% & 0.540 & 0.804 \\
 \bottomrule
 \end{tabularx}
-\tnote{Same tokenizer, 68M drafter, $c = 0.0575$, 46,349 generated tokens. The cheapest configuration is in bold. Tokens per call are per target call, and cache rounds are the share of rounds served by the continuation cache.}
+\tnote{Same tokenizer, 68M drafter, $c = 0.0575$, 46,349 generated tokens. The cheapest configuration is in bold. Tokens per call are per target call, and cache rounds are the share from the continuation cache.}
 \end{table}
 
 \textbf{The bridge helps only where the tokenizers differ.} On P1 the bridge raises the cost both with three fixed guesses and with the logistic rule and lowers the tokens per target call, while more than a quarter of the rounds are served by the cache. One hypothesis is that a pair sharing a tokenizer has no translation problem to solve, so the cache only displaces good proposals from the trained drafter. The bridge was not tuned for P1, and the result is reported as found. On P2 (\cref{tab:k-arms-p2}) the bridge lowers the cost in both cases, and the full method is the cheapest configuration, at three quarters of the untrained baseline's cost.
@@ -389,10 +391,10 @@ T2 + logistic rule & 33.36\% & 1.947 & 87,887 & 3.15 & 0.0\% & 0.615 & 0.782 \\
 T2 + logistic rule + M1 & 26.98\% & 1.950 & 67,779 & 2.93 & 17.0\% & \textbf{0.591} & \textbf{0.752} \\
 \bottomrule
 \end{tabularx}
-\tnote{Different tokenizers, 68M drafter, $c = 0.0623$, 54,075 generated tokens. The cheapest configuration is in bold. Tokens per call are per target call, and cache rounds are the share of rounds served by the continuation cache.}
+\tnote{Different tokenizers, 68M drafter, $c = 0.0623$, 54,075 generated tokens. The cheapest configuration is in bold. Tokens per call are per target call, and cache rounds are the share from the continuation cache.}
 \end{table}
 
-\textbf{The rule adapts to the cost of a drafter step.} Where drafter steps are cheap (P1, P2), the chosen rule keeps proposals at about three tokens on average and spends them better, so each target call yields more tokens. Where they are expensive (P4, \cref{tab:k-arms-p4}), it cuts proposals to fewer than two tokens and saves about a third of the drafter's steps, at the price of slightly fewer tokens per target call. Its saving on P4 is therefore about twice that on the other pairs, and the bridge's effect is larger too, since every drafter step it removes weighs almost four times as much. The full method is again the cheapest, at two thirds of the baseline's cost.
+\textbf{The rule adapts to the cost of a drafter step.} Where drafter steps are cheap (P1, P2), the chosen rule keeps proposals near three tokens on average and spends them better, raising tokens per target call. Where they are expensive (P4, \cref{tab:k-arms-p4}), it cuts proposals below two tokens and saves about a third of the drafter's steps, at slightly fewer tokens per call. Its saving on P4 is therefore about twice as large, and the bridge's effect is larger too because each removed drafter step weighs nearly four times as much. The full method is again cheapest, at two thirds of the baseline's cost.
 
 \begin{table}
 \caption{The seven configurations on pair P4}\label{tab:k-arms-p4}
@@ -411,7 +413,7 @@ T2 + logistic rule & 56.09\% & 1.967 & 51,000 & 1.85 & 0.0\% & 0.727 & 0.709 \\
 T2 + logistic rule + M1 & 34.81\% & 1.971 & 38,779 & 1.74 & 18.8\% & \textbf{0.673} & \textbf{0.657} \\
 \bottomrule
 \end{tabularx}
-\tnote{Different tokenizers, 160M drafter, $c = 0.2315$, 54,075 generated tokens. The cheapest configuration is in bold. Tokens per call are per target call, and cache rounds are the share of rounds served by the continuation cache.}
+\tnote{Different tokenizers, 160M drafter, $c = 0.2315$, 54,075 generated tokens. The cheapest configuration is in bold. Tokens per call are per target call, and cache rounds are the share from the continuation cache.}
 \end{table}
 
 The ceiling of \cref{sec:training} sets the rule's saving in proportion (\cref{tab:k-ceiling}). The rule closes about a third of the gap between three fixed guesses and the ceiling on P1 and P2, and about half of it on P4. The ceiling knows the first rejection in advance and cannot be reached, so the true room for improvement is smaller than this gap, by an unknown amount. The same replays show that always drafting eight tokens is worse than drafting three on every pair.

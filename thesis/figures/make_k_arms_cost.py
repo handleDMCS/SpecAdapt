@@ -16,7 +16,7 @@ ARMS = [  # summary key, label, LoRA drafter, bridge on
     ("T2-logistic-m1", "T2 + logistic rule + M1", True, True),
 ]
 setup()
-fig, axes = plt.subplots(1, 3, figsize=(6.3, 3.5), sharey=True)
+fig, axes = plt.subplots(1, 3, figsize=(6.3, 2.55), sharey=True)
 ys = list(range(len(ARMS)))[::-1]
 for ax, pair in zip(axes, PAIRS):
     arms = load(K_POLICY[pair])["arms"]

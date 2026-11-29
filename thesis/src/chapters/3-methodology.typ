@@ -44,21 +44,6 @@ The continuation cache exploits the fact that text repeats itself. A number from
 
 #figure(fig-cache, caption: [The continuation cache]) <fig:cache>
 
-An optional read-only seed cache holds continuations taken from the target's answers to separate training questions. It was used only in an early demonstration (@sec:res-baseline), because it is built from maths training answers drawn from the same dataset as the maths validation prompts. @tab:m1-settings collects the settings of the bridge and its caches.
-
-#figure(
-  table(columns: (1fr, auto), align: (left, left),
-    table.header[*Setting*][*Value*],
-    [Context in the translation key], [last 16 target tokens and last 4 draft tokens],
-    [Capacity of the translation memory], [4,096 entries, cleared when full],
-    [Length of the endings recorded by the continuation cache], [2 to 8 target tokens],
-    [Tokens proposed from a cache hit], [up to $K$],
-    [Seed cache endings and continuation], [3 to 8 tokens, the most frequent full continuation],
-    [Seed cache used over the request cache], [only for a strictly longer match],
-  ),
-  caption: [Settings of the vocabulary bridge],
-) <tab:m1-settings>
-
 @fig:alg-round puts the parts together in the order they are tried in one round. Lines 1 to 3 look for a cached continuation, and the drafter runs only when none is found (lines 4 to 6). Its guesses are then looked up in the translation memory and translated through text only on a miss (lines 7 to 12). Lines 13 to 17 are the ordinary greedy check of @sec:lit-spd, so a proposal from any source is accepted or rejected in exactly the same way. Without the full bridge, lines 1 to 3 and the translation memory are skipped and the drafter is called in every round.
 
 #algorithm(caption: [One SpecAdapt round with the vocabulary bridge])[
@@ -99,6 +84,21 @@ An optional read-only seed cache holds continuations taken from the target's ans
     (`u`, [output: tokens committed this round, 1 to $min(K + 1, r)$]),
   )
 ] <fig:alg-round>
+
+An optional read-only seed cache holds continuations taken from the target's answers to separate training questions. It was used only in an early demonstration (@sec:res-baseline), because it is built from maths training answers drawn from the same dataset as the maths validation prompts. @tab:m1-settings collects the settings of the bridge and its caches.
+
+#figure(
+  table(columns: (1fr, auto), align: (left, left),
+    table.header[*Setting*][*Value*],
+    [Context in the translation key], [last 16 target tokens and last 4 draft tokens],
+    [Capacity of the translation memory], [4,096 entries, cleared when full],
+    [Length of the endings recorded by the continuation cache], [2 to 8 target tokens],
+    [Tokens proposed from a cache hit], [up to $K$],
+    [Seed cache endings and continuation], [3 to 8 tokens, the most frequent full continuation],
+    [Seed cache used over the request cache], [only for a strictly longer match],
+  ),
+  caption: [Settings of the vocabulary bridge],
+) <tab:m1-settings>
 
 == Logit alignment <sec:m2>
 

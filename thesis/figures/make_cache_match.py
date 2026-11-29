@@ -9,7 +9,7 @@ from _style import K_POLICY, PAIRS, OUT, BLUE, ORANGE, GREEN, INK, load, setup, 
 STYLE = {"P1": ("o", "-", BLUE), "P2": ("s", "--", ORANGE), "P4": ("^", ":", GREEN)}
 PANELS = [("T2-k3-m1", "(a) Cache proposes 3 tokens"), ("T2-logistic-m1", "(b) Cache proposes 8 tokens")]
 setup()
-fig, axes = plt.subplots(1, 2, figsize=(6.2, 3.0), sharey=True)
+fig, axes = plt.subplots(1, 2, figsize=(6.2, 2.35), sharey=True)
 for ax, (arm, title) in zip(axes, PANELS):
     lowest = 100
     for pair in PAIRS:

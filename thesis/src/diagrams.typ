@@ -146,38 +146,46 @@
 // Figure: one SpecAdapt round as a flowchart.
 #let fig-round-flow = canvas({
   import draw: *
-  let c = 4
-  let w = 4.4
-  let h = 0.95
-  let sx = 9.2
-  let sw = 3.4
-  nd((c, 12.4), w, h, [Text committed so far], fill: grey)
-  dm((c, 10.7), 4.6, 1.8, [Cache knows this ending?])
-  nd((sx, 10.7), sw, h, [Propose the cached continuation], fill: hi)
-  nd((c, 8.75), w, h, [Drafter guesses, up to $K$ tokens or until the rule stops], fill: drf)
-  dm((c, 7.0), 4.6, 1.8, [Same guess seen in the same context?])
-  nd((sx, 7.0), sw, h, [Reuse the stored translation], fill: hi)
-  nd((c, 5.1), w, h, [Translate through text and store it])
-  nd((c, 3.6), w, h, [Proposal of target tokens], fill: grey)
-  nd((c, 2.2), w, h, [Target checks it in one pass], fill: tgt)
-  nd((c, 0.8), w, h, [Keep the agreeing prefix plus one target token])
-  nd((c, -0.6), w, h, [Add the new tokens to the answer and the cache])
-  nd((sx, -0.6), sw, h, [Stop at end of answer or length limit], dash: "dashed")
-  ar((c, 11.925), (c, 11.6))
-  ar((c, 9.8), (c, 9.225)); lb((c + 0.25, 9.5), [no], anchor: "west")
-  ar((c + 2.3, 10.7), (sx - sw / 2, 10.7)); lb((6.9, 10.95), [yes])
-  ar((c, 8.275), (c, 7.9))
-  ar((c, 6.1), (c, 5.575)); lb((c + 0.25, 5.84), [no], anchor: "west")
-  ar((c + 2.3, 7.0), (sx - sw / 2, 7.0)); lb((6.9, 7.25), [yes])
-  ar((c, 4.625), (c, 4.075))
-  ln((sx, 6.525), (sx, 3.6))
-  ar((sx + sw / 2, 10.7), (11.5, 10.7), (11.5, 3.6), (c + w / 2, 3.6))
-  ar((c, 3.125), (c, 2.675))
-  ar((c, 1.725), (c, 1.275))
-  ar((c, 0.325), (c, -0.125))
-  ar((c + w / 2, -0.6), (sx - sw / 2, -0.6)); lb((6.85, -0.35), [done])
-  ar((c - w / 2, -0.6), (0.6, -0.6), (0.6, 12.4), (c - w / 2, 12.4))
-  lb((0.3, 5.9), [next round], angle: 90deg)
+  let c1 = 2.7
+  let c2 = 7.7
+  let c3 = 12.9
+  let r1 = 3.3
+  let r2 = 2.0
+  let r3 = 0.75
+  let r4 = -0.45
+  let h = 0.78
+  // Row 1
+  nd((c1, r1), 3.2, h, [Text committed so far], fill: grey, size: 8.5pt)
+  dm((c2, r1), 4.1, 1.15, [Cache knows this ending?], size: 8pt)
+  nd((c3, r1), 4.0, h, [Propose the cached continuation], fill: hi, size: 8.5pt)
+  // Row 2
+  nd((c1, r2), 3.6, h, [Drafter guesses, up to $K$ or until the rule stops], fill: drf, size: 8.5pt)
+  dm((c2, r2), 4.1, 1.15, [Same guess in same context?], size: 8pt)
+  nd((c3, r2), 4.0, h, [Reuse the stored translation], fill: hi, size: 8.5pt)
+  // Row 3
+  nd((c1, r3), 3.6, h, [Stop at end of answer or length limit], dash: "dashed", size: 8.5pt)
+  nd((c2, r3), 3.8, h, [Translate through text and store it], size: 8.5pt)
+  nd((c3, r3), 3.8, h, [Proposal of target tokens], fill: grey, size: 8.5pt)
+  // Row 4
+  nd((c3, r4), 3.8, h, [Target checks it in one pass], fill: tgt, size: 8.5pt)
+  nd((c2, r4), 4.1, h, [Keep the agreeing prefix plus one target token], size: 8.5pt)
+  nd((c1, r4), 3.6, h, [Add the new tokens to the answer and cache], size: 8.5pt)
+  // Arrows
+  ar((c1 + 1.6, r1), (c2 - 2.05, r1))
+  ar((c2 + 2.05, r1), (c3 - 2.0, r1)); lb((10.3, r1 + 0.22), [yes], size: 8pt)
+  ar((c2, r1 - 0.575), (c2, 2.57), (c1, 2.57), (c1, r2 + h / 2)); lb((c2 - 0.35, 2.50), [no], anchor: "north", size: 8pt)
+  ar((c1 + 1.8, r2), (c2 - 2.05, r2))
+  ar((c2 + 2.05, r2), (c3 - 2.0, r2)); lb((10.3, r2 + 0.22), [yes], size: 8pt)
+  ar((c2, r2 - 0.575), (c2, r3 + h / 2)); lb((c2 + 0.22, 1.3), [no], anchor: "west", size: 8pt)
+  ar((c2 + 1.9, r3), (c3 - 1.9, r3))
+  ar((c3, r2 - h / 2), (c3, r3 + h / 2))
+  ar((c3 + 2.0, r1), (15.35, r1), (15.35, r3), (c3 + 1.9, r3))
+  ar((c3, r3 - h / 2), (c3, r4 + h / 2))
+  ar((c3 - 1.9, r4), (c2 + 2.05, r4))
+  ar((c2 - 2.05, r4), (c1 + 1.8, r4))
+  ar((c1, r4 + h / 2), (c1, r3 - h / 2)); lb((c1 + 0.2, 0.15), [done], anchor: "west", size: 8pt)
+  ar((c1 - 1.8, r4), (0.45, r4), (0.45, r1), (c1 - 1.6, r1))
+  lb((0.2, 1.4), [next round], angle: 90deg, size: 8pt)
 })
 
 // Figure: where the two adapters sit in the drafter.
