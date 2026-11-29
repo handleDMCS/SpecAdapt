@@ -78,6 +78,14 @@ W' = W + U D
 \end{symbols}
 \end{formula}
 
+\cref{fig:lora} illustrates this reparametrization. An input vector $x$ passes in parallel through the frozen pretrained weights $W$ (blue) and a two-step low-rank branch (orange) that compresses $x$ to rank $r$ through $A$ and expands it back through $B$, corresponding to $D$ and $U$ in \cref{eq:lora}, before adding the two outputs into $h$. Initialising $A$ randomly and $B$ to zero starts training from the unmodified weights while keeping only the low-rank factors trainable.
+
+\begin{figure}
+  \includegraphics[width=0.45\linewidth]{figures/lora_reparam}
+  \par\smallskip{\fontsize{11bp}{14bp}\selectfont Source: Hu et al.~\cite{hu2021lora}.}
+  \caption{Low-rank reparametrization of a weight matrix}\label{fig:lora}
+\end{figure}
+
 Once training finishes, the low-rank product can be added directly into the frozen weights, preserving the original architecture and introducing, in the words of Hu et al., ``no additional inference latency''~\cite{hu2021lora}. Although Hu et al. adapt the query and value projections of attention in most experiments, the same parameterization applies to any linear layer, from individual attention and feed-forward projections to the output layer that scores the vocabulary. Combined with teacher-output distillation, mergeable low-rank adapters offer an offline, zero-overhead way to align a drafter with a fixed target.
 
 \section{Adaptive draft length}\label{sec:bg-adaptive}
