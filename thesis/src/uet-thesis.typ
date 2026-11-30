@@ -101,7 +101,6 @@
   preface: none,
   acknowledgement: [\[TO FILL: acknowledgement, written by the author\]],
   abstract: [\[TO FILL: abstract\]],
-  keywords: (),
   abbreviations: (),          // array of (short, long) pairs
   list-of-algorithms: false,
   body-font: ("Times New Roman", "New Computer Modern"),
@@ -163,7 +162,8 @@
   // Fixed pages.
   cover-page(framed: true, university: university, logo: logo, author: author, title: title,
              thesis-type: thesis-type, major: major, place-year: place-year)
-  cover-page(framed: false, university: university, logo: logo, author: author, title: title,
+  // The title page carries the same double frame as the cover (author, 2026-11-30).
+  cover-page(framed: true, university: university, logo: logo, author: author, title: title,
              thesis-type: thesis-type, major: major, place-year: place-year,
              supervisors: {
                [Supervisor: #supervisor]
@@ -207,9 +207,6 @@
   {
     set text(size: 12pt)
     abstract
-    parbreak()
-    text(weight: "bold", style: "italic")[Keywords: ]
-    if keywords.len() == 0 [\[TO FILL: at most four keyword phrases\]] else { keywords.join(", ") }
   }
 
   {

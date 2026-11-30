@@ -14,7 +14,6 @@
   acknowledgement: include "chapters/0-acknowledgement.typ",
   logo: image("../assets/logo.png", width: 2.6cm),
   abstract: include "chapters/0-abstract.typ",
-  keywords: ("speculative decoding", "cross-tokenizer drafting", "low-rank adaptation", "adaptive draft length", "oracle replay"),
   abbreviations: (
     ("SpD", "Speculative decoding"),
     ("LoRA", "Low-rank adaptation"),

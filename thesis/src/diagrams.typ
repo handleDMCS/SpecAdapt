@@ -351,3 +351,23 @@
   ar((9.5, -0.45), (10.7, -0.45))
   lb((6.45, -1.35), [stop once the entropy passes the threshold, at least 1 and at most 8 tokens per round], style: "normal")
 })
+
+// Figure: a drafter from another family, off the shelf and with a draft adapter attached (Chapter 1).
+#let fig-intro-adapter = canvas({
+  import draw: *
+  let (ya, yb) = (1.2, -0.9)
+  tag((0, ya), [Off the shelf])
+  nd((5.0, ya), 2.6, 1.0, [Llama drafter \ (68M)], fill: drf)
+  ar((6.3, ya), (12.9, ya))
+  lb((9.6, ya + 0.3), [guesses in Llama tokens])
+  lb((9.6, ya - 0.3), [the target cannot read them])
+  nd((14.2, ya), 2.6, 1.0, [Qwen target \ (7B)], fill: tgt)
+  tag((0, yb), [With a draft adapter])
+  nd((5.0, yb), 2.6, 1.0, [Llama drafter \ (68M)], fill: drf)
+  nd((7.4, yb), 2.2, 1.0, [Draft adapter], fill: hi, weight: "bold")
+  lb((7.4, yb - 0.8), [attached: bridge, LoRA, stopping rule], size: 8pt)
+  ar((8.5, yb), (12.9, yb))
+  lb((10.7, yb + 0.3), [guesses in Qwen tokens])
+  lb((10.7, yb - 0.3), note[closer to the target's choices], style: "normal", size: 8pt)
+  nd((14.2, yb), 2.6, 1.0, [Qwen target \ (7B), unchanged], fill: tgt)
+})

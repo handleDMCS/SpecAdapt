@@ -25,15 +25,17 @@ The gain depends on how often a guess is accepted, how many guesses are made and
   ($c$, [cost of one drafter step as a fraction of a target step]),
 )
 
-== Tokenizers and the string-level bridge <sec:bg-bridge>
+== Cross-tokenizer <sec:bg-bridge>
 
-Every language model family has its own subword tokenizer. For instance, Llama models use a SentencePiece vocabulary of 32,000 pieces, whereas Qwen models use byte-level byte-pair encoding with 151,643 regular tokens. As @fig:tokenizers illustrates, two tokenizers can split the same text into different pieces, assign different token numbers and mark word boundaries differently, so a drafter's guess has no direct meaning to a target from another family until it is translated. That translation requires care, because the right segmentation of a guess can depend on preceding characters and a careless re-encoding could alter tokens the target has already committed.
+A language model does not read characters. A tokenizer cuts the text into subword pieces from a fixed vocabulary, a frequent word as one piece and a rare one as several, and the model reads and predicts the numbers of these pieces. The vocabulary is fixed before the model is trained, so each model family has its own. The Llama drafter of this thesis uses a SentencePiece vocabulary of 32,000 pieces, whereas the Qwen target uses byte-level byte-pair encoding with 151,643 regular tokens, and the two mark the space before a word with different symbols.
+
+Speculative decoding compares tokens, not text. The target accepts a guess when its own choice is the same token number, and the drafter continues from the tokens the target committed, so both models must share one vocabulary. Otherwise, as @fig:tokenizers illustrates, the same text becomes different pieces with different numbers. A guess means nothing to the target until it is translated, and the committed answer must be translated back for the drafter. Translation is not a lookup of single pieces: several drafter pieces can form one target piece, and the split of a guess can depend on the characters before it, so a careless re-encoding could alter tokens already committed. The usual workaround, a drafter from the target's own family, excludes the small models of every other family.
 
 #figure(fig-tokenizers, caption: [The same text in the drafter's and the target's vocabularies]) <fig:tokenizers>
 
-Timor et al. introduce lossless, training-free algorithms for pairing a drafter and a target with different vocabularies @timor2025heterogeneous. The simplest works at the level of strings: it decodes the drafter's tokens to text and re-encodes that text with the target's tokenizer, keeping the output distribution identical to the target's own.
+Cross-tokenizer speculative decoding lifts this requirement by translating between the vocabularies inside the decoding loop, so any small model can draft for any target. Timor et al. introduce lossless, training-free algorithms for this setting @timor2025heterogeneous. The simplest works on strings: it decodes the drafter's tokens to text and re-encodes the text with the target's tokenizer, keeping the output distribution identical to the target's own. OmniDraft adds a cache of vocabulary conversions (@sec:bg-cache) and a drafter that adapts to the target while it decodes @ramakrishnan2025omnidraft.
 
-Although they report speed-ups of up to 2.8x, 6 of the 24 configurations in their main evaluation fall below 1.0x, down to 0.63x, and they observe that "for cases with insufficiently fast or accurate drafters, our methods might fail" @timor2025heterogeneous. Training-free string translation resolves the vocabulary mismatch, yet leaves two bottlenecks that motivate further draft-side adaptation: repeated re-tokenization of recurring sequences and low agreement from an unaligned drafter.
+Although Timor et al. report speed-ups of up to 2.8x, 6 of the 24 configurations in their main evaluation fall below 1.0x, down to 0.63x, and they observe that "for cases with insufficiently fast or accurate drafters, our methods might fail" @timor2025heterogeneous. Training-free string translation resolves the vocabulary mismatch, yet leaves two bottlenecks that motivate further draft-side adaptation: repeated re-tokenization of recurring sequences and low agreement from an unaligned drafter.
 
 == N-gram caches <sec:bg-cache>
 
@@ -41,7 +43,18 @@ Generated answers frequently echo expressions, identifiers or values that alread
 
 Because it relies purely on matching seen tokens, prompt lookup needs neither training nor a second model, yet its speed-up varies strongly with how repetitive the task is. On Spec-Bench, it reaches 2.46x on summarization while dropping to 1.15x on translation @specbench-leaderboard. Rather than replacing a neural drafter, which can predict novel text, such a cache offers a complementary, zero-cost shortcut whenever predictable continuations recur.
 
-OmniDraft applies n-gram caching to a second problem, cross-vocabulary translation @ramakrishnan2025omnidraft. Whenever one target token corresponds to multiple draft tokens, an online cache records that mapping the first time it appears during decoding and reuses it on later occurrences to merge the draft sequence without running full translation again. Together, these two cache designs show how memories built solely from already-processed text can both bypass redundant drafter calls and amortise repeated vocabulary conversions.
+OmniDraft applies n-gram caching to a second problem, cross-vocabulary translation @ramakrishnan2025omnidraft. Whenever one target token corresponds to multiple draft tokens, an online cache records that mapping the first time it appears during decoding and reuses it on later occurrences to merge the draft sequence without running full translation again. Together, these two cache designs show how memories built solely from already-processed text can both bypass redundant drafter calls and amortise repeated vocabulary conversions. @fig:omnidraft-cache shows the second design in OmniDraft's own overview.
+
+#figure(
+  {
+    image("../../figures/omnidraft_ngram_cache.svg", width: 90%)
+    v(-2pt)
+    text(size: 11pt)[Source: Ramakrishnan et al. @ramakrishnan2025omnidraft, cropped to the translation step.]
+  },
+  caption: [The cross-vocabulary n-gram cache of OmniDraft],
+) <fig:omnidraft-cache>
+
+In @fig:omnidraft-cache, the drafter's guesses enter the cross-vocabulary translator from the left. The drafter has split one word into the three pieces 'f', 'la' and 'ke', and because the cache holds an entry that maps these pieces to the single target token 'flake', the translator merges them into that token before the target verifies the proposal. The target accepts 'Snow' and 'flake' and replaces the next token with its own choice. Its output goes back to the drafter through the translator, and a mapping not seen before, from 'st' and 'amps' to 'stamps', is added to the cache for later rounds.
 
 == Distillation and low-rank adaptation <sec:bg-lora>
 
@@ -106,7 +119,7 @@ The family of this thesis keeps a separate drafter. On Spec-Bench, a 68-million-
   caption: [Requirements of the method families],
 ) <tab:rw-position>
 
-The closest work is OmniDraft, which pairs the same Llama-68M drafter with targets of other vocabularies and uses the same four task families as this thesis @ramakrishnan2025omnidraft. It brings together three of the techniques above, a cross-vocabulary n-gram cache, online distillation and a learned stopping head, and reports speed-ups of 1.22x to 1.70x after adaptation against 0.91x to 1.04x before. Its acceptance with a Qwen2 target is in @tab:rw-omnidraft, next to this thesis's results with Qwen2.5. Target versions, prompts and draft lengths differ, so the table shows only that an offline adapter reaches the same range as an online adaptive drafter with the same small model.
+The closest work is OmniDraft, which pairs the same Llama-68M drafter with targets of other vocabularies on the four task families of this thesis @ramakrishnan2025omnidraft. It combines three of the techniques above, a cross-vocabulary n-gram cache, online distillation and a learned stopping head, reporting speed-ups of 1.22x to 1.70x after adaptation against 0.91x to 1.04x before. @tab:rw-omnidraft sets its acceptance with Qwen2 next to this thesis's with Qwen2.5. Target versions, prompts and draft lengths differ, so the table shows only that an offline adapter reaches the range of an online adaptive drafter.
 
 #figure(
   {
@@ -123,4 +136,4 @@ The closest work is OmniDraft, which pairs the same Llama-68M drafter with targe
   caption: [Acceptance of the same drafter with a Qwen target],
 ) <tab:rw-omnidraft>
 
-The setting of this thesis is the gap these works leave: a target that is fixed and seen only through its tokens, a drafter with another tokenizer, and an adaptation budget of one free GPU session per pair. Within it, the thesis combines the string-level bridge with copying caches, a folded LoRA alignment of the drafter trained offline on the target's answers, and an adaptive draft length. Its improvement is claimed over the untrained two-model baseline in that setting: the string-level bridge of Timor et al. where tokenizers differ, and plain speculative decoding where they do not.
+The thesis targets the gap these works leave: a fixed target seen only through its tokens, a drafter with another tokenizer, and one free GPU session per pair for adaptation. It combines the string-level bridge with copying caches, a folded LoRA alignment of the drafter trained offline on the target's answers, and an adaptive draft length. Its improvement is claimed over the untrained two-model baseline: the string-level bridge of Timor et al. where tokenizers differ, and plain speculative decoding where they do not.

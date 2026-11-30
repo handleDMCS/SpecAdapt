@@ -230,7 +230,6 @@
 \newcommand\major[1]{\def\uet@major{#1}}
 \newcommand\placeyear[1]{\def\uet@placeyear{#1}}
 \newcommand\logo[1]{\def\uet@logo{#1}}
-\newcommand\keywords[1]{\def\uet@keywords{#1}}
 \newcommand\acknowledgementfile[1]{\def\uet@ackfile{#1}}
 \newcommand\abstractfile[1]{\def\uet@abstractfile{#1}}
 \def\uet@title{[TO FILL: thesis title]}
@@ -238,7 +237,6 @@
 \def\uet@supervisor{[TO FILL: supervisor]}
 \def\uet@major{[TO FILL: major]}
 \def\uet@placeyear{Ha Noi - 20\_\_}
-\def\uet@keywords{[TO FILL: at most four keyword phrases]}
 
 % Abbreviations, printed as a table sorted case-insensitively.
 \ExplSyntaxOn
@@ -270,7 +268,7 @@
 \ExplSyntaxOff
 
 % ---------------------------------------------------------------- fixed pages
-% Cover and title page fill the text block. On the cover a double frame (2.5 pt and 0.8 pt rules,
+% Cover and title page fill the text block. On both pages a double frame (2.5 pt and 0.8 pt rules,
 % 3 pt apart) runs along the margins, and the text keeps 0.8 cm from it.
 \newlength\uet@framepad
 \newcommand\uet@rect[3]{% #1 width, #2 height, #3 rule: an empty rectangle, bottom on the baseline
@@ -316,7 +314,7 @@
 \newcommand\makefrontmatter{%
   \pagenumbering{gobble}%
   \uet@coverpage{1}{0}%
-  \uet@coverpage{0}{1}%
+  \uet@coverpage{1}{1}%
   \pagenumbering{roman}\setcounter{page}{3}%
   % A personal, signed oath in the form of UET's "Lời cam đoan". No supervisor's approval page:
   % UET's regulation for standard and high-quality programmes does not require one.
@@ -335,7 +333,6 @@
     % Abstract: 12 pt at the same 1.3 line spacing.
     \renewcommand\normalsize{\@setfontsize\normalsize{12bp}{17.9bp}}\normalsize
     \input{\uet@abstractfile}\par
-    \textbf{\textit{Keywords: }}\uet@keywords\par
   \endgroup
   \tableofcontents
   \listoffigures
