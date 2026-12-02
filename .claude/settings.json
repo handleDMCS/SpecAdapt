@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(*overleaf_sync.py fetch*)",
+      "Bash(*overleaf_sync.py merge*)",
+      "Bash(*overleaf_sync.py push*)",
+      "Bash(olcli push*)",
+      "Bash(olcli pull*)",
+      "Bash(olcli sync*)",
+      "Bash(olcli upload*)",
+      "Bash(olcli delete*)",
+      "Bash(olcli rm *)",
+      "Bash(olcli rename*)",
+      "Bash(olcli changes*)",
+      "Bash(olcli comments add*)",
+      "Bash(olcli comments reply*)",
+      "Bash(olcli comments resolve*)",
+      "Bash(olcli comments reopen*)",
+      "Bash(olcli comments delete*)",
+      "PowerShell(*overleaf_sync.py fetch*)",
+      "PowerShell(*overleaf_sync.py merge*)",
+      "PowerShell(*overleaf_sync.py push*)",
+      "PowerShell(olcli push*)",
+      "PowerShell(olcli pull*)",
+      "PowerShell(olcli sync*)",
+      "PowerShell(olcli upload*)",
+      "PowerShell(olcli delete*)",
+      "PowerShell(olcli rm *)",
+      "PowerShell(olcli rename*)",
+      "PowerShell(olcli changes*)",
+      "PowerShell(olcli comments add*)",
+      "PowerShell(olcli comments reply*)",
+      "PowerShell(olcli comments resolve*)",
+      "PowerShell(olcli comments reopen*)",
+      "PowerShell(olcli comments delete*)"
+    ]
+  }
+}

@@ -2,6 +2,8 @@
 .env
 .env.*
 *.json
+# Shared Claude Code settings (no secrets): the Overleaf sync guardrail
+!.claude/settings.json
 
 # Virtual Environment & Python cache
 .venv/
@@ -16,6 +18,9 @@ build/
 logs/
 target_references.toml
 *.txt
+
+# Local clone of the Overleaf thesis project (made by the author, see thesis/migration.md)
+thesis/.overleaf/
 
 # OS / Editor temporary files
 .DS_Store

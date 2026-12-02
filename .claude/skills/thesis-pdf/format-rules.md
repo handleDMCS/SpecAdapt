@@ -1,10 +1,11 @@
 # Thesis format rules
 
-Synthesised from the three references in `thesis/sample/`:
+Synthesised from the references below. No local copies are kept; the online links given here are the only ones.
 
-- **VN**: "Quy định về trình bày đồ án tốt nghiệp" (University of Engineering and Technology, VNU Hanoi), 7 pages. The detailed rulebook. Link in `thesis/sample/format.md`.
-- **EN**: "Quy định về trình bày khóa luận tốt nghiệp (dành cho sinh viên chương trình đào tạo đạt chuẩn quốc tế)", 23 pages. The English template with cover pages and guidance text. Link in `thesis/sample/format.md`.
-- **Sample**: `thesis/sample/21020007 (1).pdf`, an accepted 2024 Vietnamese thesis (86 pages, typeset with Typst). Shows how the rules are applied in practice.
+- **VN**: "Quy định về trình bày đồ án tốt nghiệp" (University of Engineering and Technology, VNU Hanoi), 7 pages. The detailed rulebook.
+- **EN**: "Quy định về trình bày khóa luận tốt nghiệp (dành cho sinh viên chương trình đào tạo đạt chuẩn quốc tế)", 23 pages. The English template with cover pages and guidance text.
+- **Sample**: an accepted 2024 Vietnamese thesis (86 pages, typeset with Typst), noted here for how the rules are applied in practice. The rules below record what was read from it.
+- **CLC**: "Quy định về trình bày khóa luận tốt nghiệp (dành cho sinh viên chương trình đào tạo chuẩn và chất lượng cao)", UET, 9 pages (https://uet.edu.vn/wp-content/uploads/2017/07/, file "Quy-định-về-trình-bày-khóa-luận-tốt-nghiệpCLC.pdf"). **This is the regulation for the author's programme**: the author is in class K66CB, Information Technology, a standard programme (author, 2026-11-28; the temporary 2021 class list showing K66C-CLC is outdated). EN is written for the international-standard programmes. Where CLC and EN disagree, CLC wins.
 
 The thesis is written in **English**. Use EN for structure and wording of the fixed pages, VN for every measurable layout rule, and the sample to settle what VN and EN leave open.
 
@@ -20,7 +21,8 @@ The thesis is written in **English**. Use EN for structure and wording of the fi
 | Paragraphs | 6 pt between paragraphs, first line indented 1 cm, justified | VN §5; sample |
 | Page numbers | centred at the bottom | VN §2 |
 | Page numbering | Arabic, continuous from the Introduction to the end of the appendix. Front matter in lower-case Roman (EN shows v, vii, viii…; the sample shows i, ii, iii…). | VN §2; EN; sample |
-| Length | at least about 50 to 75 pages, not counting tables, figures, references and appendices | VN §5 (the sample has 54 numbered pages before the references) |
+| Page fill | on every chapter page, at least 90% of the content area's height (the page minus its top and bottom margins) holds text or figures. Fixed with the smallest change to the content, never by padding, cutting content or adding spacing (see the skill's "Page fill") | mentor, 2026-11-29; author, 2026-11-29 |
+| Length | at least about 35 to 50 pages ("35÷50 trang"), not counting tables, figures, references and appendices. VN asks 50 to 75 for the đồ án. The author prefers a concise thesis (2026-11-28): report the count, do not pad | CLC §5; VN §5 |
 
 ## 2. Order of parts
 
@@ -28,21 +30,20 @@ Use this order (EN, matched by the sample):
 
 1. Cover
 2. Title page (adds supervisor and co-supervisor)
-3. Authorship declaration
-4. Supervisor's approval
-5. Acknowledgement
-6. Abstract (with keywords)
-7. Table of contents
-8. List of figures
-9. List of tables
-10. List of algorithms (only if the thesis has algorithm listings; the sample has one)
-11. Abbreviations (only if any; alphabetical; do not abbreviate long or rarely used phrases)
-12. Chapters, in the structure of section 4
-13. Related publications (only if the author has any; the sample has this page)
-14. References
-15. Appendices
+3. Authorship declaration, signed (CLC §2: "Lời cam đoan", about 5 to 10 lines, required)
+4. Acknowledgement
+5. Abstract
+6. Table of contents
+7. List of figures
+8. List of tables
+9. Abbreviations (only if any; alphabetical; do not abbreviate long or rarely used phrases)
+10. Chapters, in the structure of section 4
+11. Related publications (only if the author has any; the sample has this page)
+12. References
 
-VN lists the abstract before the declaration and the appendix before the references. EN and the sample put references before appendices. Follow EN; see "Open points".
+No supervisor's approval page (author, 2026-11-28): CLC does not list one, and a real UET thesis built on the faculty's LaTeX template (github.com/dohaison/graduate_thesis) has the declaration but no approval page. Only EN, for the international-standard programmes, has it. The template keeps it behind `supervisor-approval: true`. No list of algorithms: pseudo-code is listed as a figure.
+
+VN and EN both allow appendices. This thesis has none (author, 2026-11-28): the run register, environment and full tables are in the project repository, cited once.
 
 ## 3. Fixed pages
 
@@ -60,13 +61,9 @@ VN lists the abstract before the declaration and the appendix before the referen
 
 **Title page** (EN App. 02): the cover again, without the frame, plus `Supervisor:` and `Co-Supervisor:` (lower case, bold, 14 pt) with room for signatures.
 
-**Authorship** (EN), verbatim:
+**Authorship** (CLC §2 "Lời cam đoan", author, 2026-11-28): a personal oath, about 5 to 10 lines, in the form of accepted UET theses. It names the thesis title and the supervisor, states that the content is honest and copies nothing without citation, that the code is the student's own with others' work credited, and that the student accepts responsibility under UET's regulations. Under it, on the right: "Ha Noi, <date>", "Student", room to sign, and the student's name. The date is left as dots, to be written when signing, unless the author gives it (`declaration-date`). EN's impersonal "I hereby declare that the work contained in this thesis..." text is no longer used.
 
-> "I hereby declare that the work contained in this thesis is of my own and has not been previously submitted for a degree or diploma at this or any other higher education institution. To the best of my knowledge and belief, the thesis contains no materials previously published or written by another person except where due reference or acknowledgement is made."
->
-> Signature: ………
-
-**Supervisor's approval** (EN), verbatim except the degree name, which the author must set:
+**Supervisor's approval** (EN only, not printed for this thesis), verbatim except the degree name:
 
 > "I hereby approve that the thesis in its current form is ready for committee examination as a requirement for the Bachelor of Computer Science degree at the University of Engineering and Technology."
 >
@@ -77,8 +74,8 @@ VN lists the abstract before the declaration and the appendix before the referen
 **Abstract** (EN + VN App. 03):
 
 - Heading `ABSTRACT`, upper case, bold, centred.
-- About 360 words, 12 pt (VN). One page, two at most (EN).
-- Keywords: label in bold italic, 12 pt, at most 4 keyword phrases (VN).
+- At most about 360 words, 12 pt (VN). One page, two at most (EN). The mentor asked on 2026-11-28 for a short abstract focused on the results, so 360 words is a ceiling.
+- No keywords line (author, 2026-11-30), although VN asks for one.
 - Cover these seven points in order (EN): context; the problem; motivation and idea; methodology; the methods used with their main parameters; results (at most the 3 most important); conclusions and their impact on the problem and the wider context.
 
 **Preface** (EN, optional): the only place for personal remarks such as tasks that could not be finished. Goes before the abstract.
@@ -87,48 +84,53 @@ VN lists the abstract before the declaration and the appendix before the referen
 
 - Chapters, sections and subsections use Arabic numerals, never Roman: `Chapter 1`, `1.1.`, `1.1.1.` (VN §3). EN also shows a fourth level `1.1.1.1.`; the sample uses four levels sparingly. Prefer three.
 - A chapter opens on a new page with `Chapter N` and then the title in upper case (EN).
-- Chapter structure: the standard English thesis structure, chosen by the author on 2026-11-24.
+- Chapter structure: the mentor's tree of 2026-11-28 as revised by the author the same day (Background and Related work merged into one chapter, shorter than Methodology). The sections inside each chapter are in `thesis/content_tree.md`.
   1. Introduction
-  2. Literature review (a full chapter)
-  3. Methodology (a full chapter)
-  4. Results, in one or more chapters (this thesis uses two)
-  5. Discussion
-  6. Conclusion and future work
-- EN's own chapter names are INTRODUCTION (Motivation; Contributions and thesis overview), RELATED WORK, THE METHOD, RESULTS AND DISCUSSIONS, CONCLUSIONS (Conclusions; Future Works). The chosen structure keeps that order, renames three chapters and separates results from discussion. The sample also renames and adds chapters, so EN's names are a default, not a requirement.
+  2. Background and related work
+  3. Methodology (short, the method only)
+  4. Experiments and results
+  5. Conclusion
+- EN's own chapter names are INTRODUCTION (Motivation; Contributions and thesis overview), RELATED WORK, THE METHOD, RESULTS AND DISCUSSIONS, CONCLUSIONS (Conclusions; Future Works). The thesis keeps that order, folds the background into the related-work chapter, and keeps results and discussion in one chapter as EN does. The sample also renames and adds chapters, so EN's names are a default, not a requirement.
 - VN requires the introduction to state why the topic is needed, its scientific and practical significance, the object and method of study and the content; and the conclusion to state the main results and assess them.
 
 ## 5. Figures, tables, equations, algorithms
 
 - Numbered per chapter, separately per kind: `Figure 2.1`, `Table 2.1`, `(2.10)` (VN §4; EN).
 - **Table captions go above the table. Figure captions go below the figure** (VN §4; EN).
-- Caption form: `Figure 2.1 – Caption text.` EN prints figures as `Figure 2-1 –` and tables as `Table 2.1 –`; the sample uses `Hình 2.3 — …` with a bold label. Use the dotted form for both, bold label, en dash.
-- Sub-figures are labelled (a), (b) and explained in one caption (EN).
+- Caption form: `Figure 2.1. Caption text`, bold label, a full stop between the label and the caption (author, 2026-11-28). EN prints figures as `Figure 2-1 –` and tables as `Table 2.1 –`; the sample uses `Hình 2.3 — …`. The author chose the full stop over these dashes.
+- Sub-figures are labelled (a), (b). Every caption, of a figure or a table, fits on one line (author, 2026-11-28): the explanation of a figure goes in the text, the setting of a table in a note under it.
 - Landscape tables or figures: their top is the page's left edge (VN §4).
 - Equations are numbered at the right margin, `(chapter.number)` (EN).
-- Every figure, table and appendix is mentioned in the text, and appears after its first mention (EN).
+- Every figure and table is mentioned in the text, and appears after its first mention (EN).
+- No figure or table directly follows another down the page: a paragraph of text always sits between them (author, 2026-11-28). Side by side in one figure is allowed.
+- Pseudo-code is numbered and listed as a figure, with no separate list of algorithms (author, 2026-11-28).
 - Refer to them by cross-reference, never by typed numbers (EN).
 - Anything taken from another source (figure, table, quotation) carries a citation (VN §1; EN).
-- Appendix items are lettered: `Figure A.1`, `Table C.1` (sample).
+- Figures are in colour, never only black, white and grey, with at most 3 colours per figure. Every figure carries an explanation (annotation) (mentor, 2026-11-28).
 
 ## 6. Writing rules
+
+- Mentor's rules of 2026-11-28, spelled out in the skill's "Mentor's style rules": a short abstract focused on the results, an introduction that is not long, a short methodology, at least 3 paragraphs per section, paragraphs instead of bullet lists, and no em dash or semicolon. The author's review of the same day adds: concise text, 6 to 10 references, one-line captions, no appendix.
 
 - Neutral, technical tone from the abstract to the references. Avoid "I", "we", "you" (EN).
 - The main text is a complete technical document: a stated problem and its solution, nothing else (EN).
 - Methods are described so that a peer could repeat the work: equipment, procedure in order, what was measured, sources of error (EN).
 - Concise and clean; no corrections by hand (VN §1).
-- Detailed derivations and supplementary results go to appendices (EN).
+- Supplementary results go to the project repository, not to an appendix (author, 2026-11-28).
 
 ## 7. References
 
 - Cited in the text by number in square brackets: `[12]` (VN App. 04 §7; EN).
 - Only works actually read and cited or used (VN §2).
+- 6 to 10 references in total, the repository included (author, 2026-11-28). Background terms, models and datasets are named without a citation of their own.
 - Each entry: number in brackets, authors, title, source (journal, volume, issue, year or publisher), pages (VN App. 04 §3).
 - Books and theses: title in italics. Articles: title in double quotes, journal or proceedings name in italics, then volume, year, `pp.` and pages (VN App. 04 §5, §6).
 - EN gives IEEE-format examples, for instance:
   - `[9] H. Schimanski and C. Thanner, "Raiders of the lost ark," IEEE Trans. Electromagn. Compat., vol. 51, no. 5, pp. 543–547, May 2003.`
   - `[10] J. Matula and R. Franck, "A case for two," in Proc. 15th Int. Zurich Symp. …, Zurich, Switzerland, Feb. 2003, vol. 1, pp. 347–350.`
   - `[11] F.T. Ulaby, Fundamentals of Applied Electromagnetics, 2nd edn., Prentice Hall, 2004`
-- Use IEEE style, numbered in order of first citation (EN; the sample also numbers by first citation).
+- No "[Online]" tag before a URL (author, 2026-11-28): the thesis uses `thesis/src/ieee.csl`, the official IEEE CSL style with that tag removed, instead of Typst's built-in `ieee`.
+- Use IEEE style. EN and the sample number by first citation. The author numbers by relevance instead (2026-11-28): [1] the project repository, [2] OmniDraft, then the rest.
 - Foreign-language titles stay in the original language (VN App. 04 §2).
 
 ## 8. Printing and submission
@@ -142,12 +144,17 @@ The references disagree or are silent here. The template follows the first optio
 
 | Point | Chosen | Alternative |
 | --- | --- | --- |
-| Chapter names | standard English thesis structure: Introduction, Literature review, Methodology, Results, Discussion, Conclusion and future work | EN's five names, with results and discussion in one chapter |
-| Reference order | IEEE, by first citation (EN, sample) | grouped by language, alphabetical by author (VN App. 04 §2, §4) |
-| References vs appendix | references first (EN, sample) | appendix first (VN §2) |
+| Chapter names | settled on 2026-11-28: Introduction, Background and related work, Methodology, Experiments and results, Conclusion | no longer open |
+| Reference order | IEEE format, numbered by relevance to the thesis (author) | by first citation (EN, sample), or grouped by language and alphabetical (VN App. 04 §2, §4) |
+| Appendix | none, the repository instead (author) | appendices after the references (EN, sample) |
 | Thesis type line on the cover | omitted, as on EN's cover | an English equivalent of VN's "ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌC HỆ CHÍNH QUY" (the sample prints "KHÓA LUẬN TỐT NGHIỆP ĐẠI HỌC HỆ CHÍNH QUY") |
 | Font | Times New Roman 13 pt | New Computer Modern 13 pt, as in the sample |
-| Figure label form | `Figure 2.1 –` | `Figure 2-1 –` as printed in EN |
+| Figure label form | `Figure 2.1.` (author) | `Figure 2.1 –` or `Figure 2-1 –` as printed in EN |
 | Front-matter page numbers | Roman, counted from the cover, hidden on the cover and title page (EN) | Roman starting at the declaration (sample) |
-| Degree name in the approval text | to be set by the author | EN's "Bachelor of Computer Science" |
-| Abstract length | about 360 words (VN) | up to 2 pages (EN) |
+| Supervisor's approval page | omitted: CLC does not require it | EN's page, with the degree name set by the author |
+| Major line on the cover | "K66CB - Information Technology" (author) | "Information Technology" alone |
+| Vietnamese title page and abstract | not included: the thesis is in English | CLC lists a Vietnamese title page and abstract for every student, and requires the English ones only from high-quality-programme students. Ask the supervisor |
+| Abstract length | short, at most about 360 words (VN, mentor) | up to 2 pages (EN) |
+| Pages covered by the 90% fill rule | the pages of the five chapters, the last page of each chapter included. The front matter and the reference list are not checked | every page, or the last page of a chapter exempt. Ask the mentor |
+| Colour count in a figure | black text, grey axes and the white background are not counted in the 3 colours, and a lighter tint counts as its base colour | every distinct shade counts |
+| Figure "annotation" | labels and a callout inside the figure, plus a paragraph in the text that explains it. The caption is one line (author) | the explanation in the caption |
