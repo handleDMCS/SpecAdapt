@@ -59,7 +59,7 @@ The continuation cache exploits the fact that text repeats itself. A number from
 
 #figure(fig-cache, caption: [The continuation cache]) <fig:cache>
 
-An optional read-only seed cache holds continuations taken from the target's answers to separate training questions. It was used only in an early demonstration (@sec:res-baseline), because it is built from maths training answers drawn from the same dataset as the maths validation prompts. @tab:m1-settings collects the settings of the bridge and its caches.
+An optional read-only seed cache holds continuations taken from the target's answers to separate training questions. It is not used in the experiments of this thesis, because it is built from maths training answers drawn from the same dataset as the maths validation prompts. @tab:m1-settings collects the settings of the bridge and its caches.
 
 #figure(
   {
@@ -139,7 +139,7 @@ M2 provides two adaptation modes. The output adapter (T1) leaves the whole draft
 
 #figure(fig-adapters, caption: [Where the two adapters act in the 68M drafter]) <fig:adapters>
 
-Because $U$ starts at zero, training begins from the untrained drafter. After training, both corrections are added to the frozen weights once and for all (@sec:bg-lora), so the adapted drafter has the same shape as the original and runs at the same speed. The training job compares the drafter's outputs before and after folding and stops if they differ by more than a small tolerance. The adapter sizes and the folding check are reported with the training settings in @sec:training.
+Because $U$ starts at zero, training begins from the untrained drafter. After training, both corrections are added to the frozen weights once and for all (@sec:bg-lora), so the adapted drafter has the same shape as the original and runs at the same speed. The training job compares the drafter's outputs before and after folding and stops if they differ by more than a small tolerance. The adapter sizes and the folding check are reported with the training settings in @sec:exp-alignment.
 
 == Adaptive draft length <sec:m3>
 

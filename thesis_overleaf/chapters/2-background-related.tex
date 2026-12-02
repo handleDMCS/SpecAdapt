@@ -140,7 +140,7 @@ Separate drafter, fully aligned & yes & no & the whole drafter & rarely \\
 This thesis & yes & no & 0.57M to 3.4M parameters, one T4 session per pair & yes \\
 \bottomrule
 \end{tabularx}
-\tnote{Training for this thesis: the LoRA adapter on the 68M and 160M drafters (\cref{sec:training}).}
+\tnote{Training for this thesis: the LoRA adapter on the 68M and 160M drafters (\cref{sec:exp-alignment}).}
 \end{table}
 
 The closest work is OmniDraft, which pairs the same Llama-68M drafter with targets of other vocabularies on the four task families of this thesis~\cite{ramakrishnan2025omnidraft}. It combines three of the techniques above, a cross-vocabulary n-gram cache, online distillation and a learned stopping head, reporting speed-ups of 1.22x to 1.70x after adaptation against 0.91x to 1.04x before. \cref{tab:rw-omnidraft} sets its acceptance with Qwen2 next to this thesis's with Qwen2.5. Target versions, prompts and draft lengths differ, so the table shows only that an offline adapter reaches the range of an online adaptive drafter.

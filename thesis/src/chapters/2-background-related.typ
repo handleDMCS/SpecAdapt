@@ -114,7 +114,7 @@ The family of this thesis keeps a separate drafter. On Spec-Bench, a 68-million-
       [Separate drafter, fully aligned], [yes], [no], [the whole drafter], [rarely],
       [This thesis], [yes], [no], [0.57M to 3.4M parameters, one T4 session per pair], [yes],
     )
-    tnote[Training for this thesis: the LoRA adapter on the 68M and 160M drafters (@sec:training).]
+    tnote[Training for this thesis: the LoRA adapter on the 68M and 160M drafters (@sec:exp-alignment).]
   },
   caption: [Requirements of the method families],
 ) <tab:rw-position>
