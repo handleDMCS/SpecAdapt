@@ -45,14 +45,47 @@ FIGURE_START = re.compile(r"^#(?:figure|algorithm|karms)\(")
 BANNED = {"—": "em dash", "―": "em dash", ";": "semicolon"}
 MIN_PARAGRAPHS = 3
 
-# Author's review (2026-11-28): 6 to 10 references in total, the repository included, and the
-# Background and related work chapter shorter than the Methodology chapter.
-REFERENCES = (6, 10)
+# Supervisor consultation (2026-12-03): 20 to 30 references in total, the repository included, none of
+# them cited in the abstract, numbered by first citation. Chapter 2 is a bottom-up foundation, so it is no
+# longer required to be shorter than Methodology: chapter lengths are printed for information only.
+REFERENCES = (20, 30)
+# An invisible citation in main.typ fixes the reference order by hand.
+FORCED_ORDER = re.compile(r"^(?!\s*//).*\bcite\([^)]*form:\s*none", re.M)
 CITATION = re.compile(r"@([A-Za-z][\w:-]*[\w])")
 
 HEADING = re.compile(r"^(=+) (.+?)(?:\s*<[\w:.-]+>)?\s*$")
+# One source per concept and one marker per work in a section (author, 2026-12-03).
+CITED_AGAIN_OK = re.compile(r"\[Source: |^\s*tnote\[")
+# The chapter overview is the one hyphenated list of the thesis (author, 2026-12-03).
+LIST_SECTION = "thesis structure"
 LIST_ITEM = re.compile(r"^\s*(?:[-+]|\d+\.) \S")
 PROSE = re.compile(r"^(?:[A-Za-z0-9@*_\"“]|\$\S)")
+
+
+def citation_style(chapters, keys):
+    """(adjacent markers, repeated markers) in the numbered chapter files, as (file, line, text).
+
+    Two markers with only space or a comma between them cite one concept from two works. A repeat is a work
+    cited twice in one numbered section (X.Y), not counting source lines and table notes.
+    """
+    adjacent, repeated = [], []
+    for path in sorted(chapters.glob("[1-9]-*.typ")):
+        seen = set()
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            heading = HEADING.match(line)
+            if heading and len(heading.group(1)) <= 2:
+                seen = set()
+            found = [match for match in CITATION.finditer(line) if match.group(1) in keys]
+            for first, second in zip(found, found[1:]):
+                if not line[first.end():second.start()].strip(" ,~"):
+                    adjacent.append((path.name, number, f"{first.group()} {second.group()}"))
+            if CITED_AGAIN_OK.search(line):
+                continue
+            for match in found:
+                if match.group(1) in seen:
+                    repeated.append((path.name, number, match.group()))
+                seen.add(match.group(1))
+    return adjacent, repeated
 
 
 def source_style(chapters):
@@ -69,7 +102,7 @@ def source_style(chapters):
         if "acknowledgement" in path.name:
             continue
         counted = not path.name.startswith("0-")
-        section, in_raw, block_start, last_block = None, False, True, None
+        section, in_raw, block_start, last_block, lists_allowed = None, False, True, None, False
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if line.strip().startswith("```"):
                 in_raw, block_start = not in_raw, False
@@ -86,7 +119,10 @@ def source_style(chapters):
                     if section and section[2] < MIN_PARAGRAPHS:
                         thin.append(tuple(section))
                     # Future work is two short paragraphs by the mentor's rule, so it is not counted.
-                    exempt = heading.group(2).strip().lower() == "future work"
+                    # The chapter overview is a short introduction and a list.
+                    title = heading.group(2).strip().lower()
+                    lists_allowed = title == LIST_SECTION
+                    exempt = title == "future work" or lists_allowed
                     section = [path.name, heading.group(2), 0] if level == 2 and counted and not exempt else None
                 block_start = True
                 continue
@@ -95,7 +131,8 @@ def source_style(chapters):
                     stacked.append((path.name, number, line.strip()))
                 last_block = "figure"
             elif LIST_ITEM.match(line):
-                items.append((path.name, number, line.strip()))
+                if not lists_allowed:
+                    items.append((path.name, number, line.strip()))
             elif block_start and PROSE.match(line):
                 last_block = "prose"
                 if section:
@@ -229,10 +266,11 @@ def check(pdf_path, chapters=None):
         lines = list(text_lines(page))
         text = "\n".join(entry[1] for entry in lines)
         markers.extend((label, found) for found in MARKERS.findall(text))
-        if index >= 2:  # skip cover and title page
-            paths.extend((label, found) for found in PATHS.findall(re.sub(r"https?://\S+", "", text)))
         if references_label is None and any(entry[1] == "REFERENCES" for entry in lines):
             references_label, in_references = label, True
+        # Skip the cover, the title page and the reference list, whose URLs break across lines.
+        if index >= 2 and not in_references:
+            paths.extend((label, found) for found in PATHS.findall(re.sub(r"https?://\S+", "", text)))
         if any(re.fullmatch(r"Appendix [A-Z]", entry[1]) for entry in lines):
             appendix_pages.append(label)
         if index >= 2 and not in_references:
@@ -303,11 +341,6 @@ def check(pdf_path, chapters=None):
             labels.index(references_label) if references_label in labels else len(labels)]
         lengths = {title: end - start for (start, _, title), end in zip(chapter_starts, ends)}
         print("Chapter lengths (pages): " + ", ".join(f"{title.title()} {pages}" for title, pages in lengths.items()))
-        survey = next((pages for title, pages in lengths.items() if "BACKGROUND" in title), None)
-        method = next((pages for title, pages in lengths.items() if "METHOD" in title), None)
-        if survey is not None and method is not None and survey >= method:
-            warnings.append(f"Background and related work ({survey} pages) must be shorter than "
-                            f"Methodology ({method} pages); cut the survey")
     loose = [entry for entry in fills if entry[2] < MIN_PAGE_FILL]
     if fills:
         print(f"Page fill (rule: at least {MIN_PAGE_FILL:.0%} of the content area's height on every chapter page): "
@@ -350,14 +383,30 @@ def check(pdf_path, chapters=None):
         bib = chapters.parent / "refs.bib"
         if bib.exists():
             keys = set(re.findall(r"^@\w+\{([^,\s]+),", bib.read_text(encoding="utf-8"), re.M))
-            cited = {key for path in chapters.glob("*.typ")
-                     for key in CITATION.findall(path.read_text(encoding="utf-8")) if key in keys}
+            cited_in = {path.name: {key for key in CITATION.findall(path.read_text(encoding="utf-8")) if key in keys}
+                        for path in chapters.glob("*.typ")}
+            cited = set().union(*cited_in.values())
             print(f"References cited: {len(cited)} (rule: {REFERENCES[0]} to {REFERENCES[1]}, the repository included)")
             if not REFERENCES[0] <= len(cited) <= REFERENCES[1]:
-                warnings.append(f"{len(cited)} references cited; keep {REFERENCES[0]} to {REFERENCES[1]} "
-                                "works the thesis builds on or compares with")
+                warnings.append(f"{len(cited)} references cited; the rule is {REFERENCES[0]} to {REFERENCES[1]}: "
+                                "building blocks, models, datasets, frameworks and key related methods")
+            if cited_in.get("0-abstract.typ"):
+                warnings.append("the abstract cites " + ", ".join(sorted(cited_in["0-abstract.typ"]))
+                                + "; keep it free of citations")
+            main_file = chapters.parent / "main.typ"
+            if main_file.exists() and FORCED_ORDER.search(main_file.read_text(encoding="utf-8")):
+                warnings.append("main.typ fixes the reference order with invisible citations; remove them, "
+                                "references are numbered by first citation")
             if keys - cited:
                 warnings.append("entries in refs.bib that are never cited: " + ", ".join(sorted(keys - cited)))
+            for entries, what, fix in zip(citation_style(chapters, keys), (
+                    "Citation markers side by side", "Works cited more than once in a section"), (
+                    "cite each concept from one source", "name the work without a marker after the first")):
+                if entries:
+                    print(f"{what}: {len(entries)}")
+                    for name, number, text in entries[:40]:
+                        print(f"  {name}:{number}: {text}")
+                    warnings.append(f"{what.lower()}: {len(entries)}; {fix}")
         items, thin, stacked = source_style(chapters)
         if stacked:
             print(f"Figures or tables stacked with no text between: {len(stacked)}")

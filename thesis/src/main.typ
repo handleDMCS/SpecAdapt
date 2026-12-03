@@ -1,4 +1,4 @@
-// SpecAdapt thesis. Content source: thesis/skeleton.md. Layout: uet-thesis.typ.
+// SpecAdapt thesis. Content source: thesis/content_tree.md. Layout: uet-thesis.typ.
 #import "uet-thesis.typ": *
 
 #show: thesis.with(
@@ -36,14 +36,6 @@
   ),
   list-of-algorithms: false,
 )
-
-// References are numbered by relevance to this thesis, not by first citation (author, 2026-11-28):
-// these invisible citations fix the order, then the chapters cite as usual.
-#{
-  for key in (<specadapt-repo>, <ramakrishnan2025omnidraft>, <timor2025heterogeneous>, <leviathan2023fast>,
-              <hu2021lora>, <agrawal2024adaedl>, <saxena2023pld>, <xia2024unlocking>,
-              <specbench-leaderboard>, <li2024eagle>) { cite(key, form: none) }
-}
 
 #include "chapters/1-introduction.typ"
 #include "chapters/2-background-related.typ"

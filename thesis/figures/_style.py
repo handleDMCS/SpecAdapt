@@ -15,12 +15,12 @@ P2_COMBO = ROOT / "results/runs/20261124T063633692969Z/summary.json"
 # Training runs (B1, T1, T2 at fixed K = 3) and stopping-rule runs (seven arms), per pair.
 TRAIN = {"P1": ROOT / "results/runs/20261126T144529500687Z/summary.json",
          "P2": P2_FULL,
-         "P4": ROOT / "results/runs/20261126T143216954422Z/summary.json"}
+         "P3": ROOT / "results/runs/20261126T143216954422Z/summary.json"}
 K_POLICY = {"P1": ROOT / "results/runs/20261127T021809418137Z/summary.json",
             "P2": ROOT / "results/runs/20261126T142508996346Z/summary.json",
-            "P4": ROOT / "results/runs/20261127T021748338460Z/summary.json"}
-PAIRS = ["P1", "P2", "P4"]
-PAIR_LABELS = {"P1": "P1, same tokenizer", "P2": "P2, different tokenizers", "P4": "P4, larger drafter"}
+            "P3": ROOT / "results/runs/20261127T021748338460Z/summary.json"}
+PAIRS = ["P1", "P2", "P3"]
+PAIR_LABELS = {"P1": "P1, same tokenizer", "P2": "P2, different tokenizers", "P3": "P3, larger drafter"}
 OUT = Path(__file__).resolve().parent
 INK, MUTED, GRID = "#1a1a1a", "#555555", "#d0d0d0"
 BLUE, ORANGE, GREEN = "#0072B2", "#E69F00", "#009E73"

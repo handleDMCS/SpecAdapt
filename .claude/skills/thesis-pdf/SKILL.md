@@ -1,37 +1,36 @@
 ---
 name: thesis-pdf
-description: Write and build the SpecAdapt graduation thesis PDF (English, UET/VNU Hanoi format) from thesis/skeleton.md. Use when asked to draft, extend, format, rebuild or check the thesis PDF, a chapter of it, its figures or its references.
+description: Write and build the SpecAdapt graduation thesis PDF (English, UET/VNU Hanoi format) from thesis/content_tree.md. Use when asked to draft, extend, format, rebuild or check the thesis PDF, a chapter of it, its figures or its references.
 ---
 
 # Thesis PDF
 
-Produces `thesis/build/thesis.pdf` from Typst sources in `thesis/src/`. Content comes from `thesis/skeleton.md`; layout comes from this skill.
+Produces `thesis/build/thesis.pdf` from Typst sources in `thesis/src/`. Content comes from `thesis/content_tree.md`, the single source of truth (author, 2026-12-03); layout comes from this skill.
 
 The experiments are finished (author, 2026-11-28). The rest of the work is writing: nothing is left "to run later", so a result that does not exist is a limitation or future work, never a gap to fill.
 
 ## Read first
 
-1. `thesis/skeleton.md`: the status of every section and the evidence file behind every number.
-2. `thesis/content_tree.md`: the chapter tree, the plan of each chapter, the reference list and the open items. It records the author's review of 2026-11-28, which supersedes `thesis/mentor_note.md` where the two disagree.
-3. [format-rules.md](format-rules.md): the format rules, their sources and the open points.
+1. `thesis/content_tree.md`: the chapter tree, the plan of each chapter, the evidence file behind every number, what may not be claimed, the reference list, the run register and the open items. It is long: read "Writing rules", "Facts and evidence", "The tree" and "Chapter plan", then the evidence of the sections you work on (the table under "Facts and evidence" says where it is). It records the author's review of 2026-11-28 and the supervisor consultation of 2026-12-03. The later one wins, and both supersede `thesis/mentor_note.md`.
+2. [format-rules.md](format-rules.md): the format rules, their sources and the open points.
 
 ## Grounding rules
 
 These outrank everything else in this skill.
 
-- Write a fact only if `thesis/skeleton.md` lists it with an evidence file. Open that file and re-read the number before typing it. If the file and the skeleton disagree, stop and report; do not pick one.
-- A section marked `BLANK` is left out of the PDF. A section marked `PARTIAL` gets the supported part only. What is missing is stated in the Limitations or Future work section if it matters to the reader, and otherwise simply not written. No estimates, no numbers carried over from another pair or setup, no "expected" results.
+- Write a fact only if `thesis/content_tree.md` lists it with an evidence file. Open that file and re-read the number before typing it. If the file and the content tree disagree, stop and report; do not pick one.
+- What has no evidence is left out of the PDF. What is missing is stated in the Limitations or Future work section if it matters to the reader, and otherwise simply not written. No estimates, no numbers carried over from another pair or setup, no "expected" results.
 - Never put `#pending[...]`, `[PENDING]` or any other gap marker in the PDF.
 - An open check on the writing (a number from another paper to re-read, a decision for the author) goes in the "Open items" list of `thesis/content_tree.md`. There is no separate pending file.
-- Never fill a front-matter field (title, author, supervisor, major, degree, year, acknowledgement) that the skeleton marks `[TO FILL]` or `[TO CONFIRM]`. Leave the template placeholder.
-- Cite only works in the reference list of `thesis/content_tree.md` that have a complete, checked BibTeX entry in `thesis/src/refs.bib`. A number quoted from another paper is re-read in that paper before it is typed, and follows the "Rules for every number" in `thesis/content_tree.md` (each number with its own setting, no measured speed-up next to our modeled cost). Never write a reference from memory. The project's GitHub repository (https://github.com/handleDMCS/SpecAdapt) is always in the references and is cited where the thesis says the code is available.
-- Keep validation results labelled as validation, replay results as replay, and the October 4-bit demo apart from the November runs, exactly as the skeleton separates them.
-- State the limits the skeleton lists (its "Limits to state", "Caveat" and "Do not claim" lines) next to the result they qualify.
+- Never fill a front-matter field (title, author, supervisor, major, degree, year, acknowledgement) by inference. Leave the template placeholder (`[TO FILL]`, `[TO CONFIRM]`) until the author gives the value.
+- Cite only works in the reference list of `thesis/content_tree.md` that have a complete, checked BibTeX entry in `thesis/src/refs.bib`. A number quoted from another paper is re-read in that paper before it is typed, and follows the "Rules for every number" in `thesis/content_tree.md` (each number with its own setting, no measured speed-up next to our modeled cost). Never write a BibTeX entry from memory: every field is verified against an authoritative source first (see "References"). The project's GitHub repository (https://github.com/handleDMCS/SpecAdapt) is always in the references and is cited where the thesis says the code is available.
+- Keep validation results labelled as validation and replay results as replay. The October 4-bit pilot stays out of the thesis (rule 23 of the content tree).
+- State the limits the content tree lists for a result ("What each experiment shows", "Limits behind 5.2") where the tree places them, and write nothing on its "Do not claim" list.
 - The thesis is in English. Neutral technical tone; no "I", "we" or "you" in the main text.
 
 ## Writing style
 
-Set by the author on 2026-11-24 and 2026-11-28. These outrank the template and the skeleton's evidence pointers.
+Set by the author on 2026-11-24 and 2026-11-28. These outrank the template.
 
 - **Concise.** Say each thing once, in the chapter the tree assigns it to. No over-explanation: no restating a table in prose, no repeating a caveat in every section, no paragraph that only announces what the next one says. Cut before adding.
 - **No file paths anywhere in the PDF:** not in the body, captions or tables. No repository paths, script names, result-file names or job files. Cite the GitHub repository once instead (see the grounding rules). Code identifiers (class or function names) are also kept out of the prose; describe what the component does.
@@ -40,7 +39,7 @@ Set by the author on 2026-11-24 and 2026-11-28. These outrank the template and t
 - Explain mechanisms before details: what problem a component solves, how it works in plain words, then its exact settings in a table.
 - **Every caption is one line** (author, 2026-11-28), for figures and tables alike: a short title of about 60 to 80 characters saying what is shown ("Acceptance per task on pair P2"), with no trailing full stop. Captions never name the file a number came from.
   - A table's setting (pair, prompt counts, decoding, hardware), how to read it (bold = chosen, units) and its footnotes go in a `#tnote[...]` under the table, inside the same figure.
-  - A figure's explanation (what the colours, hatching and callouts mean, what to look at) goes in the paragraph that refers to it, never in the caption.
+  - What a figure depicts and how to read it goes in its reading guide, the short paragraph next to it (see "Reading guide of a figure"), never in the caption.
 
   ```typst
   #figure(
@@ -55,41 +54,72 @@ Set by the author on 2026-11-24 and 2026-11-28. These outrank the template and t
     caption: [The bridge with the untrained and LoRA drafters on P2]) <fig:m1-arms>
   ```
 - **Caption labels end with a full stop** (author, 2026-11-28): "Figure 2.1. Caption" and "Table 2.1. Caption", never a dash between the label and the caption. The template sets the separator once.
-- **No figure or table directly after another** (author, 2026-11-28). Between two figures, tables or pseudo-code blocks that follow each other down the page there is always a paragraph of text, normally the one that explains the first and introduces the second:
+- **No figure or table directly after another** (author, 2026-11-28). Between two figures, tables or pseudo-code blocks that follow each other down the page there is always a paragraph of text, such as the reading guide of either figure:
 
   ```text
   {figure or table}
 
-  {explanation: what it shows, and what the next one adds}
+  {paragraph: the reading guide of the first or of the next one, or narrative}
 
   {next figure or table}
   ```
 
   Two small items may sit side by side in one figure (a `grid`, parts (a) and (b)). The build lists every stacked pair.
 
+### Reading guide of a figure
+
+Set by the author on 2026-12-03. Every chart, diagram and borrowed image has one short paragraph that says what it depicts and how to read it: colours, hatching, panels, callouts.
+
+- **Immediately adjacent.** The guide stands directly above or directly below its figure, whichever suits the flow of the text, with nothing in between.
+- **Colon lead-in.** It opens with the reference and a colon, not with a linking verb ("shows", "illustrates", "depicts"):
+
+  ```typst
+  @fig:kv-cache: Blue marks the target, orange the drafter, and green the result...
+  ```
+
+- **Only the guide.** It does not collect the discussion of the figure. Other paragraphs of the section still refer to `@fig:<label>` and interpret it where the argument needs it. Never move narrative analysis out of them into the guide.
+- **First mention.** A guide above the figure can be its first mention. If the guide is below, an earlier paragraph mentions `@fig:<label>` before the figure appears.
+- Tables keep their `#tnote[...]`, and pseudo-code keeps its symbol legend. Neither needs a guide.
+
 ### Mentor's style rules
 
-Set by the mentor at the review of 2026-11-28 (`thesis/mentor_note.md`). They apply to the abstract, every chapter, and every caption, table note and legend. Where an older line in this skill disagrees, these win, except where the author's review of the same day (above, and the reference and chapter rules below) says otherwise.
+Set by the mentor at the review of 2026-11-28 (`thesis/mentor_note.md`). They apply to the abstract, every chapter, and every caption, table note and legend. Where an older line in this skill disagrees, these win, except where the author's review of the same day (above, and the chapter rules below) or the supervisor consultation of 2026-12-03 (Chapter 2 and the references, below) says otherwise.
 
 - **Abstract: short, and about the results.** One or two sentences for the context and the method, then the main results and what they mean. The 360 words of the format rules are a ceiling, not a target.
-- **Introduction: not long.** It has the five sections of the tree, each a few short paragraphs. Section 1.2 names the families of related work and the gap without numbers. Detail belongs to the later chapters.
+- **Introduction: not long.** It has the five sections of the tree, each a few short paragraphs. Section 1.2 is "Related work" (advisor, 2026-12-03): the three works closest to the thesis, one per paragraph and the only ones cited there, then the gap, without numbers. The families of methods are in 2.7. Detail belongs to the later chapters.
 - **Methodology: short, the method only.** The idea of each component, one figure or algorithm, and the design choices. Background, experimental design and settings live in the chapters `thesis/content_tree.md` assigns them to.
 - **At least three paragraphs per numbered section** (1.1, 3.2, and so on). Paragraphs of its subsections count. No section is one long paragraph: split it where the idea changes. If a section cannot fill three paragraphs, merge it into its neighbour. Future work is the one exception: two short paragraphs.
-- **Paragraphs, not lists.** No bullet or numbered lists in the abstract and chapters. Contributions, limitations and future work are written as paragraphs. A procedure with ordered steps becomes a figure or an algorithm listing, with prose that walks through it. Tables and the `#symbols` legend of an equation are not lists under this rule.
-- **Every figure is annotated and explained.** Inside the figure: direct labels on the series or boxes, and a short callout on the feature the text is about (the chosen setting, the cheapest configuration, the step that fails). In the text: the paragraph that refers to the figure says what to look at and what it shows. A figure the text only mentions is not finished.
+- **Paragraphs, not lists.** No bullet or numbered lists in the abstract and chapters. Contributions, limitations and future work are written as paragraphs. A procedure with ordered steps becomes a figure or an algorithm listing, with prose that walks through it. Tables and the `#symbols` legend of an equation are not lists under this rule. **One exception** (author, 2026-12-03): Section 1.5, "Thesis structure", gives each chapter as a list item with a hyphen (`- @ch:background starts from ...`), after an introductory paragraph. The template sets the hyphen. The build skips the list and paragraph-count checks for that section only.
+- **Every figure is annotated and explained.** Inside the figure: direct labels on the series or boxes, and a short callout on the feature the text is about (the chosen setting, the cheapest configuration, the step that fails). In the text: the reading guide next to the figure says what it depicts and how to read it (see "Reading guide of a figure"), and the narrative says what follows from it. A figure the text only mentions is not finished.
 - **Figures are in colour, with at most three colours each.** No figure is only black, white and grey. See "Colour in figures".
 - **No em dash and no semicolon.** Rewrite the sentence with a full stop, a comma, a colon or brackets. In Typst source `---` produces an em dash, so do not type it. The en dash stays where the format needs it: number ranges and page ranges. Caption labels end with a full stop (`Figure 2.1.`).
 
+### Bottom-up Chapter 2
+
+Set at the supervisor consultation of 2026-12-03, replacing the rule that Chapter 2 is shorter than Methodology.
+
+- **Do not assume the reader knows the field.** Chapter 2 explains Transformers, key-value caching, why autoregressive decoding is slow and speculative decoding before anything relies on them. Each section uses only terms that an earlier one has explained.
+- **Build from the bottom up, in the open.** Start from how a model writes one token, show the cost that creates, then introduce each technique as the answer to a problem the reader has just seen.
+- **Only the building blocks used later.** Every concept in Chapter 2 is needed by a named section of Chapters 2 to 4. A component of the Transformer that no later section touches is left out. No textbook tour, no history of the field, no derivation the thesis does not use.
+- There is no length limit relative to another chapter. Conciseness still applies: one idea per paragraph, each thing said once. Methodology stays short on its own account.
+
 ### References
 
-Set by the author on 2026-11-28, replacing the mentor's "citations throughout".
+Set at the supervisor consultation of 2026-12-03, replacing the cap of 6 to 10 of 2026-11-28.
 
-- **6 to 10 references in total**, the repository included. A university thesis cites the few works it builds on or compares with, not a survey of the field.
-- Pick each reference for a job in the thesis: the method it builds on (speculative decoding, LoRA), the baseline it uses (the string-level bridge), the closest work it is compared with, the benchmark or survey that frames the field, the precedent of a component (copying from the prompt, an entropy stopping rule).
-- Background terms (transformer, tokenizer, key-value cache, distillation) and the models and datasets are named without a citation of their own. Their exact versions are in the repository.
-- Other families of methods are described in a sentence each, through the survey, not one citation per paper.
+- **20 to 30 references in total**, the repository included.
+- **Cite at the first substantive mention in the prose**: named architectures, algorithms, pretrained models, datasets and core frameworks, next to the closest related methods. A substantive mention is one that says something about the work or relies on it, not a passing keyword.
+- **Put the citation right next to what it names** (author, 2026-12-03): directly after the method, model, dataset or author, not at the end of the sentence. "Speculative decoding [1] shortens this chain", not "Speculative decoding shortens this chain [1]". "Chen et al. [2] observe that ...". A citation stands at the end of a clause only when it supports the whole claim and nothing in the clause names the work, or directly after a quotation when the work is not named in that sentence.
+- **One source per concept** (author, 2026-12-03). A concept, method or claim is cited from one work, the same one throughout the thesis. Never put two markers side by side: "Speculative decoding [1], [2]" is not acceptable, "Speculative decoding [1]" is. If two works introduced the idea, choose the one the thesis relies on most (speculative decoding is Leviathan et al.). The other is cited only for a different point that is its own. The build lists adjacent markers.
+- **Cite the work that introduces or defines the concept** (author, 2026-12-03), not one that only uses it: the KV cache is Pope et al., not SpecInfer.
+- **Cite again only for a reason**: in Chapter 2, where the work is formally defined, and wherever the text uses a specific equation, figure, quotation or baseline number of that work. Never repeat a citation on every occurrence of a keyword.
+- **At most one marker per work in a numbered section** (1.1, 2.3) (author, 2026-12-03). After it, the work is named without a marker: "Timor et al. report". Where a building block from an earlier section is only mentioned again, its name is enough. The source line under a borrowed figure and the note under a table with another paper's numbers always carry their own marker. The build lists repeats.
+- **No citation in the abstract.** None in a heading or a caption either: the table of contents and the lists of figures and tables would repeat it in the front matter and number it first. The source of a borrowed figure goes in the line under it, inside the figure (`Source: Y. Hu et al. [..].`). A diagram drawn for the thesis has no "Adapted from" line (author, 2026-12-03).
+- **Do not cite textbook primitives**: softmax, entropy, cross-entropy, logistic regression, ROC-AUC.
+- Every reference has a job in the thesis: a building block, a model, a dataset, a framework, a baseline, or a method the thesis is placed against. A family of related methods gets one or two representative works, and the survey covers the rest. Do not add works to reach the count.
+- **Never write a BibTeX entry from memory.** Each entry is verified against an authoritative source: the publisher's or proceedings page, the ACL Anthology, the arXiv abstract page, or the citation the model card or repository itself asks for. Give the venue only if such a source states it. The reference table of `thesis/content_tree.md` records the source checked.
 - Every entry in `refs.bib` is cited. The build counts the cited entries and lists any that are not.
-- **Numbered by relevance, not by first citation** (author, 2026-11-28): [1] is the project repository, [2] OmniDraft, then the rest in order of how closely they bear on this thesis. `main.typ` fixes the order with invisible citations (`cite(key, form: none)`) before the first chapter, in the order kept in the reference table of `thesis/content_tree.md`. A new reference is added to both.
+- **Numbered by first citation**, the standard IEEE order, as UET's English guidelines and the sample thesis do. The bibliography does this by itself: `main.typ` has no invisible citations (`cite(key, form: none)`) and the build warns if it finds one. A new reference goes into `refs.bib` and the reference table, and its number follows from where it is first cited.
 
 ### Colour in figures
 
@@ -103,7 +133,7 @@ One palette for charts and diagrams, so the thesis reads as one document. Define
 
 - A figure uses at most these three. Two is better when two series are enough. Sub-figures of one figure share the same three.
 - Black text, grey axes and gridlines and the white background are neutral and do not count. A lighter tint of a palette colour (for a box fill behind text) counts as that colour.
-- Keep a colour's meaning the same across figures: if blue is the LoRA drafter in one chart, it is the LoRA drafter in the next. State the convention once in the text, at the first diagram, rather than in every caption.
+- Keep a colour's meaning the same across figures: if blue is the LoRA drafter in one chart, it is the LoRA drafter in the next. State the convention once, in the reading guide of the first diagram. Later guides name the colours their own figure needs, captions never do.
 - Colour never carries the meaning alone. Keep direct labels, and distinct markers, line styles or hatches, so a figure still reads on a monochrome laser print.
 - This palette replaces the default palette of the `dataviz` skill for the thesis. The rest of that skill still applies.
 
@@ -144,10 +174,10 @@ A page falls short for one of two reasons. A figure, table, formula or algorithm
 
 Content comes before appearance (author, 2026-11-29: "make minimal change to the actual content / logic so the page's tight, do not compromise content for aesthetic"). Make the smallest change that tightens the page, try the changes in this order, and stop at the first one that works:
 
-1. **Reorder around the block.** Move the paragraph that follows the figure or table to before it, so text fills the hole. The block must still come after its first mention and still have a paragraph between it and the next block.
+1. **Reorder around the block.** Move the paragraph that follows the figure or table to before it, so text fills the hole. The block must still come after its first mention and still have a paragraph between it and the next block. A figure's reading guide stays adjacent to it: move the guide from below to above the figure, or move the two together, never another paragraph in between.
 2. **Resize the block.** Change a figure's width, or a chart's height in its script, so it fits on the page it was pushed from, while every label stays readable at print size.
 3. **Reword by a line or two.** When a page misses by a few lines, tighten or complete sentences in the paragraphs before it. The paragraph says the same facts afterwards, with the same numbers and caveats.
-4. **Move a block within its section.** Place the figure or table one paragraph earlier or later, if the text reads as well in the new order.
+4. **Move a block within its section.** Place the figure or table one paragraph earlier or later, a figure together with its reading guide, if the text reads as well in the new order.
 
 Never do any of the following to fill or empty a page:
 
@@ -156,7 +186,7 @@ Never do any of the following to fill or empty a page:
 - Change a claim, a number or the order of an argument.
 - Add `#v(...)`, `#pagebreak()` or empty lines, or change the margins, font size, line spacing, `figure-gap` or paragraph spacing.
 - Stretch a figure beyond the text width, or shrink one until its labels are hard to read.
-- Break another rule of this skill to gain space (one-line captions, three paragraphs per section, no stacked figures, 6 to 10 references).
+- Break another rule of this skill to gain space (one-line captions, adjacent reading guides, three paragraphs per section, no stacked figures, 20 to 30 references).
 
 If no change in the list tightens a page without one of these costs, leave the page as it is and report it: the page, its fill, what was tried and why it was left. A loose page is a smaller fault than a weakened text. This is most often the case on the last page of a chapter, where the only fixes are the rewording of step 3 across the chapter's final pages or pulling a short tail back onto the previous page.
 
@@ -164,21 +194,19 @@ Work from the first loose page of a chapter to the last and rebuild after each c
 
 ## Chapter structure
 
-Five chapters, set by the author's review of 2026-11-28 on top of the mentor's tree of the same day. `thesis/content_tree.md` holds the sections inside each chapter. Do not rename, merge, split or reorder chapters.
+Five chapters, set by the author's review of 2026-11-28 on top of the mentor's tree of the same day, with the bottom-up Chapter 2 of the supervisor consultation of 2026-12-03. `thesis/content_tree.md` holds the sections inside each chapter. Do not rename, merge, split or reorder chapters.
 
 | Part | What goes in it |
 | --- | --- |
 | Front matter | cover, title page, authorship, acknowledgement, abstract, table of contents, lists of figures and tables, abbreviations |
-| 1. Introduction | problem statement, overview of related research, objectives and scope, contributions, structure of the thesis |
-| 2. Background and related work | a brief survey: speculative decoding and its cost model, the families of methods, and the work this thesis builds on and is compared with. **Shorter than Methodology**, which the build checks |
+| 1. Introduction | problem statement, related work (the three closest works), objectives and scope, contributions, structure of the thesis |
+| 2. Background and related work | bottom-up: a concise foundation (autoregressive language models and Transformers, key-value caching, the cost of decoding), then speculative decoding and its cost model, the techniques the thesis builds on, and the families of methods it is compared with. Only building blocks used later (see "Bottom-up Chapter 2") |
 | 3. Methodology | short, the method only: overview, vocabulary bridge and caches, logit alignment, adaptive draft length |
 | 4. Experiments and results | datasets (sources, how a row becomes a prompt, the sets per task), model pairs and training, how the experiments are run, results |
 | 5. Conclusion | contributions, limitations, future work in two short paragraphs |
-| References | IEEE style, 6 to 10 entries |
+| References | IEEE style, numbered by first citation, 20 to 30 entries |
 
 There is no appendix and no separate Discussion chapter. Inside the results section, report first and interpret after: each subsection states what was measured and reads its tables, and the section ends with the answer to the research question and the relation to Chapter 2. Every interpreting sentence points back to a table or figure. A cause that no experiment tested is left out or labelled as a hypothesis. Threats to validity go to the Limitations section.
-
-Until `thesis/skeleton.md` is renumbered, its section numbers are those of the old draft. Take the facts and evidence from the skeleton and the place in the thesis from `thesis/content_tree.md`.
 
 The signed authorship page is not in the generic structure, but UET's regulation for standard and high-quality programmes requires it, so it stays. There is no supervisor's approval page (author, 2026-11-28): that regulation does not ask for one (see format-rules.md).
 
@@ -186,8 +214,7 @@ The signed authorship page is not in the generic structure, but UET's regulation
 
 ```text
 thesis/
-├── skeleton.md          content and evidence (read-only for this skill unless asked to update it)
-├── content_tree.md      the chapter tree, the per-chapter plan, the reference list and the open items
+├── content_tree.md      the single source of truth: tree, per-chapter plan, evidence, references, run register, open items
 ├── mentor_note.md       the mentor's review notes of 2026-11-28 (superseded by content_tree.md where they disagree)
 ├── src/
 │   ├── main.typ         front-matter fields, chapter includes, bibliography
@@ -204,14 +231,14 @@ The template lives only in `thesis/src/uet-thesis.typ` and `thesis/src/main.typ`
 
 ## Workflow
 
-1. Read the skeleton and the content tree, and list which sections you will write, their status and their place in the tree. Work on the sections asked for; do not rewrite others.
+1. Read the content tree, and list which sections you will write, their place in the tree and their evidence. Work on the sections asked for; do not rewrite others.
 2. For each section, open its evidence files and draft the text in `thesis/src/chapters/`, as paragraphs, under the style rules. Write it short, then cut.
-3. Tables: build them from the result files, with counts as well as percentages where the skeleton gives both. Caption above, one line.
-4. Figures: one script per figure in `thesis/figures/`, reading the result files named in the skeleton's "Figures and tables plan" and writing SVG. Load the `dataviz` skill before writing chart code. Every chart is in colour, with at most three colours from the thesis palette, direct labels and a callout on the feature the text discusses (see "Colour in figures"). Markers, line styles or hatches stay distinct, so no meaning is carried by colour alone. Caption below, one line.
+3. Tables: build them from the result files, with counts as well as percentages where the evidence pack gives both. Caption above, one line.
+4. Figures: one script per figure in `thesis/figures/`, reading the result files named in the content tree (the run register and the evidence packs) and writing SVG. Load the `dataviz` skill before writing chart code. Every chart is in colour, with at most three colours from the thesis palette, direct labels and a callout on the feature the text discusses (see "Colour in figures"). Markers, line styles or hatches stay distinct, so no meaning is carried by colour alone. Caption below, one line.
 5. Diagrams of mechanisms (inference flow, bridge steps, caches, adapter placement, pipelines) go in `thesis/src/diagrams.typ`, drawn with CeTZ (`@preview/cetz:0.4.2`): dark strokes, fills in at most three palette colours (tints allowed), labels on every box and arrow, dashed outlines for optional or held-back parts. Inside CeTZ helpers call `draw.rect`/`draw.content` explicitly (`import draw: *` shadows a `fill` parameter), and set `par(first-line-indent: 0pt, justify: false)` for box text. Example tokens in a diagram are made up, but neither the caption nor the figure tags them "illustrative" (author, 2026-11-28: redundant). Never show a made-up number that could be read as a result, such as a threshold value: label the idea instead ("stop once the entropy passes the threshold"). A process the method depends on gets one diagram; do not draw what a sentence can say.
-6. Mention every figure, table and pseudo-code block in the text before it appears, by reference (`@fig:name`, `@tab:name`, `@eq:name`), never by a typed number. Put a paragraph between any two of them that follow each other.
-7. Build and check (next section). Fix every `FAIL`, every margin warning, every tight-padding warning, every caption over one line, every stacked figure or table, every em dash, semicolon, list item and thin section, the reference count, the chapter-length check and any appendix the build lists. Then tighten the pages the build lists as under 90% full in the chapters you worked on, following "Page fill": smallest change first, and a page that cannot be tightened without a cost to the content is left and reported.
-8. Look at the PDF once: render the pages you changed to PNG and read them for overflow, orphaned headings, captions on the wrong side, and figures that sit too close to the text. For each figure on those pages, check that it is in colour, uses at most three colours, carries its labels and callout, and is explained in the text next to it. Inside each figure, check the spacing at a zoom where the text is readable: no label touching or crossing a box edge, an arrow or another label, no text running out of its box, no callout far from what it points at, and no large empty band.
+6. Mention every figure, table and pseudo-code block in the text before it appears, by reference (`@fig:name`, `@tab:name`, `@eq:name`), never by a typed number. Write the reading guide of each figure directly above or below it, opening with `@fig:name:`. Put a paragraph between any two blocks that follow each other.
+7. Build and check (next section). Fix every `FAIL`, every margin warning, every tight-padding warning, every caption over one line, every stacked figure or table, every em dash, semicolon, list item and thin section, the reference count, any citation in the abstract, any adjacent or repeated citation, any forced reference order and any appendix the build lists. Then tighten the pages the build lists as under 90% full in the chapters you worked on, following "Page fill": smallest change first, and a page that cannot be tightened without a cost to the content is left and reported.
+8. Look at the PDF once: render the pages you changed to PNG and read them for overflow, orphaned headings, captions on the wrong side, and figures that sit too close to the text. For each figure on those pages, check that it is in colour, uses at most three colours, carries its labels and callout, and has its reading guide directly above or below it. Inside each figure, check the spacing at a zoom where the text is readable: no label touching or crossing a box edge, an arrow or another label, no text running out of its box, no callout far from what it points at, and no large empty band.
 9. Add any open check on the writing to the "Open items" of `thesis/content_tree.md`, then report: what was written, what was cut, the pages still under 90% full and why each was left, the `[TO FILL]` markers from the build, and the open format points that affect this draft.
 
 ## Build and check
@@ -220,7 +247,7 @@ The template lives only in `thesis/src/uet-thesis.typ` and `thesis/src/main.typ`
 uv run --no-project --with typst --with pymupdf python .claude/skills/thesis-pdf/scripts/build.py
 ```
 
-It compiles `thesis/src/main.typ` to `thesis/build/thesis.pdf` (Typst root `thesis/`) and prints: page counts, body pages before the references against the 35 to 50 page rule of UET's regulation for high-quality programmes, the length of each chapter in pages (and a warning when Background and related work is not shorter than Methodology), body font and size, line pitch, text outside the margins, how many chapter pages are at least 90% full and each page that is not (its fill, its empty height, and whether it is the last page of its chapter), text-to-figure transitions with less than 18 pt of visible white space (page, gap, nearby text), figure and table captions that run over one line, figures or tables that follow another with no paragraph between (file and line), lines with an em dash or a semicolon (page and text; reference entries, code and mathematics are exempt), the number of cited references against 6 to 10 and any `refs.bib` entry never cited, list items in the abstract and chapter sources (file and line), numbered sections with fewer than three paragraphs, any appendix, abstract word count against the 360-word ceiling, and every `[TO FILL]`, `[TO CONFIRM]`, `[TO ADD]` and `[PENDING]` marker with its page. Exit code 1 means it did not compile or a hard rule failed.
+It compiles `thesis/src/main.typ` to `thesis/build/thesis.pdf` (Typst root `thesis/`) and prints: page counts, body pages before the references against the 35 to 50 page rule of UET's regulation for high-quality programmes, the length of each chapter in pages (for information, no chapter is limited by another), body font and size, line pitch, text outside the margins, how many chapter pages are at least 90% full and each page that is not (its fill, its empty height, and whether it is the last page of its chapter), text-to-figure transitions with less than 18 pt of visible white space (page, gap, nearby text), figure and table captions that run over one line, figures or tables that follow another with no paragraph between (file and line), lines with an em dash or a semicolon (page and text; reference entries, code and mathematics are exempt), the number of cited references against 20 to 30, any `refs.bib` entry never cited, any citation in the abstract, two citation markers side by side, a work cited twice in one numbered section, invisible citations in `main.typ` that force the reference order, list items in the abstract and chapter sources (file and line), numbered sections with fewer than three paragraphs, any appendix, abstract word count against the 360-word ceiling, and every `[TO FILL]`, `[TO CONFIRM]`, `[TO ADD]` and `[PENDING]` marker with its page. Exit code 1 means it did not compile or a hard rule failed.
 
 To view pages:
 
@@ -230,7 +257,7 @@ uv run --no-project --with pymupdf python -c "import pymupdf; d = pymupdf.open('
 
 The line-pitch check needs a page of running text; on a near-empty draft it can warn without cause.
 
-Notes on the style checks. A caption with a semicolon is listed twice, once on its own page and once in the list of figures or tables: fixing the caption clears both. The paragraph count reads the chapter sources and counts blocks of unindented prose between blank lines, so a paragraph that starts with a `#` call is not counted: begin paragraphs with words. A section headed "Future work" is not counted. The acknowledgement is not checked for lists or paragraph counts. The 50-page body rule is the university's; the author prefers a concise thesis, so report the count rather than pad.
+Notes on the style checks. A caption with a semicolon is listed twice, once on its own page and once in the list of figures or tables: fixing the caption clears both. The paragraph count reads the chapter sources and counts blocks of unindented prose between blank lines, so a paragraph that starts with a `#` call is not counted: begin paragraphs with words or a reference. A reading guide that opens with `@fig:name:` counts as a paragraph, and as the text between two figures. The build does not check that each figure has one: look for it on the page. A section headed "Future work" or "Thesis structure" is not counted. The acknowledgement is not checked for lists or paragraph counts. The 50-page body rule is the university's; the author prefers a concise thesis, so report the count rather than pad.
 
 ## What the template already does
 
@@ -248,18 +275,19 @@ Checked on 2026-11-24 with `typst` 0.15.2 (Python package) and placeholder text:
 - `#tnote[...]` for the note under a table (11 pt, "_Note._" prefix): the setting and footnotes that do not fit the one-line caption.
 - `#symbols((sym, [meaning]), ...)` for the one-line-per-symbol legend after every equation and pseudo-code listing (see "Equations and pseudo-code"); `size:` sets the text size (12 pt by default, 11 pt inside an algorithm).
 - No list of algorithms: `list-of-algorithms: false` in `main.typ` (author, 2026-11-28). The abbreviations page is a table. The abstract is prose only, with no table or figure. (`#pending[...]` exists in the template but must not be used.)
-- IEEE references through `#bibliography("refs.bib", title: [References], style: "ieee.csl")`, the last thing in `main.typ`. `thesis/src/ieee.csl` is the official IEEE CSL style without the "[Online]" tag before URLs (author, 2026-11-28).
+- IEEE references through `#bibliography("refs.bib", title: [References], style: "ieee.csl")`, the last thing in `main.typ`. `thesis/src/ieee.csl` is the official IEEE CSL style without the "[Online]" tag before URLs (author, 2026-11-28) and without the doubled space it prints before the year of a conference paper that has no month (2026-12-03).
 
 Not done by the template: the logo (pass `logo: image("../assets/logo.png", width: 2.6cm)` once the author supplies the file), landscape pages, and sub-figure grids (use a `grid` inside one `figure`, label parts (a), (b)).
 
 ## Done means
 
 - The build exits 0 with no margin warning, no tight-padding warning, no caption over one line and no appendix.
-- The build lists no em dash, no semicolon, no list item in the abstract and chapters, no section under three paragraphs, no stacked figures or tables, and an abstract within 360 words.
-- 6 to 10 references are cited, every `refs.bib` entry among them, and Background and related work is shorter than Methodology.
+- The build lists no em dash, no semicolon, no list item in the abstract and chapters outside Section 1.5, no section under three paragraphs, no stacked figures or tables, and an abstract within 360 words.
+- 20 to 30 references are cited, every `refs.bib` entry among them and verified, numbered by first citation, with none in the abstract, no two markers side by side and no work cited twice in a section.
+- Chapter 2 explains every building block before it is used, and holds none that the thesis does not use later.
 - Every page of the chapters worked on is at least 90% full, or is named in the report with what was tried and why it was left (see "Page fill").
-- Every figure is in colour with at most three palette colours, annotated, and explained in the text.
-- Every number in the PDF traces to an evidence file named in the skeleton.
+- Every figure is in colour with at most three palette colours, annotated, and has its reading guide directly above or below it.
+- Every number in the PDF traces to an evidence file named in `thesis/content_tree.md`.
 - The build lists no `[PENDING]` marker; front-matter placeholders (`[TO FILL]`, `[TO CONFIRM]`) are the only markers left in the PDF.
 - Open checks on the writing are in the "Open items" of `thesis/content_tree.md`.
 - No file path appears in the PDF (search the extracted text for `/`, `.py`, `.json`, `.toml`, `.md`).

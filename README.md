@@ -2,6 +2,13 @@
 
 Lightweight draft-side adaptation for speculative decoding. Windows PowerShell manages submissions; scripts and tests execute on Kaggle.
 
+> [!IMPORTANT]
+> **The thesis's P3 is P4 in this repository** (Llama-160M -> Qwen2.5-7B-Instruct).
+> The numbering here is a legacy of OmniDraft's benchmark, which the original list of
+> pairs followed. In that list, P3 is Llama-68M -> Llama-3.1-8B-Instruct, a pair that was
+> never run. The thesis leaves it out and numbers its three pairs P1, P2 and P3. Code, job
+> files and recorded results keep the original names.
+
 `src/specadapt/` is the standalone library (vocabulary bridge and decoder).
 `src/demo/` contains the benchmarks, asset preparation and Kaggle CLI that use
 the library. Only `specadapt` is included in the library wheel; Kaggle is a

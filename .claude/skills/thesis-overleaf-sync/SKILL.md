@@ -104,12 +104,12 @@ An unescaped `%` in LaTeX silently cuts the rest of the paragraph. `mirror.py ch
 
 ## Who decides what
 
-Every number in the thesis is tied to an evidence file in `thesis/skeleton.md`, so not every edit is a worker's to carry across.
+Every number in the thesis is tied to an evidence file in `thesis/content_tree.md`, so not every edit is a worker's to carry across.
 
 | The edit changes | Do |
 |---|---|
 | Wording, grammar, order of sentences, a heading, a caption, with the same facts | Port it. |
-| A number, a unit, a claim about a result, the direction of a comparison | Hold it. Show the author the old and new text and the skeleton entry it touches. |
+| A number, a unit, a claim about a result, the direction of a comparison | Hold it. Show the author the old and new text and the entry of `thesis/content_tree.md` it touches. |
 | A citation key, a label, `refs.bib` | Hold it. |
 | A table cell, a figure, a formula, an algorithm line | Hold it. |
 | `main.tex` front matter, `uet-thesis.cls`, `bst-control.bib`, a new package or macro | Hold it. Layout is the author's, and the Typst template is not a port target. |
@@ -119,7 +119,7 @@ If you cannot tell whether an edit changes a fact, hold it. A held edit costs th
 
 A held edit stays merged in `thesis_overleaf/` and unported in Typst, so the two sources differ in that block until the author decides. `push` refuses while any difference exists. `push --held` goes through when every remaining difference is one Overleaf already has and nobody touched since the merge, which is exactly a held advisor edit; it sends everything else, lists what is held, and skips the PDF comparison. Use `--held` only after checking that each listed difference is an edit you mean to hold, and put each in the report. An unported Typst change is never let through, with or without the flag.
 
-The author then either takes the edit (port it, and they update `skeleton.md` if a number moved) or declines it (restore the old text in the `.tex`, and the next push puts it back on Overleaf). Never drop an advisor's edit silently, and never push a declined one back without the author saying so.
+The author then either takes the edit (port it, and they update `content_tree.md` if a number moved) or declines it (restore the old text in the `.tex`, and the next push puts it back on Overleaf). Never drop an advisor's edit silently, and never push a declined one back without the author saying so.
 
 ## Conflicts
 
@@ -142,8 +142,8 @@ Two kinds, same rule: show the author both versions and stop. Do not pick a side
 
 The sync is built on git history, so committing is part of the job. Make the commits yourself. Never stop to ask the author to commit, or to confirm a commit (author, 2026-11-29: "if it's uncommitted just ask the agent to commit it themselves"). The limits:
 
-- Uncommitted work under `thesis/src`, `thesis/figures` and `thesis/skeleton.md` is the author's current thesis, and it is what a Typst → Overleaf sync sends. Port it and commit it with its mirror, renamed and deleted chapter files included. List what you committed in the report.
-- Stage the Typst side with `git add -- thesis/src thesis/figures thesis/skeleton.md`. Stage the mirror with `git add -- thesis_overleaf` only after reading `git status -- thesis_overleaf` and checking that each changed file is one the port meant to change: whatever is committed there is uploaded by the next push, and the PDF comparison checks text, not drawings, so a stray figure would go out unnoticed. Never `git add -A` or `git commit -a`, and never stage anything outside these paths.
+- Uncommitted work under `thesis/src`, `thesis/figures` and `thesis/content_tree.md` is the author's current thesis, and it is what a Typst → Overleaf sync sends. Port it and commit it with its mirror, renamed and deleted chapter files included. List what you committed in the report.
+- Stage the Typst side with `git add -- thesis/src thesis/figures thesis/content_tree.md`. Stage the mirror with `git add -- thesis_overleaf` only after reading `git status -- thesis_overleaf` and checking that each changed file is one the port meant to change: whatever is committed there is uploaded by the next push, and the PDF comparison checks text, not drawings, so a stray figure would go out unnoticed. Never `git add -A` or `git commit -a`, and never stage anything outside these paths.
 - One commit per direction, each with both sides in it: `sync(overleaf): port advisor edits to Typst (ch. 3, 4)`, then `sync(overleaf): mirror Typst revision (ch. 2 related work)`.
 - Local only. Never `git push` to `origin`, never amend, rebase or reset: the author publishes. `overleaf/main`, the baseline commit and the merge commits made by the tool are part of the record, so leave them alone.
 - `merge` and `push` refuse to run with uncommitted changes in `thesis_overleaf/`. Check them against Typst (`mirror.py check`), port what is missing, commit both sides and run the command again.

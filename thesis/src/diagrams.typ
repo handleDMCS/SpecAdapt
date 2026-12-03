@@ -78,6 +78,71 @@
   lb((8.95, -1.0), [one drafter step (cheap)], anchor: "west", style: "normal")
 })
 
+// Figure: good against poor guesses in one round, adapted from Figure 2 of Y. Hu et al. (2025).
+// Numbers are positions in the answer, not data.
+#let fig-guesses = canvas({
+  import draw: *
+  let g(i) = 3.45 + i * 0.72
+  let o(i) = 9.55 + i * 0.72
+  let tick(x, y) = draw.line((x - 0.13, y), (x - 0.03, y - 0.12), (x + 0.16, y + 0.14), stroke: 1.1pt)
+  let cross(x, y) = {
+    draw.line((x - 0.12, y - 0.12), (x + 0.12, y + 0.12), stroke: 1.1pt)
+    draw.line((x - 0.12, y + 0.12), (x + 0.12, y - 0.12), stroke: 1.1pt)
+  }
+  let round(y, title, fills, written) = {
+    tag((0, y + 0.85), title)
+    nd((0.95, y), 1.9, 0.75, [Drafter], fill: drf)
+    ar((1.9, y), (g(0) - 0.33, y))
+    for i in range(3) { nd((g(i), y), 0.66, 0.6, [#(i + 1)], fill: fills.at(i)) }
+    ar((g(2) + 0.33, y), (6.1, y))
+    nd((7.05, y), 1.9, 0.75, [Target], fill: tgt)
+    ar((8.0, y), (o(0) - 0.33, y))
+    for (i, f) in written.enumerate() { nd((o(i), y), 0.66, 0.6, [#(i + 1)], fill: f) }
+  }
+  lb((g(1), 4.0), [three guesses])
+  lb((7.05, 4.0), [one pass])
+  lb((o(0) - 0.33, 4.0), [tokens written], anchor: "west")
+  round(3.15, [(a) Good guesses], (drf, drf, drf), (hi, hi, hi, tgt))
+  for i in range(3) { tick(g(i), 2.6) }
+  lb((o(0) + 0.36, 2.6), [accepted])
+  lb((o(3), 2.6), [target's own])
+  lb((12.75, 3.15), note[one pass, four tokens], anchor: "west", style: "normal", size: 9pt)
+  round(0.95, [(b) Poor guesses], (drf, grey, grey), (tgt,))
+  cross(g(0), 0.4)
+  lb((g(0) + 0.33, 0.4), [rest discarded], anchor: "west")
+  lb((o(0) - 0.33, 0.4), [target's own], anchor: "west")
+  lb((12.75, 0.95), text(weight: "bold")[one pass, one token], anchor: "west", style: "normal", size: 9pt)
+  lb((12.75, 0.4), [drafting time wasted], anchor: "west")
+})
+
+// Figure: the passes of a decoder with a key-value cache (made-up tokens, the same as in fig-round-example).
+#let fig-passes = canvas({
+  import draw: *
+  let cell(i) = 3.35 + i * 1.12
+  let out(i) = 12.35 + i * 1.12
+  let row(y, name, cached, read, predicted) = {
+    tag((0, y), name)
+    for (i, t) in cached.enumerate() { nd((cell(i), y), 1.04, 0.6, t, fill: grey, size: 9pt) }
+    for (i, t) in read.enumerate() { nd((cell(cached.len() + i), y), 1.04, 0.6, t, fill: tgt, size: 9pt) }
+    for (i, t) in predicted.enumerate() {
+      nd((out(i), y), 1.04, 0.6, t, fill: if predicted.len() > 1 { hi } else { white }, size: 9pt)
+    }
+    ar((cell(cached.len() + read.len() - 1) + 0.52, y), (out(0) - 0.52, y))
+  }
+  lb((cell(0) - 0.52, 3.35), [tokens in the sequence], anchor: "west")
+  lb((out(0) - 0.52, 3.35), [predicted next], anchor: "west")
+  row(2.8, [Read the prompt], (), ([Tom], [has], [12]), ([apples],))
+  row(1.97, [Write one token], ([Tom], [has], [12]), ([apples],), ([and],))
+  row(1.14, [Write one token], ([Tom], [has], [12], [apples]), ([and],), ([5],))
+  row(0.0, [Check a block], ([Tom], [has], [12]), ([apples], [and], [5]), ([and], [5], [ate]))
+  lb((out(2) + 0.52, -0.52), note[three predictions, weights loaded once], anchor: "east", style: "normal")
+  nd((0.3, -1.1), 0.6, 0.4, [], fill: grey)
+  lb((0.75, -1.1), [stored in the KV cache], anchor: "west", style: "normal")
+  nd((4.9, -1.1), 0.6, 0.4, [], fill: tgt)
+  lb((5.35, -1.1), [read by the target in this pass], anchor: "west", style: "normal")
+  lb((10.6, -1.1), [each row is one pass], anchor: "west", style: "normal")
+})
+
 // Figure: one greedy speculative round, worked example (made-up tokens).
 #let fig-round-example = canvas({
   import draw: *
@@ -96,7 +161,7 @@
   nd((col(2), -1.4), 1.35, 0.6, [5], fill: tgt)
   lb((col(2) + 0.85, -1.4), [target's correction], anchor: "west")
   lb((col(3), 0.8), [next position], size: 8pt)
-  lb((col(3), -0.55), [used only if all agree], size: 8pt)
+  lb((col(3), -0.6), [used only if \ all agree], size: 8pt)
 })
 
 // Figure: the same text in two vocabularies (made-up split).
@@ -237,29 +302,29 @@
   import draw: *
   let cx = ox + 3.2
   nd((cx, 0), 5.0, 0.7, [Token embeddings], fill: drf)
-  for (b, y) in ((1, 1.75), (2, 3.85)) {
-    rect((cx - 3.3, y - 0.85), (cx + 3.3, y + 0.85), radius: 0.08, stroke: 0.6pt)
-    content((cx, y + 0.55), text(size: 8.5pt)[Block #b: attention and feed-forward])
+  for (b, y) in ((1, 1.55), (2, 3.35)) {
+    rect((cx - 3.3, y - 0.7), (cx + 3.3, y + 0.7), radius: 0.08, stroke: 0.6pt)
+    content((cx, y + 0.42), text(size: 8.5pt)[Block #b: attention and feed-forward])
     for (i, p) in ([q], [k], [v], [o], [gate], [up], [down]).enumerate() {
       nd((cx - 2.76 + i * 0.92, y - 0.2), 0.86, 0.55, p, fill: proj-fill, size: 7.5pt)
     }
   }
-  nd((cx, 5.55), 5.0, 0.8, head-text, fill: head-fill)
-  lb((cx, 6.55), [scores over the 32,000-piece vocabulary], style: "normal")
-  ar((cx, 0.35), (cx, 0.9))
-  ar((cx, 2.6), (cx, 3.0))
-  ar((cx, 4.7), (cx, 5.15))
-  ar((cx, 5.95), (cx, 6.35))
-  content((cx, -0.85), text(size: 9.5pt, weight: "bold", title))
+  nd((cx, 4.85), 5.0, 0.8, head-text, fill: head-fill)
+  lb((cx, 5.82), [scores over the 32,000-piece vocabulary], style: "normal")
+  ar((cx, 0.35), (cx, 0.85))
+  ar((cx, 2.25), (cx, 2.65))
+  ar((cx, 4.05), (cx, 4.45))
+  ar((cx, 5.25), (cx, 5.62))
+  content((cx, -0.75), text(size: 9.5pt, weight: "bold", title))
 }
 #let fig-adapters = canvas({
   import draw: *
   drafter-stack(0, [(a) T1: output adapter], tgt, drf, [Output layer $+ U D h + b$])
   drafter-stack(8.0, [(b) T2: LoRA], drf, tgt, [Output layer])
-  nd((1.6, -1.7), 0.6, 0.4, [], fill: drf)
-  lb((2.05, -1.7), [frozen], anchor: "west", style: "normal")
-  nd((4.6, -1.7), 0.6, 0.4, [], fill: tgt)
-  lb((5.05, -1.7), [adapted, folded into the drafter after training], anchor: "west", style: "normal")
+  nd((1.6, -1.5), 0.6, 0.4, [], fill: drf)
+  lb((2.05, -1.5), [frozen], anchor: "west", style: "normal")
+  nd((4.6, -1.5), 0.6, 0.4, [], fill: tgt)
+  lb((5.05, -1.5), [adapted, folded into the drafter after training], anchor: "west", style: "normal")
 })
 
 // Figure: how a training example is built.
@@ -310,7 +375,7 @@
   nd((8.45, 1.8), 2.9, 1.1, [Record target answers once], fill: tgt)
   nd((12.1, 1.8), 3.0, 1.1, [Train adapters on the training set], fill: drf)
   nd((12.1, 0), 3.0, 1.1, [Choose settings by top-1 agreement], fill: drf)
-  nd((8.45, 0), 2.9, 1.1, [Fold the adapter, fit the stopping rule], fill: drf)
+  nd((8.45, 0), 2.9, 1.1, [Fold the adapter, fit the rule], fill: drf)
   nd((4.85, 0), 3.1, 1.1, [Replay on the validation prompts])
   nd((1.4, 0), 2.4, 1.1, [Results], fill: hi)
   nd((4.85, 3.6), 3.1, 0.9, [Test set, held back], dash: "dashed")

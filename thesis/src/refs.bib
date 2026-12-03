@@ -1,6 +1,7 @@
-% Ten references (author's review, 2026-11-28: 6 to 10 in total). Each entry was checked on
-% 2026-11-28 against its source page (arXiv abstract page or GitHub repository): title, authors,
-% year, and the venue only where the page states one. Every entry is cited.
+% Thirty references (supervisor, 2026-12-03: 20 to 30 in total), numbered by first citation. The ten entries
+% before the line "Added on 2026-12-03" were checked on 2026-11-28, the rest on 2026-12-03, each against its own
+% source: the proceedings page (PMLR, NeurIPS, ICLR, ACL Anthology, Crossref for ASPLOS), the arXiv record, or the
+% citation given in its repository. The venue is given only where such a source states it. Every entry is cited.
 
 @misc{specadapt-repo,
   title        = {{SpecAdapt}: source code, experiment jobs and figure scripts},
@@ -13,6 +14,7 @@
   title     = {Fast Inference from Transformers via Speculative Decoding},
   author    = {Leviathan, Yaniv and Kalman, Matan and Matias, Yossi},
   booktitle = {International Conference on Machine Learning (ICML)},
+  pages     = {19274--19286},
   year      = {2023},
 }
 
@@ -20,6 +22,7 @@
   title     = {Unlocking Efficiency in Large Language Model Inference: A Comprehensive Survey of Speculative Decoding},
   author    = {Xia, Heming and Yang, Zhe and Dong, Qingxiu and Wang, Peiyi and Li, Yongqi and Ge, Tao and Liu, Tianyu and Li, Wenjie and Sui, Zhifang},
   booktitle = {Findings of the Association for Computational Linguistics: ACL},
+  pages     = {7655--7671},
   year      = {2024},
 }
 
@@ -40,24 +43,26 @@
   year         = {2023},
 }
 
-@article{li2024eagle,
-  title   = {{EAGLE}: Speculative Sampling Requires Rethinking Feature Uncertainty},
-  author  = {Li, Yuhui and Wei, Fangyun and Zhang, Chao and Zhang, Hongyang},
-  journal = {arXiv preprint arXiv:2401.15077},
-  year    = {2024},
+@inproceedings{li2024eagle,
+  title     = {{EAGLE}: Speculative Sampling Requires Rethinking Feature Uncertainty},
+  author    = {Li, Yuhui and Wei, Fangyun and Zhang, Chao and Zhang, Hongyang},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  pages     = {28935--28948},
+  year      = {2024},
 }
 
-@article{hu2021lora,
-  title   = {{LoRA}: Low-Rank Adaptation of Large Language Models},
-  author  = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
-  journal = {arXiv preprint arXiv:2106.09685},
-  year    = {2021},
+@inproceedings{hu2021lora,
+  title     = {{LoRA}: Low-Rank Adaptation of Large Language Models},
+  author    = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2022},
 }
 
 @inproceedings{timor2025heterogeneous,
   title     = {Accelerating {LLM} Inference with Lossless Speculative Decoding Algorithms for Heterogeneous Vocabularies},
   author    = {Timor, Nadav and Mamou, Jonathan and Korat, Daniel and Berchansky, Moshe and Jain, Gaurav and Pereg, Oren and Wasserblat, Moshe and Harel, David},
   booktitle = {International Conference on Machine Learning (ICML)},
+  pages     = {59598--59620},
   year      = {2025},
 }
 
@@ -73,4 +78,160 @@
   author    = {Agrawal, Sudhanshu and Jeon, Wonseok and Lee, Mingu},
   booktitle = {NeurIPS 2024 Workshop on Efficient Natural Language and Signal Processing},
   year      = {2024},
+}
+
+% Added on 2026-12-03.
+
+@inproceedings{vaswani2017attention,
+  title     = {Attention Is All You Need},
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {30},
+  year      = {2017},
+}
+
+@article{touvron2023llama,
+  title   = {{LLaMA}: Open and Efficient Foundation Language Models},
+  author  = {Touvron, Hugo and Lavril, Thibaut and Izacard, Gautier and Martinet, Xavier and Lachaux, Marie-Anne and Lacroix, Timoth{\'e}e and Rozi{\`e}re, Baptiste and Goyal, Naman and Hambro, Eric and Azhar, Faisal and Rodriguez, Aurelien and Joulin, Armand and Grave, Edouard and Lample, Guillaume},
+  journal = {arXiv preprint arXiv:2302.13971},
+  year    = {2023},
+}
+
+@inproceedings{sennrich2016neural,
+  title     = {Neural Machine Translation of Rare Words with Subword Units},
+  author    = {Sennrich, Rico and Haddow, Barry and Birch, Alexandra},
+  booktitle = {Annual Meeting of the Association for Computational Linguistics (ACL)},
+  pages     = {1715--1725},
+  year      = {2016},
+}
+
+@inproceedings{kudo2018sentencepiece,
+  title     = {{SentencePiece}: A Simple and Language Independent Subword Tokenizer and Detokenizer for Neural Text Processing},
+  author    = {Kudo, Taku and Richardson, John},
+  booktitle = {Conference on Empirical Methods in Natural Language Processing (EMNLP): System Demonstrations},
+  pages     = {66--71},
+  year      = {2018},
+}
+
+@article{chen2023accelerating,
+  title   = {Accelerating Large Language Model Decoding with Speculative Sampling},
+  author  = {Chen, Charlie and Borgeaud, Sebastian and Irving, Geoffrey and Lespiau, Jean-Baptiste and Sifre, Laurent and Jumper, John},
+  journal = {arXiv preprint arXiv:2302.01318},
+  year    = {2023},
+}
+
+@article{hinton2015distilling,
+  title   = {Distilling the Knowledge in a Neural Network},
+  author  = {Hinton, Geoffrey and Vinyals, Oriol and Dean, Jeff},
+  journal = {arXiv preprint arXiv:1503.02531},
+  year    = {2015},
+}
+
+@inproceedings{kim2016sequence,
+  title     = {Sequence-Level Knowledge Distillation},
+  author    = {Kim, Yoon and Rush, Alexander M.},
+  booktitle = {Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages     = {1317--1327},
+  year      = {2016},
+}
+
+@inproceedings{zhou2024distillspec,
+  title     = {{DistillSpec}: Improving Speculative Decoding via Knowledge Distillation},
+  author    = {Zhou, Yongchao and Lyu, Kaifeng and Rawat, Ankit Singh and Menon, Aditya Krishna and Rostamizadeh, Afshin and Kumar, Sanjiv and Kagy, Jean-Fran{\c{c}}ois and Agarwal, Rishabh},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  pages     = {32011--32050},
+  year      = {2024},
+}
+
+@inproceedings{cai2024medusa,
+  title     = {Medusa: Simple {LLM} Inference Acceleration Framework with Multiple Decoding Heads},
+  author    = {Cai, Tianle and Li, Yuhong and Geng, Zhengyang and Peng, Hongwu and Lee, Jason D. and Chen, Deming and Dao, Tri},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  pages     = {5209--5235},
+  year      = {2024},
+}
+
+@inproceedings{pope2023efficiently,
+  title     = {Efficiently Scaling Transformer Inference},
+  author    = {Pope, Reiner and Douglas, Sholto and Chowdhery, Aakanksha and Devlin, Jacob and Bradbury, James and Levskaya, Anselm and Heek, Jonathan and Xiao, Kefan and Agrawal, Shivani and Dean, Jeff},
+  booktitle = {Proceedings of Machine Learning and Systems (MLSys)},
+  volume    = {5},
+  pages     = {606--624},
+  year      = {2023},
+}
+
+@inproceedings{miao2024specinfer,
+  title     = {{SpecInfer}: Accelerating Large Language Model Serving with Tree-based Speculative Inference and Verification},
+  author    = {Miao, Xupeng and Oliaro, Gabriele and Zhang, Zhihao and Cheng, Xinhao and Wang, Zeyu and Zhang, Zhengxin and Wong, Rae Ying Yee and Zhu, Alan and Yang, Lijie and Shi, Xiaoxiang and Shi, Chunan and Chen, Zhuoming and Arfeen, Daiyaan and Abhyankar, Reyna and Jia, Zhihao},
+  booktitle = {ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)},
+  pages     = {932--949},
+  year      = {2024},
+}
+
+@inproceedings{zheng2023judging,
+  title     = {Judging {LLM}-as-a-Judge with {MT-Bench} and {Chatbot Arena}},
+  author    = {Zheng, Lianmin and Chiang, Wei-Lin and Sheng, Ying and Zhuang, Siyuan and Wu, Zhanghao and Zhuang, Yonghao and Lin, Zi and Li, Zhuohan and Li, Dacheng and Xing, Eric and Zhang, Hao and Gonzalez, Joseph and Stoica, Ion},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {36},
+  pages     = {46595--46623},
+  year      = {2023},
+}
+
+@article{qwen2024qwen25,
+  title   = {{Qwen2.5} Technical Report},
+  author  = {{Qwen Team}},
+  journal = {arXiv preprint arXiv:2412.15115},
+  year    = {2024},
+}
+
+@article{cobbe2021training,
+  title   = {Training Verifiers to Solve Math Word Problems},
+  author  = {Cobbe, Karl and Kosaraju, Vineet and Bavarian, Mohammad and Chen, Mark and Jun, Heewoo and Kaiser, Lukasz and Plappert, Matthias and Tworek, Jerry and Hilton, Jacob and Nakano, Reiichiro and Hesse, Christopher and Schulman, John},
+  journal = {arXiv preprint arXiv:2110.14168},
+  year    = {2021},
+}
+
+@article{chen2021evaluating,
+  title   = {Evaluating Large Language Models Trained on Code},
+  author  = {Chen, Mark and Tworek, Jerry and Jun, Heewoo and Yuan, Qiming and Pinto, Henrique Ponde de Oliveira and Kaplan, Jared and Edwards, Harri and Burda, Yuri and Joseph, Nicholas and Brockman, Greg and Ray, Alex and Puri, Raul and Krueger, Gretchen and Petrov, Michael and Khlaaf, Heidy and Sastry, Girish and Mishkin, Pamela and Chan, Brooke and Gray, Scott and Ryder, Nick and Pavlov, Mikhail and Power, Alethea and Kaiser, Lukasz and Bavarian, Mohammad and Winter, Clemens and Tillet, Philippe and Such, Felipe Petroski and Cummings, Dave and Plappert, Matthias and Chantzis, Fotios and Barnes, Elizabeth and Herbert-Voss, Ariel and Guss, William Hebgen and Nichol, Alex and Paino, Alex and Tezak, Nikolas and Tang, Jie and Babuschkin, Igor and Balaji, Suchir and Jain, Shantanu and Saunders, William and Hesse, Christopher and Carr, Andrew N. and Leike, Jan and Achiam, Josh and Misra, Vedant and Morikawa, Evan and Radford, Alec and Knight, Matthew and Brundage, Miles and Murati, Mira and Mayer, Katie and Welinder, Peter and McGrew, Bob and Amodei, Dario and McCandlish, Sam and Sutskever, Ilya and Zaremba, Wojciech},
+  journal = {arXiv preprint arXiv:2107.03374},
+  year    = {2021},
+}
+
+@article{austin2021program,
+  title   = {Program Synthesis with Large Language Models},
+  author  = {Austin, Jacob and Odena, Augustus and Nye, Maxwell and Bosma, Maarten and Michalewski, Henryk and Dohan, David and Jiang, Ellen and Cai, Carrie and Terry, Michael and Le, Quoc and Sutton, Charles},
+  journal = {arXiv preprint arXiv:2108.07732},
+  year    = {2021},
+}
+
+@misc{taori2023alpaca,
+  title        = {{Stanford Alpaca}: An Instruction-following {LLaMA} model},
+  author       = {Taori, Rohan and Gulrajani, Ishaan and Zhang, Tianyi and Dubois, Yann and Li, Xuechen and Guestrin, Carlos and Liang, Percy and Hashimoto, Tatsunori B.},
+  howpublished = {GitHub repository},
+  url          = {https://github.com/tatsu-lab/stanford_alpaca},
+  year         = {2023},
+}
+
+@inproceedings{narayan2018dont,
+  title     = {Don’t Give Me the Details, Just the Summary! {Topic-Aware} Convolutional Neural Networks for Extreme Summarization},
+  author    = {Narayan, Shashi and Cohen, Shay B. and Lapata, Mirella},
+  booktitle = {Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages     = {1797--1807},
+  year      = {2018},
+}
+
+@article{hu2025speculative,
+  title   = {Speculative Decoding and Beyond: An In-Depth Survey of Techniques},
+  author  = {Hu, Yunhai and Liu, Zining and Dong, Zhenyuan and Peng, Tianfan and McDanel, Bradley and Zhang, Sai Qian},
+  journal = {arXiv preprint arXiv:2502.19732},
+  year    = {2025},
+}
+
+@inproceedings{wolf2020transformers,
+  title     = {Transformers: State-of-the-Art Natural Language Processing},
+  author    = {Wolf, Thomas and Debut, Lysandre and Sanh, Victor and Chaumond, Julien and Delangue, Clement and Moi, Anthony and Cistac, Pierric and Rault, Tim and Louf, Remi and Funtowicz, Morgan and Davison, Joe and Shleifer, Sam and von Platen, Patrick and Ma, Clara and Jernite, Yacine and Plu, Julien and Xu, Canwen and Le Scao, Teven and Gugger, Sylvain and Drame, Mariama and Lhoest, Quentin and Rush, Alexander},
+  booktitle = {Conference on Empirical Methods in Natural Language Processing (EMNLP): System Demonstrations},
+  pages     = {38--45},
+  year      = {2020},
 }

@@ -1,12 +1,12 @@
 """Acceptance of continuation-cache proposals by matched ending length, LoRA drafter with M1.
 
 (a) fixed K = 3, so a cache hit proposes 3 tokens; (b) logistic rule, so a cache hit proposes 8.
-One line per pair (blue P1, orange P2, green P4), also told apart by marker and line style.
+One line per pair (blue P1, orange P2, green P3), also told apart by marker and line style.
 Callout: two-token matches are the weakest proposals. 320 validation prompts, oracle replay.
 """
 from _style import K_POLICY, PAIRS, OUT, BLUE, ORANGE, GREEN, INK, load, setup, tidy, plt
 
-STYLE = {"P1": ("o", "-", BLUE), "P2": ("s", "--", ORANGE), "P4": ("^", ":", GREEN)}
+STYLE = {"P1": ("o", "-", BLUE), "P2": ("s", "--", ORANGE), "P3": ("^", ":", GREEN)}
 PANELS = [("T2-k3-m1", "(a) Cache proposes 3 tokens"), ("T2-logistic-m1", "(b) Cache proposes 8 tokens")]
 setup()
 fig, axes = plt.subplots(1, 2, figsize=(6.2, 2.35), sharey=True)

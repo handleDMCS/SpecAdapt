@@ -90,9 +90,12 @@ def kind_of(side, t):
     return m.group(1) if m else "prose"
 
 
+TYP_REF_FN = re.compile(r"#?ref\(<([A-Za-z][\w:.-]*)>")
+
+
 def labels_of(side, t):
     if side == "typ":
-        return re.findall(r"<([A-Za-z][\w:.-]*)>", t)
+        return re.findall(r"<([A-Za-z][\w:.-]*)>", TYP_REF_FN.sub("", t))
     return re.findall(r"\\label\{([^}]+)\}", t) + re.findall(r"\\begin\{algorithm\}\{.*\}\{([^}]+)\}", t)
 
 
@@ -102,7 +105,7 @@ TEX_REF = re.compile(r"\\(?:[cC]ref|eqref|ref|cite)\{([^}]+)\}")
 
 def refs_of(side, t):
     if side == "typ":
-        return TYP_REF.findall(t)
+        return TYP_REF.findall(t) + TYP_REF_FN.findall(t)
     return [k.strip() for group in TEX_REF.findall(t) for k in group.split(",")]
 
 

@@ -112,6 +112,8 @@
   set text(font: body-font, size: 13pt, lang: "en")
   // 1.3 lines at 13 pt is about 19.4 pt baseline to baseline; 6 pt more between paragraphs.
   set par(justify: true, leading: 0.83em, spacing: 0.83em + 6pt, first-line-indent: (amount: 1cm, all: true))
+  // The only list of the thesis is the chapter overview in "Thesis structure" (author, 2026-12-03).
+  set list(marker: [-], indent: 1cm, body-indent: 0.5em, spacing: 0.83em + 6pt)
   show raw: set text(font: ("Consolas", "DejaVu Sans Mono"), size: 10.5pt)
 
   set heading(numbering: "1.1.")

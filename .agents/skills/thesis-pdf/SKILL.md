@@ -1,6 +1,6 @@
 ---
 name: thesis-pdf
-description: Write and build the SpecAdapt graduation thesis PDF (English, UET/VNU Hanoi format) from thesis/skeleton.md. Use when asked to draft, extend, format, rebuild or check the thesis PDF, a chapter of it, its figures or its references.
+description: Write and build the SpecAdapt graduation thesis PDF (English, UET/VNU Hanoi format) from thesis/content_tree.md. Use when asked to draft, extend, format, rebuild or check the thesis PDF, a chapter of it, its figures or its references.
 ---
 
 # Thesis PDF

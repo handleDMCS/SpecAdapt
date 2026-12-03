@@ -159,7 +159,7 @@ What to write: all three train or pretrain the whole drafter, all three need a s
 | Ours, untrained baseline (Qwen2.5-7B) | 0.22 | 0.16 | 0.18 | 0.17 |
 | Ours, LoRA, fixed K = 3 (Qwen2.5-7B) | 0.40 | 0.33 | 0.22 | 0.22 |
 
-What to write: offline LoRA on the drafter reaches acceptance in the same range as OmniDraft on the same drafter and task families, with a merged adapter and no online updates. Do not write that it outperforms OmniDraft. The differences that must be stated: Qwen2 against Qwen2.5, their test prompts against our validation prompts, their draft length is not stated for this table, and OmniDraft reports measured speed-ups (1.22x to 1.70x across vocabularies) while we report modeled cost. This table replaces the earlier skeleton rule "no numerical comparison with OmniDraft" and needs the author's decision (section 6).
+What to write: offline LoRA on the drafter reaches acceptance in the same range as OmniDraft on the same drafter and task families, with a merged adapter and no online updates. Do not write that it outperforms OmniDraft. The differences that must be stated: Qwen2 against Qwen2.5, their test prompts against our validation prompts, their draft length is not stated for this table, and OmniDraft reports measured speed-ups (1.22x to 1.70x across vocabularies) while we report modeled cost. This table replaces the earlier rule "no numerical comparison with OmniDraft" and needs the author's decision (section 6).
 
 **3.4 Choosing the draft length.**
 
@@ -205,4 +205,4 @@ Open items before any of this is printed:
 2. Confirm the venue for the entries listed without one (Vaswani, Chen, Hinton, Hu, Yang, Fu, Cai, Ankner, Li 2024a and 2024b, Liu 2024, Zhou, Liu 2023, Mamou).
 3. Author's decision: keep or drop the OmniDraft acceptance table in 3.3 (d). It relaxes the earlier rule of no numerical comparison with OmniDraft.
 4. Check that Spec-Bench's "mean accepted tokens" counts the same thing as our tokens per target call before the two are named together.
-5. The skeleton and the Typst sources still follow the old seven-chapter structure. They change after this plan is approved.
+5. The outline and the Typst sources still follow the old seven-chapter structure. They change after this plan is approved.
