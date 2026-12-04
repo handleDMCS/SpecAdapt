@@ -85,7 +85,7 @@ The oracle is static. Every replay must reproduce the stored response and aborts
 
 #figure(fig-oracle, caption: [Oracle record-then-replay]) <fig:oracle>
 
-Every model, dataset and software package is pinned to an exact version, with PyTorch 2.10 and Transformers 4.57.1 @wolf2020transformers at the core, every result records the code version and the hardware it ran on, and the automated test suite, 105 tests by the end, passed in full before the last experiments. The code, the run register, the environment, the full sweeps and per-task tables, and the scripts behind every figure are in the project repository @specadapt-repo.
+Every model, dataset and software package is pinned to an exact version, with PyTorch 2.10 and Transformers 4.57.1 @wolf2020transformers at the core, every result records the code version and the hardware it ran on, and the automated test suite, 116 tests by the end, passed in full before the last experiments. The code, the run register, the environment, the full sweeps and per-task tables, and the scripts behind every figure are in the project repository @specadapt-repo.
 
 === Drafter and target pairs <sec:pairs>
 
@@ -491,16 +491,16 @@ The 7 configurations are compared by modeled cost on each pair (@fig:k-arms), an
   caption: caption,
 )
 
-The bridge helps only where the tokenizers differ. On P1, the pair that shares a tokenizer, the LoRA drafter with the logistic rule alone is the cheapest configuration (@tab:k-arms-p1). There the bridge raises the cost both with a fixed draft length of 3 and with the logistic rule and lowers the tokens per target call, while the cache hit rate is about a quarter. One hypothesis is that a pair sharing a tokenizer has no translation problem to solve, so the cache only displaces good proposals from the trained drafter. The bridge was not tuned for P1, and the result is reported as found.
+The bridge lowers the LoRA drafter's cost on every pair. On P1, the pair that shares a tokenizer, there is nothing to translate and only the continuation cache acts, yet the full method is the cheapest configuration (@tab:k-arms-p1). The bridge lowers the cost there by 2.3% with a fixed draft length of 3 and by 4.3% with the logistic rule, close to its effect on P2 and less than on P3. The cache hit rate is about a quarter, the drafter takes about a quarter fewer steps, and the tokens per target call barely change. The cache therefore saves drafter work, not target work.
 
 #karms([The 7 configurations on pair P1], [Same tokenizer, 68M drafter, $c = 0.0575$, 46,349 generated tokens. The cheapest configuration is in bold.], (
   [B1, fixed #box[$K = 3$]], [24.90%], [1.745], [79,689], [3.00], [0.0%], [0.672], [1.000],
-  [T0: B1 + M1 + entropy rule], [22.50%], [1.742], [37,609], [1.86], [23.5%], [0.621], [0.924],
+  [T0: B1 + M1 + entropy rule], [25.89%], [1.832], [36,114], [1.85], [22.9%], [0.591], [0.879],
   [T2, fixed #box[$K = 3$]], [38.73%], [2.140], [64,487], [2.95], [0.0%], [0.547], [0.814],
-  [T2 + M1, fixed #box[$K = 3$]], [31.80%], [1.939], [51,110], [2.95], [27.9%], [0.579], [0.862],
+  [T2 + M1, fixed #box[$K = 3$]], [37.30%], [2.102], [47,708], [2.95], [27.3%], [0.535], [0.796],
   [T2 + entropy rule], [41.32%], [2.256], [63,318], [3.06], [0.0%], [0.522], [0.776],
-  [T2 + logistic rule], [42.16%], [2.270], [62,268], [3.02], [0.0%], [*0.518*], [*0.771*],
-  [T2 + logistic rule + M1], [26.80%], [2.082], [48,356], [2.82], [23.2%], [0.540], [0.804],
+  [T2 + logistic rule], [42.16%], [2.270], [62,268], [3.02], [0.0%], [0.518], [0.771],
+  [T2 + logistic rule + M1], [32.51%], [2.275], [45,065], [2.82], [22.1%], [*0.496*], [*0.737*],
 )) <tab:k-arms-p1>
 
 On P2 (@tab:k-arms-p2) the bridge lowers the cost in both cases, and the full method is the cheapest configuration, at three quarters of the untrained baseline's cost. With a fixed draft length of 3, the bridge leaves the LoRA drafter's tokens per target call unchanged on all 320 prompts and removes a fifth of its drafter steps, as in @sec:exp-bridge.
@@ -536,15 +536,15 @@ With a stopping rule, a cache hit may propose up to 8 tokens instead of 3. On ev
   caption: [Acceptance of cache proposals by matched n-gram length],
 ) <fig:cache-match>
 
-Matches of 2 tokens are also the most common, with about half of all cache hits with 3-token proposals and about 6 in 10 with 8 (@tab:k-cache). When such a match leads to an 8-token proposal, only about 1 in 6 proposed tokens is accepted. In that case the drafter's own proposals in the same configuration are accepted far more often, so the full method's low overall acceptance in the tables above comes from its cache hits, a further reason to compare configurations by cost, not by acceptance.
+Matches of 2 tokens are also the most common, with a little under half of all cache hits with 3-token proposals and about 6 in 10 with 8 (@tab:k-cache). When such a match leads to an 8-token proposal, only about 1 in 6 proposed tokens is accepted. In that case the drafter's own proposals in the same configuration are accepted far more often, so the full method's low overall acceptance in the tables above comes from its cache hits, a further reason to compare configurations by cost, not by acceptance.
 
 #figure(
   {
     set text(size: 11pt)
     table(inset: (x: 4pt, y: 3.5pt), columns: (auto, 1.2fr, 1fr, 1fr, 1fr), align: (left, left, right, right, right),
       table.header[*Pair*][*Cache proposes*][*2-token match: rounds, accepted*][*8-token match: accepted*][*Drafter rounds: accepted*],
-      [P1], [3 tokens], [3,331, 31.78%], [68.30%], [27.49%],
-      [], [8 tokens], [3,344, 17.23%], [48.70%], [30.93%],
+      [P1], [3 tokens], [2,608, 32.94%], [68.86%], [34.51%],
+      [], [8 tokens], [2,641, 18.18%], [49.59%], [39.75%],
       [P2], [3 tokens], [2,875, 30.19%], [66.44%], [28.64%],
       [], [8 tokens], [2,951, 14.90%], [46.84%], [31.91%],
       [P3], [3 tokens], [2,575, 29.78%], [66.26%], [37.59%],
@@ -555,20 +555,20 @@ Matches of 2 tokens are also the most common, with about half of all cache hits 
   caption: [Acceptance of cache proposals, shortest and longest matches],
 ) <tab:k-cache>
 
-In summary, the bridge lowers the cost where the tokenizers differ and raises it where they are shared, so the full method is the cheapest configuration on P2 and P3, while on P1 the cheapest one leaves the bridge out. Cache proposals resting on 2-token matches are the most common and the least accepted. These are validation results in replay, with thresholds chosen on 80 of the 320 reported prompts, 1 seed and no confidence intervals, and the modeled cost leaves out the time of the bridge, the caches and the rule and rests on a step ratio measured once (@sec:exp-live).
+In summary, the bridge lowers the LoRA drafter's cost on all 3 pairs, whether or not the tokenizers differ, and the full method is the cheapest configuration on each. Cache proposals resting on 2-token matches are the most common and the least accepted. These are validation results in replay, with thresholds chosen on 80 of the 320 reported prompts, 1 seed and no confidence intervals, and the modeled cost leaves out the time of the bridge, the caches and the rule and rests on a step ratio measured once (@sec:exp-live).
 
 == Discussion of results <sec:discussion>
 
-The results of SpecAdapt are read here against the research question, which asked how much of the benefit of adaptive speculative decoding can be recovered by training-free or lightweight changes on the drafter's side. Measured by acceptance, the training-free changes do not recover the gain, and a lightweight adapter does. The training-free tier T0 stays within 4 points of the untrained baseline on every pair, while LoRA, with at most 3.4 million trained parameters, adds 13 to 17 points. How much more a fully trained drafter would gain was not tested. The output adapter, the lighter of the two, recovers about a third of LoRA's gain (@tab:alignment-headline), and the bridge helps only an untrained drafter (@tab:m1-arms).
+The results of SpecAdapt are read here against the research question, which asked how much of the benefit of adaptive speculative decoding can be recovered by training-free or lightweight changes on the drafter's side. Measured by acceptance, the training-free changes do not recover the gain, and a lightweight adapter does. The training-free tier T0 stays within 4 points of the untrained baseline on every pair, while LoRA, with at most 3.4 million trained parameters, adds 13 to 17 points. How much more a fully trained drafter would gain was not tested. The output adapter, the lighter of the two, recovers about a third of LoRA's gain (@tab:alignment-headline), and the bridge raises only the untrained drafter's acceptance (@tab:m1-arms).
 
-Measured by modeled cost, the training-free options do noticeably better. The share of the cheapest configuration's saving that the training-free tier T0 recovers (@eq:recovered) is about a third on P1, a little under half on P2 and about seven tenths on P3, where T0 is even cheaper than the LoRA drafter with a fixed draft length of 3 (@fig:k-arms).
+Measured by modeled cost, the training-free options do noticeably better. The share of the cheapest configuration's saving that the training-free tier T0 recovers (@eq:recovered) is a little under half on P1 and P2 and about seven tenths on P3, where T0 is even cheaper than the LoRA drafter with a fixed draft length of 3 (@fig:k-arms).
 
 #formula([$ "share recovered" = (1 - rho_"T0") / (1 - rho_"best") $ <eq:recovered>],
   ($rho_"T0"$, [relative cost of the training-free tier T0]),
   ($rho_"best"$, [relative cost of the cheapest configuration of the same pair]),
 )
 
-T0 uses no training at all and gets there mainly by drafting less: its drafter steps drop by half or more, while its tokens per target call stay close to the baseline's on P1 and P2 and fall somewhat on P3. The two readings measure different things. Acceptance asks how often a draft token matches the target's prediction, which only training improves much. Modeled cost also asks how much drafting effort is spent, and that can be cut without training, by stopping early and by serving some rounds from the cache. The cost reading has the weaker footing, because it leaves out the time of the bridge, the caches and the rule (@sec:limitations).
+T0 uses no training at all and gets there mainly by drafting less: its drafter steps drop by half or more, while its tokens per target call rise somewhat on P1, stay close to the baseline's on P2 and fall somewhat on P3. The two readings measure different things. Acceptance asks how often a draft token matches the target's prediction, which only training improves much. Modeled cost also asks how much drafting effort is spent, and that can be cut without training, by stopping early and by serving some rounds from the cache. The cost reading has the weaker footing, because it leaves out the time of the bridge, the caches and the rule (@sec:limitations).
 
 Set against the work of @ch:background, and always on the quantity both report, the results sit in the range of comparable methods. On the same-tokenizer pair, LoRA lifts the tokens per target call from 1.75 to 2.14, and the stopping rule to 2.27 (@tab:k-arms-p1), the level of the 2.28 tokens per step of the two-model baseline of Spec-Bench @specbench-leaderboard, whose drafter was trained for Vicuna. The stopping rule's 3.8% to 10.7% against a fixed length of 3 is in line with the 2% to 10% that the token rates of AdaEDL @agrawal2024adaedl show against the same baseline. The untrained baseline on P3, modeled as slower than the target alone, fits the warning of Timor et al. @timor2025heterogeneous about inaccurate drafters. Each of these works has its own models, prompts and hardware, so the comparisons show the order of magnitude only.
 

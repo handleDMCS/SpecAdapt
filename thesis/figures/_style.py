@@ -16,7 +16,7 @@ P2_COMBO = ROOT / "results/runs/20261124T063633692969Z/summary.json"
 TRAIN = {"P1": ROOT / "results/runs/20261126T144529500687Z/summary.json",
          "P2": P2_FULL,
          "P3": ROOT / "results/runs/20261126T143216954422Z/summary.json"}
-K_POLICY = {"P1": ROOT / "results/runs/20261127T021809418137Z/summary.json",
+K_POLICY = {"P1": ROOT / "results/runs/20261204T050520390252Z/summary.json",
             "P2": ROOT / "results/runs/20261126T142508996346Z/summary.json",
             "P3": ROOT / "results/runs/20261127T021748338460Z/summary.json"}
 PAIRS = ["P1", "P2", "P3"]

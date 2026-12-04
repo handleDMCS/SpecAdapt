@@ -8,8 +8,8 @@ This thesis asked how far speculative decoding with a cross-family drafter can b
 
 - A LoRA adapter of 0.57 to 3.4 million parameters, trained in a run of 22 to 97 minutes and merged into the drafter, raised acceptance from #box[19–25%] to #box[31–40%] across the pairs, 2.5 to 3 times the gain of the output adapter.
 - A stopping rule lowered the trained drafter's modeled cost on every pair, most of all where drafter steps are expensive, and a plain entropy threshold did almost as well as the learned rule.
-- The vocabulary bridge with its caches saved drafter steps on every pair but lowered the modeled cost only where the tokenizers differ, and there the full method was the cheapest configuration.
-- The answer to the research question is that training-free changes save drafting work, and lightweight training makes the drafts more accurate. Without training, the bridge and the entropy rule recover #box[33–72%] of the largest saving in modeled cost, but acceptance stays at #box[22–23%]. A lightweight LoRA adapter is enough to raise it on every pair.
+- The vocabulary bridge with its caches saved drafter steps and lowered the modeled cost on every pair, and the full method was the cheapest configuration on each.
+- The answer to the research question is that training-free changes save drafting work, and lightweight training makes the drafts more accurate. Without training, the bridge and the entropy rule recover #box[46–72%] of the largest saving in modeled cost, but acceptance stays at #box[22–26%]. A lightweight LoRA adapter is enough to raise it on every pair.
 - Set against published numbers, without a matched run, the trained drafter is level with a two-model baseline and promising next to OmniDraft.
 
 == Limitations <sec:limitations>

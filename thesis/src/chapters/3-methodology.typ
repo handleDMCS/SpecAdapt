@@ -58,7 +58,7 @@ The remaining runs layer M1 and M3 onto LoRA (T2), giving T2 + M1, T2 + entropy 
 
 == Vocabulary bridge and continuation caches <sec:m1>
 
-M1 has two components. The vocabulary bridge maps draft tokens into the target vocabulary through text and caches each translation, and the continuation caches propose recurring spans of target tokens without calling the drafter. When drafter and target share a tokenizer, the configurations without M1 pass the draft tokens on unchanged, while those with M1 send them through the same bridge and caches as on any other pair.
+M1 has two components. The vocabulary bridge maps draft tokens into the target vocabulary through text and caches each translation, and the continuation caches propose recurring spans of target tokens without calling the drafter. When drafter and target share a tokenizer, the draft tokens are passed on unchanged in every configuration, and M1 adds only the continuation caches.
 
 === Vocabulary bridge <sec:m1-bridge>
 
@@ -88,7 +88,7 @@ An optional seed cache $cal(S)$ can extend $cal(C)$ across requests. It is read-
 
 @alg:round combines these components into a single decoding round. Line 1 looks for a cached continuation, and the drafter runs only when none is found (lines 2 to 4). It generates up to $K$ tokens and stops earlier in two cases: before an EOS token, which is not proposed, or after the token on which an active stopping rule ends the draft (@sec:m3). The draft tokens are then looked up in the translation cache (lines 5 and 6) and translated through text only on a miss (lines 7 to 9).
 
-Lines 10 to 15 are the greedy verification of @sec:lit-spd and treat a proposal from any source in the same way. Line 16 adds the committed tokens to the request cache, so the next round can match them. Without the full bridge, both caches are omitted, the drafter is called in every round, and a pair with a shared tokenizer also skips the translation of line 8.
+Lines 10 to 15 are the greedy verification of @sec:lit-spd and treat a proposal from any source in the same way. Line 16 adds the committed tokens to the request cache, so the next round can match them. Without the full bridge, both caches are omitted and the drafter is called in every round. On a pair with a shared tokenizer, the draft tokens are the proposal, and lines 5 to 9 are skipped in every configuration.
 
 #algorithm(caption: [One SpecAdapt round with the vocabulary bridge],
   legend: symbols(size: 11pt,

@@ -209,7 +209,7 @@ Explanations in plain words: `first_principle_notes/vocab_bridge/` (one note per
 | Seed cache | Optional, read-only, no size limit, n-grams of 3 to 8 tokens with the most frequent full continuation of K tokens, from the target's responses to separate GSM8K training questions, wins only with a strictly longer match. Off in every experiment (`seed_cache` is false in the run summaries) | `FrozenContinuationCache`, `generate` (`seed_cache`), `src/demo/benchmark.py` |
 
 - With a stopping rule a cache hit proposes up to 8 tokens, with a fixed draft length 3 (`cache_k`).
-- Shared tokenizer (P1): only the configurations without M1 pass the draft tokens unchanged (`same_tokenizer` in `generate`). With M1 they go through `VocabularyBridge.map` like any other pair (`training_notes/iteration.md`, block 7, step 3). See the open item on P1.
+- Shared tokenizer (P1): the draft tokens pass unchanged in every configuration (`same_tokenizer` in `generate` and `VocabularyBridge`). With M1 only the request cache acts, without the text route and the translation cache.
 
 #### Pack M2. Logit alignment (3.4, settings in 4.3.3)
 
@@ -256,7 +256,7 @@ Files: `training/dataset/splits.toml` (every row with its source, index and hash
 - Replay: only the drafter is loaded, on a Kaggle T4 in 16-bit, batch 1. Each proposal is checked against the record, and the job stops if the replayed answer ever differs from it. Code: `src/specadapt/oracle.py`, `training/kaggle/train_pair.py` (`replay`), `notes/oracle-replay.md`.
 - Environment: pinned Docker image (`kernel-metadata.json`), torch 2.10.0+cu128, transformers 4.57.1, accelerate 1.11.0, sentencepiece 0.2.1 (`gpu_config` of each run summary). Dataset revisions: `provenance.dataset_revisions` of each run summary and `asset_plan.toml`.
 - Job pipeline: `src/demo/kaggle_run.py` (submits and collects), `src/demo/kaggle_runtime.py` (runs inside the job), one job file per run in `training/jobs/`.
-- 105 tests: `results/submission-20261127T021620431278Z.json`, sources in `tests/`. Recorded GPU spend of 3.52 US dollars: `training_notes/progress.md`. Every run after 2026-11-24 used free Kaggle sessions (`training_notes/iteration.md`).
+- 116 tests: `results/submission-20261204T050353039972Z.json`, sources in `tests/`. 115 passed there, and the last one, which reads a stored run, passed on the author's machine. Recorded GPU spend of 3.52 US dollars: `training_notes/progress.md`. Every run after 2026-11-24 used free Kaggle sessions (`training_notes/iteration.md`).
 
 ## Chapter 4 as written (state of 2026-12-02)
 
@@ -300,9 +300,9 @@ Four parts in this order, as plain paragraphs with no run-in labels (rule 19): t
 
 **4.3.5 Adaptive draft length.** M3 alone on the LoRA drafter, without the full bridge. One job per pair in five stages: two gates reproducing the counts of 4.3.3 (all passed), labels from an eight-guess replay of the LoRA drafter on 720 training and the validation prompts with the logistic rule fitted on training labels only, the ceiling, the threshold choice (10th to 90th percentile of the rule's signal, 80-prompt validation subset, lowest modeled cost kept), and the replay of the configurations on all 320 validation prompts, of which this section reads those that add a rule to the LoRA drafter. Kept thresholds: 30th or 50th percentile for the logistic rule, 50th or 70th for entropy. Thresholds are chosen by cost, never by acceptance. Stated consequences: the 80 threshold prompts are among the 320 reported, and the rule is fitted on prompts the drafter was trained on. Measures: AUC (`eq:auc`), the ceiling and the share of the gap closed (`eq:ceiling`), cuts against three fixed guesses. Shows: validation AUCs of 0.82 to 0.85, logistic ahead of entropy by at most 0.01, and labels accepted more often on the training prompts (3 to 4 pp on P1 and P2, 10 on P3). A stopping rule lowers the LoRA drafter's cost on every pair, by 5.4%, 4.5% and 10.6% (logistic) and 4.7%, 3.8% and 10.7% (entropy), the two rules within 0.005 in cost. It closes about a third of the gap to the ceiling on P1 and P2 and about half on P3, and the ceiling cannot be reached. Eight fixed guesses are worse than three on every pair. Limits: validation prompts in replay, thresholds chosen on 80 of the 320 reported prompts, one seed, no confidence intervals, and a modeled cost that leaves out the rule and rests on c measured once. Evidence: pack E6.
 
-**4.3.6 Full method comparison.** The final replay of the same job: seven configurations on all 320 validation prompts, with the thresholds of 4.3.5. T0 has its own entropy thresholds, from the untrained drafter's labels on 80 training prompts, and on P3 the kept one is the 10th percentile, the edge of the grid. Measures: cache acceptance by match length, mean draft length (`eq:mean-k`, tokens and not the steps S of the cost). Shows: on P3 the untrained baseline is modeled as slower than the target alone. The bridge lowers the cost where the tokenizers differ and raises it on P1, where about a quarter of the rounds are served by the cache (a hypothesis given for why). The full method is cheapest on P2 (0.752 of B1) and P3 (0.657), and on P1 the LoRA drafter with the logistic rule and no bridge (0.771). The LoRA half of 4.3.4 is confirmed on 320 prompts. The rule keeps proposals near three tokens where drafter steps are cheap (P1, P2) and cuts them below two on P3, saving about a third of the drafter's steps there. Two-token matches are the most common cache proposals and the least accepted, and with eight-token proposals the drafter's own rounds are accepted far more often. Limits: those of 4.3.5, and the modeled cost also leaves out the bridge and the caches. Evidence: pack E6.
+**4.3.6 Full method comparison.** The final replay of the same job: seven configurations on all 320 validation prompts, with the thresholds of 4.3.5. T0 has its own entropy thresholds, from the untrained drafter's labels on 80 training prompts, and on P3 the kept one is the 10th percentile, the edge of the grid. Measures: cache acceptance by match length, mean draft length (`eq:mean-k`, tokens and not the steps S of the cost). Shows: on P3 the untrained baseline is modeled as slower than the target alone. The bridge lowers the cost on every pair, with a fixed draft length and with the logistic rule. On P1, where nothing is translated and only the request cache acts, it saves about a quarter of the drafter steps at nearly the same tokens per call. Its effect there is close to that on P2 and smaller than on P3. The full method is cheapest on every pair (0.737 of B1 on P1, 0.752 on P2, 0.657 on P3). The LoRA half of 4.3.4 is confirmed on 320 prompts. The rule keeps proposals near three tokens where drafter steps are cheap (P1, P2) and cuts them below two on P3, saving about a third of the drafter's steps there. Two-token matches are the most common cache proposals and the least accepted, and with eight-token proposals the drafter's own rounds are accepted far more often. Limits: those of 4.3.5, and the modeled cost also leaves out the bridge and the caches. Evidence: pack E6.
 
-**4.4 Discussion of results.** By acceptance, LoRA does most of the work, the output adapter recovers about a third of LoRA's gain (34.4%, 37.0%, 37.8%), and the training-free bridge helps only an untrained drafter. By modeled cost, T0 recovers about a third (P1), a little under half (P2) and about seven tenths (P3) of the cheapest configuration's saving (`eq:recovered`), and on P3 it is cheaper than the LoRA drafter with three fixed guesses. T0 gets there by drafting less: drafter steps fall by half or more, tokens per call stay close on P1 and P2 and fall somewhat on P3. Relation to Chapter 2: P1 tokens per call 1.75 to 2.14 with LoRA and 2.27 with the rule, against Spec-Bench's 2.28, LoRA's acceptance at or above OmniDraft's published one (`tab:rw-omnidraft`), the rule's 3.8% to 10.7% against AdaEDL's 2% to 10%, the P3 baseline in line with Timor et al.'s warning, none of them a matched run. Evidence: pack 4.4. Comparison with OmniDraft, read in the proceedings PDF (NeurIPS 2025, papers.nips.cc) on 2026-12-04: code not released (checklist item 5, answer No, legal review pending), 3 runs with different seeds (A.2), test sets of 200, 228, 100 and 100 prompts (Table 9), temperature 0.01 and acceptance averaged over decoding steps (§4), draft length of Table 1 not stated. Table 5 (Llama3-8B, GSM8K subset, full method): acceptance 0.46 at k = 3 and 0.41 at k = 4. Ours: 80 validation prompts per task, also used for selection, one seed, code from MBPP only, K = 3, acceptance pooled over all guesses.
+**4.4 Discussion of results.** By acceptance, LoRA does most of the work, the output adapter recovers about a third of LoRA's gain (34.4%, 37.0%, 37.8%), and the training-free bridge helps only an untrained drafter. By modeled cost, T0 recovers a little under half (P1 and P2) and about seven tenths (P3) of the cheapest configuration's saving (`eq:recovered`), and on P3 it is cheaper than the LoRA drafter with three fixed guesses. T0 gets there by drafting less: drafter steps fall by half or more, tokens per call rise somewhat on P1, stay close on P2 and fall somewhat on P3. Relation to Chapter 2: P1 tokens per call 1.75 to 2.14 with LoRA and 2.27 with the rule, against Spec-Bench's 2.28, LoRA's acceptance at or above OmniDraft's published one (`tab:rw-omnidraft`), the rule's 3.8% to 10.7% against AdaEDL's 2% to 10%, the P3 baseline in line with Timor et al.'s warning, none of them a matched run. Evidence: pack 4.4. Comparison with OmniDraft, read in the proceedings PDF (NeurIPS 2025, papers.nips.cc) on 2026-12-04: code not released (checklist item 5, answer No, legal review pending), 3 runs with different seeds (A.2), test sets of 200, 228, 100 and 100 prompts (Table 9), temperature 0.01 and acceptance averaged over decoding steps (§4), draft length of Table 1 not stated. Table 5 (Llama3-8B, GSM8K subset, full method): acceptance 0.46 at k = 3 and 0.41 at k = 4. Ours: 80 validation prompts per task, also used for selection, one seed, code from MBPP only, K = 3, acceptance pooled over all guesses.
 
 ### Formulas
 
@@ -431,7 +431,7 @@ File: `results/runs/20261124T063633692969Z/summary.json`, keys `arms`, `vs_b1_ba
 
 #### Pack E6. Adaptive draft length and the full method (4.3.5 and 4.3.6)
 
-Files: `results/runs/<run>/summary.json`, keys `gates`, `prompts`, `labels`, `policy_fit`, `ceiling`, `sweeps`, `arms`, `decision`. Per-prompt counts: `artifacts/arm-*.json`. Runs: P1 `20261127T021809418137Z`, P2 `20261126T142508996346Z`, P3 `20261127T021748338460Z`. All three: verdict pass, Git clean, `gates.b1_exact` true, `gates.t2_gap_pp` 0.0, prompts 320 validation, 80 threshold subset, 720 training for labels, 80 training for the untrained drafter's thresholds.
+Files: `results/runs/<run>/summary.json`, keys `gates`, `prompts`, `labels`, `policy_fit`, `ceiling`, `sweeps`, `arms`, `decision`. Per-prompt counts: `artifacts/arm-*.json`. Runs: P1 `20261127T021809418137Z` (`gates`, `labels`, `policy_fit`, `ceiling`, `sweeps` of the two T2 rules) and `20261204T050520390252Z` (`arms`, and `t0_threshold_diagnostic` for T0's thresholds, with the weights, rule and thresholds of the first), P2 `20261126T142508996346Z`, P3 `20261127T021748338460Z`. All: verdict pass, Git clean, `gates.b1_exact` true, `gates.t2_gap_pp` 0.0, prompts 320 validation, 80 threshold subset, 720 training for labels, 80 training for the untrained drafter's thresholds.
 
 Labels and rule quality (`policy_fit.fit`, `policy_fit.val`, `policy_fit.gap`):
 
@@ -461,7 +461,7 @@ Threshold choice on the 80-prompt validation subset (`sweeps.*.points`, `sweeps.
 
 | Pair | Entropy rule, untrained drafter with the bridge (T0) | Entropy rule, LoRA drafter | Logistic rule, LoRA drafter |
 | --- | --- | --- | --- |
-| P1 | 0.6235 / 0.6136 / **0.6105** / 0.6237 / 0.6753 (chosen: 50th, mean draft length 1.92) | 0.6344 / 0.5748 / 0.5288 / **0.5074** / 0.5250 (chosen: 70th, mean draft length 3.15) | 0.5229 / **0.5032** / 0.5267 / 0.5762 / 0.6343 (chosen: 30th, mean draft length 3.10) |
+| P1 | 0.6001 / 0.5874 / **0.5810** / 0.5914 / 0.6400 (chosen: 50th, mean draft length 1.91) | 0.6344 / 0.5748 / 0.5288 / **0.5074** / 0.5250 (chosen: 70th, mean draft length 3.15) | 0.5229 / **0.5032** / 0.5267 / 0.5762 / 0.6343 (chosen: 30th, mean draft length 3.10) |
 | P2 | 0.7031 / **0.6972** / 0.7025 / 0.7259 / 0.7971 (chosen: 30th, mean draft length 1.30) | 0.7236 / 0.6732 / 0.6320 / **0.6277** / 0.6664 (chosen: 70th, mean draft length 3.12) | 0.6664 / **0.6232** / 0.6330 / 0.6737 / 0.7240 (chosen: 30th, mean draft length 3.09) |
 | P3 | **0.7727** / 0.7766 / 0.8223 / 0.9387 / 1.2137 (chosen: 10th, mean draft length 1.04) | 0.8004 / 0.7623 / **0.7272** / 0.7483 / 0.8975 (chosen: 50th, mean draft length 1.82) | 0.8977 / 0.7444 / **0.7269** / 0.7622 / 0.8006 (chosen: 50th, mean draft length 1.81) |
 
@@ -472,12 +472,12 @@ P1, c = 0.0575, generated tokens 46,349 in every arm:
 | Arm | Accepted / proposed | Acceptance | Rounds | Tokens per call | Drafter steps | Drafted tokens | Mean draft length | Cache rounds (share) | Modeled cost | Relative to B1 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `B1-k3` | 19,817 / 79,588 | 24.90% | 26,563 | 1.7449 | 79,689 | 79,689 | 3.000 | 0 (0.0%) | 0.6720 | 1.0000 |
-| `T0-b1-m1-entropy` | 19,777 / 87,891 | 22.50% | 26,604 | 1.7422 | 37,609 | 37,882 | 1.862 | 6,259 (23.5%) | 0.6207 | 0.9236 |
+| `T0-b1-m1-entropy` | 21,082 / 81,443 | 25.89% | 25,300 | 1.8320 | 36,114 | 36,118 | 1.851 | 5,787 (22.9%) | 0.5907 | 0.8790 |
 | `T2-k3` | 24,732 / 63,853 | 38.73% | 21,656 | 2.1402 | 64,487 | 63,948 | 2.953 | 0 (0.0%) | 0.5472 | 0.8144 |
-| `T2-k3-m1` | 22,480 / 70,701 | 31.80% | 23,900 | 1.9393 | 51,110 | 50,834 | 2.950 | 6,669 (27.9%) | 0.5791 | 0.8617 |
+| `T2-k3-m1` | 24,335 / 65,239 | 37.30% | 22,047 | 2.1023 | 47,708 | 47,310 | 2.951 | 6,016 (27.3%) | 0.5349 | 0.7960 |
 | `T2-entropy` | 25,845 / 62,550 | 41.32% | 20,543 | 2.2562 | 63,318 | 62,776 | 3.056 | 0 (0.0%) | 0.5218 | 0.7765 |
 | `T2-logistic` | 25,967 / 61,586 | 42.16% | 20,421 | 2.2697 | 62,268 | 61,763 | 3.024 | 0 (0.0%) | 0.5178 | 0.7706 |
-| `T2-logistic-m1` | 24,116 / 89,970 | 26.80% | 22,266 | 2.0816 | 48,356 | 48,278 | 2.822 | 5,159 (23.2%) | 0.5404 | 0.8042 |
+| `T2-logistic-m1` | 26,007 / 80,003 | 32.51% | 20,375 | 2.2748 | 45,065 | 44,686 | 2.815 | 4,501 (22.1%) | 0.4955 | 0.7374 |
 
 P2, c = 0.0623, generated tokens 54,075 in every arm:
 
@@ -507,7 +507,7 @@ Derived from the rows above (recomputed from unrounded values):
 
 | Pair | Cut by the logistic rule | Cut by the entropy rule | Cost gap between the two rules | Bridge at three fixed guesses | Bridge under the logistic rule | Drafter steps, logistic rule against three fixed guesses | Tokens per call, same comparison | Cheapest arm |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P1 | 5.37% | 4.65% | 0.0039 (logistic ahead) | +5.81% | +4.35% | -3.4% | 2.140 → 2.270 | `T2-logistic` (0.7706 of B1) |
+| P1 | 5.37% | 4.65% | 0.0039 (logistic ahead) | -2.26% | -4.31% | -3.4% | 2.140 → 2.270 | `T2-logistic-m1` (0.7374 of B1) |
 | P2 | 4.54% | 3.80% | 0.0048 (logistic ahead) | -3.16% | -3.90% | +0.3% | 1.841 → 1.947 | `T2-logistic-m1` (0.7518 of B1) |
 | P3 | 10.58% | 10.72% | 0.0012 (entropy ahead) | -6.71% | -7.31% | -34.3% | 2.081 → 1.967 | `T2-logistic-m1` (0.6571 of B1) |
 
@@ -523,9 +523,9 @@ Cache proposals by the length of the matched ending (`arms.<arm>.cache.by_match_
 
 | Pair | Arm (cache proposes) | 2 | 3 | 4 | 5 | 6 | 7 | 8 | Share of cache rounds at length 2 | Drafter rounds, acceptance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P1 | `T2-k3-m1` (3 tokens) | 3,331, 31.78% | 873, 40.02% | 504, 46.85% | 427, 52.73% | 447, 57.52% | 161, 56.64% | 926, 68.30% | 49.9% | 27.49% |
-| P1 | `T2-logistic-m1` (up to 8) | 3,344, 17.23% | 868, 22.34% | 292, 25.51% | 126, 28.66% | 59, 35.00% | 41, 29.05% | 429, 48.70% | 64.8% | 30.93% |
-| P1 | `T0-b1-m1-entropy` (up to 8, untrained drafter) | 4,202, 17.12% | 1,148, 22.46% | 304, 23.15% | 137, 31.12% | 40, 42.21% | 30, 24.89% | 398, 50.89% | 67.1% | 24.31% |
+| P1 | `T2-k3-m1` (3 tokens) | 2,608, 32.94% | 888, 40.92% | 538, 45.69% | 503, 52.39% | 381, 56.98% | 169, 56.61% | 929, 68.86% | 43.4% | 34.51% |
+| P1 | `T2-logistic-m1` (up to 8) | 2,641, 18.18% | 879, 23.23% | 323, 25.89% | 134, 29.06% | 65, 40.16% | 43, 29.74% | 416, 49.59% | 58.7% | 39.75% |
+| P1 | `T0-b1-m1-entropy` (up to 8, untrained drafter) | 3,618, 17.14% | 1,222, 22.70% | 330, 23.07% | 145, 31.74% | 46, 39.89% | 34, 27.92% | 392, 51.42% | 62.5% | 31.28% |
 | P2 | `T2-k3-m1` (3 tokens) | 2,875, 30.19% | 1,071, 38.99% | 659, 38.81% | 253, 44.93% | 325, 46.80% | 182, 49.63% | 578, 66.44% | 48.4% | 28.64% |
 | P2 | `T2-logistic-m1` (up to 8) | 2,951, 14.90% | 906, 19.13% | 362, 26.62% | 122, 21.87% | 67, 22.94% | 42, 34.17% | 254, 46.84% | 62.7% | 31.91% |
 | P2 | `T0-b1-m1-entropy` (up to 8, untrained drafter) | 4,249, 15.60% | 1,340, 19.23% | 307, 22.66% | 86, 21.47% | 49, 20.52% | 17, 14.29% | 235, 52.56% | 67.6% | 27.24% |
@@ -539,7 +539,7 @@ Recomputed from the packs above:
 
 | Pair | T1 gain ÷ T2 gain (acceptance) | T0, relative cost | Cheapest arm, relative cost | Share of the cheapest arm's saving reached by T0 | T0 against B1: drafter steps | T0 against B1: tokens per call | T0 cost against T2 at three fixed guesses |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P1 | 34.4% | 0.9236 | 0.7706 | 33.3% | -52.8% | 1.745 → 1.742 (-0.2%) | 0.6207 against 0.5472 |
+| P1 | 34.4% | 0.8790 | 0.7374 | 46.1% | -54.7% | 1.745 → 1.832 (+5.0%) | 0.5907 against 0.5472 |
 | P2 | 37.0% | 0.8848 | 0.7518 | 46.4% | -64.9% | 1.510 → 1.534 (+1.6%) | 0.6954 against 0.6441 |
 | P3 | 37.8% | 0.7536 | 0.6571 | 71.9% | -70.1% | 1.652 → 1.546 (-6.5%) | 0.7723 against 0.8126 |
 
@@ -592,10 +592,12 @@ Result files are under `results/`, code states are Git commits of this repositor
 | `20261126T142508996346Z` | P2 stopping rule, seven configurations | `af62d20`, clean | `runs/20261126T142508996346Z/` | 4.3.5, 4.3.6 |
 | `20261126T143216954422Z` | P3 training: B1, T2, T1 | `8f401c9`, clean | `runs/20261126T143216954422Z/` | 4.3.2, 4.3.3 |
 | `20261126T144529500687Z` | P1 training: B1, T2, T1 | `28e7f85`, clean | `runs/20261126T144529500687Z/` | 4.3.2, 4.3.3 |
-| `20261127T021620431278Z` | 105 tests | `94474f5`, dirty (the changes committed next as `4bb505e`) | `submission-20261127T021620431278Z.json` | 4.1.2 |
+| `20261127T021620431278Z` | 105 tests | `94474f5`, dirty (the changes committed next as `4bb505e`) | `submission-20261127T021620431278Z.json` | none |
 | `20261127T021748338460Z` | P3 stopping rule, seven configurations | `4bb505e`, clean | `runs/20261127T021748338460Z/` | 4.3.5, 4.3.6 |
-| `20261127T021809418137Z` | P1 stopping rule, seven configurations | `4bb505e`, clean | `runs/20261127T021809418137Z/` | 4.3.5, 4.3.6 |
+| `20261127T021809418137Z` | P1 stopping rule: labels, fit, thresholds, oracle lower bound | `4bb505e`, clean | `runs/20261127T021809418137Z/` | 4.3.5 |
 | `20261203T144555190521Z` | Output match repeated live on two T4s, P1 to P3, 40 smoke prompts | none recorded | `runs/20261203T144555190521Z/` | 4.3.1 (table note) |
+| `20261204T050353039972Z` | 116 tests | `ad2cfc0`, dirty (the changes committed next as `007594d` and `73d4dab`) | `submission-20261204T050353039972Z.json` | 4.1.2 |
+| `20261204T050520390252Z` | P1 final replay, seven configurations | `73d4dab`, clean | `runs/20261204T050520390252Z/` | 4.3.6, 4.4 |
 
 Charts are drawn from these files by one script each in `thesis/figures/` (`make_*.py`). The run each script reads is set once, in `thesis/figures/_style.py`. Diagrams are in `thesis/src/diagrams.typ`.
 
@@ -656,9 +658,8 @@ Considered and left out, because the survey covers them or the thesis does not r
 
 **Author decisions.**
 
-- The bridge on P1 (found 2026-12-04, not in the thesis). With M1 on, P1's draft tokens take the text route although they are already valid, and the Vicuna tokenizer puts a space in front of text that starts inside a word or at a punctuation mark. Offline check with the pinned tokenizers: at up to 30 random positions of each of the 320 recorded P1 validation responses (9,146 in all), the target's own next three tokens were given to `text_proposal` as if drafted. The first token came back wrong at 1,479 positions (16.2%: maths 18.6%, code 20.3%, instruction 16.1%, summarization 9.8%), which rejects the whole proposal. This competes with the hypothesis of 4.3.6 that on P1 the cache only displaces good proposals. Decide: reword the hypothesis, or bypass the translation on P1, rerun its three M1 configurations and update the numbers.
 - OmniDraft acceptance table: moved to 4.4 (advisor, 2026-12-04), framed as indicative and promising, not as a benchmark result (author, 2026-12-04), with the prompt counts of both works in the table and no bold. OmniDraft's Table 3 also reports Qwen2.5 7B, the target version of P2 and P3, with the 68M and the 160M drafter, but for GSM8K and MBPP+HumanEval only (68M: 0.15 to 0.401 and 0.10 to 0.27, 160M: 0.18 to 0.47 and 0.13 to 0.32). It would be the closer match on two tasks. Keep the Qwen2 rows on four tasks, or change.
-- Answer to the research question (4.4, "Discussion of results"): the draft gives both readings (acceptance: training-free changes do not recover the gain, the lightweight LoRA adapter does (author, 2026-12-04); modeled cost: the training-free tier recovers a third to seven tenths). If the headline changes, edit the abstract, 1.4, 4.4 and 5.1.
+- Answer to the research question (4.4, "Discussion of results"): the draft gives both readings (acceptance: training-free changes do not recover the gain, the lightweight LoRA adapter does (author, 2026-12-04); modeled cost: the training-free tier recovers nearly half to seven tenths). If the headline changes, edit the abstract, 1.4, 4.4 and 5.1.
 - Title "Improving Speculative Decoding via Draft Adapters": does it still fit, with the bridge and the stopping rule as contributions?
 - Chapter 4 as of 2026-12-02 (see "Chapter 4 as written"): the mentor's tree stops at 4.2, so the detailed experiments are 4.3 and the discussion is 4.4 (confirmed by the author, 2026-12-03).
 - Build of 2026-12-04, after the indicative comparison with OmniDraft in 4.4, the tighter contributions and the fuller abbreviations: 66 pages, 53 body pages, Chapter 1 5 pages, Chapter 2 11 pages, Chapter 3 10 pages, Chapter 4 25 pages, Chapter 5 2 pages. The only pages under 90% are the last pages of Chapters 1 to 4: 5 (37%), 16 (63%), 26 (57%) and 51 (62%). Reported, not padded.
@@ -672,7 +673,7 @@ Considered and left out, because the survey covers them or the thesis does not r
 - The replay-vs-live agreement (within half a point on all three pairs) is stated as "recorded in the project log": its result file `results/submission-20261123T144002663579Z.json` is not on disk. Re-collect with `uv run python -m demo.kaggle_run --resume 20261123T144002663579Z` to cite the file.
 - `training_notes/training_phases.md` still says 3,254 extra training prompts. The file has 3,248 (pack D1). The thesis prints neither.
 - `results/` and `build/` are git-ignored: back them up.
-- Checked on 2026-12-02 against the result files: every results and settings table of Chapter 4 (the two dataset tables excepted, see the next item), the selection sweeps, the adapter sizes (counted from the saved weights), the shared training recipe, the 105-test run and every derived share and percentage quoted in the chapter. The eight wording points found then are applied in the thesis.
+- Checked on 2026-12-02 against the result files: every results and settings table of Chapter 4 (the two dataset tables excepted, see the next item), the selection sweeps, the adapter sizes (counted from the saved weights), the shared training recipe, the 105-test run and every derived share and percentage quoted in the chapter. The eight wording points found then are applied in the thesis. The P1 values of 4.3.6 and 4.4 were read from the run of 2026-12-04.
 - Not backed by a result file, only by the project notes: the replay-against-live gaps of the live check, 4.3.1 (first item above), the recorded cost of 3.52 US dollars (`training_notes/progress.md`), and the quota of 30 GPU-hours a week and the cap of 25 US dollars (`training_notes/training.md`). The set sizes per task in `tab:splits` were counted from the split files on 2026-12-03 (pack D1). `tab:formats` was not re-derived: its source is `training_notes/training.md` §3.
 
 **Front matter.** Settled on 2026-11-28 from UET's regulation for standard and high-quality (CLC) programmes and the author:
