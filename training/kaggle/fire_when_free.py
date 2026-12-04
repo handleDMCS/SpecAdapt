@@ -26,6 +26,8 @@ from training.kaggle.train_pair import submission_provenance, write_json
 
 DONE = {"complete", "error", "cancelled", "canceled"}
 MAX_FAILED_POLLS = 10
+# Kaggle: "Maximum batch GPU session count of 2 reached."
+SLOTS_FULL = "GPU session count"
 
 
 def kaggle_api(version):
@@ -91,6 +93,12 @@ def run(job, summary, provenance):
             response = api.kernels_push(str(folder))
             invalid = [*response.invalid_dataset_sources, *response.invalid_kernel_sources,
                        *response.invalid_competition_sources, *response.invalid_model_sources]
+            if response.error and SLOTS_FULL in response.error and not invalid:
+                # A finished run can hold its GPU slot a little longer, or another run took it. Try again.
+                summary["refused"] = summary.get("refused", 0) + 1
+                runtime.heartbeat("slots-full", refused=summary["refused"])
+                time.sleep(job["poll_seconds"])
+                continue
             if response.error or invalid:
                 runtime.abort(f"Kaggle rejected the staged submission: {response.error or invalid}")
             summary.update(fired=True, freed_by=freed, kernel=response.ref, version=response.version_number)

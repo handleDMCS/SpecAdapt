@@ -1,0 +1,27 @@
+# Submit the locally staged held-out P1 run once P2 or P4 has left the GPU (training_notes/heldout_test.md).
+check_only = false
+watch = ["dungg1810/specadapt-p2-test", "dungg1810/specadapt-p4-test"]
+staged_timestamp = "20261204T141206916194Z"
+script = "training/kaggle/heldout_test.py"
+script_sha256 = "7b7ea06e2599a56bc0bde6ac19ef07bd1033fc2ce76b0601cb075b12ad2d7059"
+job = "training/jobs/p1-test.toml"
+job_sha256 = "b5650e9c2e5793d2733c028a7912ef6729d3a867268e0ba885bfbfc00844b71f"
+poll_seconds = 60
+kaggle_version = "2.2.4"
+max_minutes = 600
+
+# build/submissions/20261204T141206916194Z/kernel-metadata.json
+[metadata]
+id = "dungg1810/specadapt-p1-test"
+title = "specadapt-p1-test"
+code_file = "submission.py"
+language = "python"
+kernel_type = "script"
+is_private = "true"
+enable_gpu = "true"
+enable_internet = "true"
+docker_image = "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461"
+docker_image_pinning_type = "original"
+machine_shape = "NvidiaTeslaT4"
+dataset_sources = ["dungg1810/specadapt-llama-160m-73a094c7ba53", "dungg1810/specadapt-llama-68m-fb17d0b612f6", "dungg1810/specadapt-qwen-7b-de772c60d4c7", "dungg1810/specadapt-vicuna-7b-f1bb17951a9c", "dungg1810/specadapt-train-inputs", "dungg1810/specadapt-heldout-inputs"]
+kernel_sources = ["dungg1810/specadapt-p1", "dungg1810/specadapt-p1-k"]
