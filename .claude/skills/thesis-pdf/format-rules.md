@@ -104,14 +104,14 @@ VN and EN both allow appendices. This thesis has none (author, 2026-11-28): the 
 - Equations are numbered at the right margin, `(chapter.number)` (EN).
 - Every figure and table is mentioned in the text, and appears after its first mention (EN). A reading guide below its figure does not count as that mention, one above it does.
 - No figure or table directly follows another down the page: a paragraph of text, such as a reading guide, always sits between them (author, 2026-11-28). Side by side in one figure is allowed.
-- Pseudo-code is numbered and listed as a figure, with no separate list of algorithms (author, 2026-11-28).
+- Pseudo-code is an algorithm, not a figure: `Algorithm 3.1. Title` at the top of its box, numbered on its own and left out of the list of figures (author, 2026-12-03). There is no list of algorithms (author, 2026-11-28).
 - Refer to them by cross-reference, never by typed numbers (EN).
 - Anything taken from another source (figure, table, quotation) carries a citation (VN §1; EN).
 - Figures are in colour, never only black, white and grey, with at most 3 colours per figure. Every figure carries an explanation (annotation) (mentor, 2026-11-28): labels and a callout inside it, and its reading guide.
 
 ## 6. Writing rules
 
-- Mentor's rules of 2026-11-28, spelled out in the skill's "Mentor's style rules": a short abstract focused on the results, an introduction that is not long, a short methodology, at least 3 paragraphs per section, paragraphs instead of bullet lists (except the hyphenated chapter overview in 1.5, author, 2026-12-03), and no em dash or semicolon. The author's review of the same day adds: concise text, one-line captions, no appendix. The supervisor consultation of 2026-12-03 adds: Chapter 2 does not assume that the reader knows Transformers, key-value caching, the cost of autoregressive decoding or speculative decoding, and 20 to 30 references.
+- Mentor's rules of 2026-11-28, spelled out in the skill's "Mentor's style rules": a short abstract focused on the results, an introduction that is not long, a short methodology, at least 3 paragraphs per section, paragraphs instead of bullet lists (except the hyphenated lists of 1.4 Contributions of the thesis, 1.5 Thesis structure and 5.1 Summary of findings, author, 2026-12-03), and no em dash or semicolon. The author's review of the same day adds: concise text, one-line captions, no appendix. The supervisor consultation of 2026-12-03 adds: Chapter 2 does not assume that the reader knows Transformers, key-value caching, the cost of autoregressive decoding or speculative decoding, and 20 to 30 references.
 
 - Neutral, technical tone from the abstract to the references. Avoid "I", "we", "you" (EN).
 - The main text is a complete technical document: a stated problem and its solution, nothing else (EN).
@@ -123,9 +123,9 @@ VN and EN both allow appendices. This thesis has none (author, 2026-11-28): the 
 
 - Cited in the text by number in square brackets: `[12]` (VN App. 04 §7; EN).
 - Only works actually read and cited or used (VN §2).
-- 20 to 30 references in total, the repository included (supervisor, 2026-12-03, replacing 6 to 10).
+- 20 to 30 references in total, the repository included (supervisor, 2026-12-03, replacing 6 to 10). Papers and GitHub repositories have separate lists, numbered consecutively, and the title of every entry is its link, without "Available: URL" (advisor and author, 2026-12-04).
 - Named architectures, algorithms, pretrained models, datasets and core frameworks are cited at their first substantive mention in the prose, and again in Chapter 2 where formally defined or where a specific equation, figure or baseline number is used. Not on every occurrence of a keyword (supervisor, 2026-12-03).
-- One source per concept, never two markers side by side, and at most one marker per work in a numbered section, source lines and table notes aside (author, 2026-12-03).
+- One source per concept, never two markers side by side, and at most one marker per work in a numbered section at its lowest level (2.1.3), source lines and table notes aside (author, 2026-12-03).
 - A citation stands directly after the method, model, dataset or author it belongs to, not at the end of the sentence (author, 2026-12-03).
 - No citation in the abstract, a heading or a caption. Textbook primitives (softmax, entropy, cross-entropy, logistic regression, ROC-AUC) are not cited.
 - Every BibTeX entry is verified against an authoritative source, never written from memory.

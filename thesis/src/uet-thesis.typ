@@ -47,12 +47,36 @@
   align(left, body)
 })
 
-// Pseudo-code is numbered and listed as a figure (author, 2026-11-28): no separate list of algorithms.
-#let algorithm(caption: none, body) = figure(
-  kind: image,
-  supplement: [Figure],
+// Heading of the overview paragraph that opens Chapters 2, 3 and 4 (author, 2026-12-03). It has no number, so
+// the sections keep theirs, and it is left out of the table of contents.
+#let chapter-overview = heading(level: 2, numbering: none, outlined: false)[Chapter overview]
+
+// Pseudo-code in the usual form of a paper (author, 2026-12-03): "Algorithm 3.1. Title" between two rules,
+// numbered lines in mathematical notation, vertical guides for the nesting and comments on the right, closed
+// by a third rule. It is not a figure: it has its own counter and is in no list. The legend follows the box.
+//   #algorithm(caption: [...], legend: symbols(...),
+//     (0, [#kw[if] $n > 0$ #kw[then]], [comment]),   // (nesting level, code, comment or none)
+//     (1, [$s <- t$], none),
+//   ) <alg:name>
+#let kw(body) = strong(body)
+#let fn(body) = text(font: "New Computer Modern", smallcaps(body))
+#let algorithm(caption: none, legend: none, row: 17.5pt, ..lines) = figure(
+  kind: "algorithm",
+  supplement: [Algorithm],
   caption: caption,
-  block(width: 100%, stroke: (top: 0.8pt, bottom: 0.8pt), inset: (y: 6pt), align(left, body)),
+  {
+    set text(size: 12pt)
+    set par(first-line-indent: 0pt, justify: false)
+    block(width: 100%, stroke: (bottom: 1pt), inset: (top: 4pt, bottom: 5pt), above: 0pt, below: 0pt,
+      grid(columns: (1.7em, 1fr, auto), rows: row, align: (right + horizon, left + horizon, right + horizon),
+        ..lines.pos().enumerate().map(((i, (level, code, note))) => (
+          text(size: 10pt, str(i + 1)),
+          grid(columns: (0.8em,) + (1.3em,) * level + (1fr,), rows: row, align: left + horizon,
+            [], ..range(level).map(_ => grid.cell(stroke: (left: 0.5pt + luma(120)))[]), code),
+          if note != none { text(size: 10.5pt, fill: luma(70))[$triangle.stroked.small.r$ #note] },
+        )).flatten()))
+    legend
+  },
 )
 
 #let front-heading(body, outlined: false) = heading(numbering: none, outlined: outlined, body)
@@ -112,7 +136,7 @@
   set text(font: body-font, size: 13pt, lang: "en")
   // 1.3 lines at 13 pt is about 19.4 pt baseline to baseline; 6 pt more between paragraphs.
   set par(justify: true, leading: 0.83em, spacing: 0.83em + 6pt, first-line-indent: (amount: 1cm, all: true))
-  // The only list of the thesis is the chapter overview in "Thesis structure" (author, 2026-12-03).
+  // The only lists of the thesis are in 1.4, 1.5 and 5.1 (author, 2026-12-03).
   set list(marker: [-], indent: 1cm, body-indent: 0.5em, spacing: 0.83em + 6pt)
   show raw: set text(font: ("Consolas", "DejaVu Sans Mono"), size: 10.5pt)
 
@@ -152,7 +176,11 @@
     [*#it.supplement #it.counter.display(it.numbering)*#it.separator#it.body]
   }
   show figure.where(kind: table): set figure.caption(position: top)
-  show figure.where(kind: "algorithm"): set figure.caption(position: top)
+  // The caption of an algorithm stands between the two upper rules of its box.
+  show figure.where(kind: "algorithm"): it => block(width: 100%, breakable: false, above: figure-gap, below: figure-gap, {
+    block(width: 100%, stroke: (top: 1pt, bottom: 0.5pt), inset: (y: 5pt), above: 0pt, below: 0pt, align(left, it.caption))
+    align(left, it.body)
+  })
   show figure: set block(above: figure-gap, below: figure-gap)
   set figure(gap: 12pt)
   show table: set text(size: 12pt)

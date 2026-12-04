@@ -211,45 +211,12 @@
     </choose>
   </macro>
   <macro name="access">
+    <!-- No "Available:" (author, 2026-12-04). Papers print no URL, main.typ links their titles. Repositories print
+         the bare address. -->
     <choose>
-      <if type="webpage post post-weblog" match="any">
-        <!-- https://url.com/ (accessed Mon. DD, YYYY). -->
-        <choose>
-          <if variable="URL">
-            <group delimiter=". " prefix=" ">
-              <group delimiter=": ">
-                <text term="accessed" text-case="capitalize-first"/>
-                <date variable="accessed" form="text"/>
-              </group>
-              <group delimiter=": ">
-                <text term="available at" text-case="capitalize-first"/>
-                <text variable="URL"/>
-              </group>
-            </group>
-          </if>
-        </choose>
+      <if type="article-journal paper-conference" match="none">
+        <text variable="URL" prefix=" "/>
       </if>
-      <else-if match="any" variable="DOI">
-        <!-- doi: 10.1000/xyz123. -->
-        <text variable="DOI" prefix=" doi: " suffix="."/>
-      </else-if>
-      <else-if variable="URL">
-        <!-- Accessed: Mon. DD, YYYY. [Medium]. Available: https://URL.com/ -->
-        <group delimiter=". " prefix=" " suffix=". ">
-          <!-- Accessed: Mon. DD, YYYY. -->
-          <group delimiter=": ">
-            <text term="accessed" text-case="capitalize-first"/>
-            <date variable="accessed" form="text"/>
-          </group>
-          <!-- [Medium], only when the entry names one. -->
-          <text variable="medium" prefix="[" suffix="]" text-case="capitalize-first"/>
-        </group>
-        <!-- Available: https://URL.com/ -->
-        <group delimiter=": " prefix=" ">
-          <text term="available at" text-case="capitalize-first"/>
-          <text variable="URL"/>
-        </group>
-      </else-if>
     </choose>
   </macro>
   <macro name="page">
@@ -343,7 +310,7 @@
               <text value="."/>
             </if>
             <else>
-              <text value=","/>
+              <text value="."/>
             </else>
           </choose>
           <text macro="access"/>

@@ -3,15 +3,21 @@
 
 = Background and related work <ch:background>
 
-== Autoregressive language models and Transformers <sec:bg-lm>
+#chapter-overview
 
-A language model reads and writes text as a sequence of _tokens_, the numbers of subword pieces in a fixed vocabulary, which @sec:bg-bridge looks at more closely. Given the tokens so far, it assigns every entry of the vocabulary a probability of coming next. One entry is chosen and appended, and the model runs again on the longer sequence. This loop is _autoregressive decoding_, and it ends when the model writes a special end-of-sequence (EOS) token or reaches a length limit. A chat model works in the same way. Its prompt is only wrapped in a fixed _chat template_, which marks where the user's message ends and the answer begins.
+This chapter has three parts. @sec:background explains, from the bottom up, the techniques that the draft adapter is built from. @sec:related presents the three works closest to this thesis in more detail than @sec:intro-related. @sec:proposal introduces SpecAdapt, the proposed approach, and compares it with them.
 
-All models in this thesis compute these probabilities with a Transformer @vaswani2017attention in its decoder-only form, which reads a sequence and predicts how it continues. A table of learned _embeddings_ first turns each token into a vector. The vectors then pass through a stack of blocks, and each block refines them by adding its own result. The vector that leaves the last block at a position is the _hidden state_ of that position, and it holds what the model needs to predict the next token.
+== Background <sec:background>
 
-Each block has two parts. In the first, _self-attention_, a position gathers information from itself and the positions before it. Three learned linear projections turn its vector into a query (q), a key (k) and a value (v). The query is compared with the keys of the positions it may look at, their values are averaged with the better matches weighing more, and an output projection (o) maps the average back. The second part, the _feed-forward_ network, processes each position alone. In the Llama design @touvron2023llama, which the small models of this thesis follow, it uses three projections: one widens the vector (up), one computes a gate that scales each entry of the widened vector (gate), and one narrows the result again (down). These seven projections hold nearly all the weights of a block, which makes them the natural place to adapt a model (@sec:bg-lora).
+The first two parts explain how a language model generates text and why this is slow, and how speculative decoding shortens the work. The other four are techniques for a drafter that is misaligned with its target or wastes draft tokens.
 
-@fig:llm: Panel (a) is the stack of blocks, with one opened up. Panel (b) follows a vector through a block: the coloured bars mark its query, key and value, and the seven boxes named $W$ are the projections. Panel (c) is the decoding loop: the current token and the stored keys and values of earlier ones give the next. Positional encoding (the order of the tokens) and normalization (the range of the numbers) play no further role here.
+=== Autoregressive language models <sec:bg-lm>
+
+A language model operates on tokens, subword units of a fixed vocabulary that are each identified by a token ID (@sec:bg-bridge). Given the tokens so far, it assigns every vocabulary entry a probability of coming next. One entry is appended, and the model runs again on the longer sequence. This loop, autoregressive decoding, ends at a special end-of-sequence (EOS) token or at a length limit. A chat model only wraps the prompt in a fixed template that marks where its response begins.
+
+All models in this thesis are decoder-only Transformers @vaswani2017attention. Each token becomes a vector, a stack of blocks refines it, and the vector that leaves the last block is the hidden state, from which the next token is predicted. In a block, self-attention gathers information from the current and earlier positions through a query, a key, a value and an output projection (q, k, v, o), and a feed-forward network then processes each position alone. In the Llama design @touvron2023llama, which the small models of this thesis follow, that network has three projections (gate, up, down). The seven projections hold nearly all the weights of a block, which makes them the natural place to adapt a model (@sec:bg-lora).
+
+@fig:llm: Panel (a) is the stack of blocks. Panel (b) opens one block, with its seven projections as the boxes named $W$. Panel (c) is the decoding loop: the current token and the stored keys and values of earlier ones give the next.
 
 #figure(
   {
@@ -22,38 +28,47 @@ Each block has two parts. In the first, _self-attention_, a position gathers inf
   caption: [A decoder-only Transformer, one of its blocks and the decoding loop],
 ) <fig:llm>
 
-On top of Block N, where panel (a) stops, the output layer, or language-model (LM) head, turns the hidden state into one score per vocabulary entry. These scores are the _logits_, and the softmax function turns them into probabilities (@eq:next-token). _Greedy_ decoding always takes the most probable entry, so the model alone determines the answer. _Sampled_ decoding draws the entry at random according to the probabilities, so the same prompt can receive different answers. This thesis studies greedy decoding.
+The output layer, or language-model (LM) head, maps the hidden state to one unnormalised score per vocabulary entry, the logits, and the softmax function turns these into the next-token probability distribution (@eq:next-token). Greedy decoding, studied in this thesis, always takes the top-1 token, the most probable one, so the model alone determines the response. Sampled decoding draws one at random.
 
 #formula([$ z = W h #h(2.6em) p(v) = e^(z_v) / (sum_(u in V) e^(z_u)) #h(2.6em) y = limits("argmax")_(v in V) thin p(v) $ <eq:next-token>],
   ($h$, [the final hidden state at the current position]),
-  ($W$, [the weights of the output layer]),
-  ($z$, [the logits, one score $z_v$ for every vocabulary entry $v$]),
+  ($W$, [the weights of the LM head]),
+  ($z$, [the logits, one $z_v$ for every vocabulary entry $v$]),
   ($V$, [the vocabulary of the model, with $u$ and $v$ as entries]),
   ($p(v)$, [the probability that entry $v$ comes next]),
   ($y$, [the next token under greedy decoding]),
 )
 
-Because attention looks only backwards, tokens added later never change the results of earlier positions. This has two consequences. One pass through the model, a _forward pass_, gives a prediction after every position of its input, not only after the last one. And the keys and values of earlier positions can be computed once and stored in a _key-value (KV) cache_ @pope2023efficiently. The prompt is read in one pass that fills the cache, and each later pass processes only the newest token. Tokens that turn out to be unwanted are removed by cutting the cache back.
+Attention looks only backwards, so tokens added later never change the results of earlier positions. One forward pass through the model therefore gives a prediction after every position of its input, and the keys and values of earlier positions can be kept in a key-value (KV) cache @pope2023efficiently, so that each later pass processes only the newest token.
 
-The cache avoids repeated computation, yet every new token still needs a pass through all the blocks, and every pass moves the weights of the whole model from memory to the processor. Leviathan et al. @leviathan2023fast observe that for a large model this transfer, and not the arithmetic, often sets the time of a pass. The passes cannot overlap either, because each one needs the token chosen by the one before. An answer therefore takes as many slow steps as it has tokens, while capacity for arithmetic is often left unused.
+Even with the cache, every new token needs a pass through all the blocks, which transfers all the weights from memory to the processor. Leviathan et al. @leviathan2023fast observe that decoding with a large model is often memory-bandwidth bound: this weight transfer, and not the compute (FLOPs), sets the time of a pass. The passes are sequential, because each needs the token chosen by the one before, so a response takes as many slow steps as it has tokens.
 
-@fig:passes: In this and the later diagrams, blue marks the target, the large model that writes the answer, orange the small drafter introduced in the next section, and green the result the figure is about. After the prompt has been read, the target writes one token per pass, and every pass loads all of its weights. In the last row, three tokens are already known and are read together. The weights are loaded once, and the pass returns the target's prediction after each of the three.
+@fig:passes: Each row is one pass. Grey tokens come from the cache, blue ones are read by the model, and the predictions are on the right. The first three passes generate one token each. The last reads three known tokens and predicts after each (green).
 
 #figure(fig-passes, caption: [Forward passes with a key-value cache]) <fig:passes>
 
-The last row of @fig:passes is where the unused capacity can go. Chen et al. @chen2023accelerating observe that scoring a short continuation in parallel in this way takes about as long as producing a single token. Checking several tokens is thus nearly as cheap as writing one, provided that something else has guessed them first.
+Chen et al. @chen2023accelerating observe that computing the logits of a short continuation in parallel, as in the last row, takes about as long as generating a single token. Verifying several tokens is thus nearly as cheap as generating one, once another model has proposed them.
 
-== Speculative decoding <sec:lit-spd>
+=== Speculative decoding <sec:lit-spd>
 
-The time of an answer is set by the number of sequential passes of the large model, and speculative decoding @leviathan2023fast reduces that number. A small _drafter_, itself a language model, guesses up to $K$ tokens and the large _target_ checks all of them in one pass, which gives its own choice at every guessed position and one beyond. Guesses are kept from the left while they agree with the target, and the target's own token is written at the first disagreement, so every round writes between one and $K + 1$ tokens. This is the greedy special case, the one this thesis studies. In its general form, for sampled decoding, the method accepts or rejects each guess by a modified rejection sampling @chen2023accelerating that keeps the target's output distribution unchanged.
+Speculative decoding @leviathan2023fast is a decoding method in which a small language model, the drafter, proposes the next several tokens, the draft tokens, and the large model, the target, verifies all of them in a single forward pass. Accepted draft tokens are kept and the rest are discarded, so the drafter changes the cost of the response, never its text.
 
-@fig:round-example: The first two guesses agree and are kept (green), the third is replaced by the target's token (blue), so one target pass writes three tokens.
+The method works in rounds. The drafter generates up to $K$ draft tokens one after the other, where $K$ is the draft length, and the target reads them in one pass, which gives its own prediction at every draft position and one beyond. Greedy verification, the case this thesis studies, accepts the longest prefix of the draft that matches the target's top-1 predictions and appends the target's own token at the first mismatch, so every round commits between one and $K + 1$ tokens. For sampled decoding, a modified rejection sampling @chen2023accelerating accepts or rejects each token and preserves the target's output distribution.
 
-#figure(fig-round-example, caption: [One greedy speculative round]) <fig:round-example>
+The speed-up comes from replacing target passes. Alone, the target needs one slow pass per token. With a drafter, a pass of about the same latency yields all accepted draft tokens and one more token, and the drafter's own steps are short because it is many times smaller. An existing inference pipeline changes only its decoding loop: the target is not retrained and its outputs stay the same. With an 11-billion-parameter T5 target, Leviathan et al. measured a speed-up of two to three times with identical outputs.
 
-Because only tokens equal to the target's choices are kept, the output is the target's own greedy answer whatever the drafter proposes. The drafter changes the cost of the answer, never its text.
+@fig:spec-round: On the left, autoregressive decoding generates one token per pass. On the right, the drafter (lower box) proposes four draft tokens and the target (upper box) verifies them in one pass. The first three are accepted. The fourth (red) is replaced by the target's own token, so the pass yields four tokens.
 
-The gain depends on how often a guess is accepted, how many guesses are made and the cost $c$ of a drafter step relative to a target step. Leviathan et al. model it with a per-token acceptance rate $alpha$ (@sec:bg-adaptive), and this thesis counts the same quantities directly. _Acceptance_ is the share of proposed tokens the target accepted (@eq:acceptance), where every token after the first rejection in a round counts as rejected. It is a per-block rate, lower than $alpha$: at $alpha = 0.6$ and three guesses, the model gives a block acceptance of about 39%. _Tokens per target call_ and _modeled cost per token_ (@eq:cost) turn the counts into what the speed-up formula assumes, with $c$ measured for each pair. Modeled cost is in target steps per generated token: the target alone costs one and lower is better. It is computed from counts and a measured ratio, not from a timing.
+#figure(
+  {
+    image("../../assets/speculative_round.png", width: 62%)
+    v(-2pt)
+    text(size: 11pt)[Source: Xia et al. @xia2024unlocking.]
+  },
+  caption: [Autoregressive decoding and one round of speculative decoding],
+) <fig:spec-round>
+
+The gain depends on how often a draft token is accepted, on the draft length and on the cost $c$ of a drafter step relative to a target step. Leviathan et al. model it with a per-token acceptance rate $alpha$ (@sec:bg-adaptive), and this thesis counts the same quantities directly. The acceptance rate, or acceptance, is the fraction of proposed tokens the target accepted (@eq:acceptance), where every token after the first rejection in a round counts as rejected. It is a per-block rate, lower than $alpha$: at $alpha = 0.6$ and $K = 3$, the model gives a block acceptance of about 39%. Tokens per target call and modeled cost per token (@eq:cost) turn the counts into what the speed-up formula assumes, with $c$ measured for each pair. Modeled cost is in target steps per generated token: the target alone costs one and lower is better. It is a proxy metric for latency, not a measurement.
 
 #formula([$ "acceptance" = A / P $ <eq:acceptance>],
   ($A$, [tokens the target accepted, summed over all prompts]),
@@ -61,78 +76,76 @@ The gain depends on how often a guess is accepted, how many guesses are made and
 )
 
 #formula([$ "tokens per target call" = G / R #h(3em) "modeled cost per token" = (R + c dot S) / G $ <eq:cost>],
-  ($G$, [tokens generated in the answers, summed over all prompts]),
+  ($G$, [tokens generated in the responses, summed over all prompts]),
   ($R$, [rounds, each one call of the target]),
   ($S$, [drafter steps (forward passes of the drafter)]),
   ($c$, [cost of one drafter step as a fraction of a target step]),
 )
 
-== Cross-tokenizer <sec:bg-bridge>
+=== Cross-tokenizer <sec:bg-bridge>
 
-A language model does not read characters. A tokenizer cuts the text into subword pieces from a fixed vocabulary, a frequent word as one piece and a rare one as several, and the model reads and predicts the numbers of these pieces. Byte-pair encoding (BPE) @sennrich2016neural builds such a vocabulary by merging the most frequent pair of neighbouring symbols again and again, and SentencePiece @kudo2018sentencepiece learns one directly from raw text, with the space treated as an ordinary symbol. The vocabulary is fixed before the model is trained, so each model family has its own. The Llama drafter of this thesis uses a SentencePiece vocabulary of 32,000 pieces, whereas the Qwen target @qwen2024qwen25 uses BPE on bytes with 151,643 regular tokens, and the two mark the space before a word with different symbols.
+A language model does not read characters. A tokenizer segments text into subword tokens from a fixed vocabulary, a frequent word as one token and a rare one as several, and the model reads and predicts their token IDs. Byte-pair encoding (BPE) @sennrich2016neural builds such a vocabulary by repeatedly merging the most frequent pair of neighbouring symbols, and SentencePiece @kudo2018sentencepiece learns one directly from raw text, with the space treated as an ordinary symbol. Tokenizer and vocabulary are fixed before the model is trained, so each model family has its own. The Llama drafter of this thesis uses a SentencePiece tokenizer with a vocabulary of 32,000 tokens, whereas the Qwen target @qwen2024qwen25 uses byte-level BPE with 151,643 regular tokens, and they mark a leading space differently.
 
-Speculative decoding compares tokens, not text. The target accepts a guess when its own choice is the same token number, and the drafter continues from the tokens the target committed, so both models must share one vocabulary. Otherwise, as @fig:tokenizers illustrates, the same text becomes different pieces with different numbers. A guess means nothing to the target until it is translated, and the committed answer must be translated back for the drafter. Translation is not a lookup of single pieces: several drafter pieces can form one target piece, and the split of a guess can depend on the characters before it, so a careless re-encoding could alter tokens already committed. The usual workaround, a drafter from the target's own family, excludes the small models of every other family.
+Speculative decoding compares token IDs, not text. The target accepts a draft token when its own prediction has the same ID, and the drafter continues from the tokens the target committed, so both models must share one vocabulary. Otherwise, as @fig:tokenizers illustrates, the two tokenizers segment the same text into different subword tokens with different IDs. A draft token is then invalid for the target until it is mapped into the target vocabulary, and the committed response must be mapped back for the drafter. The mapping is not a lookup of single tokens: several draft tokens can form one target token, and the segmentation of a draft can depend on the characters before it, so a careless re-encoding could alter tokens already committed. The usual workaround, a same-family drafter, excludes the small models of every other family.
 
-@fig:tokenizers: The text "the stamps" is three pieces for the Llama drafter (orange) and two for the Qwen target (blue). The symbol at the start of a piece stands for the space before the word.
+@fig:tokenizers: The text "the stamps" is three subword tokens for the Llama drafter (orange) and two for the Qwen target (blue). A leading symbol stands for a space.
 
-#figure(fig-tokenizers, caption: [The same text in the drafter's and the target's vocabularies]) <fig:tokenizers>
+#figure(fig-tokenizers, caption: [The same text under the drafter's and the target's tokenizers]) <fig:tokenizers>
 
-Cross-tokenizer speculative decoding lifts this requirement by translating between the vocabularies inside the decoding loop, so any small model can draft for any target. Timor et al. @timor2025heterogeneous introduce lossless, training-free algorithms for this setting. The simplest works on strings: it decodes the drafter's tokens to text and re-encodes the text with the target's tokenizer, keeping the output distribution identical to the target's own. OmniDraft @ramakrishnan2025omnidraft adds a cache of vocabulary conversions (@sec:bg-cache) and a drafter that adapts to the target while it decodes.
+Cross-tokenizer speculative decoding lifts this requirement by mapping between the vocabularies inside the decoding loop, so any small model can draft for any target. The simplest mapping is a translation through plain text @timor2025heterogeneous: the draft tokens are decoded to text, and the text is re-encoded with the target's tokenizer. It needs no training and keeps the target's output. It leaves two costs, which later techniques address: recurring sequences are translated again every time, and the two output distributions still differ.
 
-Although Timor et al. report speed-ups of up to 2.8x, 6 of the 24 configurations in their main evaluation fall below 1.0x, down to 0.63x, and they observe that "for cases with insufficiently fast or accurate drafters, our methods might fail". Training-free string translation resolves the vocabulary mismatch, yet leaves two bottlenecks that motivate further draft-side adaptation: repeated re-tokenization of recurring sequences and low agreement from an unaligned drafter.
+=== N-gram caches <sec:bg-cache>
 
-== N-gram caches <sec:bg-cache>
+Generated responses frequently repeat expressions, identifiers or values that already appeared in the prompt or earlier in the response. Prompt lookup decoding @saxena2023pld exploits this repetition without any draft model. It matches the trailing n-gram, the last $n$ committed tokens, against earlier context and proposes the tokens that followed it there, leaving verification to the target so that any wrong proposal is simply rejected.
 
-Generated answers frequently echo expressions, identifiers or values that already appeared in the prompt or earlier in the response. Prompt lookup decoding @saxena2023pld exploits this repetition without any draft model. It matches the trailing n-gram of committed tokens against earlier context and proposes the tokens that followed it there, leaving verification to the target so that any wrong guess is simply rejected.
+Because it relies purely on matching seen tokens, prompt lookup needs neither training nor a second model, yet its speed-up varies strongly with how repetitive the task is. On Spec-Bench @specbench-leaderboard, it reaches 2.46x on summarization while dropping to 1.15x on translation. Rather than replacing a neural drafter, which can predict novel text, such a cache offers a complementary, zero-cost shortcut whenever text recurs.
 
-Because it relies purely on matching seen tokens, prompt lookup needs neither training nor a second model, yet its speed-up varies strongly with how repetitive the task is. On Spec-Bench @specbench-leaderboard, it reaches 2.46x on summarization while dropping to 1.15x on translation. Rather than replacing a neural drafter, which can predict novel text, such a cache offers a complementary, zero-cost shortcut whenever predictable continuations recur.
+The same idea serves the translation between vocabularies. When one target token corresponds to several draft tokens, the mapping can be cached the first time it appears and reused later instead of translating again, as in the cache of OmniDraft (@fig:omnidraft-cache). Both caches are built only from text that has already been processed. A continuation cache saves drafter calls, a translation cache saves repeated translations.
 
-OmniDraft applies n-gram caching to a second problem, cross-vocabulary translation. Whenever one target token corresponds to multiple draft tokens, an online cache records that mapping the first time it appears during decoding and reuses it on later occurrences to merge the draft sequence without running full translation again. Together, these two cache designs show how memories built solely from already-processed text can both bypass redundant drafter calls and amortise repeated vocabulary conversions.
-
-@fig:omnidraft-cache: In OmniDraft's own overview, the drafter's guesses enter the cross-vocabulary translator from the left. The drafter has split one word into the three pieces 'f', 'la' and 'ke', and because the cache holds an entry that maps these pieces to the single target token 'flake', the translator merges them into that token before the target verifies the proposal. The target accepts 'Snow' and 'flake' and replaces the next token with its own choice. Its output goes back to the drafter through the translator, and a mapping not seen before, from 'st' and 'amps' to 'stamps', is added to the cache for later rounds.
+@fig:omnidraft-cache: The draft tokens enter the cross-vocabulary translator from the left. The drafter has split one word into 'f', 'la' and 'ke', and because the cache maps these three subword tokens to the single target token 'flake', the translator merges them before the target verifies the proposal. The target accepts 'Snow' and 'flake' and replaces the next token with its own prediction. Its output goes back to the drafter through the translator, and a new mapping, from 'st' and 'amps' to 'stamps', is added to the cache.
 
 #figure(
   {
-    image("../../figures/omnidraft_ngram_cache.svg", width: 90%)
+    image("../../figures/omnidraft_ngram_cache.svg", width: 69%)
     v(-2pt)
     text(size: 11pt)[Source: Ramakrishnan et al. @ramakrishnan2025omnidraft, cropped to the translation step.]
   },
   caption: [The cross-vocabulary n-gram cache of OmniDraft],
 ) <fig:omnidraft-cache>
 
-== Distillation and low-rank adaptation <sec:bg-lora>
+=== Distillation and low-rank adaptation <sec:bg-lora>
 
-Even when a drafter shares the target's tokenizer, its guesses are rejected whenever its token preferences diverge from the target's. The standard remedy is knowledge distillation @hinton2015distilling, which trains a small student to imitate a large teacher. The student either matches the teacher's next-token probabilities or, in _sequence-level_ distillation @kim2016sequence, is trained on text the teacher wrote. Sequence-level distillation onto the teacher's own greedy outputs is particularly suited to greedy verification, since the drafter is trained directly on the choices it will be checked against.
+Even when a drafter shares the target's tokenizer, its draft tokens are rejected whenever its next-token distribution diverges from the target's. The standard remedy is knowledge distillation @hinton2015distilling, which trains a small student to imitate a large teacher. The student either matches the teacher's next-token probabilities or, in sequence-level distillation @kim2016sequence, is trained on text the teacher generated. Sequence-level distillation onto the teacher's own greedy outputs is particularly suited to greedy verification, since the drafter is trained directly on the predictions it will be verified against.
 
-Training on a written answer uses _teacher forcing_. At every position the student is given the correct tokens before it, not its own earlier predictions, and its weights are adjusted to make the correct next token more probable. Since all tokens of the answer are known in advance, one forward pass trains every position at once. DistillSpec @zhou2024distillspec distils the target into the drafter before decoding, using text that the drafter itself generates, whereas OmniDraft performs the distillation online during decoding from the target's accepted and corrected tokens.
+Training on a fixed response uses teacher forcing. At every position the student is conditioned on the correct tokens before it, not its own earlier predictions, and its weights are updated to make the correct next token more probable. Since all tokens of the response are known in advance, one forward pass trains every position at once. A drafter can be distilled offline, before decoding, or online, while it is in use, and @sec:related shows one work of each kind.
 
 Updating every weight of a drafter for each target can still be costly in memory and compute. The low-rank adaptation (LoRA) of Hu et al. @hu2021lora keeps each original weight matrix frozen and learns an additive correction factored into two thin matrices of small inner rank (@eq:lora). Because the rank is much smaller than the matrix dimensions, only a small fraction of parameters is trained, and initialising one factor to zero ensures that training starts from the unmodified model. In their formulation, the product is scaled by a constant divided by the rank, a scalar factor that can be absorbed into the learned factors so that the adapted weight takes the form in @eq:lora.
 
 #formula([$ W' = W + U D $ <eq:lora>],
   ($W'$, [the adapted weight matrix used in the layer]),
   ($W$, [the layer's original weight matrix, kept frozen]),
-  ($D$, [learned matrix compressing the layer's input to the rank]),
-  ($U$, [learned matrix expanding back to the layer's output, starts at zero]),
+  ($D$, [low-rank down-projection of the layer's input to the rank]),
+  ($U$, [low-rank up-projection to the layer's output, starts at zero]),
 )
 
-@fig:lora: An input vector $x$ passes in parallel through the frozen pretrained weights $W$ (blue) and a two-step low-rank branch (orange) that compresses $x$ to rank $r$ through $A$ and expands it back through $B$, corresponding to $D$ and $U$ in @eq:lora, before adding the two outputs into $h$. Initialising $A$ randomly and $B$ to zero starts training from the unmodified weights while keeping only the low-rank factors trainable.
+Once training finishes, the low-rank product can be merged directly into the frozen weights, preserving the original architecture and introducing, in the words of Hu et al., "no additional inference latency". Although Hu et al. adapt the query and value projections of attention in most experiments, the same parameterization applies to any linear layer, from individual attention and feed-forward projections to the LM head. Combined with teacher-output distillation, mergeable low-rank adapters offer an offline, zero-overhead way to align a drafter with a fixed target.
+
+@fig:lora: An input vector $x$ passes in parallel through the frozen pretrained weights $W$ (blue) and a two-step low-rank branch (orange) that down-projects $x$ to rank $r$ through $A$ and up-projects it through $B$, corresponding to $D$ and $U$ in @eq:lora, before adding the two outputs into $h$. Initialising $A$ randomly and $B$ to zero starts training from the unmodified weights while keeping only the low-rank factors trainable.
 
 #figure(
   {
-    image("../../figures/lora_reparam.svg", width: 40%)
+    image("../../figures/lora_reparam.svg", width: 43.6%)
     v(-2pt)
     text(size: 11pt)[Source: Hu et al. @hu2021lora.]
   },
   caption: [Low-rank reparametrization of a weight matrix],
 ) <fig:lora>
 
-Once training finishes, the low-rank product can be added directly into the frozen weights, preserving the original architecture and introducing, in the words of Hu et al., "no additional inference latency". Although Hu et al. adapt the query and value projections of attention in most experiments, the same parameterization applies to any linear layer, from individual attention and feed-forward projections to the output layer that scores the vocabulary. Combined with teacher-output distillation, mergeable low-rank adapters offer an offline, zero-overhead way to align a drafter with a fixed target.
+=== Adaptive draft length <sec:bg-adaptive>
 
-== Adaptive draft length <sec:bg-adaptive>
+Leviathan et al. @leviathan2023fast model speculative decoding by assuming that each draft token is accepted independently with probability $alpha$. In expectation, one round yields #box[$\(1 - alpha^(K + 1)\) slash \(1 - alpha\)$] tokens, and run time improves by that factor divided by $K c + 1$. The #box[$k$-th] draft token is useful only if all preceding ones are accepted, which occurs with probability $alpha^k$, whereas its draft cost $c$ is always paid. The optimal fixed $K$ therefore depends on both $alpha$ and $c$.
 
-Leviathan et al. @leviathan2023fast model speculative decoding by assuming that each guess is accepted independently with probability $alpha$. In expectation, one round writes #box[$\(1 - alpha^(K + 1)\) slash \(1 - alpha\)$] tokens, and run time improves by that factor divided by $K c + 1$. The #box[$k$-th] guess is useful only if all preceding guesses are accepted, which occurs with probability $alpha^k$, whereas its draft cost $c$ is always paid. The optimal fixed $K$ therefore depends on both $alpha$ and $c$.
-
-A fixed $K$ optimizes only for an average over the sequence, yet the chance of acceptance varies from token to token as text alternates between predictable stretches and uncertain branch points. Adaptive draft length lets the drafter stop as soon as its next guess appears unlikely to be accepted. A common signal is the entropy of the drafter's next-token distribution (@eq:entropy), which is low when one token dominates and high when many candidates compete.
+A fixed $K$ optimizes only for an average over the sequence, yet the acceptance probability varies from token to token as text alternates between predictable spans and uncertain branch points. Adaptive draft length lets the drafter stop as soon as its next draft token appears unlikely to be accepted. A common signal is the entropy of the drafter's next-token distribution (@eq:entropy), which is low when one token dominates and high when many candidates compete.
 
 #formula([$ H = - sum_(v in V) p(v) log p(v) $ <eq:entropy>],
   ($H$, [entropy of the drafter's next-token distribution, 0 when it is certain]),
@@ -140,46 +153,51 @@ A fixed $K$ optimizes only for an average over the sequence, yet the chance of a
   ($V$, [the drafter's vocabulary]),
 )
 
-AdaEDL @agrawal2024adaedl converts this entropy into an approximate lower bound on token acceptance probability, $1 - sqrt(gamma H)$ for a constant $gamma$, and stops drafting once the bound falls below a threshold. It is "training-free", in contrast to methods that train a predictor of when to stop, and reports speed-ups of 10% to 57% over fixed draft lengths of 3, 7 or 16, while its own token rates show 2% to 10% over a fixed length of 3. OmniDraft takes the trained approach, using a small stopping head that predicts from each proposed token whether it will be accepted and ends the round once rejection becomes likely. Together, these methods outline two lightweight stopping paradigms on the draft side: a zero-training entropy threshold and a learned classifier over draft confidence signals.
+AdaEDL @agrawal2024adaedl converts this entropy into an approximate lower bound on token acceptance probability, $1 - sqrt(gamma H)$ for a constant $gamma$, and stops drafting once the bound falls below a threshold. It is "training-free", in contrast to methods that train a predictor of when to stop, and reports speed-ups of 10% to 57% over fixed draft lengths of 3, 7 or 16, while its own token rates show 2% to 10% over a fixed length of 3. The trained alternative is a small classifier that predicts from the drafter's state whether a draft token will be accepted and ends the round once a rejection becomes likely. Both work on the drafter's side alone and leave the target's output unchanged.
 
-== Related work and the position of this thesis <sec:rw-families>
+== Related work <sec:related>
 
-The survey of Xia et al. @xia2024unlocking sorts speculative decoding methods by where the draft comes from: from the target itself, out of text it has already seen or part of its own network, or from a separate, smaller drafter. Target-only methods copy from the prompt (@sec:bg-cache), retrieve continuations from a datastore or skip some of the target's layers. They need no training, but their gain depends on how predictable the text is.
+The survey of Xia et al. @xia2024unlocking sorts speculative decoding methods by where the draft comes from: from the target itself, or from a separate, smaller drafter. Methods without a second model either copy from the prompt, retrieve continuations from a datastore or skip some of the target's layers, which needs no training but gains only as much as the text is predictable, or they train new modules on the target. Medusa @cai2024medusa adds heads that predict later tokens, and EAGLE @li2024eagle trains a small head on the target's internal features and reports 2.7x to 3.5x on LLaMA2-Chat 70B. Such a head reads the target's hidden states at every step and fits one target only.
 
-The fastest methods train new modules on the target itself. Medusa @cai2024medusa adds heads that each predict a later token. EAGLE @li2024eagle trains a small autoregressive head on the target's internal features and reports 2.7x to 3.5x on LLaMA2-Chat 70B. The price is what this thesis rules out: the head reads the target's hidden states at every step, it is trained for one target (for the 70B model, a decoder layer "with fewer than 1B parameters", trained "in 1-2 days on 4x A100 (40G) GPUs"), and the serving system must be changed to run it.
+This thesis belongs to the second group, which keeps a separate drafter and an unchanged target. Xia et al. name its weakness: it "necessitates extra effort to either train or identify a draft model that closely aligns with the target LLM". The three closest works reduce this effort in different ways.
 
-The family of this thesis keeps a separate drafter. On Spec-Bench @specbench-leaderboard, a 68-million-parameter drafter for Vicuna-7B gives 1.79x on an RTX 3090, with 2.28 tokens per decoding step. Xia et al. name the weakness of the family: it "necessitates extra effort to either train or identify a draft model that closely aligns with the target LLM". That effort usually means distilling the target into the whole drafter, with a shared tokenizer. @tab:rw-position compares the families by what they require.
+=== DistillSpec <sec:rw-distillspec>
+
+DistillSpec @zhou2024distillspec aligns the drafter with its target before the two are used together. The drafter generates responses to training prompts, and its weights are updated until its next-token distribution on these responses comes close to the target's. Decoding itself is unchanged, so an existing serving system can use the new drafter at once. With a T5 drafter of 77 million parameters and a target of 3 billion, decoding becomes 10% to 45% faster than standard speculative decoding.
+
+The work shows that alignment can be trained and pays off in speed, but in a narrower setting than that of this thesis. Drafter and target share one tokenizer, the training needs the target's probabilities and not only its tokens, and all weights of the drafter are trained for one target, so another target means training the whole drafter again.
+
+=== Heterogeneous vocabularies <sec:rw-timor>
+
+Timor et al. @timor2025heterogeneous remove the need for a shared vocabulary. They give three algorithms that keep the target's output distribution. The first re-encodes the draft text with the target's tokenizer and accepts the tokens that match the target's exactly. The second stays with tokens and restricts the drafter to those that both vocabularies contain. The third applies rejection sampling to whole strings, at a cost that grows quickly with the length of the tokens. None of them trains anything, and the first two are the default for such pairs in a widely used library.
+
+The first algorithm, the one this thesis starts from, reaches up to 2.8x over the target alone. But 6 of the 24 configurations in the main evaluation are slower than the target alone, down to 0.63x, and the authors note that "for cases with insufficiently fast or accurate drafters, our methods might fail". The translation maps draft tokens into the target vocabulary. It does not align the drafter's output distribution with the target's.
+
+=== OmniDraft <sec:rw-omnidraft>
+
+OmniDraft @ramakrishnan2025omnidraft is the closest work. It pairs one Llama drafter of 68 million parameters, the smaller drafter of this thesis, with targets of several families and combines three techniques: an n-gram cache that translates between the vocabularies (@fig:omnidraft-cache), online distillation that continues during decoding, and a small trained head that ends a round early.
+
+With cross-tokenizer targets, the adapted drafter is 1.22x to 1.70x as fast as the target alone, against 0.91x to 1.04x before. The price is that training runs alongside decoding: the drafter's weights change while it serves, and every update needs the target's probabilities. The stopping head is tested only with Vicuna, which shares the drafter's tokenizer, and its use across tokenizers is left to future work.
+
+== Proposed approach <sec:proposal>
+
+Each of the three works solves part of the problem. DistillSpec aligns the drafter but needs a shared tokenizer, Timor et al. cross the tokenizers but leave the drafter as it is, and OmniDraft does both but trains while it decodes. What is missing is a cross-family drafter that is aligned with a fixed target once, before decoding, with little training or none. This thesis proposes SpecAdapt, a draft adapter for this case. It has a vocabulary bridge with caches, an alignment adapter merged into the drafter, and an adaptive draft length (@ch:method).
+
+Compared with DistillSpec, SpecAdapt learns from the tokens the target generates, not from its probabilities, and it trains a low-rank correction of at most a few million parameters instead of the whole drafter. Compared with Timor et al., it keeps their translation through text as the baseline, adds a translation cache and a continuation cache, and aligns the drafter behind it. Compared with OmniDraft, all training ends before decoding starts, so no weight changes during decoding, and the stopping rule is also measured across tokenizers. @tab:rw-position sets them side by side.
 
 #figure(
   {
     set text(size: 11pt)
-    table(inset: (x: 3.5pt, y: 3pt), columns: (1.55fr, 0.75fr, 1.15fr, 2.10fr, 1.25fr), align: (left, center, left, left, left),
-      table.header[*Family*][*Second model*][*Reads target internals*][*Training*][*Different vocabularies*],
-      [Target-only], [no], [some (layer skipping)], [none], [not applicable],
-      [Modified model], [no], [yes], [a module per target, GPU-days], [not applicable],
-      [Separate drafter, fully aligned], [yes], [no], [the whole drafter], [rarely],
-      [This thesis], [yes], [no], [0.57M to 3.4M parameters, one T4 session per pair], [yes],
+    table(inset: (x: 5pt, y: 4pt), columns: (2.8cm, 3.4cm, 1fr, 3.4cm), align: left,
+      table.header[*Method*][*Target output*][*Training*][*Tokenizers*],
+      [DistillSpec], [probabilities], [whole drafter, before decoding], [must be shared],
+      [Timor et al.], [tokens], [none], [may differ],
+      [OmniDraft], [probabilities], [whole drafter, during decoding], [may differ],
+      [SpecAdapt (this thesis)], [tokens], [small adapter, before decoding], [may differ],
     )
-    tnote[Training for this thesis: the LoRA adapter on the 68M and 160M drafters (@sec:exp-alignment).]
+    tnote[Target output: what the method reads from the target. Timor et al.: the translation through text. SpecAdapt: a LoRA adapter of 0.57M to 3.4M parameters, trained in one T4 session per pair (@sec:exp-alignment).]
   },
-  caption: [Requirements of the method families],
+  caption: [The three closest works and this thesis],
 ) <tab:rw-position>
 
-The closest work is OmniDraft @ramakrishnan2025omnidraft, which pairs the same Llama-68M drafter with targets of other vocabularies on the four task families of this thesis. It combines three of the techniques above, a cross-vocabulary n-gram cache, online distillation and a learned stopping head, reporting speed-ups of 1.22x to 1.70x after adaptation against 0.91x to 1.04x before. @tab:rw-omnidraft sets its acceptance with Qwen2 next to this thesis's with Qwen2.5. Target versions, prompts and draft lengths differ, so the table shows only that an offline adapter reaches the range of an online adaptive drafter.
-
-#figure(
-  {
-    set text(size: 11pt)
-    table(columns: (1fr, auto, auto, auto, auto), align: (left, right, right, right, right),
-      table.header[*Llama-68M drafter, Qwen 7B target*][*Maths*][*Code*][*Instruction*][*Summarization*],
-      [OmniDraft, before adaptation (Qwen2)], [0.14], [0.09], [0.13], [0.12],
-      [OmniDraft, after adaptation (Qwen2)], [0.37], [0.26], [0.20], [0.22],
-      [This thesis, untrained (Qwen2.5)], [0.22], [0.16], [0.18], [0.17],
-      [This thesis, LoRA (Qwen2.5)], [*0.40*], [*0.33*], [*0.22*], [*0.22*],
-    )
-    tnote[OmniDraft @ramakrishnan2025omnidraft: its own test prompts, draft length not stated for this table. This thesis: pair P2, 80 validation prompts per task, three guesses per round, text bridge, oracle replay. Not a matched comparison.]
-  },
-  caption: [Acceptance of the same drafter with a Qwen target],
-) <tab:rw-omnidraft>
-
-The thesis targets the gap these works leave: a fixed target seen only through its tokens, a drafter with another tokenizer, and one free GPU session per pair for adaptation. It combines the string-level bridge with copying caches, a folded LoRA alignment of the drafter trained offline on the target's answers, and an adaptive draft length. Its improvement is claimed over the untrained two-model baseline: the string-level bridge of Timor et al. where tokenizers differ, and plain speculative decoding where they do not.
+The improvement is claimed over the untrained two-model baseline: the translation through text of Timor et al. where the tokenizers differ, and plain speculative decoding where they do not. The results are set against those of the other works in @sec:discussion.

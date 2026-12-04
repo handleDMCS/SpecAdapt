@@ -6,11 +6,11 @@ The single source of truth for the thesis: the chapter tree, what goes in each c
 
 From the mentor (2026-11-28):
 
-1. Short abstract, focused on the results.
+1. Short abstract, at most about 360 words. It first explains speculative decoding for a reader who does not know it, then says that the usual setup takes two models of one family because that works best, then that the thesis targets incompatible pairs (a drafter from another family), the ones that need an adapter (author, 2026-12-04). The problem is framed as two mismatches, vocabulary and output distribution, then SpecAdapt's three modules, then the results module by module, each metric defined where it first appears. Values are in %, as ranges over the pairs, and acceptance is given as before and after, not as a gain in percentage points (author, 2026-12-04). P1 is the control pair.
 2. Introduction not too long.
 3. Short methodology.
 4. At least 3 paragraphs per section, never one long paragraph.
-5. Paragraphs, not bullet lists. One exception (author, 2026-12-03): Section 1.5 gives each chapter as an item with a hyphen.
+5. Paragraphs, not bullet lists. Three exceptions (author, 2026-12-03), each a short lead-in and items with a hyphen: 1.4 (contributions), 1.5 (chapters) and 5.1 (findings).
 6. Every figure is explained (annotated).
 7. Figures in colour, at most 3 colours each.
 8. No em dash and no semicolon.
@@ -24,7 +24,7 @@ From the author's review (2026-11-28), on top of the mentor's. Rules 10, 12 and 
 13. No appendix. Run register, environment, revisions and full tables are in the GitHub repository, cited once.
 14. Caption labels end with a full stop: "Figure 2.1. Caption", no dash.
 15. No figure or table directly after another down the page: a paragraph of explanation always sits between them. Side by side is allowed.
-16. Pseudo-code is a figure, listed with the figures and referenced in the text. Its inputs and outputs are rows of its legend, not separate "Input:" and "Output:" lines.
+16. Pseudo-code is an algorithm with its own number (`Algorithm 3.1`), not a figure and in no list (author, 2026-12-03, was a figure), set like pseudo-code in a paper and referenced in the text. Its inputs and outputs are rows of its legend, not separate "Input:" and "Output:" lines.
 17. References are numbered by first citation, the standard IEEE order (2026-12-03, was by relevance).
 
 For Chapter 4 (2026-12-02), on top of the above:
@@ -36,6 +36,15 @@ For Chapter 4 (2026-12-02), on top of the above:
 22. Revisions move text and do not cut it: every table, figure, number and caveat of the chapter is kept, except what rule 23 removes.
 23. No earlier iteration of the project in the thesis (mentor, 2026-12-02: the reviewer only sees the latest version). The October live pilot of the bridge (4-bit target, 12 maths prompts, its table, paired gain, speed and bridge timing) and the development set are removed. The one fact kept from that setup is the roughly 90% cut in job time by replay, stated undated in 4.1.2.
 24. Experiments are not numbered ("Experiment 1"): their section number is the index (mentor, 2026-12-02). Titles are plain, references go through the section label, and the roadmap table has a Section column.
+25. Experimental quantities, counts, parameters and settings are in numerals throughout Chapter 4 (author, 2026-12-03). The details are in the `thesis-pdf` skill, "Writing style". The notes in this file keep their own wording.
+
+26. An informal term is motivated and defined formally before it is used (author, 2026-12-03). The oracle: 4.1.1 first says why it is needed, then where the term comes from, then defines it by `eq:oracle`, then says what it is in practice. Chapters 1 to 3 and the abstract do not use the word. They say that the targets' recorded answers are replayed.
+
+**Terminology (author, 2026-12-04).** The PDF uses the standard terms of the table "Terminology" in the `thesis-pdf` skill. The evidence below may keep older working names (guess, fold, ceiling, translation memory, setting, 16-bit) where it mirrors notes, code or result keys. Never copy such a name into the PDF.
+
+**The name SpecAdapt (author, 2026-12-04).** SpecAdapt, short for "speculative decoding with a draft adapter", is the name of the thesis's draft adapter: all three modules, M1 to M3. "Draft adapter" is the kind of thing, SpecAdapt is ours. It is named in the abstract, introduced with its expansion in 1.3, proposed against the related work in 2.3, and then used in Chapters 3 to 5. 2.1 and 2.2 do not use it, apart from the chapter overview. The configuration T2 + logistic rule + M1 is always "the full method", never "full configuration" or "full combination". A result belongs to its configuration (T0, T2, the full method), never to SpecAdapt as a whole: the 13 to 17 points are LoRA's. The rows of `tab:rw-omnidraft` therefore stay "This thesis".
+
+**Lightweight (author, 2026-12-04).** "Lightweight", never "very lightweight", means an alignment adapter of at most a few million parameters, as 1.3 defines it. LoRA and the output adapter are both lightweight. Training-free means the bridge and the stopping rule on an untrained drafter. The gain is the one measured here: no fully trained drafter was run, and 4.4 says so. The abstract, 1.4 and 5.1 give LoRA's acceptance as 19–25% to 31–40%.
 
 ## Facts and evidence
 
@@ -52,7 +61,7 @@ Where the evidence of each chapter is:
 | Chapter | Evidence |
 | --- | --- |
 | 1 | "Chapters 1 to 3: evidence", first table |
-| 2 | "Section 2.1 as written", "References", "Rules for every number from another paper" |
+| 2 | "Section 2.1.1 as written", "References", "Rules for every number from another paper" |
 | 3 | "Chapters 1 to 3: evidence", packs M0 to M3 |
 | 4 | "Chapter 4 as written", packs D1 and D2, packs E1 to E6 and 4.4 |
 | 5 | The same packs, "Limits behind 5.2", "Future work behind 5.3" |
@@ -63,12 +72,12 @@ Where the evidence of each chapter is:
 - A test-set result. The 400 test prompts per target are recorded and no training or selection job has read them.
 - A speed-up of any configuration. Nothing with a trained drafter has been timed, and modeled cost is not time.
 - That the budget of 10% of a drafter step is met, or that the time of the bridge or the stopping rule is negligible. Neither is timed in the present setup. The only bridge timing on file is the October pilot (`results/pair2_comparison.json`, `bridge_fraction_of_draft_step`): 41% of a drafter step for the simple bridge and 28% with the full bridge, far above the budget. It is not printed (rule 23).
-- That memory bandwidth limits decoding on this project's hardware, or what checking a block costs there. Section 2.1 states both as general background from the cited papers.
+- That memory bandwidth limits decoding on this project's hardware, or what checking a block costs there. Section 2.1.1 states both as general background from the cited papers.
 - That 31.46%, or any other acceptance, is the best achievable: the chosen learning rate is the largest tried.
 - That P3 gains more because its drafter is larger. Its LoRA adapter is six times larger and its batch smaller as well.
 - Why maths and code gain more than the other tasks, or that a minimum match length would help the cache. Neither was tested.
 - That the output adapter is a new idea, or that it is prior work. It is described as a design choice of this project: no work is cited for a low-rank correction of the output layer alone.
-- That the method outperforms OmniDraft, or any matched comparison with it.
+- That the method outperforms OmniDraft, or any matched comparison with it. The allowed wording is "promising" and "indicative", next to the reasons in "4.4 Discussion of results". Also not that OmniDraft is irreproducible: its code is not released, which is what its own checklist says.
 - A token-for-token comparison of P1 with P2 and P3: the targets wrote different answers.
 - An untrained top-1 agreement. The 0.433 in the smoke run of 2026-11-24 was measured after a few training steps.
 - The pairs the project's code and notes call P3 and P5 (drafters with a Llama-3.1-8B target) as evaluated. The target was never recorded.
@@ -80,22 +89,31 @@ Where the evidence of each chapter is:
    1.1 Problem statement
    1.2 Related work
    1.3 Objectives and scope
-   1.4 Contributions
+   1.4 Contributions of the thesis
    1.5 Thesis structure
 2. Background and related work
-   2.1 Autoregressive language models and Transformers
-   2.2 Speculative decoding
-   2.3 Cross-tokenizer
-   2.4 N-gram caches
-   2.5 Distillation and low-rank adaptation
-   2.6 Adaptive draft length
-   2.7 Related work and the position of this thesis
+   2.1 Background
+       2.1.1 Autoregressive language models
+       2.1.2 Speculative decoding
+       2.1.3 Cross-tokenizer
+       2.1.4 N-gram caches
+       2.1.5 Distillation and low-rank adaptation
+       2.1.6 Adaptive draft length
+   2.2 Related work
+       2.2.1 DistillSpec
+       2.2.2 Heterogeneous vocabularies
+       2.2.3 OmniDraft
+   2.3 Proposed approach
 3. Methodology
-   3.1 Overview
+   3.1 Introduction
    3.2 Inference configuration
    3.3 Vocabulary bridge and continuation caches
    3.4 Logit alignment
+       3.4.1 Output adapter (T1)
+       3.4.2 LoRA adapter (T2)
    3.5 Adaptive draft length
+       3.5.1 Entropy rule
+       3.5.2 Logistic rule
 4. Experiments and results
    4.1 Experimental configuration
        4.1.1 Datasets
@@ -109,12 +127,12 @@ Where the evidence of each chapter is:
        4.3.3 Logit alignment
        4.3.4 The bridge with a trained drafter
        4.3.5 Adaptive draft length
-       4.3.6 Full method comparison and cache behavior
+       4.3.6 Full method comparison
    4.4 Discussion of results
 5. Conclusion
-   5.1 Contributions of the thesis
+   5.1 Summary of findings
    5.2 Limitations
-   5.3 Future work (2 short paragraphs)
+   5.3 Future work (a lead sentence and 3 short paragraphs)
 ```
 
 ## Chapter plan
@@ -122,37 +140,40 @@ Where the evidence of each chapter is:
 | Node | Holds |
 | --- | --- |
 | 1.1 | Why decoding is slow, what speculative decoding offers, and the central problem (author, 2026-11-30): the drafter comes from another model family, so it is incompatible with the target in vocabulary and in preferences, and the thesis attaches a draft adapter to fix it. `fig:guesses` contrasts good and poor guesses, drawn for the thesis after the idea of Figure 2 of Y. Hu et al. and kept simpler than the worked round of 2.2. It has no "Adapted from" line (author, 2026-12-03). Section headings in Chapter 1 have at most three words (author, 2026-11-30). |
-| 1.2 | "Related work" (advisor, 2026-12-03, was "Related research" with the three families). The three closest works, one per paragraph and the only ones cited: DistillSpec (trains the whole drafter, one shared vocabulary), Timor et al. (no shared vocabulary, nothing trained), OmniDraft (both sides, learns during decoding). Then the gap, no numbers. The statements were checked in the three arXiv PDFs on 2026-12-03. The families are in 2.7. |
-| 1.3 | The objective (attach a draft adapter to a drafter from another family, adapter figure), the design constraint (target fixed, draft side only), the research question as plain text (no italics, no quote block), the scope. |
-| 1.4 | The contributions, as paragraphs. |
-| 1.5 | An introductory paragraph, then one item with a hyphen per chapter (author, 2026-12-03), Chapter 4 included (author, 2026-11-30). The Chapter 2 paragraph announces the foundation of 2.1 (2026-12-03). The Chapter 4 paragraph follows the new layout: setup, six experiments from basic to advanced with 4.3.5 and 4.3.6 named, discussion of the results (2026-12-03). |
-| 2.1 | New (supervisor, 2026-12-03). How a language model writes text and why it is slow, for a reader who has not met a Transformer. Described in "Section 2.1 as written" below. |
-| 2.2 | Short (author, 2026-11-29: "we shouldn't talk too long about speculative decoding"). Opens from the cost shown in 2.1, and says that the general method uses rejection sampling while this thesis studies the greedy special case. One greedy round and why the output is the target's own (round figure), and our counted measures: acceptance (block, not per token, with the one conversion α = 0.6 → 39% at K = 3) and modeled cost per token. The cost model itself is in 2.6. |
-| 2.3 to 2.6 | Prior techniques that motivate draft-side adaptation, each in its general form (revised 2026-11-29). 2.3 "Cross-tokenizer" (renamed 2026-11-30): what a tokenizer is (byte-pair encoding and SentencePiece in a sentence), why different vocabularies break speculative decoding (tokenizer figure), then cross-tokenizer decoding: the string-level bridge of Timor et al. (can lose to plain decoding, leaving open bottlenecks) and OmniDraft in one sentence. 2.4: prompt lookup (Spec-Bench numbers) and OmniDraft's cross-vocabulary n-gram cache, with OmniDraft's overview figure cropped to the cache (author, 2026-11-30). 2.5: knowledge distillation, sequence-level distillation on the teacher's greedy answers, teacher forcing, DistillSpec in a clause, OmniDraft's online distillation, LoRA with its equation (moved here from 3.3), folding without latency. 2.6: Leviathan et al.'s expected tokens per round and best K, entropy (equation), AdaEDL, OmniDraft's trained stopping head. |
-| 2.7 | The taxonomy of Xia et al. (target-only, Medusa and EAGLE, separate drafter with Spec-Bench's baseline), the requirements table, OmniDraft as the closest work (it combines three of the techniques above, one acceptance table), and the position of the thesis. |
-| 3.1 to 3.5 | The method only. 3.1 the three modules (M1 bridge, M2 logit alignment, M3 adaptive draft length) with the module tree and the round flow. 3.2 the ladder of configurations (`tab:tiers`). 3.3 the bridge and caches with the pseudo-code figure (the optional seed cache is described but not used in the experiments). 3.4 the two adapters. 3.5 the two stopping rules. |
-| 4.1 | The mentor's layout (2026-12-02). Everything the experiments rely on and nothing that is measured. 4.1.1 Datasets: the prompts, the prompt sets, and the oracle as part of the dataset (the targets' recorded answers, which take the place of the datasets' reference answers as labels). 4.1.2 Toolchain, one concise subsection with no sub-subsections: how the oracle is synthesised (one greedy 16-bit pass per target, provenance stored, rented A10s under a cap), how replay uses it and why it is exact and cheap, what being static allows and costs, the free T4, the pipeline and oracle figures, pinned versions and tests. 4.1.3 Setup configuration: pairs, how far they compare, the configurations. 4.1.4 Scenarios: one sentence introducing the roadmap table (no framing that repeats it), then the experiments walked through in plain words, each pointing to its subsection of 4.3. |
+| 1.2 | "Related work" (advisor, 2026-12-03, was "Related research" with the three families). The three closest works, one per paragraph and the only ones cited: DistillSpec (trains the whole drafter, one shared vocabulary), Timor et al. (no shared vocabulary, nothing trained), OmniDraft (both sides, learns during decoding). Then the gap, no numbers. The statements were checked in the three arXiv PDFs on 2026-12-03. 2.2 describes the same three works in more detail. |
+| 1.3 | The objective (attach a draft adapter to a drafter from another family, adapter figure), the name SpecAdapt with its expansion, the design constraint (target fixed, draft side only), the research question as plain text (no italics, no quote block), the scope. |
+| 1.4 | "Contributions of the thesis" (renamed 2026-12-03). A lead-in sentence, then one item with a hyphen per contribution. |
+| 1.5 | An introductory paragraph, then one item with a hyphen per chapter (author, 2026-12-03), Chapter 4 included (author, 2026-11-30). The Chapter 2 paragraph announces its three parts (2026-12-04). The Chapter 4 paragraph follows the new layout: setup, six experiments (named, without a remark on their order or parts, author, 2026-12-04) with 4.3.5 and 4.3.6 named, discussion of the results (2026-12-03). |
+| Opening of 2, 3 and 4 | One short paragraph that maps the sections, under the unnumbered heading "Chapter overview", which is not in the table of contents (author, 2026-12-03). |
+| Chapter 2 | Three groups (author, 2026-12-04): 2.1 Background, the techniques the draft adapter is built from. 2.2 Related work, the three closest works as in 1.2 but with their mechanism, result and limit. 2.3 Proposed approach, the draft adapter compared with those three. The background explains techniques, so what a related paper does with them belongs to 2.2. |
+| 2.1.1 | New (supervisor, 2026-12-03). How a language model writes text and why it is slow, for a reader who has not met a Transformer. Described in "Section 2.1.1 as written" below. |
+| 2.1.2 | Short (author, 2026-11-29: "we shouldn't talk too long about speculative decoding"), and opens with the definition (author, 2026-12-03). In order: what speculative decoding is, how a round works (greedy here, rejection sampling in general), how it speeds up an inference pipeline (one target pass yields several tokens, only the decoding loop changes, 2X to 3X with T5-XXL in Leviathan et al., abstract and §4.1), the round figure (`fig:spec-round`), and our counted measures: acceptance (block, not per token, with the one conversion α = 0.6 → 39% at K = 3) and modeled cost per token. The cost model itself is in 2.6. `fig:spec-round` is Figure 1 of Xia et al. (arXiv 2401.07851v3, page 1), cropped at 600 DPI to `thesis/assets/speculative_round.png`. It replaced the diagram drawn for the thesis because it also shows autoregressive decoding next to the round. |
+| 2.1.3 to 2.1.6 | Techniques in their general form. 2.1.3 "Cross-tokenizer": what a tokenizer is (byte-pair encoding and SentencePiece in a sentence), why different vocabularies break speculative decoding (tokenizer figure), translation through text (Timor et al.) and the two costs it leaves. 2.1.4: prompt lookup (Spec-Bench numbers), and the same idea for translations with OmniDraft's overview figure cropped to the cache (`fig:omnidraft-cache`, kept in the background, author, 2026-12-04). 2.1.5: knowledge distillation, sequence-level distillation on the teacher's greedy answers, teacher forcing, LoRA with its equation, folding without latency. 2.1.6: Leviathan et al.'s expected tokens per round and best K, entropy (equation), AdaEDL, the trained classifier as the alternative. |
+| 2.2 | The taxonomy of Xia et al. in two short paragraphs (methods without a second model, with Medusa and EAGLE, and the separate drafter with its weakness). Then one subsection per closest work, each with what it does, its result in its own setting and its limit. DistillSpec: abstract, §3 to §5.1 (white-box distillation on text the drafter writes, T5-Small 77M with T5-XL 3B, 10 to 45% over standard speculative decoding, one T5 tokenizer). Timor et al.: three algorithms (SLEM, TLI, SLRS), Table 1 (24 drafter settings, 6 below 1.0x, lowest 0.63x), up to 2.8x, the quotation from their Limitations. OmniDraft: §3.1 to §3.3, Table 1 (cross-vocabulary rows 1.22x to 1.70x after and 0.91x to 1.04x before), with a reference to the cache figure of 2.1.4. Its stopping head is evaluated with Vicuna only, "focusing on the same vocab setting" (§3.3), and the cross-vocabulary head is future work (§4.4). All read in the arXiv PDFs on 2026-12-04. |
+| 2.3 | What each of the three leaves open, SpecAdapt in one sentence, the comparison with each work, the requirements table `tab:rw-position` (advisor, 2026-12-04: this table stays in Chapter 2, now with one row per closest work and one for this thesis. The rows for target-only and modified-model methods were removed by the author the same day), and the baseline the improvement is claimed over. |
+| 3.1 to 3.5 | The method only. 3.1 "Introduction" (2026-12-03, was "Overview"): the three modules (M1 bridge, M2 logit alignment, M3 adaptive draft length) with the module tree and the round flow. 3.2 the ladder of configurations (`tab:tiers`). 3.3 (restructured by the author, 2026-12-04) a short opening on the two components and the shared-tokenizer case, then 3.3.1 the vocabulary bridge (text bridge, translation cache), 3.3.2 the continuation caches (request cache, and the optional seed cache with the reason it is off) and 3.3.3 one full round, `alg:round`, with `tab:m1-settings`. The algorithm and the table show what the experiments run, so the seed cache is in neither. 4.1.2 cites line 11 of `alg:round`, the target's pass. 3.4 the two adapters, one subsection each (author, 2026-12-03), after what they share: the training example, `fig:adapters` and the folding. 3.5 the two stopping rules, one subsection each (author, 2026-12-03), after what they share: the signals (`eq:signals`), the bounds on a round and the unchanged output. 3.5.1 has `eq:entropy-rule`, its relation to the bound of AdaEDL and `fig:stop-rule`. 3.5.2 has `eq:logistic-rule`, the labels with `eq:logistic-fit`, and `tab:m3-settings`. |
+| 4.1 | The mentor's layout (2026-12-02). Everything the experiments rely on and nothing that is measured. 4.1.1 Datasets: the prompts, the oracle as part of the dataset (why it is needed, its formal definition, its practical form, its role as labels), and the prompt sets. 4.1.2 Toolchain, one concise subsection with no sub-subsections: how the oracle is synthesised (one greedy 16-bit pass per target, provenance stored, rented A10s under a cap), how replay uses it and why it is exact and cheap, what being static allows and costs, the free T4, the pipeline and oracle figures, pinned versions and tests. 4.1.3 Setup configuration: pairs, how far they compare, the configurations. 4.1.4 Scenarios: one sentence introducing the roadmap table (no framing that repeats it), then the experiments walked through in plain words, each pointing to its subsection of 4.3. |
 | 4.2 | Evaluation methods: the shared measures by reference to Chapter 2, the gain and relative cost (`eq:relative`), why acceptance alone can mislead, and the reporting conventions. A measure used by one experiment only is defined in that experiment. |
 | 4.3 | The six experiments in detail, from basic to advanced, unnumbered (4.3.1 to 4.3.6 are their index). Each runs purpose, setup and measures, results, conclusion, as plain paragraphs with no run-in labels. The protocol of an experiment and its own measures sit inside it, next to its results. |
-| 4.4 | "Discussion of results" (author, 2026-12-03, was "Answer to the research question"). The closing synthesis of Chapter 4: the answer to the research question, read both ways (acceptance, modeled cost), and the relation to Chapter 2. |
-| 5.1 to 5.3 | What was shown, the limits of the evidence (incl. the unmeasured run-time cost of the bridge and the rule), the two paragraphs of future work. |
+| 4.4 | "Discussion of results" (author, 2026-12-03, was "Answer to the research question"). The closing synthesis of Chapter 4: the answer to the research question, read both ways (acceptance, modeled cost), and the relation to Chapter 2, with the acceptance table next to OmniDraft, `tab:rw-omnidraft` (advisor, 2026-12-04: moved here from Chapter 2). |
+| 5.1 to 5.3 | 5.1 "Summary of findings" (2026-12-03, was "Contributions of the thesis"): what was shown, as a lead-in paragraph and one item with a hyphen per finding. The LoRA size and job time there are ranges over the three pairs (565,248 to 3,391,488 parameters, 22 to 97 minutes for the whole training and replay job, packs E3 and E4): only on the 68M drafter is LoRA as small as the output adapter. Then the limits of the evidence (incl. the unmeasured run-time cost of the bridge and the rule), and the three research directions of "Future work behind 5.3". |
 
-## Section 2.1 as written (2026-12-03)
+## Section 2.1.1 as written (2026-12-03)
 
-"Autoregressive language models and Transformers", about two and a half pages: eight paragraphs, one displayed equation, two figures. Every claim was read in the source named here before it was written.
+"Autoregressive language models" (renamed and tightened by the author's review, 2026-12-03), under two pages: eight paragraphs, one displayed equation, two figures. Every claim was read in the source named here before it was written.
 
 | Paragraph | Says | Needed by | Source |
 | --- | --- | --- | --- |
-| 1. One token at a time | Tokens, the probability of every vocabulary entry, the autoregressive loop, EOS, the chat template. | 2.2, 2.3, 3.1, 4.1.1 | general description |
-| 2. The Transformer | Decoder-only form, embeddings, the stack of blocks, the hidden state. | 3.4 (output adapter) | `vaswani2017attention` |
-| 3. A block | Self-attention with q, k, v and o, the feed-forward part with up, gate and down. | 2.5, 3.4, `fig:adapters` | `vaswani2017attention`, `touvron2023llama` (SwiGLU) |
-| 4. The parts together | Walks through `fig:llm`: the stack (a), a block with its seven projections (b), the decoding loop (c). Names positional encoding and normalization only because the figure shows them. | 2.5, 3.4 | `hu2025speculative` (Figure 1) |
-| 5. The output layer | On top of Block N, where panel (a) stops. LM head, logits, probabilities, greedy and sampled decoding (`eq:next-token`, in the symbols of `eq:t1` and `eq:entropy`). | 2.2, 2.5, 2.6, 3.4 | `vaswani2017attention` (§3.4) |
-| 6. Key-value cache | Attention looks backwards, so one pass predicts after every position and earlier keys and values are reused. | 2.2, the modeled cost | `pope2023efficiently` (§1, which names the KV cache) |
-| 7. Why it is slow | Each pass moves all the weights, memory bandwidth rather than arithmetic often sets its time, the passes are sequential. | 2.2, 4.3.1 | `leviathan2023fast` (§1) |
-| 8. Several tokens in one pass | The reading guide of `fig:passes` states the colour convention and walks through the rows. The paragraph after the figure says why guessed tokens are cheap to check. | 2.2 | `chen2023accelerating` (abstract) |
+| 1. One token at a time | Tokens, the probability of every vocabulary entry, the autoregressive loop, EOS, the chat template. | 2.1.2, 2.1.3, 3.1, 4.1.1 | general description |
+| 2. The Transformer and its block | Decoder-only form, the stack of blocks, the hidden state, self-attention with q, k, v and o, the feed-forward part with gate, up and down, the seven projections as the place to adapt. | 2.1.5, 3.4, `fig:adapters` | `vaswani2017attention`, `touvron2023llama` (SwiGLU) |
+| 3. Guide of `fig:llm` | The stack (a), a block with its seven projections (b), the decoding loop (c). | 2.1.5, 3.4 | `hu2025speculative` (Figure 1) |
+| 4. The output layer | LM head, logits, probabilities, greedy and sampled decoding (`eq:next-token`, in the symbols of `eq:t1` and `eq:entropy`). | 2.1.2, 2.1.5, 2.1.6, 3.4 | `vaswani2017attention` (§3.4) |
+| 5. Key-value cache | Attention looks backwards, so one pass predicts after every position and earlier keys and values are reused. | 2.1.2, the modeled cost | `pope2023efficiently` (§1, which names the KV cache) |
+| 6. Why it is slow | Each pass moves all the weights, memory bandwidth rather than arithmetic often sets its time, the passes are sequential. | 2.1.2, 4.3.1 | `leviathan2023fast` (§1) |
+| 7. Guide of `fig:passes` | What the rows and colours of this figure are, and how the last row differs from the first three. | 2.1.2 | own diagram |
+| 8. Several tokens in one pass | Why guessed tokens are cheap to check. | 2.1.2 | `chen2023accelerating` (abstract) |
 
-Left out, because no later section uses it: the attention formula, multiple heads, how position encodings and normalisation work, encoder-decoder models, how language models are pretrained. `fig:llm` is Figure 1 of Y. Hu et al. (arXiv 2502.19732v4, page 2), cropped at 600 DPI to `thesis/assets/llm_architecture.png`. It keeps its own colours, like the other two borrowed figures. The example tokens of `fig:passes` are those of `fig:round-example`. No speed or size in the section is a result of this project.
+Left out, because no later section uses it: the attention formula, multiple heads, position encodings and normalisation (visible in `fig:llm`, not explained), encoder-decoder models, how language models are pretrained. `fig:llm` is Figure 1 of Y. Hu et al. (arXiv 2502.19732v4, page 2), cropped at 600 DPI to `thesis/assets/llm_architecture.png`. It keeps its own colours, like the other two borrowed figures. The example tokens of `fig:passes` are those of `fig:round-example`. No speed or size in the section is a result of this project.
 
 ## Chapters 1 to 3: evidence
 
@@ -165,9 +186,9 @@ Merged on 2026-12-03 from the earlier outline and checked that day against the c
 | 1.3 | Design constraint: target never modified, adapter overhead at most 10% of a drafter step | `notes/idea.md`, `training_notes/training.md` §1 |
 | 1.4, first | Oracle replay | `src/specadapt/oracle.py`, `src/specadapt/decoding.py` (`generate` with `oracle`), `notes/oracle-replay.md` |
 | 1.4, others | Bridge with caches, two adapters, stopping rules | packs M1 to M3 |
-| 2.2 | The greedy round: longest accepted prefix, then the target's own token, both caches cut back | `src/specadapt/decoding.py` (`accepted_prefix`, `CachedModel`, `generate`), `notes/psuedo_code.md` |
-| 2.2 | Sampled verification is described from the literature only and is not implemented | `training_notes/progress.md` (W11) |
-| 2.5 | Sequence-level distillation: Kim and Rush train on the teacher's beam search output, this project on the target's greedy answers, so they are cited for the idea and not for the setting. No number of DistillSpec is used | the papers, pack M2 |
+| 2.1.2 | The greedy round: longest accepted prefix, then the target's own token, both caches cut back | `src/specadapt/decoding.py` (`accepted_prefix`, `CachedModel`, `generate`), `notes/psuedo_code.md` |
+| 2.1.2 | Sampled verification is described from the literature only and is not implemented | `training_notes/progress.md` (W11) |
+| 2.1.5 | Sequence-level distillation: Kim and Rush train on the teacher's beam search output, this project on the target's greedy answers, so they are cited for the idea and not for the setting. DistillSpec's own result (10% to 45%) is quoted in 2.2.1 only | the papers, pack M2 |
 
 #### Pack M0. Pairs, prompts seen by the models, configurations (3.1, 3.2, 4.1.3)
 
@@ -181,14 +202,14 @@ Explanations in plain words: `first_principle_notes/vocab_bridge/` (one note per
 
 | Part | What it does | Code |
 | --- | --- | --- |
-| Simple text bridge (B1) | Decodes the guess with its left context, re-encodes it after the last 16 target tokens, never rewrites committed tokens, keeps up to K tokens | `src/specadapt/bridge.py` (`text_proposal`) |
-| Direct map | Draft piece to target piece when the plain ASCII text is identical. Used as a consistency check next to the text translation | `VocabularyBridge.__init__`, `VocabularyBridge.map` |
-| Translation memory | Draft tokens to target tokens, keyed with the last 16 target and 4 draft tokens, 4,096 entries, cleared when full | `TokenTrie`, `VocabularyBridge.map` |
-| Continuation cache | Longest ending of 2 to 8 tokens seen in the prompt or the committed answer, proposes what followed | `ContinuationCache` |
-| Seed cache | Optional, read-only, endings of 3 to 8 tokens from the target's answers to separate training questions, wins only with a strictly longer match. Off in every experiment | `FrozenContinuationCache`, `generate` (`seed_cache`) |
+| Simple text bridge (B1) | Decodes the draft tokens with the whole draft context and keeps the appended characters (empty proposal if the context text changes), re-encodes them after the last 16 tokens of the target's context (chat prompt included), falls back to encoding them in isolation if that prefix is not reproduced, never rewrites committed tokens. Keeps up to K tokens with a fixed draft length. With a stopping rule or a label trace the translation is not cut | `src/specadapt/bridge.py` (`text_proposal`), `generate` (`cut`) |
+| Direct map | Draft piece to target piece when the plain ASCII text is identical. Only a counter: it is compared with the finished text translation and never changes or skips it. Removed from the thesis (2026-12-04) | `VocabularyBridge.__init__`, `VocabularyBridge.map` |
+| Translation cache | Draft tokens to target tokens, exact key of the last 16 target tokens, the last 4 draft context tokens and the draft tokens. One per request, empty translations stored too, written before verification, 4,096 entries, cleared when full | `TokenTrie`, `VocabularyBridge.map` |
+| Request cache | One per request, filled from the plain prompt in target tokens, then from committed tokens. N-grams of 2 to 8 tokens to up to K following tokens, a new continuation replaces the stored one unless shorter, 32,768 entries, least recently written evicted. The lookup reads the response only, so it needs two response tokens | `ContinuationCache`, `generate` |
+| Seed cache | Optional, read-only, no size limit, n-grams of 3 to 8 tokens with the most frequent full continuation of K tokens, from the target's responses to separate GSM8K training questions, wins only with a strictly longer match. Off in every experiment (`seed_cache` is false in the run summaries) | `FrozenContinuationCache`, `generate` (`seed_cache`), `src/demo/benchmark.py` |
 
 - With a stopping rule a cache hit proposes up to 8 tokens, with a fixed draft length 3 (`cache_k`).
-- Open: the direct map on the same-tokenizer pair is implemented, and its check on P1 is still pending in the project log (`training_notes/progress.md`, W2).
+- Shared tokenizer (P1): only the configurations without M1 pass the draft tokens unchanged (`same_tokenizer` in `generate`). With M1 they go through `VocabularyBridge.map` like any other pair (`training_notes/iteration.md`, block 7, step 3). See the open item on P1.
 
 #### Pack M2. Logit alignment (3.4, settings in 4.3.3)
 
@@ -206,7 +227,8 @@ Code: `src/specadapt/alignment.py`, `training/kaggle/train_pair.py`, jobs `train
 Code: `src/specadapt/adaptive_k.py`, `src/specadapt/decoding.py` (`CachedModel.propose`, `generate` with `policy`, `cache_k`, `trace`), `training/kaggle/k_policy.py`, jobs `training/jobs/{p1,p2,p4}-k.toml`. Decisions: `training_notes/iteration.md`, "Decisions".
 
 - Signals: entropy, probability of the first choice, margin between the first two, from the drafter's prediction cast to 32-bit (`token_features`). A cache-hit signal was planned and left out: it is constant when the drafter runs alone to collect labels.
-- Entropy rule: continue while the entropy is at most the threshold (`EntropyKPolicy`). Logistic rule: continue while the estimated chance of acceptance is at least the threshold, three standardised inputs, L2 penalty 1.0 without the intercept, fitted on CPU by Newton steps (`LogisticKPolicy.fit`).
+- Entropy rule: continue while the entropy is at most the threshold (`EntropyKPolicy`). Logistic rule: continue while the estimated chance of acceptance is at least the threshold, three standardised inputs, L2 penalty 1.0 without the intercept, fitted on CPU by Newton steps (`LogisticKPolicy.fit`). Objective behind the gradient in the code: summed log loss plus λ/2 times the squared weights, λ = 1.0. Signals are standardised with the mean and the population standard deviation of the labelled guesses.
+- AdaEDL's bound 1 − √(γH) falls as H grows, so for a fixed threshold θ its test equals γH > (1 − θ)². This is algebra on the formula quoted in 2.1.6, not a claim about AdaEDL's own threshold, which it adjusts while running ("Improving λ via dynamic updates" and Algorithm 1 of the paper, read on arXiv on 2026-12-03).
 - At least 1 and at most 8 tokens per round. The token on which the rule stops is still proposed (`should_continue`).
 - Labels: the LoRA drafter replayed alone with the simple text bridge at eight fixed guesses. Guess i counts as accepted when the text of guesses 1 to i is no longer than the text the target accepted in that round. Labels stop at the first rejection (`text_labels`).
 - The rule is fitted per pair without the bridge, which is switched on around it afterwards. The output never depends on the rule, because every proposed token is still verified.
@@ -244,10 +266,10 @@ What Chapter 4 holds, section by section, for whoever edits or fact-checks it. F
 
 | Section | Holds | Labels |
 | --- | --- | --- |
-| Chapter opening | One paragraph announcing 4.1 to 4.4. | |
+| Chapter overview (unnumbered) | One paragraph announcing 4.1 to 4.4. | |
 | 4.1 Experimental configuration | Two sentences: the prerequisites of every experiment, nothing in it is a result. | |
-| 4.1.1 Datasets | The four kinds of task and how a row becomes a prompt. The datasets' reference answers are never used. The oracle as part of the dataset: each target's greedy answer to every prompt, at most 256 tokens, recorded once, the labels the drafters are trained on (training prompts) and scored against (validation prompts), 54,075 answer tokens on the validation prompts for the Qwen target against 46,349 for Vicuna. The four prompt sets and their jobs (training, validation, test held back, smoke for the live check). The deterministic split (deduplication, test prompts first, Jaccard 0.8 filter, fixed seed, train and validation checked disjoint). | `tab:formats`, `tab:splits` |
-| 4.1.2 Toolchain | One subsection, no sub-subsections. How the oracle is synthesised: one greedy 16-bit pass per target, provenance stored (model, tokenizer and software versions, prompt tokens, hardware), the only step on rented GPUs (A10s on Modal, cap of 25 US dollars, recorded cost 3.52), everything else on the free Kaggle T4 (16 GB, 30 GPU-hours a week). How replay uses it, why it is exact (greedy decoding) and cheap (about 90% less job time on a 12-prompt check against a 4-bit target). What being static allows and costs: drafter-side changes replay freely, a new target, prompt or limit needs a new recording and mismatches are refused, replay counts and never times, covers greedy only, and cannot show that a live target writes the same text (tested in 4.3.1). Pinned versions (PyTorch 2.10, Transformers 4.57.1), 105 tests, the repository. | `fig:pipeline`, `fig:oracle` |
+| 4.1.1 Datasets | The four kinds of task and how a row becomes a prompt. The datasets' reference answers are never used. Why an oracle: the right label for a drafter is its own target's answer, greedy decoding fixes that answer by the prompt, and running a 7B target again for every drafter and setting recomputes the same tokens at the largest cost. What it is: the term from computability theory (a black box that answers one fixed kind of question in a single step, textbook knowledge, not cited) and the definition `eq:oracle`. In practice: a table of each target's greedy answer to every prompt, at most 256 tokens, recorded once, and why knowing only the target's own answer is enough. Its role: the labels the drafters are trained on (training prompts) and scored against (validation prompts), 54,075 answer tokens on the validation prompts for the Qwen target against 46,349 for Vicuna. The four prompt sets and their jobs (training, validation, test held back, smoke for the live check). The deterministic split (deduplication, test prompts first, Jaccard 0.8 filter, fixed seed, train and validation checked disjoint). | `tab:formats`, `eq:oracle`, `tab:splits` |
+| 4.1.2 Toolchain | One subsection, no sub-subsections. How the oracle is recorded: one greedy 16-bit pass per target, provenance stored (model, tokenizer and software versions, prompt tokens, hardware), apart from the live check the only step that runs a 7B target and the only one on rented GPUs (A10s on Modal, cap of 25 US dollars, recorded cost 3.52), everything else on the free Kaggle T4 (16 GB, 30 GPU-hours a week). How replay uses it, why it is exact (greedy decoding) and cheap (about 90% less job time on a 12-prompt check against a 4-bit target). What being static allows and costs: drafter-side changes replay freely, a new target, prompt or limit needs a new recording and mismatches are refused, replay counts and never times, covers greedy only, and cannot show that a live target writes the same text (tested in 4.3.1). Pinned versions (PyTorch 2.10, Transformers 4.57.1), 105 tests, the repository. | `fig:pipeline`, `fig:oracle` |
 | 4.1.3 Setup configuration | The three pairs and what each comparison changes, P2 as the primary pair, how far the pairs compare (P2 and P3 share recorded answers, P1 is not comparable token for token), the configurations by their names in `tab:tiers`. | `tab:pairs` |
 | 4.1.4 Scenarios | One sentence introducing the roadmap, the roadmap (columns Section, Experiment, Question, Setting, Builds on), then three plain paragraphs walking through the experiments, each pointing to its subsection. | `tab:experiments` |
 | 4.2 Evaluation methods | The three shared measures by reference to Chapter 2 (`eq:acceptance`, `eq:cost`), counts pooled over prompts, c measured in 4.3.1, a single-experiment measure defined in its experiment. Gain and relative cost. Why acceptance alone misleads. The conventions: replay, 320 validation prompts, greedy, three guesses, at most 256 tokens, no test-set result, no measured speed, identical answers within a pair, the live check the one exception. | `eq:relative` |
@@ -257,8 +279,8 @@ What Chapter 4 holds, section by section, for whoever edits or fact-checks it. F
 | 4.3.3 Logit alignment | | `eq:top1`, `tab:grid`, `tab:training`, `tab:adapters`, `fig:acceptance-pairs`, `tab:alignment-headline`, `fig:acceptance-task`, `tab:gains`, `fig:top1` |
 | 4.3.4 The bridge with a trained drafter | | `eq:cache-share`, `tab:m1-arms`, `fig:m1-arms` |
 | 4.3.5 Adaptive draft length | | `eq:auc`, `eq:ceiling`, `tab:k-auc`, `tab:k-ceiling` |
-| 4.3.6 Full method comparison and cache behavior | | `eq:mean-k`, `fig:k-arms`, `tab:k-arms-p1`, `tab:k-arms-p2`, `tab:k-arms-p3`, `fig:cache-match`, `tab:k-cache` |
-| 4.4 Discussion of results | The acceptance reading, the modeled-cost reading with the share recovered by T0, why the two readings differ and why the cost reading has the weaker footing, the relation to Chapter 2 under the rules for numbers from other papers. | `eq:recovered` |
+| 4.3.6 Full method comparison | | `eq:mean-k`, `fig:k-arms`, `tab:k-arms-p1`, `tab:k-arms-p2`, `tab:k-arms-p3`, `fig:cache-match`, `tab:k-cache` |
+| 4.4 Discussion of results | The acceptance reading, the modeled-cost reading with the share recovered by T0, why the two readings differ and why the cost reading has the weaker footing, the relation to Chapter 2 under the rules for numbers from other papers. | `eq:recovered`, `tab:rw-omnidraft` |
 
 In all: 8 figures, 18 tables and 8 displayed formulas. The section labels of the experiments are `sec:exp-live`, `sec:exp-baseline`, `sec:exp-alignment`, `sec:exp-bridge`, `sec:exp-adaptive` and `sec:exp-full`. Chapter 2 points to `sec:exp-alignment` (a table note), Chapter 3 to `sec:exp-alignment` (adapter sizes and folding check), Chapter 5 to `sec:discussion`, and 1.5 to `sec:exp-adaptive` and `sec:exp-full`.
 
@@ -268,7 +290,7 @@ Four parts in this order, as plain paragraphs with no run-in labels (rule 19): t
 
 ### What each experiment shows
 
-**4.3.1 Live check of the three pairs.** P1, P2, P3, untrained drafters (B1), 40 smoke prompts, 16-bit targets live on an A10, three guesses per round, the target alone as reference, then a replay of the same prompts. Measures: live acceptance, the step ratio (`eq:step-ratio`), output match out of 40, replay against live with a tolerance of half a point set in advance. Shows: the untrained drafters are usable (25.19%, 20.20%, 26.35% live acceptance). A drafter step costs 0.058, 0.062 and 0.231 of a target step, bridge time included, the values of c of every later modeled cost. The targets wrote about 28 tokens per second one prompt at a time. Replay agreed with live within the tolerance on all three pairs, as recorded in the project log, and every later experiment relies on it. Live answers differed from the target alone on 1, 6 and 4 of 40 prompts, short of the 99% requirement, carried to the limitations. Limit: c is one measurement on 40 prompts with untrained drafters on one GPU. Evidence: pack E2.
+**4.3.1 Live check of the three pairs.** P1, P2, P3, untrained drafters (B1), 40 smoke prompts, 16-bit targets live on an A10, three guesses per round, the target alone as reference, then a replay of the same prompts. Measures: live acceptance, the step ratio (`eq:step-ratio`), output match out of 40, replay against live with a tolerance of half a point set in advance. Shows: the untrained drafters are usable (25.19%, 20.20%, 26.35% live acceptance). A drafter step costs 0.058, 0.062 and 0.231 of a target step, bridge time included, the values of c of every later modeled cost. The targets wrote about 28 tokens per second one prompt at a time. Replay agreed with live within the tolerance on all three pairs, as recorded in the project log, and every later experiment relies on it. Live answers differed from the target alone on 1, 6 and 4 of 40 prompts, short of the 99% requirement, carried to the limitations. A repeat on T4 GPUs traces its own mismatches to near-ties under 16-bit rounding: one sentence in the note of `tab:stage1`, an accepted trade-off and not a finding (author, 2026-12-03). Limit: c is one measurement on 40 prompts with untrained drafters on one GPU. Evidence: pack E2.
 
 **4.3.2 Untrained baseline.** P1, P2, P3, B1, replay on the 320 validation prompts (80 per task), three guesses. No new measure. Shows: 24.90% (P1), 18.63% (P2) and 23.93% (P3) of proposals accepted. P2 is lowest overall and on every task, code is the hardest task on all three pairs. These rows are the reference for every gain and relative cost. Limit: validation prompts, replay, one configuration. Evidence: packs E3 and E4, rows B1.
 
@@ -278,9 +300,9 @@ Four parts in this order, as plain paragraphs with no run-in labels (rule 19): t
 
 **4.3.5 Adaptive draft length.** M3 alone on the LoRA drafter, without the full bridge. One job per pair in five stages: two gates reproducing the counts of 4.3.3 (all passed), labels from an eight-guess replay of the LoRA drafter on 720 training and the validation prompts with the logistic rule fitted on training labels only, the ceiling, the threshold choice (10th to 90th percentile of the rule's signal, 80-prompt validation subset, lowest modeled cost kept), and the replay of the configurations on all 320 validation prompts, of which this section reads those that add a rule to the LoRA drafter. Kept thresholds: 30th or 50th percentile for the logistic rule, 50th or 70th for entropy. Thresholds are chosen by cost, never by acceptance. Stated consequences: the 80 threshold prompts are among the 320 reported, and the rule is fitted on prompts the drafter was trained on. Measures: AUC (`eq:auc`), the ceiling and the share of the gap closed (`eq:ceiling`), cuts against three fixed guesses. Shows: validation AUCs of 0.82 to 0.85, logistic ahead of entropy by at most 0.01, and labels accepted more often on the training prompts (3 to 4 pp on P1 and P2, 10 on P3). A stopping rule lowers the LoRA drafter's cost on every pair, by 5.4%, 4.5% and 10.6% (logistic) and 4.7%, 3.8% and 10.7% (entropy), the two rules within 0.005 in cost. It closes about a third of the gap to the ceiling on P1 and P2 and about half on P3, and the ceiling cannot be reached. Eight fixed guesses are worse than three on every pair. Limits: validation prompts in replay, thresholds chosen on 80 of the 320 reported prompts, one seed, no confidence intervals, and a modeled cost that leaves out the rule and rests on c measured once. Evidence: pack E6.
 
-**4.3.6 Full method comparison and cache behavior.** The final replay of the same job: seven configurations on all 320 validation prompts, with the thresholds of 4.3.5. T0 has its own entropy thresholds, from the untrained drafter's labels on 80 training prompts, and on P3 the kept one is the 10th percentile, the edge of the grid. Measures: cache acceptance by match length, mean draft length (`eq:mean-k`, tokens and not the steps S of the cost). Shows: on P3 the untrained baseline is modeled as slower than the target alone. The bridge lowers the cost where the tokenizers differ and raises it on P1, where about a quarter of the rounds are served by the cache (a hypothesis given for why). The full method is cheapest on P2 (0.752 of B1) and P3 (0.657), and on P1 the LoRA drafter with the logistic rule and no bridge (0.771). The LoRA half of 4.3.4 is confirmed on 320 prompts. The rule keeps proposals near three tokens where drafter steps are cheap (P1, P2) and cuts them below two on P3, saving about a third of the drafter's steps there. Two-token matches are the most common cache proposals and the least accepted, and with eight-token proposals the drafter's own rounds are accepted far more often. Limits: those of 4.3.5, and the modeled cost also leaves out the bridge and the caches. Evidence: pack E6.
+**4.3.6 Full method comparison.** The final replay of the same job: seven configurations on all 320 validation prompts, with the thresholds of 4.3.5. T0 has its own entropy thresholds, from the untrained drafter's labels on 80 training prompts, and on P3 the kept one is the 10th percentile, the edge of the grid. Measures: cache acceptance by match length, mean draft length (`eq:mean-k`, tokens and not the steps S of the cost). Shows: on P3 the untrained baseline is modeled as slower than the target alone. The bridge lowers the cost where the tokenizers differ and raises it on P1, where about a quarter of the rounds are served by the cache (a hypothesis given for why). The full method is cheapest on P2 (0.752 of B1) and P3 (0.657), and on P1 the LoRA drafter with the logistic rule and no bridge (0.771). The LoRA half of 4.3.4 is confirmed on 320 prompts. The rule keeps proposals near three tokens where drafter steps are cheap (P1, P2) and cuts them below two on P3, saving about a third of the drafter's steps there. Two-token matches are the most common cache proposals and the least accepted, and with eight-token proposals the drafter's own rounds are accepted far more often. Limits: those of 4.3.5, and the modeled cost also leaves out the bridge and the caches. Evidence: pack E6.
 
-**4.4 Discussion of results.** By acceptance, LoRA does most of the work, the output adapter recovers about a third of LoRA's gain (34.4%, 37.0%, 37.8%), and the training-free bridge helps only an untrained drafter. By modeled cost, T0 recovers about a third (P1), a little under half (P2) and about seven tenths (P3) of the cheapest configuration's saving (`eq:recovered`), and on P3 it is cheaper than the LoRA drafter with three fixed guesses. T0 gets there by drafting less: drafter steps fall by half or more, tokens per call stay close on P1 and P2 and fall somewhat on P3. Relation to Chapter 2: P1 tokens per call 1.75 to 2.14 with LoRA and 2.27 with the rule, against Spec-Bench's 2.28, LoRA's acceptance in OmniDraft's range, the rule's 3.8% to 10.7% against AdaEDL's 2% to 10%, the P3 baseline in line with Timor et al.'s warning, none of them a matched run. Evidence: pack 4.4.
+**4.4 Discussion of results.** By acceptance, LoRA does most of the work, the output adapter recovers about a third of LoRA's gain (34.4%, 37.0%, 37.8%), and the training-free bridge helps only an untrained drafter. By modeled cost, T0 recovers about a third (P1), a little under half (P2) and about seven tenths (P3) of the cheapest configuration's saving (`eq:recovered`), and on P3 it is cheaper than the LoRA drafter with three fixed guesses. T0 gets there by drafting less: drafter steps fall by half or more, tokens per call stay close on P1 and P2 and fall somewhat on P3. Relation to Chapter 2: P1 tokens per call 1.75 to 2.14 with LoRA and 2.27 with the rule, against Spec-Bench's 2.28, LoRA's acceptance at or above OmniDraft's published one (`tab:rw-omnidraft`), the rule's 3.8% to 10.7% against AdaEDL's 2% to 10%, the P3 baseline in line with Timor et al.'s warning, none of them a matched run. Evidence: pack 4.4. Comparison with OmniDraft, read in the proceedings PDF (NeurIPS 2025, papers.nips.cc) on 2026-12-04: code not released (checklist item 5, answer No, legal review pending), 3 runs with different seeds (A.2), test sets of 200, 228, 100 and 100 prompts (Table 9), temperature 0.01 and acceptance averaged over decoding steps (§4), draft length of Table 1 not stated. Table 5 (Llama3-8B, GSM8K subset, full method): acceptance 0.46 at k = 3 and 0.41 at k = 4. Ours: 80 validation prompts per task, also used for selection, one seed, code from MBPP only, K = 3, acceptance pooled over all guesses.
 
 ### Formulas
 
@@ -288,12 +310,13 @@ Every formula uses the `#formula(...)` cheat-sheet form. Symbols follow the two 
 
 | Label | Section | Measure | Code |
 | --- | --- | --- | --- |
+| `eq:oracle` | 4.1.1 | the oracle O(x, t): the next token of the target's greedy answer to x after its first t tokens, 0 ≤ t < N, N at most 256 (a definition, not a measure) | `src/specadapt/oracle.py` |
 | `eq:relative` | 4.2 | gain Δ in pp and relative cost ρ against B1 | `training/kaggle/train_pair.py` (`t2_gain_pp`), `training/kaggle/k_policy.py` (`cost_vs_b1_k3`) |
 | `eq:step-ratio` | 4.3.1 | step ratio c, bridge time included | `modal/stage1_smoke.py` |
 | `eq:top1` | 4.3.3 | top-1 agreement M / T, with T counted in the drafter's own tokenization (62,972 for P2 and P3, 46,387 for P1, not the answer-token counts of 4.1.1) | training run summary, key `trials` |
 | `eq:cache-share` | 4.3.4 | share of rounds served by the cache | `training/kaggle/m1_combo.py` (`rates`) |
 | `eq:auc` | 4.3.5 | AUC, Mann-Whitney form with ties counted half | `src/specadapt/adaptive_k.py` (`auc`), scores in `training/kaggle/k_policy.py` |
-| `eq:ceiling` | 4.3.5 | ceiling cost and share of the gap closed | `training/kaggle/k_policy.py` (`ceiling`) |
+| `eq:ceiling` | 4.3.5 | oracle lower bound C_oracle and fraction of the gap closed | `training/kaggle/k_policy.py` (`ceiling`) |
 | `eq:mean-k` | 4.3.6 | mean draft length D / (R − R_cache), D the proposed tokens without an end-of-sequence guess, not the steps S (P2 baseline: 107,433 tokens against 107,338 steps) | `training/kaggle/m1_combo.py` (`rates`, `mean_k`), `src/specadapt/decoding.py` (`draft_tokens`) |
 | `eq:recovered` | 4.4 | share of the cheapest configuration's saving recovered by T0 | derived, pack 4.4 |
 
@@ -341,6 +364,7 @@ Files: `results/modal/20261123T141520817523Z/smoke-vicuna_7b.json` (P1) and `smo
 
 - How `ratio` is computed (`stage1_smoke.py`): drafter step = (drafter seconds + bridge seconds) ÷ drafter steps, over the 40 prompts decoded with B1; target step = target model seconds ÷ target steps, in the target-alone run of the same prompts.
 - Replay against live, same 40 prompts: gaps of 0.00112 (P1), 0.00183 (P2) and 0.00053 (P3) in acceptance, against a limit of 0.005 set in advance. Source: `training_notes/progress.md`, stage 1 row. The result file of that run is not on disk (see Open items), so the thesis says "recorded in the project log" and prints no gap per pair.
+- Repeat of the output match on two Kaggle T4s, 16-bit, same 40 prompts (`results/runs/20261203T144555190521Z/summary.json`, key `targets`): 38 (P1), 38 (P2) and 36 (P3, `P4` in the file) of 40. At the first difference of each of the 8 mismatches, the two tokens written are the target's two best, and a 32-bit pass puts them 0.004 to 0.024 apart (`mismatches[].fp32.top`). No cache-state errors, no invalid token IDs, and changing the proposed tokens never changed the scores before them (40 of 40 prompts per target). The A10 mismatches themselves were not examined, so the thesis states the cause for the repeat only. The script (`exactness_probe.py`) is not in the repository, its hash is in the submission file.
 
 #### Pack E3 and E4. Untrained baseline and logit alignment (4.3.2, 4.3.3)
 
@@ -539,12 +563,15 @@ Recomputed from the packs above:
 
 ### Future work behind 5.3
 
-None of this has run. Sources: `training_notes/training.md` §5 to §7, `training_notes/iteration.md`.
+Rewritten on 2026-12-03 after the author's review: 5.3 proposes high-level extensions of the research. It is not a list of remaining runs, and testing one more target or a wider grid is not a direction. What is missing from the evaluation is a limitation (5.2), and 5.3 refers to it once. None of this has run, and no outcome is promised.
 
-- Test replay once, with adapters, rules and thresholds frozen, and a paired bootstrap over prompts. Validation intervals need no GPU for the stopping-rule runs and the 80-prompt run, whose per-prompt counts are saved. The three training runs saved totals and per-task counts only.
-- The live run on the 200 core test prompts: speed-up, time of the bridge and the rule against the 10% budget, exact match with the target.
-- A minimum match length and a shorter proposal for the cache, further free signals for the rule (position in the round, confidence of the previous token, running product of confidences), a rule for the output adapter, joint training of drafter and rule.
-- A wider learning-rate grid, ablations on P2 (share of the training data, leaving one task out, seed cache size, T0 without caches), the Llama-3.1-8B target, sampled verification.
+| Direction | Says | Grounded in |
+| --- | --- | --- |
+| What a drafter is trained for | Drafter, stopping rule and cache trained together as one policy for the least time per token, with the oracle scoring every decision | On P3, T0 (0.772) is cheaper than the LoRA drafter with three fixed guesses (0.813), pack E6 |
+| One drafter for any target | A model that predicts the adapter from a few answers of a new target, and a drafter that writes directly in the target's tokens | One small adapter per pair is enough to align a drafter, but each pair needs its own training run, packs E3 and E4 |
+| Speculation between machines | The drafter on a personal device and the target in a data centre, where the network cost of a call rewards longer and better judged drafts. Sampled decoding would need probabilities carried across vocabularies | The target is seen only through its tokens (3.1), greedy decoding only (5.2) |
+
+Left out of the thesis as remaining work of the project, not research directions (`training_notes/training.md` §5 to §7, `training_notes/iteration.md`): the test replay with a paired bootstrap, the live run on the test prompts, cache and rule tuning, a wider learning-rate grid, the ablations on P2, and the Llama-3.1-8B target.
 
 ## Run register
 
@@ -568,6 +595,7 @@ Result files are under `results/`, code states are Git commits of this repositor
 | `20261127T021620431278Z` | 105 tests | `94474f5`, dirty (the changes committed next as `4bb505e`) | `submission-20261127T021620431278Z.json` | 4.1.2 |
 | `20261127T021748338460Z` | P3 stopping rule, seven configurations | `4bb505e`, clean | `runs/20261127T021748338460Z/` | 4.3.5, 4.3.6 |
 | `20261127T021809418137Z` | P1 stopping rule, seven configurations | `4bb505e`, clean | `runs/20261127T021809418137Z/` | 4.3.5, 4.3.6 |
+| `20261203T144555190521Z` | Output match repeated live on two T4s, P1 to P3, 40 smoke prompts | none recorded | `runs/20261203T144555190521Z/` | 4.3.1 (table note) |
 
 Charts are drawn from these files by one script each in `thesis/figures/` (`make_*.py`). The run each script reads is set once, in `thesis/figures/_style.py`. Diagrams are in `thesis/src/diagrams.typ`.
 
@@ -581,35 +609,35 @@ Charts are drawn from these files by one script each in `thesis/figures/` (`make
 
 ## References
 
-Thirty entries, the repository included, which is the top of the range: a new one replaces one of these. Ten were checked on 2026-11-28, the other twenty on 2026-12-03 (Y. Hu et al. replaced PyTorch that day, at the author's request), when LoRA and EAGLE were also raised from preprints to their venues and page numbers were added to Leviathan et al., Xia et al. and Timor et al. All are in `refs.bib` and all are cited.
+Thirty entries, the repository included, which is the top of the range: a new one replaces one of these. Since 2026-12-04 they are printed as two lists (advisor): 26 papers (`refs.bib`, [1] to [26]) and 4 GitHub repositories (`repos.bib`, [27] to [30]: specadapt-repo, saxena2023pld, specbench-leaderboard, taori2023alpaca), each in the order of first citation, each entry with a checked link. Ten were checked on 2026-11-28, the other twenty on 2026-12-03 (Y. Hu et al. replaced PyTorch that day, at the author's request), when LoRA and EAGLE were also raised from preprints to their venues and page numbers were added to Leviathan et al., Xia et al. and Timor et al. All are in `refs.bib` and all are cited.
 
 The table is in the order of first citation, which is the numbering of the PDF. "First" is the section of the first mention, "Again" the places with their own reason to cite (a definition, an equation, a figure, a number).
 
 | Key | Work | Job in the thesis | First | Again | Source checked |
 | --- | --- | --- | --- | --- | --- |
-| leviathan2023fast | Leviathan et al., speculative decoding (ICML 2023) | the one source for speculative decoding, its cost model, memory bandwidth as the limit | 1.1 | 2.1, 2.2, 2.6 | PMLR 202 |
+| leviathan2023fast | Leviathan et al., speculative decoding (ICML 2023) | the one source for speculative decoding, its cost model, memory bandwidth as the limit, the measured speed-up of 2X to 3X with T5-XXL (11B) and identical outputs | 1.1 | 2.1.1, 2.1.2, 2.1.6 | PMLR 202 |
 | miao2024specinfer | SpecInfer (ASPLOS 2024) | source of the Llama-68M and Llama-160M drafters | 1.1 | 4.1.3 | Crossref (10.1145/3620666.3651335), arXiv 2305.09781, named by both model cards |
-| qwen2024qwen25 | Qwen2.5 technical report (arXiv 2412.15115) | target of P2 and P3 | 1.1 | 2.3 (vocabulary size), 4.1.3 | arXiv |
-| zhou2024distillspec | DistillSpec (ICLR 2024) | distilling the target into the whole drafter | 1.2 | 2.5 | ICLR proceedings and arXiv 2310.08461 |
-| timor2025heterogeneous | Timor et al., heterogeneous vocabularies (ICML 2025) | the string-level bridge, our baseline | 1.2 | 2.3, 3.3, 4.4 | PMLR 267 |
-| ramakrishnan2025omnidraft | OmniDraft (NeurIPS 2025) | the closest work, compared on acceptance | 1.2 | 2.3, 2.4 (figure), 2.7 | arXiv |
-| hu2021lora | LoRA (ICLR 2022) | the adapter, folded without latency | 1.4 | 2.5, 3.4 | iclr.cc (ICLR 2022) |
+| qwen2024qwen25 | Qwen2.5 technical report (arXiv 2412.15115) | target of P2 and P3 | 1.1 | 2.1.3 (vocabulary size), 4.1.3 | arXiv |
+| zhou2024distillspec | DistillSpec (ICLR 2024) | distilling the target into the whole drafter | 1.2 | 2.2.1 | ICLR proceedings and arXiv 2310.08461 |
+| timor2025heterogeneous | Timor et al., heterogeneous vocabularies (ICML 2025) | the string-level bridge, our baseline | 1.2 | 2.1.3, 2.2.2, 3.3, 4.4 | PMLR 267 |
+| ramakrishnan2025omnidraft | OmniDraft (NeurIPS 2025) | the closest work, compared on acceptance | 1.2 | 2.1.4 (figure source), 2.2.3, 4.4 | arXiv |
+| hu2021lora | LoRA (ICLR 2022) | the adapter, folded without latency | 1.4 | 2.1.5, 3.4 | iclr.cc (ICLR 2022) |
 | specadapt-repo | The project repository | code, run register, environment, full tables | 1.4 | 4.1.2 | repository |
-| vaswani2017attention | Vaswani et al., the Transformer (NeurIPS 2017) | the architecture of every model used | 2.1 | none | NeurIPS proceedings |
-| touvron2023llama | LLaMA (arXiv 2302.13971) | the block design the drafters follow | 2.1 | none | arXiv |
-| hu2025speculative | Y. Hu et al., survey (arXiv 2502.19732). Written "Y. Hu et al." in the text, never "Hu et al.", which is LoRA | source of `fig:llm` | 2.1 | none | arXiv and the PDF |
-| pope2023efficiently | Pope et al., efficient Transformer inference (MLSys 2023) | the key-value cache | 2.1 | none | MLSys proceedings, author list from the paper |
-| chen2023accelerating | Chen et al., speculative sampling (arXiv 2302.01318) | scoring several tokens in parallel costs about one pass, modified rejection sampling. Never next to Leviathan et al. | 2.1 | 2.2 | arXiv |
-| sennrich2016neural | Sennrich et al., byte-pair encoding (ACL 2016) | the principle of the target's tokenizer | 2.3 | none | ACL Anthology |
-| kudo2018sentencepiece | SentencePiece (EMNLP 2018 demo) | the drafter's tokenizer | 2.3 | none | ACL Anthology |
-| saxena2023pld | Prompt lookup decoding (GitHub) | precedent of the continuation cache | 2.4 | 3.3 | repository |
-| specbench-leaderboard | Spec-Bench leaderboard | the two-model baseline numbers | 2.4 | 2.7, 4.4 | repository |
-| hinton2015distilling | Hinton et al., knowledge distillation (arXiv 1503.02531) | the student and teacher idea | 2.5 | none | arXiv |
-| kim2016sequence | Kim and Rush, sequence-level distillation (EMNLP 2016) | training on the teacher's own text, as logit alignment does | 2.5 | none | ACL Anthology |
-| agrawal2024adaedl | AdaEDL (NeurIPS 2024 workshop) | precedent of the entropy stopping rule | 2.6 | 3.5, 4.4 | arXiv |
-| xia2024unlocking | Xia et al., survey and Spec-Bench (ACL 2024 Findings) | the taxonomy of the field | 2.7 | none | ACL Anthology |
-| cai2024medusa | Medusa (ICML 2024) | extra prediction heads on the target | 2.7 | none | PMLR 235 |
-| li2024eagle | EAGLE (ICML 2024) | the model-modifying family and its cost | 2.7 | none | PMLR 235 |
+| vaswani2017attention | Vaswani et al., the Transformer (NeurIPS 2017) | the architecture of every model used | 2.1.1 | none | NeurIPS proceedings |
+| touvron2023llama | LLaMA (arXiv 2302.13971) | the block design the drafters follow | 2.1.1 | none | arXiv |
+| hu2025speculative | Y. Hu et al., survey (arXiv 2502.19732). Written "Y. Hu et al." in the text, never "Hu et al.", which is LoRA | source of `fig:llm` | 2.1.1 | none | arXiv and the PDF |
+| pope2023efficiently | Pope et al., efficient Transformer inference (MLSys 2023) | the key-value cache | 2.1.1 | none | MLSys proceedings, author list from the paper |
+| chen2023accelerating | Chen et al., speculative sampling (arXiv 2302.01318) | scoring several tokens in parallel costs about one pass, modified rejection sampling. Never next to Leviathan et al. | 2.1.1 | 2.1.2 | arXiv |
+| xia2024unlocking | Xia et al., survey and Spec-Bench (ACL 2024 Findings) | source of `fig:spec-round`, the taxonomy of the field | 2.1.2 | 2.2 | ACL Anthology |
+| sennrich2016neural | Sennrich et al., byte-pair encoding (ACL 2016) | the principle of the target's tokenizer | 2.1.3 | none | ACL Anthology |
+| kudo2018sentencepiece | SentencePiece (EMNLP 2018 demo) | the drafter's tokenizer | 2.1.3 | none | ACL Anthology |
+| saxena2023pld | Prompt lookup decoding (GitHub) | precedent of the continuation cache | 2.1.4 | 3.3 | repository |
+| specbench-leaderboard | Spec-Bench leaderboard | the two-model baseline numbers | 2.1.4 | 4.4 | repository |
+| hinton2015distilling | Hinton et al., knowledge distillation (arXiv 1503.02531) | the student and teacher idea | 2.1.5 | none | arXiv |
+| kim2016sequence | Kim and Rush, sequence-level distillation (EMNLP 2016) | training on the teacher's own text, as logit alignment does | 2.1.5 | none | ACL Anthology |
+| agrawal2024adaedl | AdaEDL (NeurIPS 2024 workshop) | precedent of the entropy stopping rule | 2.1.6 | 3.5, 4.4 | arXiv |
+| cai2024medusa | Medusa (ICML 2024) | extra prediction heads on the target | 2.2 | none | PMLR 235 |
+| li2024eagle | EAGLE (ICML 2024) | the model-modifying family and its cost | 2.2 | none | PMLR 235 |
 | cobbe2021training | GSM8K (arXiv 2110.14168) | maths prompts | 4.1.1 | none | arXiv |
 | chen2021evaluating | HumanEval (arXiv 2107.03374) | code prompts | 4.1.1 | none | arXiv |
 | austin2021program | MBPP (arXiv 2108.07732) | code prompts | 4.1.1 | none | arXiv |
@@ -624,17 +652,18 @@ Considered and left out, because the survey covers them or the thesis does not r
 
 **Left from the Chapter 2 and references revision (2026-12-03).**
 
-- The LaTeX mirror is behind: Chapters 1 to 4 (with the hyphenated list of 1.5, the first list the mirror has to carry), `refs.bib`, `fig-guesses`, `fig-passes`, `fig-round-example`, `fig-adapters`, `fig-pipeline` and the image of `fig:llm`. Its `main.tex` also has the old forced order as a `\nocite{...}` line, and step 5 of the Typst to Overleaf part of the `thesis-overleaf-sync` skill says to keep that line up to date. Both go when the author next asks for a sync.
+- The LaTeX mirror is behind: Chapters 1 to 5 (with the hyphenated lists of 1.4, 1.5 and 5.1, the first lists the mirror has to carry, and the pseudo-code as `alg:round`, an algorithm and no longer a figure, with the figures after it renumbered), `refs.bib`, `fig-guesses`, `fig-passes`, `fig-adapters`, `fig-pipeline`, the images of `fig:llm` and `fig:spec-round`, and `fig-round-example`, which no longer exists. Its `main.tex` also has the old forced order as a `\nocite{...}` line, and step 5 of the Typst to Overleaf part of the `thesis-overleaf-sync` skill says to keep that line up to date. Both go when the author next asks for a sync.
 
 **Author decisions.**
 
-- OmniDraft acceptance table (Chapter 2): kept, worded "same range" with every difference stated. OmniDraft's Vicuna table (joint distillation) has rows above our P1 acceptance, which is why the Qwen rows are used. Keep or drop.
-- Answer to the research question (4.4, "Discussion of results"): the draft gives both readings (acceptance: lightweight changes do not recover most of the gain; modeled cost: the training-free tier recovers a third to seven tenths). If the headline changes, edit the abstract, 1.4, 4.4 and 5.1.
+- The bridge on P1 (found 2026-12-04, not in the thesis). With M1 on, P1's draft tokens take the text route although they are already valid, and the Vicuna tokenizer puts a space in front of text that starts inside a word or at a punctuation mark. Offline check with the pinned tokenizers: at up to 30 random positions of each of the 320 recorded P1 validation responses (9,146 in all), the target's own next three tokens were given to `text_proposal` as if drafted. The first token came back wrong at 1,479 positions (16.2%: maths 18.6%, code 20.3%, instruction 16.1%, summarization 9.8%), which rejects the whole proposal. This competes with the hypothesis of 4.3.6 that on P1 the cache only displaces good proposals. Decide: reword the hypothesis, or bypass the translation on P1, rerun its three M1 configurations and update the numbers.
+- OmniDraft acceptance table: moved to 4.4 (advisor, 2026-12-04), framed as indicative and promising, not as a benchmark result (author, 2026-12-04), with the prompt counts of both works in the table and no bold. OmniDraft's Table 3 also reports Qwen2.5 7B, the target version of P2 and P3, with the 68M and the 160M drafter, but for GSM8K and MBPP+HumanEval only (68M: 0.15 to 0.401 and 0.10 to 0.27, 160M: 0.18 to 0.47 and 0.13 to 0.32). It would be the closer match on two tasks. Keep the Qwen2 rows on four tasks, or change.
+- Answer to the research question (4.4, "Discussion of results"): the draft gives both readings (acceptance: training-free changes do not recover the gain, the lightweight LoRA adapter does (author, 2026-12-04); modeled cost: the training-free tier recovers a third to seven tenths). If the headline changes, edit the abstract, 1.4, 4.4 and 5.1.
 - Title "Improving Speculative Decoding via Draft Adapters": does it still fit, with the bridge and the stopping rule as contributions?
 - Chapter 4 as of 2026-12-02 (see "Chapter 4 as written"): the mentor's tree stops at 4.2, so the detailed experiments are 4.3 and the discussion is 4.4 (confirmed by the author, 2026-12-03).
-- Build of 2026-12-03, after 4.3.5 was split: 64 pages, 51 body pages, Chapter 1 5 pages, Chapter 2 11 pages, Chapter 3 9 pages, Chapter 4 24 pages. The only pages under 90% are the last pages of Chapters 1 to 4: 5 (46%), 16 (44%), 25 (29%) and 49 (76%). Reported, not padded.
+- Build of 2026-12-04, after the indicative comparison with OmniDraft in 4.4, the tighter contributions and the fuller abbreviations: 66 pages, 53 body pages, Chapter 1 5 pages, Chapter 2 11 pages, Chapter 3 10 pages, Chapter 4 25 pages, Chapter 5 2 pages. The only pages under 90% are the last pages of Chapters 1 to 4: 5 (37%), 16 (63%), 26 (57%) and 51 (62%). Reported, not padded.
 
-**Numbers from other papers to re-read in the PDFs** (read through a machine summary, not verbatim): OmniDraft Table 1 (Qwen2 rows), Timor et al. Table 1 (6 of 24 configurations below 1x, lowest 0.63x), AdaEDL Table 1 (the 2% to 10% at static length 3 is derived). Spec-Bench is cited from its leaderboard (1.79x); the paper's Table 5 gives 1.77x for the same baseline. Confirm that Spec-Bench's mean accepted tokens counts the target's own token, as our tokens per target call does.
+**Numbers from other papers to re-read in the PDFs** (OmniDraft Table 1 and Timor et al. Table 1 were re-read and confirmed on 2026-12-04) (read through a machine summary, not verbatim): AdaEDL Table 1 (the 2% to 10% at static length 3 is derived). The 1.79x of Spec-Bench is no longer in the thesis. Confirm that Spec-Bench's mean accepted tokens counts the target's own token, as our tokens per target call does.
 
 **Claims checked on 2026-11-29 in the arXiv HTML pages, through a fetch agent** (re-read in the PDFs): Leviathan et al. Eq. 1, Theorem 3.8 and §3.5 (expected tokens per round, improvement factor, best γ depends on α and c), LoRA §4.1 and §5.1 (B starts at zero, α/r scaling, merged weights, W_q and W_v in most experiments), OmniDraft §3.1 to §3.3 (n-gram cache of target-draft translations filled online, online distillation from accepted and corrected outputs, stopping head predicting acceptance from the proposed token's embedding), AdaEDL §1 to §3 (bound 1 − √(γH), "training-free").
 

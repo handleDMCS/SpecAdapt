@@ -1,4 +1,4 @@
-"""Acceptance of continuation-cache proposals by matched ending length, LoRA drafter with M1.
+"""Acceptance of continuation-cache proposals by matched n-gram length, LoRA drafter with M1.
 
 (a) fixed K = 3, so a cache hit proposes 3 tokens; (b) logistic rule, so a cache hit proposes 8.
 One line per pair (blue P1, orange P2, green P3), also told apart by marker and line style.
@@ -22,11 +22,11 @@ for ax, (arm, title) in zip(axes, PANELS):
                 markersize=5.5, linewidth=1.2, label=pair)
     ax.set_xticks(range(2, 9))
     ax.set_xlim(1.6, 8.4)
-    ax.set_xlabel("Length of the matched ending (tokens)")
+    ax.set_xlabel("Matched n-gram length (tokens)")
     ax.set_title(title, fontsize=10, color=INK)
     tidy(ax)
     if arm == "T2-logistic-m1":
-        ax.annotate("two-token matches:\nweakest proposals", (2, lowest), xytext=(3.2, 6), fontsize=8.5,
+        ax.annotate("2-token matches:\nweakest proposals", (2, lowest), xytext=(3.2, 6), fontsize=8.5,
                     color=INK, arrowprops=dict(arrowstyle="->", color=INK, linewidth=0.7))
 axes[0].set_ylabel("Cache proposals accepted (%)")
 axes[0].set_ylim(0, 75)

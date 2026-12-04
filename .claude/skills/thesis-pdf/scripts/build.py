@@ -33,7 +33,7 @@ MIN_FIGURE_GAP = 18
 MIN_PAGE_FILL = 0.90
 MAX_BLANK_BAND = 48
 # Caption labels end with a full stop: "Figure 2.1. Caption" (author, 2026-11-28).
-CAPTION = re.compile(r"^(Figure|Table) [A-Z0-9]+\.\d+\.(?:\s|$)")
+CAPTION = re.compile(r"^(Figure|Table|Algorithm) [A-Z0-9]+\.\d+\.(?:\s|$)")
 # A figure, table or pseudo-code block in a chapter source. Two of them with no paragraph of
 # prose in between are stacked back to back, which the author does not allow (2026-11-28).
 FIGURE_START = re.compile(r"^#(?:figure|algorithm|karms)\(")
@@ -56,8 +56,9 @@ CITATION = re.compile(r"@([A-Za-z][\w:-]*[\w])")
 HEADING = re.compile(r"^(=+) (.+?)(?:\s*<[\w:.-]+>)?\s*$")
 # One source per concept and one marker per work in a section (author, 2026-12-03).
 CITED_AGAIN_OK = re.compile(r"\[Source: |^\s*tnote\[")
-# The chapter overview is the one hyphenated list of the thesis (author, 2026-12-03).
-LIST_SECTION = "thesis structure"
+# The three sections written as a lead-in and a hyphenated list (author, 2026-12-03): 1.4, 1.5 and 5.1, as
+# (chapter number, title). They skip the list and paragraph-count checks, and every other section is checked.
+LIST_SECTIONS = {("1", "contributions of the thesis"), ("1", "thesis structure"), ("5", "summary of findings")}
 LIST_ITEM = re.compile(r"^\s*(?:[-+]|\d+\.) \S")
 PROSE = re.compile(r"^(?:[A-Za-z0-9@*_\"“]|\$\S)")
 
@@ -66,14 +67,14 @@ def citation_style(chapters, keys):
     """(adjacent markers, repeated markers) in the numbered chapter files, as (file, line, text).
 
     Two markers with only space or a comma between them cite one concept from two works. A repeat is a work
-    cited twice in one numbered section (X.Y), not counting source lines and table notes.
+    cited twice in one numbered section at its lowest level (X.Y or X.Y.Z), not counting source lines and table notes.
     """
     adjacent, repeated = [], []
     for path in sorted(chapters.glob("[1-9]-*.typ")):
         seen = set()
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             heading = HEADING.match(line)
-            if heading and len(heading.group(1)) <= 2:
+            if heading:
                 seen = set()
             found = [match for match in CITATION.finditer(line) if match.group(1) in keys]
             for first, second in zip(found, found[1:]):
@@ -119,9 +120,9 @@ def source_style(chapters):
                     if section and section[2] < MIN_PARAGRAPHS:
                         thin.append(tuple(section))
                     # Future work is two short paragraphs by the mentor's rule, so it is not counted.
-                    # The chapter overview is a short introduction and a list.
+                    # The sections of LIST_SECTIONS are a short lead-in and a list.
                     title = heading.group(2).strip().lower()
-                    lists_allowed = title == LIST_SECTION
+                    lists_allowed = level == 2 and (path.name.split("-")[0], title) in LIST_SECTIONS
                     exempt = title == "future work" or lists_allowed
                     section = [path.name, heading.group(2), 0] if level == 2 and counted and not exempt else None
                 block_start = True
@@ -382,7 +383,9 @@ def check(pdf_path, chapters=None):
     if chapters is not None and chapters.is_dir():
         bib = chapters.parent / "refs.bib"
         if bib.exists():
-            keys = set(re.findall(r"^@\w+\{([^,\s]+),", bib.read_text(encoding="utf-8"), re.M))
+            # Papers are in refs.bib, GitHub repositories in repos.bib; each has its own list in the PDF.
+            sources = "\n".join(path.read_text(encoding="utf-8") for path in sorted(chapters.parent.glob("*.bib")))
+            keys = set(re.findall(r"^@\w+\{([^,\s]+),", sources, re.M))
             cited_in = {path.name: {key for key in CITATION.findall(path.read_text(encoding="utf-8")) if key in keys}
                         for path in chapters.glob("*.typ")}
             cited = set().union(*cited_in.values())
