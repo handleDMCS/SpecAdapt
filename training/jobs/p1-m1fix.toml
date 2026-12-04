@@ -1,0 +1,34 @@
+# P1's seven arms replayed with the bridge fixed for a shared tokenizer (training_notes/m1_p1_fix.md).
+# Replay only: weights, logistic rule and thresholds are the stored ones, checked by SHA-256.
+# Weights: run 20261126T144529500687Z, attached with --kernel-source dungg1810/specadapt-p1.
+# Policies: run 20261127T021809418137Z, attached with --kernel-source dungg1810/specadapt-p1-k.
+pair = "P1"
+t2_sha256 = "67959a571603d9be20842b019109b684b7a91e7caf8cf34ba0d1413be9a26787"
+# The values below equal those of p1-k.toml.
+cost_ratio = 0.0575
+same_tokenizer = true
+k = 3
+k_max = 8
+cache_k = 8
+sweep_prompts_per_task = 20
+seed = 42
+max_minutes = 120
+preflight_minutes = 5
+
+[policies]
+entropy-b1-m1 = "f39cb5328dd31364906cc7f449ce1210adcb33f31f44a11fb2107eed077321e9"
+entropy-t2 = "fb16b6d9379d37626db1eeec3d9c839e32edcf33930375f956ae188d61fe83ad"
+logistic-t2 = "d8f967c3ceb1616bd204c04069fb4dfdaa8322570a2759132e014280be81b8f4"
+
+# The arms without M1 in run 20261127T021809418137Z, 320 validation prompts. They must come back exactly.
+[controls]
+B1-k3 = { accepted = 19817, proposed = 79588, rounds = 26563, draft_steps = 79689 }
+T2-k3 = { accepted = 24732, proposed = 63853, rounds = 21656, draft_steps = 64487 }
+T2-entropy = { accepted = 25845, proposed = 62550, rounds = 20543, draft_steps = 63318 }
+T2-logistic = { accepted = 25967, proposed = 61586, rounds = 20421, draft_steps = 62268 }
+
+# The entropy-threshold candidates of T0 in that run. Diagnostic only, nothing is selected.
+[t0]
+stored_percentile = 50
+percentiles = [10, 30, 50, 70, 90]
+thresholds = [0.463972532749176, 1.902842950820923, 3.0709381103515625, 4.222563457489014, 5.629660034179688]
