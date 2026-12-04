@@ -99,10 +99,10 @@ Wave 1 test and training oracle recordings are complete for P1, P2, and P4. Kagg
 - Fired: P1 replay `20261204T050520390252Z` ([specadapt-p1-m1fix](https://www.kaggle.com/code/dungg1810/specadapt-p1-m1fix), ~50 min). No training, no fitting, no threshold selection.
 - Open: session B, collect and gate.
 
-**Held-out evaluation · session A · 2026-12-04 · P4 AND P2 FIRED, P1 WAITING FOR A SLOT** (plan in `training_notes/heldout_test.md`)
+**Held-out evaluation · session A · 2026-12-04 · P4 AND P2 FIRED, P1 QUEUED BY A CLOUD TRIGGER** (plan in `training_notes/heldout_test.md`)
 - Rollback point: `467c78f`, tag `pre-heldout-test`. Code `4875cf3`, lock `57c134a` (`checkpoints_frozen.toml`, SHA-256 `037072a3…`), committed before any submission.
 - Private dataset [specadapt-heldout-inputs](https://www.kaggle.com/datasets/dungg1810/specadapt-heldout-inputs): 400 test rows per target, downloaded once after the upload and equal to the lock byte for byte.
 - Kaggle CPU suite `20261204T140934502024Z`: 137 run, 135 passed, 2 skipped (they need the stored runs and pass locally).
 - Fired: P4 `20261204T141142498639Z` ([specadapt-p4-test](https://www.kaggle.com/code/dungg1810/specadapt-p4-test), ~200 min) and P2 `20261204T141156340929Z` ([specadapt-p2-test](https://www.kaggle.com/code/dungg1810/specadapt-p2-test), ~80 min).
-- P1 was refused (two GPU sessions at most). Submit it when P2 has finished: the command of step 7 with `p1` and 60 minutes. Timestamp `20261204T141206916194Z` never ran.
-- Open: fire P1, then session B with the three timestamps.
+- P1 `20261204T141206916194Z` (~60 min) was refused at first (two GPU sessions at most). The CPU job [specadapt-p1-test-trigger](https://www.kaggle.com/code/dungg1810/specadapt-p1-test-trigger) (`20261204T141627808570Z`, `392ced2`) checks P2 and P4 every minute and submits P1 under that timestamp when either ends, retrying while the slots are full.
+- Open: session B with `<ts-p1>` = `20261204T141206916194Z`, `<ts-p2>` = `20261204T141156340929Z`, `<ts-p4>` = `20261204T141142498639Z`.
