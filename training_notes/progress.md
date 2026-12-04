@@ -91,3 +91,10 @@ Wave 1 test and training oracle recordings are complete for P1, P2, and P4. Kagg
 - `tests/test_p1_bridge.py`: two recorded P1 val rows replay losslessly in mode m1 with the pinned tokenizers (K=3, policy, trace). Kaggle CPU suite 105/105 (`20261127T021620431278Z`).
 - Fired: P4 `20261127T021748338460Z` ([specadapt-p4-k](https://www.kaggle.com/code/dungg1810/specadapt-p4-k), ~5 h) and P1 `20261127T021809418137Z` ([specadapt-p1-k](https://www.kaggle.com/code/dungg1810/specadapt-p1-k), ~80 min).
 - Open: collect both before the 17:00 cutoff; P4 is tight if Kaggle queues it.
+
+**M1 fix on P1 · session A · 2026-12-04 · FIRED** (`73d4dab`, plan in `training_notes/m1_p1_fix.md`)
+- Rollback point: `ad2cfc0`, tag `pre-p1-bridge-fix`. Fix `007594d`: with a shared tokenizer, `VocabularyBridge.map` returns the draft tokens unchanged; only the request cache acts.
+- Recorded P1 tokens changed by the bridge: 34 of 168 before, 0 of 168 after (transformers 4.57.1). M1 without its cache now equals the baseline in every count.
+- Kaggle CPU suite `20261204T050353039972Z`: 116 run, 115 passed, 1 skipped (needs the stored run, passes locally). A first run (`20261204T050030902812Z`) failed only on the new test's exact count of 34, which depends on the transformers version; it is now exact on 4.57.1 only.
+- Fired: P1 replay `20261204T050520390252Z` ([specadapt-p1-m1fix](https://www.kaggle.com/code/dungg1810/specadapt-p1-m1fix), ~50 min). No training, no fitting, no threshold selection.
+- Open: session B, collect and gate.
