@@ -15,9 +15,9 @@ The first two parts explain how a language model generates text and why this is 
 
 A language model operates on tokens, subword units of a fixed vocabulary that are each identified by a token ID (@sec:bg-bridge). Given the tokens so far, it assigns every vocabulary entry a probability of coming next. One entry is appended, and the model runs again on the longer sequence. This loop, autoregressive decoding, ends at a special end-of-sequence (EOS) token or at a length limit. A chat model only wraps the prompt in a fixed template that marks where its response begins.
 
-All models in this thesis are decoder-only Transformers @vaswani2017attention. Each token becomes a vector, a stack of blocks refines it, and the vector that leaves the last block is the hidden state, from which the next token is predicted. In a block, self-attention gathers information from the current and earlier positions through a query, a key, a value and an output projection (q, k, v, o), and a feed-forward network then processes each position alone. In the Llama design @touvron2023llama, which the small models of this thesis follow, that network has three projections (gate, up, down). The seven projections hold nearly all the weights of a block, which makes them the natural place to adapt a model (@sec:bg-lora).
+All models in this thesis are decoder-only Transformers @vaswani2017attention. Each token becomes a vector, a stack of blocks refines it, and the vector that leaves the last block is the hidden state, from which the next token is predicted. In a block, self-attention gathers information from the current and earlier positions through a query, a key, a value and an output projection (q, k, v, o), and a feed-forward network then processes each position alone. In the Llama design @touvron2023llama, which the small models of this thesis follow, that network has 3 projections (gate, up, down). The 7 projections hold nearly all the weights of a block, which makes them the natural place to adapt a model (@sec:bg-lora).
 
-@fig:llm: Panel (a) is the stack of blocks. Panel (b) opens one block, with its seven projections as the boxes named $W$. Panel (c) is the decoding loop: the current token and the stored keys and values of earlier ones give the next.
+@fig:llm: Panel (a) is the stack of blocks. Panel (b) opens one block, with its 7 projections as the boxes named $W$. Panel (c) is the decoding loop: the current token and the stored keys and values of earlier ones give the next.
 
 #figure(
   {
@@ -43,7 +43,7 @@ Attention looks only backwards, so tokens added later never change the results o
 
 Even with the cache, every new token needs a pass through all the blocks, which transfers all the weights from memory to the processor. Leviathan et al. @leviathan2023fast observe that decoding with a large model is often memory-bandwidth bound: this weight transfer, and not the compute (FLOPs), sets the time of a pass. The passes are sequential, because each needs the token chosen by the one before, so a response takes as many slow steps as it has tokens.
 
-@fig:passes: Each row is one pass. Grey tokens come from the cache, blue ones are read by the model, and the predictions are on the right. The first three passes generate one token each. The last reads three known tokens and predicts after each (green).
+@fig:passes: Each row is 1 pass. Grey tokens come from the cache, blue ones are read by the model, and the predictions are on the right. The first 3 passes generate 1 token each. The last reads 3 known tokens and predicts after each (green).
 
 #figure(fig-passes, caption: [Forward passes with a key-value cache]) <fig:passes>
 
@@ -51,13 +51,13 @@ Chen et al. @chen2023accelerating observe that computing the logits of a short c
 
 === Speculative decoding <sec:lit-spd>
 
-Speculative decoding @leviathan2023fast is a decoding method in which a small language model, the drafter, proposes the next several tokens, the draft tokens, and the large model, the target, verifies all of them in a single forward pass. Accepted draft tokens are kept and the rest are discarded, so the drafter changes the cost of the response, never its text.
+Speculative decoding @leviathan2023fast is a decoding method in which a small language model, the drafter, proposes the next several tokens, the draft tokens, and the large model, the target, verifies all of them in a single forward pass. Accepted draft tokens are kept and the rest are discarded, so only the cost of the response is meant to change.
 
-The method works in rounds. The drafter generates up to $K$ draft tokens one after the other, where $K$ is the draft length, and the target reads them in one pass, which gives its own prediction at every draft position and one beyond. Greedy verification, the case this thesis studies, accepts the longest prefix of the draft that matches the target's top-1 predictions and appends the target's own token at the first mismatch, so every round commits between one and $K + 1$ tokens. For sampled decoding, a modified rejection sampling @chen2023accelerating accepts or rejects each token and preserves the target's output distribution.
+The method works in rounds. The drafter generates up to $K$ draft tokens one after the other, where $K$ is the draft length, and the target reads them in 1 pass, which gives its own prediction at every draft position and one beyond. Greedy verification, the case this thesis studies, accepts the longest prefix of the draft that matches the target's top-1 predictions and appends the target's own token at the first mismatch, so every round commits between 1 and $K + 1$ tokens of the target's own response, up to occasional FP16 rounding differences (@sec:exp-live). For sampled decoding, a modified rejection sampling @chen2023accelerating accepts or rejects each token and preserves the target's output distribution.
 
-The speed-up comes from replacing target passes. Alone, the target needs one slow pass per token. With a drafter, a pass of about the same latency yields all accepted draft tokens and one more token, and the drafter's own steps are short because it is many times smaller. An existing inference pipeline changes only its decoding loop: the target is not retrained and its outputs stay the same. With an 11-billion-parameter T5 target, Leviathan et al. measured a speed-up of two to three times with identical outputs.
+The speed-up comes from replacing target passes. Alone, the target needs 1 slow pass per token. With a drafter, a pass of about the same latency yields all accepted draft tokens and 1 more, and the drafter's own steps are short, as it is many times smaller. A pipeline changes only its decoding loop, not the target. With an 11-billion-parameter T5 target, Leviathan et al. measured a speed-up of 2 to 3 times with identical outputs.
 
-@fig:spec-round: On the left, autoregressive decoding generates one token per pass. On the right, the drafter (lower box) proposes four draft tokens and the target (upper box) verifies them in one pass. The first three are accepted. The fourth (red) is replaced by the target's own token, so the pass yields four tokens.
+@fig:spec-round: On the left, autoregressive decoding generates 1 token per pass. On the right, the drafter (lower box) proposes 4 draft tokens and the target (upper box) verifies them in 1 pass. The first 3 are accepted. The fourth (red) is replaced by the target's own token, so the pass yields 4 tokens.
 
 #figure(
   {
@@ -68,7 +68,7 @@ The speed-up comes from replacing target passes. Alone, the target needs one slo
   caption: [Autoregressive decoding and one round of speculative decoding],
 ) <fig:spec-round>
 
-The gain depends on how often a draft token is accepted, on the draft length and on the cost $c$ of a drafter step relative to a target step. Leviathan et al. model it with a per-token acceptance rate $alpha$ (@sec:bg-adaptive), and this thesis counts the same quantities directly. The acceptance rate, or acceptance, is the fraction of proposed tokens the target accepted (@eq:acceptance), where every token after the first rejection in a round counts as rejected. It is a per-block rate, lower than $alpha$: at $alpha = 0.6$ and $K = 3$, the model gives a block acceptance of about 39%. Tokens per target call and modeled cost per token (@eq:cost) turn the counts into what the speed-up formula assumes, with $c$ measured for each pair. Modeled cost is in target steps per generated token: the target alone costs one and lower is better. It is a proxy metric for latency, not a measurement.
+The gain depends on how often a draft token is accepted, on the draft length and on the cost $c$ of a drafter step relative to a target step. Leviathan et al. model it with a per-token acceptance rate $alpha$ (@sec:bg-adaptive), and this thesis counts the same quantities directly. The acceptance rate, or acceptance, is the fraction of proposed tokens the target accepted (@eq:acceptance), where every token after the first rejection in a round counts as rejected. It is a per-block rate, lower than $alpha$: at $alpha = 0.6$ and $K = 3$, the model gives a block acceptance of about 39%. Tokens per target call and modeled cost per token (@eq:cost) turn the counts into what the speed-up formula assumes, with $c$ measured for each pair. Modeled cost is in target steps per generated token: the target alone costs 1 and lower is better. It is a proxy metric for latency, not a measurement.
 
 #formula([$ "acceptance" = A / P $ <eq:acceptance>],
   ($A$, [tokens the target accepted, summed over all prompts]),
@@ -77,9 +77,9 @@ The gain depends on how often a draft token is accepted, on the draft length and
 
 #formula([$ "tokens per target call" = G / R #h(3em) "modeled cost per token" = (R + c dot S) / G $ <eq:cost>],
   ($G$, [tokens generated in the responses, summed over all prompts]),
-  ($R$, [rounds, each one call of the target]),
+  ($R$, [rounds, each 1 call of the target]),
   ($S$, [drafter steps (forward passes of the drafter)]),
-  ($c$, [cost of one drafter step as a fraction of a target step]),
+  ($c$, [cost of 1 drafter step as a fraction of a target step]),
 )
 
 === Cross-tokenizer <sec:bg-bridge>
@@ -88,7 +88,7 @@ A language model does not read characters. A tokenizer segments text into subwor
 
 Speculative decoding compares token IDs, not text. The target accepts a draft token when its own prediction has the same ID, and the drafter continues from the tokens the target committed, so both models must share one vocabulary. Otherwise, as @fig:tokenizers illustrates, the two tokenizers segment the same text into different subword tokens with different IDs. A draft token is then invalid for the target until it is mapped into the target vocabulary, and the committed response must be mapped back for the drafter. The mapping is not a lookup of single tokens: several draft tokens can form one target token, and the segmentation of a draft can depend on the characters before it, so a careless re-encoding could alter tokens already committed. The usual workaround, a same-family drafter, excludes the small models of every other family.
 
-@fig:tokenizers: The text "the stamps" is three subword tokens for the Llama drafter (orange) and two for the Qwen target (blue). A leading symbol stands for a space.
+@fig:tokenizers: The text "the stamps" is 3 subword tokens for the Llama drafter (orange) and 2 for the Qwen target (blue). A leading symbol stands for a space.
 
 #figure(fig-tokenizers, caption: [The same text under the drafter's and the target's tokenizers]) <fig:tokenizers>
 
@@ -102,7 +102,7 @@ Because it relies purely on matching seen tokens, prompt lookup needs neither tr
 
 The same idea serves the translation between vocabularies. When one target token corresponds to several draft tokens, the mapping can be cached the first time it appears and reused later instead of translating again, as in the cache of OmniDraft (@fig:omnidraft-cache). Both caches are built only from text that has already been processed. A continuation cache saves drafter calls, a translation cache saves repeated translations.
 
-@fig:omnidraft-cache: The draft tokens enter the cross-vocabulary translator from the left. The drafter has split one word into 'f', 'la' and 'ke', and because the cache maps these three subword tokens to the single target token 'flake', the translator merges them before the target verifies the proposal. The target accepts 'Snow' and 'flake' and replaces the next token with its own prediction. Its output goes back to the drafter through the translator, and a new mapping, from 'st' and 'amps' to 'stamps', is added to the cache.
+@fig:omnidraft-cache: The draft tokens enter the cross-vocabulary translator from the left. The drafter has split one word into 'f', 'la' and 'ke', and because the cache maps these 3 subword tokens to the single target token 'flake', the translator merges them before the target verifies the proposal. The target accepts 'Snow' and 'flake' and replaces the next token with its own prediction. Its output goes back to the drafter through the translator, and a new mapping, from 'st' and 'amps' to 'stamps', is added to the cache.
 
 #figure(
   {
@@ -117,7 +117,7 @@ The same idea serves the translation between vocabularies. When one target token
 
 Even when a drafter shares the target's tokenizer, its draft tokens are rejected whenever its next-token distribution diverges from the target's. The standard remedy is knowledge distillation @hinton2015distilling, which trains a small student to imitate a large teacher. The student either matches the teacher's next-token probabilities or, in sequence-level distillation @kim2016sequence, is trained on text the teacher generated. Sequence-level distillation onto the teacher's own greedy outputs is particularly suited to greedy verification, since the drafter is trained directly on the predictions it will be verified against.
 
-Training on a fixed response uses teacher forcing. At every position the student is conditioned on the correct tokens before it, not its own earlier predictions, and its weights are updated to make the correct next token more probable. Since all tokens of the response are known in advance, one forward pass trains every position at once. A drafter can be distilled offline, before decoding, or online, while it is in use, and @sec:related shows one work of each kind.
+Training on a fixed response uses teacher forcing. At every position the student is conditioned on the correct tokens before it, not its own earlier predictions, and its weights are updated to make the correct next token more probable. Since all tokens of the response are known in advance, 1 forward pass trains every position at once. A drafter can be distilled offline, before decoding, or online, while it is in use, and @sec:related shows one work of each kind.
 
 Updating every weight of a drafter for each target can still be costly in memory and compute. The low-rank adaptation (LoRA) of Hu et al. @hu2021lora keeps each original weight matrix frozen and learns an additive correction factored into two thin matrices of small inner rank (@eq:lora). Because the rank is much smaller than the matrix dimensions, only a small fraction of parameters is trained, and initialising one factor to zero ensures that training starts from the unmodified model. In their formulation, the product is scaled by a constant divided by the rank, a scalar factor that can be absorbed into the learned factors so that the adapted weight takes the form in @eq:lora.
 
@@ -195,7 +195,7 @@ Compared with DistillSpec, SpecAdapt learns from the tokens the target generates
       [OmniDraft], [probabilities], [whole drafter, during decoding], [may differ],
       [SpecAdapt (this thesis)], [tokens], [small adapter, before decoding], [may differ],
     )
-    tnote[Target output: what the method reads from the target. Timor et al.: the translation through text. SpecAdapt: a LoRA adapter of 0.57M to 3.4M parameters, trained in one T4 session per pair (@sec:exp-alignment).]
+    tnote[Target output: what the method reads from the target. Timor et al.: the translation through text. SpecAdapt: a LoRA adapter of 0.57M to 3.4M parameters, trained in 1 T4 session per pair (@sec:exp-alignment).]
   },
   caption: [The three closest works and this thesis],
 ) <tab:rw-position>

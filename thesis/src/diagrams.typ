@@ -73,9 +73,9 @@
   }
   lb((10.4, 0.7), note[3 target passes → 6 tokens], anchor: "west", style: "normal", size: 9pt)
   nd((3.0, -1.0), 0.6, 0.45, [T], fill: tgt, size: 8pt)
-  lb((3.45, -1.0), [one target forward pass (expensive)], anchor: "west", style: "normal")
+  lb((3.45, -1.0), [1 target forward pass (expensive)], anchor: "west", style: "normal")
   nd((8.6, -1.0), 0.36, 0.45, [d], size: 8pt, fill: drf)
-  lb((8.95, -1.0), [one drafter step (cheap)], anchor: "west", style: "normal")
+  lb((8.95, -1.0), [1 drafter step (cheap)], anchor: "west", style: "normal")
 })
 
 // Figure: accepted against rejected draft tokens in one round, adapted from Figure 2 of Y. Hu et al. (2025).
@@ -99,19 +99,19 @@
     ar((8.0, y), (o(0) - 0.33, y))
     for (i, f) in written.enumerate() { nd((o(i), y), 0.66, 0.6, [#(i + 1)], fill: f) }
   }
-  lb((g(1), 4.0), [three draft tokens])
-  lb((7.05, 4.0), [one pass])
+  lb((g(1), 4.0), [3 draft tokens])
+  lb((7.05, 4.0), [1 pass])
   lb((o(0) - 0.33, 4.0), [committed tokens], anchor: "west")
   round(3.15, [(a) All accepted], (drf, drf, drf), (hi, hi, hi, tgt))
   for i in range(3) { tick(g(i), 2.6) }
   lb((o(0) + 0.36, 2.6), [accepted])
   lb((o(3), 2.6), [target's own])
-  lb((12.75, 3.15), note[one pass, four tokens], anchor: "west", style: "normal", size: 9pt)
+  lb((12.75, 3.15), note[1 pass, 4 tokens], anchor: "west", style: "normal", size: 9pt)
   round(0.95, [(b) First rejected], (drf, grey, grey), (tgt,))
   cross(g(0), 0.4)
   lb((g(0) + 0.33, 0.4), [rest discarded], anchor: "west")
   lb((o(0) - 0.33, 0.4), [target's own], anchor: "west")
-  lb((12.75, 0.95), text(weight: "bold")[one pass, one token], anchor: "west", style: "normal", size: 9pt)
+  lb((12.75, 0.95), text(weight: "bold")[1 pass, 1 token], anchor: "west", style: "normal", size: 9pt)
   lb((12.75, 0.4), [drafting time wasted], anchor: "west")
 })
 
@@ -132,15 +132,15 @@
   lb((cell(0) - 0.52, 3.35), [tokens in the sequence], anchor: "west")
   lb((out(0) - 0.52, 3.35), [predicted next], anchor: "west")
   row(2.8, [Read the prompt], (), ([Tom], [has], [12]), ([apples],))
-  row(1.97, [Decode one token], ([Tom], [has], [12]), ([apples],), ([and],))
-  row(1.14, [Decode one token], ([Tom], [has], [12], [apples]), ([and],), ([5],))
+  row(1.97, [Decode 1 token], ([Tom], [has], [12]), ([apples],), ([and],))
+  row(1.14, [Decode 1 token], ([Tom], [has], [12], [apples]), ([and],), ([5],))
   row(0.0, [Verify a block], ([Tom], [has], [12]), ([apples], [and], [5]), ([and], [5], [ate]))
-  lb((out(2) + 0.52, -0.52), note[three predictions, weights loaded once], anchor: "east", style: "normal")
+  lb((out(2) + 0.52, -0.52), note[3 predictions, weights loaded once], anchor: "east", style: "normal")
   nd((0.3, -1.1), 0.6, 0.4, [], fill: grey)
   lb((0.75, -1.1), [stored in the KV cache], anchor: "west", style: "normal")
   nd((4.9, -1.1), 0.6, 0.4, [], fill: tgt)
   lb((5.35, -1.1), [read in this pass], anchor: "west", style: "normal")
-  lb((10.6, -1.1), [each row is one pass], anchor: "west", style: "normal")
+  lb((10.6, -1.1), [each row is 1 pass], anchor: "west", style: "normal")
 })
 
 // Figure: the same text under two tokenizers (made-up split).
@@ -254,8 +254,8 @@
   nd((c2, r3), w2, h, [Translate through text and cache it], size: s)
   nd((c3, r3), w3, h, [Proposal of target tokens], fill: grey, size: s)
   // Row 4
-  nd((c3, r4), w3, h, [Target verifies it in one pass], fill: tgt, size: s)
-  nd((c2, r4), w2, h, [Commit the accepted prefix plus one target token], size: s)
+  nd((c3, r4), w3, h, [Target verifies it in 1 pass], fill: tgt, size: s)
+  nd((c2, r4), w2, h, [Commit the accepted prefix plus 1 target token], size: s)
   nd((c1, r4), w1, h, [Add the new tokens to the response and cache], size: s)
   // Arrows. The "no" branch of the first decision turns left in the middle of the gap between rows.
   let mid = (r1 + r2) / 2
@@ -294,17 +294,29 @@
   ar((cx, 2.25), (cx, 2.65))
   ar((cx, 4.05), (cx, 4.45))
   ar((cx, 5.25), (cx, 5.62))
-  content((cx, -0.75), text(size: 9.5pt, weight: "bold", title))
+  if title != none { content((cx, -0.75), text(size: 9.5pt, weight: "bold", title)) }
+}
+#let stack-t1(ox, title) = drafter-stack(ox, title, tgt, drf, [LM head $+ U D h + b$])
+#let stack-t2(ox, title) = drafter-stack(ox, title, drf, tgt, [LM head])
+#let adapter-legend(x, y, gap) = {
+  nd((x, y), 0.6, 0.4, [], fill: drf)
+  lb((x + 0.45, y), [frozen], anchor: "west", style: "normal")
+  nd((x + gap, y), 0.6, 0.4, [], fill: tgt)
+  lb((x + gap + 0.45, y), [adapted, merged into the drafter after training], anchor: "west", style: "normal")
 }
 #let fig-adapters = canvas({
-  import draw: *
-  drafter-stack(0, [(a) T1: output adapter], tgt, drf, [LM head $+ U D h + b$])
-  drafter-stack(8.0, [(b) T2: LoRA], drf, tgt, [LM head])
-  nd((1.6, -1.5), 0.6, 0.4, [], fill: drf)
-  lb((2.05, -1.5), [frozen], anchor: "west", style: "normal")
-  nd((4.6, -1.5), 0.6, 0.4, [], fill: tgt)
-  lb((5.05, -1.5), [adapted, merged into the drafter after training], anchor: "west", style: "normal")
+  stack-t1(0, [(a) T1: output adapter])
+  stack-t2(8.0, [(b) T2: LoRA])
+  adapter-legend(1.6, -1.5, 3.0)
 })
+
+// Figures: each half of fig-adapters on its own, enlarged, for the subsections on T1 and T2.
+#let adapter-alone(stack) = scale(108%, reflow: true, canvas({
+  stack(0, none)
+  adapter-legend(-0.55, -0.9, 2.0)
+}))
+#let fig-adapter-t1 = adapter-alone(stack-t1)
+#let fig-adapter-t2 = adapter-alone(stack-t2)
 
 // Figure: how a training example is built.
 #let fig-training-data = canvas({
@@ -389,8 +401,8 @@
   lb((12.15, 2.8), [token 4: not drafted], style: "normal")
   nd((12.15, 2.0), 1.9, h, [], dash: "dashed")
   ar((10.3, 2.0), (11.2, 2.0), dash: "dashed")
-  nd((6.0, -0.75), 7.0, 1.05, [Proposal: all three draft tokens, the low-confidence one included], fill: hi)
-  nd((12.15, -0.75), 2.9, 1.05, [Target verifies it in one pass], fill: tgt)
+  nd((6.0, -0.75), 7.0, 1.05, [Proposal: all 3 draft tokens, the low-confidence one included], fill: hi)
+  nd((12.15, -0.75), 2.9, 1.05, [Target verifies it in 1 pass], fill: tgt)
   ar((9.35, 0.27), (9.35, -0.225))
   ar((9.5, -0.75), (10.7, -0.75))
   lb((6.45, -1.65), [stop once the entropy passes the threshold, at least 1 and at most 8 tokens per round], style: "normal")

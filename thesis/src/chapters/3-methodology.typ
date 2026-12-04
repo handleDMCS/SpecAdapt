@@ -5,23 +5,23 @@
 
 #chapter-overview
 
-This chapter has five parts. @sec:overview-method introduces the three modules and @sec:tiers the configurations compared. The others take one module each: the vocabulary bridge, its caches and the algorithm of a round (@sec:m1), the two adapters of logit alignment (@sec:m2), and the two stopping rules of adaptive draft length (@sec:m3).
+This chapter has five parts. @sec:overview-method introduces the 3 modules and @sec:tiers the configurations compared. The others take 1 module each: the vocabulary bridge, its caches and the algorithm of a round (@sec:m1), the 2 adapters of logit alignment (@sec:m2), and the 2 stopping rules of adaptive draft length (@sec:m3).
 
 == Introduction <sec:overview-method>
 
-SpecAdapt, the draft adapter proposed in @sec:proposal, operates entirely on the drafter's side of speculative decoding, leaving the target untouched, and addresses three sources of rejection through three modules.
+SpecAdapt, the draft adapter proposed in @sec:proposal, operates entirely on the drafter's side of speculative decoding, leaving the target untouched, and addresses three sources of rejection through 3 modules.
 
-@fig:module-tree: The orange boxes are the method and its three modules, and the white boxes are the parts or modes of each module. The green labels name the training-free tier and the full method, with what each combines.
+@fig:module-tree: The orange boxes are the method and its 3 modules, and the white boxes are the parts or modes of each module. The green labels name the training-free tier and the full method, with what each combines.
 
 #figure(fig-module-tree, caption: [Hierarchy of SpecAdapt]) <fig:module-tree>
 
 The vocabulary bridge (M1, @sec:m1) handles pairs whose tokenizers differ. It maps draft tokens into the target vocabulary, caches prior translations so recurring sequences need not be re-encoded, and proposes repeated continuations directly from a cache without calling the drafter.
 
-Logit alignment (M2, @sec:m2) addresses a drafter whose next-token distribution diverges from the target's by distilling the target's own greedy responses into a small adapter. M2 has two modes that trade off parameter placement against reach: the output adapter (T1), which updates only the LM head, and LoRA (T2), which inserts low-rank updates into every linear projection of every drafter block. After training, both modes are merged into the drafter's weights, so they add no run-time latency.
+Logit alignment (M2, @sec:m2) addresses a drafter whose next-token distribution diverges from the target's by distilling the target's own greedy responses into a small adapter. M2 has 2 modes that trade off parameter placement against reach: the output adapter (T1), which updates only the LM head, and LoRA (T2), which inserts low-rank updates into every linear projection of every drafter block. After training, both modes are merged into the drafter's weights, so they add no run-time latency.
 
 Adaptive draft length (M3, @sec:m3) replaces a fixed draft length with a per-token stopping rule. After each draft token, the rule inspects the drafter's next-token distribution to decide whether to continue drafting, stopping early on low-confidence tokens via either a training-free entropy threshold or a learned logistic model.
 
-Each round starts by looking up the trailing n-gram of the committed response in the continuation cache. A cache hit supplies the proposal directly. On a miss, the drafter reads the plain prompt, a blank line and the committed response, which is decoded from the target's tokens and re-encoded with the drafter's tokenizer. The drafter generates up to $K$ draft tokens and can stop earlier under the adaptive rule. The bridge reuses a cached translation when the same draft tokens appear in the same prefix context and otherwise translates them into target tokens. The target reads the prompt in its own chat template and verifies every proposal in one pass, preserving its greedy output (@sec:lit-spd).
+Each round starts by looking up the trailing n-gram of the committed response in the continuation cache. A cache hit supplies the proposal directly. On a miss, the drafter reads the plain prompt, a blank line and the committed response, which is decoded from the target's tokens and re-encoded with the drafter's tokenizer. The drafter generates up to $K$ draft tokens and can stop earlier under the adaptive rule. The bridge reuses a cached translation when the same draft tokens appear in the same prefix context and otherwise translates them into target tokens. The target reads the prompt in its own chat template and verifies every proposal in 1 pass, preserving its greedy output up to occasional FP16 rounding differences in live runs (@sec:lit-spd).
 
 @fig:system: Blue marks the target, orange the drafter, and green what is reused from a cache, the continuation on a hit (top right) and the cached translation (below it).
 
@@ -29,16 +29,16 @@ Each round starts by looking up the trailing n-gram of the committed response in
 
 == Inference configuration <sec:tiers>
 
-The experiments compare a ladder of inference configurations (@tab:tiers) that adds each module separately to isolate its effect. The reference B0 runs the target alone, producing one token per forward pass, while the baseline B1 runs plain speculative decoding with the untrained drafter at a fixed draft length of $K = 3$, using the simple text bridge when the two tokenizers differ. Adding M1 to that baseline (B1 + M1) isolates the full vocabulary bridge and its caches without any training.
+The experiments compare a ladder of inference configurations (@tab:tiers) that adds each module separately to isolate its effect. The reference B0 runs the target alone, producing 1 token per forward pass, while the baseline B1 runs plain speculative decoding with the untrained drafter at a fixed draft length of $K = 3$, using the simple text bridge when the two tokenizers differ. Adding M1 to that baseline (B1 + M1) isolates the full vocabulary bridge and its caches without any training.
 
-The adapted configurations separate into a training-free path and the two gradient-trained modes of M2. The training-free tier T0 pairs the untrained drafter with the full vocabulary bridge and the entropy stopping rule, answering the training-free part of the research question without modifying any drafter weights. T1 and T2 apply M2 in its two modes: T1 adapts only the drafter's LM head, and T2 applies LoRA in every block.
+The adapted configurations separate into a training-free path and the 2 gradient-trained modes of M2. The training-free tier T0 pairs the untrained drafter with the full vocabulary bridge and the entropy stopping rule, answering the training-free part of the research question without modifying any drafter weights. T1 and T2 apply M2 in its 2 modes: T1 adapts only the drafter's LM head, and T2 applies LoRA in every block.
 
 #figure(
   {
   set text(size: 11.5pt)
   table(inset: (x: 5pt, y: 4pt), columns: (auto, 1fr), align: (left, left),
     table.header[*Run*][*What it is*],
-    [B0], [Standard autoregressive decoding (target alone, one token per forward pass), the reference for target step time and exact output.],
+    [B0], [Standard autoregressive decoding (target alone, 1 token per forward pass), the reference for target step time and exact output.],
     [B1], [Plain speculative decoding: untrained drafter, fixed draft length $K = 3$, and the simple text bridge if the tokenizers differ.],
     [B1 + M1], [As B1, with the full vocabulary bridge and its caches.],
     [T0], [The training-free tier: B1 with the full bridge and the entropy rule setting the draft length.],
@@ -58,11 +58,11 @@ The remaining runs layer M1 and M3 onto LoRA (T2), giving T2 + M1, T2 + entropy 
 
 == Vocabulary bridge and continuation caches <sec:m1>
 
-M1 has two components. The vocabulary bridge maps draft tokens into the target vocabulary through text and caches each translation, and the continuation caches propose recurring spans of target tokens without calling the drafter. When drafter and target share a tokenizer, the draft tokens are passed on unchanged in every configuration, and M1 adds only the continuation caches.
+M1 has 2 components. The vocabulary bridge maps draft tokens into the target vocabulary through text and caches each translation, and the continuation caches propose recurring spans of target tokens without calling the drafter. When drafter and target share a tokenizer, the draft tokens are passed on unchanged in every configuration, and M1 adds only the continuation caches.
 
 === Vocabulary bridge <sec:m1-bridge>
 
-The bridge starts from the baseline B1, which translates through text with the string-level method of Timor et al. @timor2025heterogeneous. The draft tokens are decoded alongside the preceding draft context, and only the characters they append are kept, so that a leading space is preserved. If decoding them changes the text of that context, the appended characters cannot be isolated. The proposal is then empty, and the round yields only the target's own token.
+The bridge starts from the baseline B1, which translates draft tokens through plain text following the exact-match method of Timor et al. @timor2025heterogeneous. The draft tokens are decoded alongside the preceding draft context, and only the characters they append are kept, so that a leading space is preserved. If decoding them changes the text of that context, the appended characters cannot be isolated. The proposal is then empty, and the round yields only the target's own token.
 
 The appended characters are re-encoded together with the last 16 tokens of the target's context, so that the target's tokenizer decides the segmentation at the boundary. If the result begins with exactly these 16 tokens, the tokens after them form the proposal. Otherwise the appended characters are encoded in isolation. This prefix check, in the middle of @fig:text-bridge, ensures that committed tokens are never rewritten. With a fixed draft length, at most $K$ target tokens are kept. Under a stopping rule (@sec:m3) the translation is not cut.
 
@@ -76,9 +76,9 @@ The full bridge adds a translation cache, which is created for each request. A t
 
 Responses often repeat earlier text: operands recur in the intermediate steps of a solution, identifiers throughout a program, and phrases of an article in its summary. Following prompt lookup decoding @saxena2023pld, the request cache $cal(C)$ maps each n-gram of 2 to 8 target tokens to the subsequent target tokens, at most $K$ of them. It serves a single request. It is filled from the user's prompt, encoded as target tokens, and extended after each round with the newly committed tokens, never with rejected draft tokens. When an n-gram recurs, its new continuation replaces the stored one unless it is shorter.
 
-Each round starts by finding the longest trailing n-gram of the committed response that is stored in $cal(C)$. On a match, the round proposes the stored continuation without calling the drafter. The lookup reads the response only, not the prompt before it. No match is therefore possible until the response has two tokens, and the first round always calls the drafter.
+Each round starts by finding the longest trailing n-gram of the committed response that is stored in $cal(C)$. On a match, the round proposes the stored continuation without calling the drafter. The lookup reads the response only, not the prompt before it. No match is therefore possible until the response has 2 tokens, and the first round always calls the drafter.
 
-@fig:cache: The response ends with the same trailing n-gram of three tokens (green) as one in the prompt, so the token that followed it there becomes the proposal (blue).
+@fig:cache: The response ends with the same trailing n-gram of 3 tokens (green) as one in the prompt, so the token that followed it there becomes the proposal (blue).
 
 #figure(fig-cache, caption: [The continuation cache]) <fig:cache>
 
@@ -101,7 +101,7 @@ Lines 10 to 15 are the greedy verification of @sec:lit-spd and treat a proposal 
     ($s$, [the proposal in target tokens]),
     ($c, d$, [the drafter's encoding of prompt and response, and the draft tokens]),
     ($kappa$, [key under which the translation cache stores a translation]),
-    ($hat(y)$, [the target's top-1 prediction at each position of $s$, plus one more]),
+    ($hat(y)$, [the target's top-1 prediction at each position of $s$, plus 1 more]),
     ($a$, [length of the longest accepted prefix]),
     ($u$, [output: tokens committed this round, 1 to $min(|s| + 1, r)$]),
   ),
@@ -115,7 +115,7 @@ Lines 10 to 15 are the greedy verification of @sec:lit-spd and treat a proposal 
   (2, [$s <- #fn[Translate];(d, c, h)$], [text bridge of the baseline]),
   (2, [$cal(M)[kappa] <- s$], [stored before verification]),
   (0, [$s <- s_(1:r)$], [keep at most $r$ tokens]),
-  (0, [$hat(y) <- #fn[Greedy]_"target" (h, s)$], [one pass of the target]),
+  (0, [$hat(y) <- #fn[Greedy]_"target" (h, s)$], [1 pass of the target]),
   (0, [$a <- max {i >= 0 : s_(1:i) = hat(y)_(1:i)}$], [longest accepted prefix]),
   (0, [$u <- s_(1:a)$], none),
   (0, [#kw[if] $a < r$ #kw[then] append $hat(y)_(a+1)$ to $u$], [the target's own token]),
@@ -124,7 +124,7 @@ Lines 10 to 15 are the greedy verification of @sec:lit-spd and treat a proposal 
   (0, [#kw[return] $u$], none),
 ) <alg:round>
 
-@tab:m1-settings collects the hyperparameters of the bridge and the request cache.
+@tab:m1-settings collects the hyperparameters of the bridge and the request cache. The translation key keeps enough preceding target and draft tokens to preserve word boundaries and whitespace without making keys too specific to recur. Both caches are bounded per request so memory stays capped on long outputs: the translation cache clears all entries once full, whereas the request cache evicts the least recently written entries one by one so recent phrases stay available. Matching from longer n-grams down to shorter ones favours specific continuations while still catching short repeats, and each hit proposes up to $K$ tokens because the drafter is skipped.
 
 #figure(
   {
@@ -149,13 +149,13 @@ An untrained drafter is rejected mostly because its predictions differ from the 
 
 #figure(fig-training-data, caption: [How a training example is built]) <fig:training-data>
 
-M2 provides two adaptation modes, which differ in where they correct the drafter. The output adapter (T1) corrects only its LM head, and the LoRA adapter (T2) corrects the layers inside its blocks.
+M2 provides 2 adaptation modes, which differ in where they correct the drafter. The output adapter (T1) corrects only its LM head, and the LoRA adapter (T2) corrects the layers inside its blocks.
 
 In both modes, the up-projection $U$ starts at zero, so training begins from the untrained drafter. After training, the corrections are merged into the frozen weights once and for all (@sec:bg-lora), so the adapted drafter has the same shape as the original and runs at the same speed. A merge equivalence check in the training run compares the drafter's logits before and after weight merging and aborts if they differ by more than a small tolerance. The adapter sizes and the result of this check are in @sec:exp-alignment.
 
-@fig:adapters: The 68M drafter has two blocks, with frozen parts in orange and adapted parts in blue. The output adapter (a) changes only the LM head, while LoRA (b) corrects each of the seven linear projections in both blocks.
+@fig:adapters: The 68M drafter has 2 blocks, with frozen parts in orange and adapted parts in blue. The output adapter (a) changes only the LM head, while LoRA (b) corrects each of the 7 linear projections in both blocks.
 
-#figure(fig-adapters, caption: [Where the two adapters act in the 68M drafter]) <fig:adapters>
+#figure(fig-adapters, caption: [Where the 2 adapters act in the 68M drafter]) <fig:adapters>
 
 === Output adapter (T1) <sec:m2-output>
 
@@ -170,11 +170,19 @@ The output adapter changes only the LM head, which maps the hidden state to the 
   ($b$, [learned bias, one per vocabulary entry]),
 )
 
+@fig:adapter-t1: The drafter is read from the bottom up. The token embeddings and both blocks are frozen (orange). The LM head (blue) is the only adapted part, with the low-rank correction $U D h$ and the bias $b$ added to its output.
+
+#figure(fig-adapter-t1, caption: [The output adapter (T1) in the 68M drafter]) <fig:adapter-t1>
+
 === LoRA adapter (T2) <sec:m2-lora>
 
 The LoRA adapter places a low-rank correction inside every linear layer of every block, in the attention and the feed-forward projections alike, following Hu et al. @hu2021lora. Each projection takes the form of @eq:lora, with its own pair of matrices. The LM head is unchanged, so LoRA changes the hidden states, not how they map to logits.
 
-On the 68M drafter the two adapters have almost the same number of trainable parameters, so the comparison is about where the adaptation sits, not how large it is.
+@fig:adapter-t2: The adapted parts (blue) are the 4 attention projections (q, k, v, o) and the 3 feed-forward projections (gate, up, down) of each block. The token embeddings and the LM head are frozen (orange).
+
+#figure(fig-adapter-t2, caption: [The LoRA adapter (T2) in the 68M drafter]) <fig:adapter-t2>
+
+On the 68M drafter the 2 adapters have almost the same number of trainable parameters, so the comparison is about where the adaptation sits, not how large it is.
 
 == Adaptive draft length <sec:m3>
 
@@ -188,7 +196,7 @@ With a fixed draft length, predictable spans waste the opportunity for a long ac
   ($m_i$, [margin between the top-1 and top-2 probabilities]),
 )
 
-Two rules are compared: one needs no training, the other is fitted per pair. Under both, the token on which the rule stops is still proposed, because the drafter has already paid for it, and every round proposes at least one and at most eight tokens. A rule only changes how many tokens are proposed, never the output.
+Two rules are compared: one needs no training, the other is fitted per pair. Under both, the token on which the rule stops is still proposed, because the drafter has already paid for it, and every round proposes at least 1 and at most 8 tokens. A rule only changes how many tokens are proposed, never the output under exact greedy verification.
 
 === Entropy rule <sec:m3-entropy>
 
@@ -203,32 +211,32 @@ The entropy rule uses the first signal alone. It keeps drafting while the entrop
 
 This is the training-free idea of AdaEDL @agrawal2024adaedl. AdaEDL stops once the bound #box[$1 - sqrt(gamma H)$] falls below a threshold $theta$, which it adjusts while running. For a fixed $theta$ that test is the same as #box[$gamma H > (1 - theta)^2$], so the rule here keeps one fixed threshold on the entropy itself and needs no $gamma$. Rule and bridge together form the training-free tier T0.
 
-@fig:stop-rule: In this example round, the first two draft tokens are high-confidence (low-entropy) and drafting continues. It stops on the third, which is low-confidence (high-entropy, green) and still joins the proposal the target verifies.
+@fig:stop-rule: In this example round, the first 2 draft tokens are high-confidence (low-entropy) and drafting continues. It stops on the third, which is low-confidence (high-entropy, green) and still joins the proposal the target verifies.
 
 #figure(fig-stop-rule, caption: [The stopping rule inside one round]) <fig:stop-rule>
 
 === Logistic rule <sec:m3-logistic>
 
-The logistic rule combines all three signals in a small logistic regression that predicts the acceptance probability of the last draft token, a learned version of the same idea. It keeps drafting while that probability is at least a threshold (@eq:logistic-rule).
+The logistic rule combines all 3 signals in a small logistic regression that predicts the acceptance probability of the last draft token, a learned version of the same idea. It keeps drafting while that probability is at least a threshold (@eq:logistic-rule).
 
 #formula([$ hat(a)_i = sigma(w_0 + sum_(j=1)^3 w_j (f_(i j) - mu_j) / s_j) \ k = min {i in {1, dots, K} : hat(a)_i < tau_a "or" i = K} $ <eq:logistic-rule>],
   ($hat(a)_i$, [predicted acceptance probability of the $i$-th draft token]),
   ($sigma$, [logistic function, $sigma(t) = (1 + e^(-t))^(-1)$]),
-  ($f_(i j)$, [the three signals $H_i$, $q_i$ and $m_i$ for $j = 1, 2, 3$]),
+  ($f_(i j)$, [the 3 signals $H_i$, $q_i$ and $m_i$ for $j = 1, 2, 3$]),
   ($mu_j, s_j$, [mean and standard deviation of signal $j$ over the labelled draft tokens]),
   ($w_0, w_j$, [fitted intercept and weights]),
   ($tau_a$, [threshold on this probability, chosen per pair (@sec:exp-adaptive)]),
   ($k, K$, [draft length of this round, and its maximum, 8]),
 )
 
-The regression is fitted on labelled draft tokens. They are collected by replaying the drafter alone, with the simple text bridge and a fixed draft length of eight, and each draft token up to and including the first rejection of its round is labelled. The label is defined on text, so that it means the same when the two tokenizers segment text differently: a draft token counts as accepted when the text of the draft up to and including it is no longer than the text the target accepted. The weights minimise the cross-entropy over all labelled draft tokens with $L_2$ regularization (@eq:logistic-fit).
+The regression is fitted on labelled draft tokens. They are collected by replaying the drafter alone, with the simple text bridge and a fixed draft length of 8, and each draft token up to and including the first rejection of its round is labelled. The label is defined on text, so that it means the same when the two tokenizers segment text differently: a draft token counts as accepted when the text of the draft up to and including it is no longer than the text the target accepted. The weights minimise the cross-entropy over all labelled draft tokens with $L_2$ regularization (@eq:logistic-fit).
 
 #formula([$ a_i = bb(1)[ell_i <= L] \ min_(w_0, dots, w_3) thin { - sum_i [a_i log hat(a)_i + (1 - a_i) log(1 - hat(a)_i)] + lambda / 2 sum_(j=1)^3 w_j^2 } $ <eq:logistic-fit>],
   ($a_i$, [label of a draft token, 1 if accepted and 0 if rejected]),
   ($ell_i$, [length of the text of draft tokens 1 to $i$ of the round]),
   ($L$, [length of the text the target accepted in that round]),
   ($hat(a)_i$, [predicted acceptance probability (@eq:logistic-rule)]),
-  ($w_0, w_j$, [intercept, not regularized, and the three weights]),
+  ($w_0, w_j$, [intercept, not regularized, and the 3 weights]),
   ($lambda$, [regularization strength, 1.0]),
 )
 
@@ -240,7 +248,7 @@ The drafter stays frozen, the rule is fitted once per pair and never reused on a
     table(inset: (x: 4pt, y: 2.5pt), columns: (0.78fr, 2.02fr), align: (left, left),
       table.header[*Hyperparameter*][*Value*],
       [Signals], [computed in FP32 (32-bit floating point)],
-      [Labels], [drafter alone, fixed draft length of eight, up to the first rejection],
+      [Labels], [drafter alone, fixed draft length of 8, up to the first rejection],
       [Cache hit], [proposes up to 8 tokens with a rule, 3 with a fixed draft length],
       [Drafters], [LoRA drafter (both rules), untrained drafter (entropy rule, in T0)],
     )

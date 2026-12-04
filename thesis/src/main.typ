@@ -17,7 +17,7 @@
   abbreviations: (
     ("AdaEDL", "Adaptive entropy-based draft length"),
     ("AUC", "Area under the ROC curve: how well a score ranks accepted draft tokens above rejected ones"),
-    ("B0", "Reference run: the target alone, one token per pass"),
+    ("B0", "Reference run: the target alone, 1 token per pass"),
     ("B1", "Baseline run: untrained drafter, fixed draft length K = 3, simple text bridge if the tokenizers differ"),
     ("BPE", "Byte-pair encoding"),
     ("EAGLE", "Extrapolation algorithm for greater language-model efficiency"),
