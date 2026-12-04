@@ -98,3 +98,11 @@ Wave 1 test and training oracle recordings are complete for P1, P2, and P4. Kagg
 - Kaggle CPU suite `20261204T050353039972Z`: 116 run, 115 passed, 1 skipped (needs the stored run, passes locally). A first run (`20261204T050030902812Z`) failed only on the new test's exact count of 34, which depends on the transformers version; it is now exact on 4.57.1 only.
 - Fired: P1 replay `20261204T050520390252Z` ([specadapt-p1-m1fix](https://www.kaggle.com/code/dungg1810/specadapt-p1-m1fix), ~50 min). No training, no fitting, no threshold selection.
 - Open: session B, collect and gate.
+
+**Held-out evaluation · session A · 2026-12-04 · P4 AND P2 FIRED, P1 WAITING FOR A SLOT** (plan in `training_notes/heldout_test.md`)
+- Rollback point: `467c78f`, tag `pre-heldout-test`. Code `4875cf3`, lock `57c134a` (`checkpoints_frozen.toml`, SHA-256 `037072a3…`), committed before any submission.
+- Private dataset [specadapt-heldout-inputs](https://www.kaggle.com/datasets/dungg1810/specadapt-heldout-inputs): 400 test rows per target, downloaded once after the upload and equal to the lock byte for byte.
+- Kaggle CPU suite `20261204T140934502024Z`: 137 run, 135 passed, 2 skipped (they need the stored runs and pass locally).
+- Fired: P4 `20261204T141142498639Z` ([specadapt-p4-test](https://www.kaggle.com/code/dungg1810/specadapt-p4-test), ~200 min) and P2 `20261204T141156340929Z` ([specadapt-p2-test](https://www.kaggle.com/code/dungg1810/specadapt-p2-test), ~80 min).
+- P1 was refused (two GPU sessions at most). Submit it when P2 has finished: the command of step 7 with `p1` and 60 minutes. Timestamp `20261204T141206916194Z` never ran.
+- Open: fire P1, then session B with the three timestamps.
