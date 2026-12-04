@@ -1,0 +1,28 @@
+# Held-out evaluation of P4 on the 400 test prompts (training_notes/heldout_test.md). Replay only.
+# Adapters: run 20261126T143216954422Z, attached with --kernel-source dungg1810/specadapt-p4.
+# Rules and thresholds: run 20261127T021748338460Z, attached with --kernel-source dungg1810/specadapt-p4-k.
+pair = "P4"
+max_minutes = 420
+preflight_minutes = 5
+# Everything below except the controls must equal checkpoints_frozen.toml.
+draft = "llama_160m"
+target = "qwen_7b"
+t1_sha256 = "376d5083c5b9089e2bea8871d07144684cd3dffa7a0ff88e0d9692143a47c38b"
+t2_sha256 = "fa56c53f141833ca04eeb4c1a2ac6d2a6a6a03c145791b10625af5fa462b740d"
+cost_ratio = 0.2315
+same_tokenizer = false
+k = 3
+k_max = 8
+cache_k = 8
+seed = 42
+
+[policies]
+entropy-b1-m1 = { sha256 = "c85896a53ee90f5674e4fb0b402461c04b63bcc770291c89201da5b773369f73", threshold = 0.20917412042617797 }
+entropy-t2 = { sha256 = "ffe13ae7bc9c0231083ef300b3e8091acd8469e24b77a6d72216ba57b3640d48", threshold = 0.5895915925502777 }
+logistic-t2 = { sha256 = "1a547525efee6564599f26d9f2e8bcdd802a555f3fe5653a03789e4e9f29369c", threshold = 0.9065683885570863 }
+
+# Validation counts (320 prompts) of run 20261127T021748338460Z, and T1's of run 20261126T143216954422Z. B1 and T2 must come back exactly.
+[controls]
+B1-k3 = { accepted = 21411, proposed = 89483, rounds = 32725, draft_steps = 98032 }
+T2-k3 = { accepted = 28167, proposed = 69590, rounds = 25981, draft_steps = 77582 }
+T1-k3 = { accepted = 24186, proposed = 80124 }
