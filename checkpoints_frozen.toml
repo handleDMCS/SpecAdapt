@@ -1,0 +1,64 @@
+# Settings of the held-out evaluation (training_notes/heldout_test.md), fixed before any test prompt was replayed.
+# training/kaggle/heldout_test.py refuses to run if its job TOML or its inputs differ from this file. Do not edit.
+asset_plan_sha256 = "261a33a17edeccd9595bd0f95ab33c9e3514a4ab0f0b5a348689fb4fa3c6c8e8"
+splits_sha256 = "a3d87079ba47e634920b159a7b56e3113f525857ff1f629f98f9828e73933bd8"
+
+# The files of the private dataset specadapt-heldout-inputs.
+[heldout_inputs]
+"specadapt-heldout-inputs.json" = "93d162b2a375dd77edfb4496875c7f6cad8aec94db1dab18607651f88bc081ba"
+"qwen_7b-test.jsonl" = "c5fb9b17df1dd738690e145bbcdcd5ece9ac53299f1f7e8969438057f4b598c3"
+"vicuna_7b-test.jsonl" = "0be4143cad91f68a58afdfc6ae100aecaf84305aef90d516a66a24eab86a0e66"
+
+# Adapters: run 20261126T144529500687Z. Rules and thresholds: run 20261127T021809418137Z.
+[pairs.P1]
+draft = "llama_68m"
+target = "vicuna_7b"
+t1_sha256 = "0a84c05249ce8a9c15e15cbb8d80d3429ef75bda475726f9a8c339bde23ac764"
+t2_sha256 = "67959a571603d9be20842b019109b684b7a91e7caf8cf34ba0d1413be9a26787"
+cost_ratio = 0.0575
+same_tokenizer = true
+k = 3
+k_max = 8
+cache_k = 8
+seed = 42
+
+[pairs.P1.policies]
+entropy-b1-m1 = { sha256 = "f39cb5328dd31364906cc7f449ce1210adcb33f31f44a11fb2107eed077321e9", threshold = 3.0709381103515625 }
+entropy-t2 = { sha256 = "fb16b6d9379d37626db1eeec3d9c839e32edcf33930375f956ae188d61fe83ad", threshold = 2.224290370941162 }
+logistic-t2 = { sha256 = "d8f967c3ceb1616bd204c04069fb4dfdaa8322570a2759132e014280be81b8f4", threshold = 0.43549372366049455 }
+
+# Adapters: run 20261124T052050221490Z. Rules and thresholds: run 20261126T142508996346Z.
+[pairs.P2]
+draft = "llama_68m"
+target = "qwen_7b"
+t1_sha256 = "b1dc958c3c1c1a640e67509b6fe0403927ca88a256ed7e6dd74e4a2f9a84bf87"
+t2_sha256 = "fe8bf05e3b77ff9460e9ff61f73bef4d28c1992cf0d9a2d773510d360506bcfb"
+cost_ratio = 0.0623
+same_tokenizer = false
+k = 3
+k_max = 8
+cache_k = 8
+seed = 42
+
+[pairs.P2.policies]
+entropy-b1-m1 = { sha256 = "9c896650912068363b6c03f743cbcf7c0f54252d2faeaf587f05108cbf25d2e0", threshold = 2.2345935583114627 }
+entropy-t2 = { sha256 = "443e1153cc034601a0dcc509bb297005939cd016c4c02383cab7a2bea15be187", threshold = 2.601486921310425 }
+logistic-t2 = { sha256 = "8e76cb96bfef5cbf3023222f9dc4373e9f74a9a39af0bd69b727a555959acb3e", threshold = 0.3615055418109244 }
+
+# Adapters: run 20261126T143216954422Z. Rules and thresholds: run 20261127T021748338460Z.
+[pairs.P4]
+draft = "llama_160m"
+target = "qwen_7b"
+t1_sha256 = "376d5083c5b9089e2bea8871d07144684cd3dffa7a0ff88e0d9692143a47c38b"
+t2_sha256 = "fa56c53f141833ca04eeb4c1a2ac6d2a6a6a03c145791b10625af5fa462b740d"
+cost_ratio = 0.2315
+same_tokenizer = false
+k = 3
+k_max = 8
+cache_k = 8
+seed = 42
+
+[pairs.P4.policies]
+entropy-b1-m1 = { sha256 = "c85896a53ee90f5674e4fb0b402461c04b63bcc770291c89201da5b773369f73", threshold = 0.20917412042617797 }
+entropy-t2 = { sha256 = "ffe13ae7bc9c0231083ef300b3e8091acd8469e24b77a6d72216ba57b3640d48", threshold = 0.5895915925502777 }
+logistic-t2 = { sha256 = "1a547525efee6564599f26d9f2e8bcdd802a555f3fe5653a03789e4e9f29369c", threshold = 0.9065683885570863 }
