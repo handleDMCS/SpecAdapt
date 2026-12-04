@@ -44,6 +44,30 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(bridge.map([1], [2, 3], [1]), [99])
         self.assertEqual(bridge.stats["trie_hits"], 1)
 
+    def test_shared_tokenizer_skips_the_text_route(self):
+        class Tokenizer:
+            all_special_ids = []
+            def get_vocab(self):
+                return {"a": 97, "b": 98}
+            def decode(self, ids, **kwargs):
+                return "".join(map(chr, ids))
+            def encode(self, text, **kwargs):
+                # Like SentencePiece: a dummy space in front, so text does not survive the round trip.
+                return [32, *map(ord, text)]
+        tokenizer = Tokenizer()
+        drafted = [98, 97, 98, 97]
+        for k, expected in ((3, drafted[:3]), (8, drafted), (None, drafted)):
+            bridge = VocabularyBridge(tokenizer, tokenizer, k, 3, same_tokenizer=True)
+            self.assertEqual(bridge.map([97], drafted, [97]), expected)
+            self.assertEqual(bridge.map([97], [], [97]), [])
+            self.assertEqual((bridge.trie.size, bridge.stats["tokenizer_fallbacks"]), (0, 0))
+        for options in (dict(), dict(same_tokenizer=False)):
+            bridge = VocabularyBridge(tokenizer, tokenizer, 3, **options)
+            self.assertEqual(bridge.map([97], drafted, [97]),
+                             text_proposal(tokenizer, tokenizer, [97], drafted, [97], 3))
+            self.assertEqual(bridge.map([97], drafted, [97]), [32, 98, 97])
+            self.assertEqual((bridge.trie.size, bridge.stats["trie_hits"]), (1, 1))
+
     def test_cache_incremental_and_longest_suffix(self):
         cache = ContinuationCache(k=3)
         cache.extend([1, 2, 3])

@@ -119,11 +119,16 @@ class VocabularyBridge:
 
     The trie keys include the tokenizer boundary context, so a cached mapping
     cannot silently lose whitespace or reuse a mapping in a different context.
+
+    With same_tokenizer, draft tokens are already target tokens: they pass unchanged and only the
+    continuation cache acts. The text route is not an identity there (SentencePiece puts a space in
+    front of text that starts inside a word).
     """
 
-    def __init__(self, draft_tokenizer, target_tokenizer, k=3, cache_k=None):
+    def __init__(self, draft_tokenizer, target_tokenizer, k=3, cache_k=None, same_tokenizer=False):
         # k cuts each mapped draft proposal (None: never cut); cache_k is the continuation-cache length.
         self.draft, self.target, self.k = draft_tokenizer, target_tokenizer, k
+        self.same_tokenizer = same_tokenizer
         self.trie = TokenTrie()
         self.continuations = ContinuationCache(k if cache_k is None else cache_k)
         self.direct = {}
@@ -142,6 +147,8 @@ class VocabularyBridge:
         self.stats = dict(direct_hits=0, trie_hits=0, tokenizer_fallbacks=0, cache_hits=0, seed_hits=0)
 
     def map(self, context, proposed, target_context):
+        if self.same_tokenizer:
+            return list(proposed[:self.k])
         key = tuple(target_context[-16:]) + (-1,) + tuple(context[-4:]) + (-2,) + tuple(proposed)
         cached = self.trie.get(key)
         if cached is not None:

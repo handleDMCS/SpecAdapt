@@ -124,7 +124,8 @@ def generate(target, draft, target_tokenizer, draft_tokenizer, prompt, *, mode,
     target_state = CachedModel(target) if oracle is None else None
     draft_state = CachedModel(draft)
     setup_start = time.perf_counter()
-    bridge = (VocabularyBridge(draft_tokenizer, target_tokenizer, cut, k if cache_k is None else cache_k)
+    bridge = (VocabularyBridge(draft_tokenizer, target_tokenizer, cut, k if cache_k is None else cache_k,
+                               same_tokenizer)
               if mode == "m1" else None)
     if bridge:
         bridge.continuations.extend(target_tokenizer.encode(prompt, add_special_tokens=False))

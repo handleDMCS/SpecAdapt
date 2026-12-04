@@ -17,10 +17,16 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 
 try:
-    import torch
     import transformers  # noqa: F401
     import huggingface_hub  # noqa: F401
+    has_tokenizers = True
 except ImportError:
+    has_tokenizers = False
+try:
+    import torch
+except ImportError:
+    torch = None
+if not has_tokenizers:
     torch = None
 
 
@@ -116,12 +122,79 @@ class P1BridgeTests(unittest.TestCase):
                 drafter = TeacherDrafter(self.draft, row["prompt"], row["text"])
                 with patch("torch.cuda.synchronize"):
                     data = generate(None, drafter, self.target, self.draft, row["prompt"], mode="m1",
-                                    max_new_tokens=256, oracle=oracle, **options)
+                                    max_new_tokens=256, oracle=oracle, same_tokenizer=True, **options)
                 label = (row["prompt_id"], sorted(options))
                 self.assertEqual(tuple(data["token_ids"]), oracle.token_ids, label)
                 self.assertGreater(data["accepted"], 0, label)
                 self.assertLess(data["accepted"], data["proposed"], label)
                 self.assertGreater(data["rounds"] - data["cache_rounds"], 0, label)
+
+    def test_m1_without_its_cache_equals_the_baseline(self):
+        from specadapt.adaptive_k import EntropyKPolicy
+        from specadapt.decoding import generate
+        from specadapt.oracle import GreedyOracle
+
+        counts = ("token_ids", "accepted", "proposed", "rounds", "draft_steps", "draft_tokens")
+        settings = (dict(k=3), dict(k=8, policy=EntropyKPolicy(2.0, 8)), dict(k=8, trace=True))
+        for row in self.data.ROWS:
+            for options in settings:
+                results = {}
+                for mode in ("baseline", "m1"):
+                    drafter = TeacherDrafter(self.draft, row["prompt"], row["text"])
+                    with patch("torch.cuda.synchronize"):
+                        data = generate(None, drafter, self.target, self.draft, row["prompt"], mode=mode,
+                                        max_new_tokens=256, use_cache=False, same_tokenizer=True,
+                                        oracle=GreedyOracle(row["token_ids"], self.data.EOS_TOKEN_IDS), **options)
+                    results[mode] = {key: data[key] for key in counts}
+                self.assertEqual(results["m1"], results["baseline"], (row["prompt_id"], sorted(options)))
+
+
+@unittest.skipUnless(has_tokenizers, "transformers and huggingface_hub are on the Kaggle image")
+class SharedTokenizerTests(unittest.TestCase):
+    """P1's draft tokens are already target tokens, so the bridge must hand them over unchanged.
+
+    The recorded response stands in for a perfect drafter: at every position its next three tokens are
+    the draft, in the contexts generate() builds. The text route adds a space in front of text that
+    starts inside a word or at a punctuation mark, which costs the whole proposal.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = fixture()
+        cls.draft = pinned_tokenizer("llama_68m")
+        cls.target = pinned_tokenizer("vicuna_7b")
+
+    def changed_proposals(self, **bridge_options):
+        from specadapt.bridge import VocabularyBridge, decode
+        from specadapt.decoding import draft_prompt, target_prompt
+
+        positions = changed = 0
+        for row in self.data.ROWS:
+            ids = list(row["token_ids"])
+            target_ids = self.target.encode(target_prompt(self.target, row["prompt"]), add_special_tokens=False)
+            bridge = VocabularyBridge(self.draft, self.target, 3, **bridge_options)
+            for i in range(len(ids) - 2):
+                drafted = ids[i:i + 3]
+                if set(drafted) & set(self.data.EOS_TOKEN_IDS):
+                    continue
+                context = self.draft.encode(draft_prompt(row["prompt"]) + decode(self.target, ids[:i]),
+                                            add_special_tokens=True)
+                positions += 1
+                changed += bridge.map(context, drafted, target_ids + ids[:i]) != drafted
+        return changed, positions
+
+    def test_shared_tokenizer_passes_every_draft_unchanged(self):
+        self.assertEqual(self.changed_proposals(same_tokenizer=True), (0, 168))
+
+    def test_text_route_is_not_an_identity_on_this_pair(self):
+        # Why the flag exists. The count is that of the version the GPU jobs install; others tokenize differently.
+        import transformers
+
+        changed, positions = self.changed_proposals()
+        self.assertEqual(positions, 168)
+        self.assertGreater(changed, 0)
+        if transformers.__version__ == "4.57.1":
+            self.assertEqual(changed, 34)
 
 
 class PairJobTests(unittest.TestCase):
