@@ -92,7 +92,7 @@ Every model, dataset and software package is pinned to an exact version, with Py
 
 === Drafter and target pairs <sec:pairs>
 
-The study covers 3 drafter and target pairs (@tab:pairs), chosen so that each comparison changes one thing. P1 and P2 use the same drafter with 2 targets, one sharing its tokenizer and one not. P2 and P3 use the same target with 2 drafter sizes. The drafters are the 68M and 160M Llama-style models used in earlier speculative decoding work @miao2024specinfer, and the targets are Vicuna-7B v1.5 @zheng2023judging and Qwen2.5-7B-Instruct @qwen2024qwen25. P2, the cross-tokenizer pair with the smaller drafter, is the primary pair: it was run first, and the single-pair experiment uses it.
+The study covers 3 drafter and target pairs (@tab:pairs), chosen so that each comparison turns mainly on one factor, though not only on it (@sec:limitations). P1 and P2 use the same drafter with 2 targets, one sharing its tokenizer and one not. P2 and P3 use the same target with 2 drafter sizes. The drafters are the 68M and 160M Llama-style models used in earlier speculative decoding work @miao2024specinfer, and the targets are Vicuna-7B v1.5 @zheng2023judging and Qwen2.5-7B-Instruct @qwen2024qwen25. P2, the cross-tokenizer pair with the smaller drafter, is the primary pair: it was run first, and the single-pair experiment uses it.
 
 #figure(
   {
@@ -647,11 +647,30 @@ With the untrained drafter, which @sec:exp-bridge tested on P2 only, the bridge 
   caption: [Relative cost on the validation and test prompts],
 ) <tab:heldout-cost>
 
+The counts behind the training-free tier's relative cost are in @tab:heldout-t0, set against the untrained baseline on the same test prompts. The acceptance of T0 moves by less than 3 points from that of B1 on every pair, while its drafter steps fall by more than half.
+
+#figure(
+  {
+  set text(size: 11pt)
+  table(inset: (x: 4pt, y: 3.5pt), columns: (auto, auto, 1.2fr, 1.15fr, 1.3fr, 1.1fr), align: (left, left, right, right, right, right),
+    table.header[*Pair*][*Configuration*][*Acceptance*][*Tokens per call*][*Drafter steps*][*Relative cost*],
+    [P1], [B1], [26.12%], [1.781], [101,552], [1.000],
+    [], [T0], [26.27% (+0.15) \ #ci[[25.42, 27.15]]], [1.882 (+5.7%)], [47,049 (−53.7%)], [0.875 \ #ci[[0.862, 0.887]]],
+    [P2], [B1], [20.40%], [1.556], [134,917], [1.000],
+    [], [T0], [23.18% (+2.78) \ #ci[[22.54, 23.86]]], [1.589 (+2.1%)], [47,707 (−64.6%)], [0.881 \ #ci[[0.874, 0.888]]],
+    [P3], [B1], [25.88%], [1.704], [123,184], [1.000],
+    [], [T0], [24.17% (−1.71) \ #ci[[23.54, 24.84]]], [1.591 (−6.6%)], [36,180 (−70.6%)], [0.753 \ #ci[[0.746, 0.759]]],
+  )
+    tnote[#items[400 test prompts per pair, calls are target calls][T0 is B1 with the full bridge and the entropy rule][In round brackets after a T0 value: its change from B1, in pp for acceptance][In grey square brackets: the 95% confidence interval]]
+  },
+  caption: [The training-free tier against the untrained baseline on the test prompts],
+) <tab:heldout-t0>
+
 In summary, the gains found on the validation prompts persist on prompts that selected nothing: LoRA raises acceptance, the stopping rule and the bridge each lower the modeled cost, and the full method is the cheapest on every pair. LoRA's gain and the full method's saving are somewhat smaller than on the validation prompts, and the gain differs most on code, where the two sets draw on different sources. The test values are the final results of this thesis. They rest on 1 replay of 400 prompts per pair and on the same modeled cost as before.
 
 == Discussion of results <sec:discussion>
 
-The results of SpecAdapt are read here against the research question, which asked how much of the benefit of adaptive speculative decoding can be recovered by training-free or lightweight changes on the drafter's side. The values are those of the test prompts (@sec:exp-heldout) unless stated otherwise. Measured by acceptance, the training-free changes do not recover the gain, and a lightweight adapter does. The training-free tier T0 stays within 3 points of the untrained baseline on every pair, while LoRA, with at most 3.4 million trained parameters, adds 11 to 14 points. How much more a fully trained drafter would gain was not tested. The output adapter, the lighter of the two, recovers about a third of LoRA's gain (@tab:heldout-acceptance), and the bridge raises only the untrained drafter's acceptance (@tab:m1-arms).
+The results of SpecAdapt are read here against the research question, which asked how much of the benefit of adaptive speculative decoding can be recovered by training-free or lightweight changes on the drafter's side. The values are those of the test prompts (@sec:exp-heldout) unless stated otherwise. Measured by acceptance, the training-free changes do not recover the gain, and a lightweight adapter does. The training-free tier T0 stays within 3 points of the untrained baseline on every pair (@tab:heldout-t0), while LoRA, with at most 3.4 million trained parameters, adds 11 to 14 points. How much more a fully trained drafter would gain was not tested. The output adapter, the lighter of the two, recovers about a third of LoRA's gain (@tab:heldout-acceptance), and the bridge raises only the untrained drafter's acceptance (@tab:m1-arms).
 
 Measured by modeled cost, the training-free options do noticeably better. The share of the cheapest configuration's saving that the training-free tier T0 recovers (@eq:recovered) is about half on P1 and P2 and three quarters on P3, where T0 is even cheaper than the LoRA drafter with a fixed draft length of 3 (@tab:heldout-cost).
 
@@ -660,7 +679,7 @@ Measured by modeled cost, the training-free options do noticeably better. The sh
   ($rho_"best"$, [relative cost of the cheapest configuration of the same pair]),
 )
 
-T0 uses no training at all and gets there mainly by drafting less: its drafter steps drop by half or more, while its tokens per target call rise somewhat on P1, stay close to the baseline's on P2 and fall somewhat on P3. The two readings measure different things. Acceptance asks how often a draft token matches the target's prediction, which only training improves much. Modeled cost also asks how much drafting effort is spent, and that can be cut without training, by stopping early and by serving some rounds from the cache. The cost reading has the weaker footing, because it includes the time of B1’s simple text bridge but not that of M1’s caches and M3’s stopping rule (@sec:limitations).
+T0 uses no training at all and gets there mainly by drafting less: its drafter steps drop by half or more, while its tokens per target call rise somewhat on P1, stay close to the baseline's on P2 and fall somewhat on P3 (@tab:heldout-t0). The two readings measure different things. Acceptance asks how often a draft token matches the target's prediction, which only training improves much. Modeled cost also asks how much drafting effort is spent, and that can be cut without training, by stopping early and by serving some rounds from the cache. The cost reading has the weaker footing, because it includes the time of B1’s simple text bridge but not that of M1’s caches and M3’s stopping rule (@sec:limitations).
 
 Set against the work of @ch:background, and always on the quantity both report, the results sit in the range of comparable methods. On the validation prompts of the same-tokenizer pair, LoRA lifts the tokens per target call from 1.75 to 2.14, and the stopping rule to 2.27 (@tab:k-arms-p1), the level of the 2.28 tokens per step of the two-model baseline of Spec-Bench @specbench-leaderboard, whose drafter was trained for Vicuna. The stopping rule's 3.7% to 10.5% against a fixed length of 3 is in line with the 2% to 10% that the token rates of AdaEDL @agrawal2024adaedl show against the same baseline. The untrained baseline on P3, modeled as slightly slower than the target alone on the validation prompts and level with it on the test prompts, fits the warning of Timor et al. @timor2025heterogeneous about inaccurate drafters. Each work has its own models, prompts and hardware, so only the order of magnitude is comparable.
 
@@ -687,8 +706,6 @@ The first is that OmniDraft could not be run here. Its code was not released wit
 
 The second is that the two evaluations differ, and the one of this thesis is smaller (@tab:rw-setup). It has 1 run instead of 3 and fewer test prompts per task, and its validation rows rest on prompts that also helped to select the adapter's hyperparameters. The target version differs too, and the draft length may. It matters: in another experiment of the paper, acceptance falls from 46% at a draft length of 3 to 41% at 4.
 
-Within these limits, the result is promising. With training finished before decoding, LoRA reaches, on both sets of prompts, acceptance rates at or above the published ones of a drafter that is distilled online during decoding. Part of the difference comes from the setup, not the adapter, because the untrained drafter already starts higher here, at 17% to 24% on the test prompts against 9% to 14%. Whether the advantage holds can only be settled by running both methods on the same prompts, targets and draft lengths.
-
 #figure(
   {
     set text(size: 10.5pt)
@@ -707,4 +724,6 @@ Within these limits, the result is promising. With training finished before deco
   },
   caption: [Evaluation setups of OmniDraft and SpecAdapt],
 ) <tab:rw-setup>
+
+Within these limits, the result is promising. With training finished before decoding, LoRA reaches, on both sets of prompts, acceptance rates at or above the published ones of a drafter that is distilled online during decoding. Part of the difference comes from the setup, not the adapter, because the untrained drafter already starts higher here, at 17% to 24% on the test prompts against 9% to 14%. Whether the advantage holds can only be settled by running both methods on the same prompts, targets and draft lengths.
 
