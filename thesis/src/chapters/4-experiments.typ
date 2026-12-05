@@ -572,22 +572,25 @@ The adapters, the stopping rules with their thresholds and the step ratios are t
 
 Both adapters raise acceptance on every pair again, and LoRA gains about 3 times as much as the output adapter (@tab:heldout-acceptance). The LoRA drafter's acceptance is within 0.6 points of its validation value on every pair. The untrained drafter does better on the test prompts than on the validation prompts, by 1.2 to 2.0 points, so LoRA's gain over it is smaller, by 1.7 to 2.3 points.
 
+// A 95% confidence interval, smaller and grey, on the line under its estimate.
+#let ci(body) = text(size: 0.82em, fill: luma(90), body)
+
 #figure(
   {
   set text(size: 11pt)
-  table(inset: (x: 5pt, y: 3pt), columns: (auto, auto, 1fr, 1fr, 1fr, 1.9fr), align: (left, left, right, right, right, right),
+  table(inset: (x: 5pt, y: 3pt), columns: (auto, auto, 1fr, 1fr, 1fr, 1fr), align: (left, left, right, right, right, right),
     table.header[*Pair*][*Drafter*][*Validation*][*Test*][*Gain, validation*][*Gain, test*],
     [P1], [B1], [24.90%], [26.12%], [–], [–],
-    [], [T1], [29.66%], [29.85%], [+4.76], [+3.74 #box[[3.31, 4.19]]],
-    [], [T2], [38.73%], [38.14%], [+13.83], [+12.02 #box[[11.24, 12.83]]],
+    [], [T1], [29.66%], [29.85%], [+4.76], [+3.74 \ #ci[[3.31, 4.19]]],
+    [], [T2], [38.73%], [38.14%], [+13.83], [+12.02 \ #ci[[11.24, 12.83]]],
     [P2], [B1], [18.63%], [20.40%], [–], [–],
-    [], [T1], [23.38%], [24.34%], [+4.75], [+3.94 #box[[3.60, 4.30]]],
-    [], [T2], [31.46%], [31.52%], [+12.83], [+11.13 #box[[10.55, 11.72]]],
+    [], [T1], [23.38%], [24.34%], [+4.75], [+3.94 \ #ci[[3.60, 4.30]]],
+    [], [T2], [31.46%], [31.52%], [+12.83], [+11.13 \ #ci[[10.55, 11.72]]],
     [P3], [B1], [23.93%], [25.88%], [–], [–],
-    [], [T1], [30.19%], [30.94%], [+6.26], [+5.05 #box[[4.64, 5.46]]],
-    [], [T2], [40.48%], [40.13%], [+16.55], [+14.24 #box[[13.51, 14.99]]],
+    [], [T1], [30.19%], [30.94%], [+6.26], [+5.05 \ #ci[[4.64, 5.46]]],
+    [], [T2], [40.48%], [40.13%], [+16.55], [+14.24 \ #ci[[13.51, 14.99]]],
   )
-    tnote[Simple text bridge, $K = 3$, 320 validation and 400 test prompts per pair. Gains are in pp over each pair's untrained drafter, with the 95% confidence interval in brackets.]
+    tnote[Simple text bridge, $K = 3$, 320 validation and 400 test prompts per pair. Gains are in pp over each pair's untrained drafter, with the 95% confidence interval in grey below.]
   },
   caption: [Acceptance on the validation and test prompts],
 ) <tab:heldout-acceptance>
@@ -610,13 +613,13 @@ The gains per task show where the 2 sets differ (@tab:heldout-tasks). On maths, 
   table(inset: (x: 3pt, y: 3pt), columns: (0.95cm, 1.85cm, 2.45cm, 2.5cm, 2.8cm, 2.4cm, 2.9cm), align: (left, left, right, right, right, right, right),
     table.header[*Pair*][*Prompts*][*Maths*][*Code (MBPP)*][*Code (HumanEval)*][*Instruction*][*Summarization*],
     [P1], [validation], [+14.93], [+20.24], [–], [+2.91], [+9.99],
-    [], [test], [+15.43 \ #box[[13.95, 16.96]]], [+20.76 \ #box[[18.78, 22.93]]], [+10.95 \ #box[[9.73, 12.19]]], [+2.83 \ #box[[1.74, 4.08]]], [+11.48 \ #box[[9.87, 13.09]]],
+    [], [test], [+15.43 \ #ci[[13.95, 16.96]]], [+20.76 \ #ci[[18.78, 22.93]]], [+10.95 \ #ci[[9.73, 12.19]]], [+2.83 \ #ci[[1.74, 4.08]]], [+11.48 \ #ci[[9.87, 13.09]]],
     [P2], [validation], [+17.94], [+16.66], [–], [+4.07], [+5.15],
-    [], [test], [+17.69 \ #box[[16.50, 18.90]]], [+16.45 \ #box[[14.92, 18.02]]], [+9.27 \ #box[[8.30, 10.22]]], [+3.98 \ #box[[3.35, 4.66]]], [+5.32 \ #box[[4.35, 6.30]]],
+    [], [test], [+17.69 \ #ci[[16.50, 18.90]]], [+16.45 \ #ci[[14.92, 18.02]]], [+9.27 \ #ci[[8.30, 10.22]]], [+3.98 \ #ci[[3.35, 4.66]]], [+5.32 \ #ci[[4.35, 6.30]]],
     [P3], [validation], [+23.64], [+22.68], [–], [+4.27], [+4.92],
-    [], [test], [+22.31 \ #box[[20.96, 23.70]]], [+22.22 \ #box[[20.42, 24.16]]], [+13.83 \ #box[[12.33, 15.29]]], [+4.16 \ #box[[3.26, 5.13]]], [+5.27 \ #box[[4.03, 6.47]]],
+    [], [test], [+22.31 \ #ci[[20.96, 23.70]]], [+22.22 \ #ci[[20.42, 24.16]]], [+13.83 \ #ci[[12.33, 15.29]]], [+4.16 \ #ci[[3.26, 5.13]]], [+5.27 \ #ci[[4.03, 6.47]]],
   )
-    tnote[Percentage points over the untrained drafter of the same pair, with 95% confidence intervals for the test prompts. 80 validation prompts per task, 100 test prompts per task, 50 from each code source.]
+    tnote[Percentage points over the untrained drafter of the same pair, with the 95% confidence interval of each test value in grey below it. 80 validation prompts per task, 100 test prompts per task, 50 from each code source.]
   },
   caption: [LoRA's gain in acceptance per task on the validation and test prompts],
 ) <tab:heldout-tasks>
@@ -664,10 +667,6 @@ Set against the work of @ch:background, and always on the quantity both report, 
 
 The closest work is OmniDraft @ramakrishnan2025omnidraft, which pairs the same 68M drafter with a Qwen target on the same 4 kinds of task. @tab:rw-omnidraft sets the acceptance rates of both works side by side. It is an indication and not a benchmark result, for two reasons.
 
-The first is that OmniDraft could not be run here. Its code was not released with the paper, whose checklist states that the release awaits a legal review. Its rows are therefore the numbers printed in the paper, not measurements on this thesis's prompts and targets.
-
-The second is that the two evaluations differ, and the one of this thesis is smaller. OmniDraft averages 3 runs on 100 to 228 test prompts per task. This thesis has 1 run on 100 test prompts per task, and its validation rows rest on 80 prompts per task that also helped to select the adapter's hyperparameters, with code from MBPP alone. The test code prompts come from MBPP and HumanEval, as OmniDraft's do, but in a smaller number. The target version differs too, and the draft length may. It matters: in another experiment of the paper, acceptance falls from 46% at a draft length of 3 to 41% at 4.
-
 #figure(
   {
     set text(size: 11pt)
@@ -680,9 +679,34 @@ The second is that the two evaluations differ, and the one of this thesis is sma
       [SpecAdapt, untrained, test], [24%], [18%], [20%], [17%],
       [SpecAdapt, LoRA, test], [42%], [31%], [24%], [22%],
     )
-    tnote[Acceptance in whole percent, the precision OmniDraft publishes. OmniDraft @ramakrishnan2025omnidraft: as published, full fine-tuning while decoding, temperature 0.01, acceptance averaged over rounds, draft length not stated, 200, 228, 100 and 100 test prompts per task. SpecAdapt: pair P2 (Qwen2.5), greedy replay, $K = 3$, text bridge, acceptance pooled over all proposed tokens, 80 validation and 100 test prompts per task.]
+    tnote[Acceptance in whole percent, the precision OmniDraft publishes. The setups are compared in @tab:rw-setup.]
   },
   caption: [Indicative comparison of acceptance with OmniDraft],
 ) <tab:rw-omnidraft>
 
+The first is that OmniDraft could not be run here. Its code was not released with the paper, whose checklist states that the release awaits a legal review. Its rows are therefore the numbers printed in the paper, not measurements on this thesis's prompts and targets.
+
+The second is that the two evaluations differ, and the one of this thesis is smaller (@tab:rw-setup). It has 1 run instead of 3 and fewer test prompts per task, and its validation rows rest on prompts that also helped to select the adapter's hyperparameters. The target version differs too, and the draft length may. It matters: in another experiment of the paper, acceptance falls from 46% at a draft length of 3 to 41% at 4.
+
+#figure(
+  {
+    set text(size: 10.5pt)
+    table(inset: (x: 5pt, y: 3.8pt), columns: (auto, 1fr, 1fr), align: left,
+      table.header[*Setting*][*OmniDraft*][*SpecAdapt (P2)*],
+      [Drafter], [Llama 68M], [Llama 68M],
+      [Target], [Qwen2 7B], [Qwen2.5-7B],
+      [Adaptation], [full fine-tuning while decoding], [LoRA, trained before decoding],
+      [Decoding], [temperature 0.01], [greedy, replayed],
+      [Draft length], [not stated], [3],
+      [Acceptance], [averaged over rounds], [pooled over all proposed tokens],
+      [Runs], [3], [1],
+      [Prompts per task], [test: 200, 228, 100, 100], [test: 100 each, validation: 80 each],
+      [Code sources, test], [MBPP, HumanEval], [MBPP, HumanEval],
+    )
+    tnote[Prompts per task in the order Maths, Code, Instruction, Summarization. The validation code prompts of SpecAdapt come from MBPP alone. OmniDraft @ramakrishnan2025omnidraft as published.]
+  },
+  caption: [Evaluation setups of OmniDraft and SpecAdapt],
+) <tab:rw-setup>
+
 Within these limits, the result is promising. With training finished before decoding, LoRA reaches, on both sets of prompts, acceptance rates at or above the published ones of a drafter that is distilled online during decoding. Part of the difference comes from the setup, not the adapter, because the untrained drafter already starts higher here, at 17% to 24% on the test prompts against 9% to 14%. Whether the advantage holds can only be settled by running both methods on the same prompts, targets and draft lengths.
+
