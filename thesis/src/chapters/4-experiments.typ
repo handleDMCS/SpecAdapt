@@ -647,25 +647,6 @@ With the untrained drafter, which @sec:exp-bridge tested on P2 only, the bridge 
   caption: [Relative cost on the validation and test prompts],
 ) <tab:heldout-cost>
 
-The counts behind the training-free tier's relative cost are in @tab:heldout-t0, set against the untrained baseline on the same test prompts. The acceptance of T0 moves by less than 3 points from that of B1 on every pair, while its drafter steps fall by more than half.
-
-#figure(
-  {
-  set text(size: 11pt)
-  table(inset: (x: 4pt, y: 3.5pt), columns: (auto, auto, 1.2fr, 1.15fr, 1.3fr, 1.1fr), align: (left, left, right, right, right, right),
-    table.header[*Pair*][*Configuration*][*Acceptance*][*Tokens per call*][*Drafter steps*][*Relative cost*],
-    [P1], [B1], [26.12%], [1.781], [101,552], [1.000],
-    [], [T0], [26.27% (+0.15) \ #ci[[25.42, 27.15]]], [1.882 (+5.7%)], [47,049 (−53.7%)], [0.875 \ #ci[[0.862, 0.887]]],
-    [P2], [B1], [20.40%], [1.556], [134,917], [1.000],
-    [], [T0], [23.18% (+2.78) \ #ci[[22.54, 23.86]]], [1.589 (+2.1%)], [47,707 (−64.6%)], [0.881 \ #ci[[0.874, 0.888]]],
-    [P3], [B1], [25.88%], [1.704], [123,184], [1.000],
-    [], [T0], [24.17% (−1.71) \ #ci[[23.54, 24.84]]], [1.591 (−6.6%)], [36,180 (−70.6%)], [0.753 \ #ci[[0.746, 0.759]]],
-  )
-    tnote[#items[400 test prompts per pair, calls are target calls][T0 is B1 with the full bridge and the entropy rule][In round brackets after a T0 value: its change from B1, in pp for acceptance][In grey square brackets: the 95% confidence interval]]
-  },
-  caption: [The training-free tier against the untrained baseline on the test prompts],
-) <tab:heldout-t0>
-
 In summary, the gains found on the validation prompts persist on prompts that selected nothing: LoRA raises acceptance, the stopping rule and the bridge each lower the modeled cost, and the full method is the cheapest on every pair. LoRA's gain and the full method's saving are somewhat smaller than on the validation prompts, and the gain differs most on code, where the two sets draw on different sources. The test values are the final results of this thesis. They rest on 1 replay of 400 prompts per pair and on the same modeled cost as before.
 
 == Discussion of results <sec:discussion>
@@ -681,9 +662,28 @@ Measured by modeled cost, the training-free options do noticeably better. The sh
 
 T0 uses no training at all and gets there mainly by drafting less: its drafter steps drop by half or more, while its tokens per target call rise somewhat on P1, stay close to the baseline's on P2 and fall somewhat on P3 (@tab:heldout-t0). The two readings measure different things. Acceptance asks how often a draft token matches the target's prediction, which only training improves much. Modeled cost also asks how much drafting effort is spent, and that can be cut without training, by stopping early and by serving some rounds from the cache. The cost reading has the weaker footing, because it includes the time of B1’s simple text bridge but not that of M1’s caches and M3’s stopping rule (@sec:limitations).
 
+#figure(
+  {
+  set text(size: 11pt)
+  table(inset: (x: 4pt, y: 3.5pt), columns: (auto, auto, 1fr, 1fr, 1fr), align: (left, left, right, right, right),
+    table.header[*Pair*][*Configuration*][*Acceptance*][*Tokens per call*][*Drafter steps*],
+    [P1], [B1], [26.12%], [1.781], [101,552],
+    [], [T0], [26.27% (+0.15) \ #ci[[25.42, 27.15]]], [1.882 (+5.7%)], [47,049 (−53.7%)],
+    [P2], [B1], [20.40%], [1.556], [134,917],
+    [], [T0], [23.18% (+2.78) \ #ci[[22.54, 23.86]]], [1.589 (+2.1%)], [47,707 (−64.6%)],
+    [P3], [B1], [25.88%], [1.704], [123,184],
+    [], [T0], [24.17% (−1.71) \ #ci[[23.54, 24.84]]], [1.591 (−6.6%)], [36,180 (−70.6%)],
+  )
+    tnote[#items[400 test prompts per pair, calls are target calls][T0 is B1 with the full bridge and the entropy rule][In round brackets after a T0 value: its change from B1, in pp for acceptance][In grey square brackets: the 95% confidence interval of the acceptance][Relative costs are in @tab:heldout-cost]]
+  },
+  caption: [The training-free tier against the untrained baseline on the test prompts],
+) <tab:heldout-t0>
+
 Set against the work of @ch:background, and always on the quantity both report, the results sit in the range of comparable methods. On the validation prompts of the same-tokenizer pair, LoRA lifts the tokens per target call from 1.75 to 2.14, and the stopping rule to 2.27 (@tab:k-arms-p1), the level of the 2.28 tokens per step of the two-model baseline of Spec-Bench @specbench-leaderboard, whose drafter was trained for Vicuna. The stopping rule's 3.7% to 10.5% against a fixed length of 3 is in line with the 2% to 10% that the token rates of AdaEDL @agrawal2024adaedl show against the same baseline. The untrained baseline on P3, modeled as slightly slower than the target alone on the validation prompts and level with it on the test prompts, fits the warning of Timor et al. @timor2025heterogeneous about inaccurate drafters. Each work has its own models, prompts and hardware, so only the order of magnitude is comparable.
 
 The closest work is OmniDraft @ramakrishnan2025omnidraft, which pairs the same 68M drafter with a Qwen target on the same 4 kinds of task. @tab:rw-omnidraft sets the acceptance rates of both works side by side. It is an indication and not a benchmark result, for two reasons.
+
+The first is that OmniDraft could not be run here. Its code was not released with the paper, whose checklist states that the release awaits a legal review. Its rows are therefore the numbers printed in the paper, not measurements on this thesis's prompts and targets.
 
 #figure(
   {
@@ -701,8 +701,6 @@ The closest work is OmniDraft @ramakrishnan2025omnidraft, which pairs the same 6
   },
   caption: [Indicative comparison of acceptance with OmniDraft],
 ) <tab:rw-omnidraft>
-
-The first is that OmniDraft could not be run here. Its code was not released with the paper, whose checklist states that the release awaits a legal review. Its rows are therefore the numbers printed in the paper, not measurements on this thesis's prompts and targets.
 
 The second is that the two evaluations differ, and the one of this thesis is smaller (@tab:rw-setup). It has 1 run instead of 3 and fewer test prompts per task, and its validation rows rest on prompts that also helped to select the adapter's hyperparameters. The target version differs too, and the draft length may. It matters: in another experiment of the paper, acceptance falls from 46% at a draft length of 3 to 41% at 4.
 

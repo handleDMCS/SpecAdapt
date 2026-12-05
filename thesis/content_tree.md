@@ -287,8 +287,8 @@ What Chapter 4 holds, section by section, for whoever edits or fact-checks it. F
 | 4.3.4 The bridge with a trained drafter | | `eq:cache-share`, `tab:m1-arms`, `fig:m1-arms` |
 | 4.3.5 Adaptive draft length | | `eq:auc`, `eq:ceiling`, `tab:k-auc`, `tab:k-ceiling` |
 | 4.3.6 Full method comparison | | `eq:mean-k`, `fig:k-arms`, `tab:k-arms-p1`, `tab:k-arms-p2`, `tab:k-arms-p3`, `fig:cache-match`, `tab:k-cache` |
-| 4.3.7 Final evaluation | | `eq:interval`, `tab:heldout-acceptance`, `tab:heldout-tasks`, `tab:heldout-cost`, `tab:heldout-t0` (2026-12-05: T0 against B1 on test, acceptance, tokens per call, drafter steps, relative cost, with changes from B1; 4.4 cites it for its T0 claims) |
-| 4.4 Discussion of results | The acceptance reading, the modeled-cost reading with the share recovered by T0, why the two readings differ and why the cost reading has the weaker footing, the relation to Chapter 2 under the rules for numbers from other papers. | `eq:recovered`, `tab:rw-omnidraft` |
+| 4.3.7 Final evaluation | | `eq:interval`, `tab:heldout-acceptance`, `tab:heldout-tasks`, `tab:heldout-cost` (2026-12-05: the section ends on `tab:heldout-cost` and its summary, the T0 breakdown is in 4.4) |
+| 4.4 Discussion of results | The acceptance reading, the modeled-cost reading with the share recovered by T0, why the two readings differ and why the cost reading has the weaker footing, the relation to Chapter 2 under the rules for numbers from other papers. | `eq:recovered`, `tab:heldout-t0` (2026-12-05: T0 against B1 on test, acceptance, tokens per call and drafter steps with changes from B1, no relative cost, which is in `tab:heldout-cost`. Placed after the paragraph on how T0 drafts less, and cited for the T0 claims), `tab:rw-omnidraft`, `tab:rw-setup` |
 
 In all: 9 figures (`fig:oracle-data` in 4.1.1 since 2026-12-05, after `eq:oracle`), 24 tables (`tab:rw-setup` and `tab:heldout-t0` since 2026-12-05) and 10 displayed formulas. The section labels of the experiments are `sec:exp-live`, `sec:exp-baseline`, `sec:exp-alignment`, `sec:exp-bridge`, `sec:exp-adaptive`, `sec:exp-full` and `sec:exp-heldout`. Chapter 2 points to `sec:exp-alignment` (a table note), Chapter 3 to `sec:exp-alignment` (adapter sizes and folding check), Chapter 5 to `sec:discussion`, and 1.5 to `sec:exp-adaptive` and `sec:exp-full`.
 
@@ -546,7 +546,7 @@ Cache proposals by the length of the matched ending (`arms.<arm>.cache.by_match_
 
 #### Pack E7. Final evaluation (4.3.7)
 
-`tab:heldout-t0` (2026-12-05) prints the `B1-k3` and `T0-b1-m1-entropy` test rows below, with T0's change from B1: acceptance +0.15, +2.78, −1.71 pp, tokens per call +5.7%, +2.1%, −6.6%, drafter steps −53.7%, −64.6%, −70.6% (P1, P2, P3). Pack 4.4 below holds validation values; the 4.4 text uses these test values.
+`tab:heldout-t0` (2026-12-05, in 4.4) prints the `B1-k3` and `T0-b1-m1-entropy` test rows below without the relative cost, with T0's change from B1: acceptance +0.15, +2.78, −1.71 pp, tokens per call +5.7%, +2.1%, −6.6%, drafter steps −53.7%, −64.6%, −70.6% (P1, P2, P3). Pack 4.4 below holds validation values; the 4.4 text uses these test values.
 
 Files: `results/heldout_test_report.json` (written by `training/heldout_report.py`), and the summaries and per-prompt counts in `results/runs/20261204T141206916194Z/` (P1), `20261204T141156340929Z/` (P2) and `20261204T141142498639Z/` (P3, called P4 in code). Plan and claims: `training_notes/heldout_test.md`. Lock: `checkpoints_frozen.toml`, commit `57c134a`, SHA-256 `037072a3...`, committed before any submission. Gate: verdict, controls, nine arms, 400 prompts and lock pass on every pair, branch B.a (every condition holds). Controls on the 320 validation prompts: B1, T1 and T2 reproduce the stored accepted and proposed counts exactly. Generated tokens on the test prompts: 60,283 (P1), 70,064 (P2 and P3). Validation values of T1 come from the control of the same run.
 
