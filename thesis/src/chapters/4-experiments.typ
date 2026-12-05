@@ -113,22 +113,22 @@ The configurations are those of @tab:tiers in Chapter 3, under the same names th
 
 === Scenarios <sec:scenarios>
 
-@tab:experiments lists the 7 experiments of @sec:experiments, with their questions, setups and dependencies.
+@tab:experiments lists the 7 experiments of @sec:experiments, with their questions and setups.
 
 #figure(
   {
-    set text(size: 10pt)
-    table(inset: (x: 3pt, y: 2.8pt), columns: (1.55cm, 2.85cm, 4.8cm, 4.3cm, 2.5cm), align: (center, left, left, left, left),
-      table.header[*Section*][*Experiment*][*Question*][*Setup*][*Builds on*],
-      [#ref(<sec:exp-live>, supplement: none)], [Live check of the 3 pairs], [Are the untrained pairs usable, what does a drafter step cost, and does replay agree with live?], [P1, P2, P3, 40 smoke prompts, live with FP16 targets on the A10, plus replay], [none],
-      [#ref(<sec:exp-baseline>, supplement: none)], [Untrained baseline], [Where does each pair start?], [P1, P2, P3, 320 validation prompts, replay], [#ref(<sec:exp-live>, supplement: none): replay validity],
-      [#ref(<sec:exp-alignment>, supplement: none)], [Logit alignment], [How much does each adapter raise acceptance?], [P1, P2, P3, 1,440 training and 320 validation prompts, replay], [#ref(<sec:exp-baseline>, supplement: none): the baseline],
-      [#ref(<sec:exp-bridge>, supplement: none)], [The bridge with a trained drafter], [Does the bridge still help once the drafter is trained?], [P2, 80 validation prompts, replay], [#ref(<sec:exp-live>, supplement: none): step ratio, #ref(<sec:exp-alignment>, supplement: none): LoRA drafter],
-      [#ref(<sec:exp-adaptive>, supplement: none)], [Adaptive draft length], [Does a stopping rule lower the cost, and how far is it from the oracle lower bound?], [P1, P2, P3, 720 training prompts for labels, 320 validation prompts, replay], [#ref(<sec:exp-live>, supplement: none): step ratio, #ref(<sec:exp-alignment>, supplement: none): LoRA drafter],
-      [#ref(<sec:exp-full>, supplement: none)], [Full method comparison], [Which configuration is cheapest, and which cache proposals are accepted?], [P1, P2, P3, 320 validation prompts, replay], [#ref(<sec:exp-live>, supplement: none), #ref(<sec:exp-alignment>, supplement: none), #ref(<sec:exp-bridge>, supplement: none) and #ref(<sec:exp-adaptive>, supplement: none)],
-      [#ref(<sec:exp-heldout>, supplement: none)], [Final evaluation], [Do the gains persist on prompts that selected nothing?], [P1, P2, P3, 400 test prompts, replay], [#ref(<sec:exp-alignment>, supplement: none), #ref(<sec:exp-adaptive>, supplement: none) and #ref(<sec:exp-full>, supplement: none)],
+    set text(size: 11pt)
+    table(inset: (x: 5pt, y: 4pt), columns: (1.55cm, 3.2cm, 6.25cm, 5cm), align: (center, left, left, left),
+      table.header[*Section*][*Experiment*][*Question*][*Setup*],
+      [#ref(<sec:exp-live>, supplement: none)], [Live check of the 3 pairs], [Are the untrained pairs usable, what does a drafter step cost, and does replay agree with live?], [40 smoke prompts, live with FP16 targets on the A10, plus replay],
+      [#ref(<sec:exp-baseline>, supplement: none)], [Untrained baseline], [Where does each pair start?], [320 validation prompts, replay],
+      [#ref(<sec:exp-alignment>, supplement: none)], [Logit alignment], [How much does each adapter raise acceptance?], [1,440 training and 320 validation prompts, replay],
+      [#ref(<sec:exp-bridge>, supplement: none)], [The bridge with a trained drafter], [Does the bridge still help once the drafter is trained?], [P2 only, 80 validation prompts, replay],
+      [#ref(<sec:exp-adaptive>, supplement: none)], [Adaptive draft length], [Does a stopping rule lower the cost, and how far is it from the oracle lower bound?], [720 training prompts for labels, 320 validation prompts, replay],
+      [#ref(<sec:exp-full>, supplement: none)], [Full method comparison], [Which configuration is cheapest, and which cache proposals are accepted?], [320 validation prompts, replay],
+      [#ref(<sec:exp-heldout>, supplement: none)], [Final evaluation], [Do the gains persist on prompts that selected nothing?], [400 test prompts, replay],
     )
-    tnote[Greedy decoding throughout. Live runs decode with the real target. Replays verify the drafter against the oracle of @sec:toolchain.]
+    tnote[All 3 pairs unless stated otherwise. Greedy decoding throughout. Live runs decode with the real target. Replays verify the drafter against the oracle of @sec:toolchain.]
   },
   caption: [The 7 experiments in the order they are reported],
 ) <tab:experiments>
@@ -425,13 +425,11 @@ The oracle lower bound keeps the rounds of the replay with #box[$K = 8$] and cou
 
 Both stopping rules rank accepted draft tokens above rejected ones far better than random on every pair, with validation AUCs between 0.82 and 0.85 (@tab:k-auc). The logistic rule, which uses all 3 signals, is ahead of entropy alone by at most 0.01. The drafter also looks better on the prompts it was trained on: the fraction of accepted draft tokens among the labels is higher on the training prompts by 3 to 4 percentage points on P1 and P2 and by 10 on P3.
 
-A stopping rule lowers the LoRA drafter's cost on every pair. Compared with a fixed draft length of 3, the logistic rule lowers the modeled cost by 5.4% on P1, 4.5% on P2 and 10.6% on P3, and the entropy rule by 4.7%, 3.8% and 10.7%. The 2 rules end almost level, within 0.005 of each other on every pair, so for the signals tried here the plain entropy carries most of the information.
-
 #figure(
   {
-    set text(size: 11pt)
-    table(inset: (x: 5pt, y: 3.5pt), columns: (auto, auto, 1fr, 1fr, 1fr, 1fr), align: (left, left, right, right, right, right),
-      table.header[*Pair*][*Prompts*][*Labelled draft tokens*][*Share of labels accepted*][*Logistic AUC*][*Entropy AUC*],
+    set text(size: 10.5pt)
+    table(inset: (x: 5pt, y: 3pt), columns: (auto, auto, 1fr, 1fr, 1fr, 1fr), align: (left, left, right, right, right, right),
+      table.header[*Pair*][*Prompts*][*Labels*][*Share accepted*][*Logistic AUC*][*Entropy AUC*],
       [P1], [training], [106,321], [64.60%], [0.855], [0.843],
       [], [validation], [45,320], [60.85%], [0.842], [0.832],
       [P2], [training], [128,996], [59.05%], [0.844], [0.834],
@@ -439,10 +437,12 @@ A stopping rule lowers the LoRA drafter's cost on every pair. Compared with a fi
       [P3], [training], [129,830], [75.34%], [0.874], [0.865],
       [], [validation], [57,342], [65.34%], [0.849], [0.847],
     )
-    tnote[LoRA drafter, $K = 8$, 720 training and 320 validation prompts per pair.]
+    tnote[Labels are the labelled draft tokens of the LoRA drafter with $K = 8$, on 720 training and 320 validation prompts per pair.]
   },
   caption: [Labels and AUC of the 2 stopping rules],
 ) <tab:k-auc>
+
+A stopping rule lowers the LoRA drafter's cost on every pair. Compared with a fixed draft length of 3, the logistic rule lowers the modeled cost by 5.4% on P1, 4.5% on P2 and 10.6% on P3, and the entropy rule by 4.7%, 3.8% and 10.7%. The 2 rules end almost level, within 0.005 of each other on every pair, so for the signals tried here the plain entropy carries most of the information.
 
 The oracle lower bound sets the rule's saving in proportion (@tab:k-ceiling). The rule closes about a third of the gap between a fixed draft length of 3 and the bound on P1 and P2, and about half of it on P3. The bound knows the first rejection in advance and cannot be reached, so the true room for improvement is smaller than this gap, by an unknown amount. The same replays show that a fixed $K = 8$ is worse than $K = 3$ on every pair.
 
@@ -578,7 +578,7 @@ Both adapters raise acceptance on every pair again, and LoRA gains about 3 times
 #figure(
   {
   set text(size: 11pt)
-  table(inset: (x: 5pt, y: 3pt), columns: (auto, auto, 1fr, 1fr, 1fr, 1fr), align: (left, left, right, right, right, right),
+  table(inset: (x: 5pt, y: 2.5pt), columns: (auto, auto, 1fr, 1fr, 1fr, 1fr), align: (left, left, right, right, right, right),
     table.header[*Pair*][*Drafter*][*Validation*][*Test*][*Gain, validation*][*Gain, test*],
     [P1], [B1], [24.90%], [26.12%], [–], [–],
     [], [T1], [29.66%], [29.85%], [+4.76], [+3.74 \ #ci[[3.31, 4.19]]],
@@ -610,7 +610,7 @@ The gains per task show where the 2 sets differ (@tab:heldout-tasks). On maths, 
 #figure(
   {
   show table.cell: set text(size: 10pt)
-  table(inset: (x: 3pt, y: 3pt), columns: (0.95cm, 1.85cm, 2.45cm, 2.5cm, 2.8cm, 2.4cm, 2.9cm), align: (left, left, right, right, right, right, right),
+  table(inset: (x: 3pt, y: 2.5pt), columns: (0.9cm, 1.75cm, 2.3cm, 2.4cm, 3.2cm, 2.4cm, 2.9cm), align: (left, left, right, right, right, right, right),
     table.header[*Pair*][*Prompts*][*Maths*][*Code (MBPP)*][*Code (HumanEval)*][*Instruction*][*Summarization*],
     [P1], [validation], [+14.93], [+20.24], [–], [+2.91], [+9.99],
     [], [test], [+15.43 \ #ci[[13.95, 16.96]]], [+20.76 \ #ci[[18.78, 22.93]]], [+10.95 \ #ci[[9.73, 12.19]]], [+2.83 \ #ci[[1.74, 4.08]]], [+11.48 \ #ci[[9.87, 13.09]]],
@@ -629,7 +629,7 @@ The full method is again the cheapest configuration on every pair (@tab:heldout-
 #figure(
   {
   set text(size: 11pt)
-  table(inset: (x: 5pt, y: 3.5pt), columns: (5.2cm, 2.1cm, 1.5cm, 2.1cm, 1.5cm, 2.1cm, 1.5cm), align: (left, right, right, right, right, right, right),
+  table(inset: (x: 5pt, y: 3pt), columns: (5.2cm, 2.1cm, 1.5cm, 2.1cm, 1.5cm, 2.1cm, 1.5cm), align: (left, right, right, right, right, right, right),
     table.header[*Configuration*][*P1, \ validation*][*P1, \ test*][*P2, \ validation*][*P2, \ test*][*P3, \ validation*][*P3, \ test*],
     [B1, fixed #box[$K = 3$]], [1.000], [1.000], [1.000], [1.000], [1.000], [1.000],
     [T1, fixed #box[$K = 3$]], [0.931], [0.948], [0.929], [0.945], [0.914], [0.932],
