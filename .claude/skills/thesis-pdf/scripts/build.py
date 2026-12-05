@@ -319,6 +319,9 @@ def check(pdf_path, chapters=None):
                     banned.append((label, BANNED[character], line_text))
         if any(entry[1] == "ABSTRACT" for entry in lines):
             body = text.split("ABSTRACT", 1)[1]
+            # The closing sentence with the project address is a pointer, not abstract prose, and is not
+            # counted (author, 2026-12-06), like a keywords line.
+            body = re.sub(r"[^.]*https://github\.com/handleDMCS/SpecAdapt\S*", "", body)
             abstract_words = len(body.split())
         if index < body_start:
             continue  # front matter: cover frames and centred pages are laid out by the template

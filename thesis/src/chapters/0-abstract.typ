@@ -8,4 +8,4 @@ SpecAdapt is evaluated on 2 cross-tokenizer pairs and a same-tokenizer control p
 
 Without training, the bridge and entropy threshold leave acceptance at #box[23–26%], but recover #box[52–75%] of the largest modeled-cost reduction by drafting less. Wall-clock latency was not measured, and modeled cost omits cache and stopping-rule overhead, favouring these savings.
 
-Code: #link("https://github.com/handleDMCS/SpecAdapt", text(fill: rgb("#0072B2"))[https://github.com/handleDMCS/SpecAdapt]).
+#par(justify: false)[Every reported number is verifiable with the public code and results at #link("https://github.com/handleDMCS/SpecAdapt", box(text(fill: rgb("#0072B2"))[https://github.com/handleDMCS/SpecAdapt])).]
