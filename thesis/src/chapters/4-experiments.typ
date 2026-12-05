@@ -600,18 +600,19 @@ Both adapters raise acceptance on every pair again, and LoRA gains about 3 times
     [], [T1], [30.19%], [30.94%], [+6.26], [+5.05 \ #ci[[4.64, 5.46]]],
     [], [T2], [40.48%], [40.13%], [+16.55], [+14.24 \ #ci[[13.51, 14.99]]],
   )
-    tnote[#items[Simple text bridge, $K = 3$, 320 validation and 400 test prompts per pair][Gains are in pp over each pair's untrained drafter, with the 95% confidence interval in grey below]]
+    tnote[#items[Simple text bridge, $K = 3$, 320 validation and 400 test prompts per pair][Gains are in pp over each pair's untrained drafter][In grey below each test gain: its 95% confidence interval, the range the gain would most likely fall in on a fresh set of prompts of the same kind][Example: +3.74 over #ci[[3.31, 4.19]] is a gain of about 3.7 points, most likely between 3.3 and 4.2, so clearly above 0]]
   },
   caption: [Acceptance on the validation and test prompts],
 ) <tab:heldout-acceptance>
 
 The gains per task show where the 2 sets differ (@tab:heldout-tasks). On maths, instruction following, summarization and the MBPP code prompts, the sources that both sets share, LoRA's gain is within 1.5 points of its validation value on every pair, above it in some cases and below it in others. On HumanEval, which the validation set does not contain, LoRA also gains on every pair, but clearly less than on MBPP. The output adapter gains on every pair as well, but not on every task: on P1, its gains on instruction following (−0.19 points) and summarization (+0.17 points) are indistinguishable from zero.
 
+The full method is again the cheapest configuration on every pair (@tab:heldout-cost). It costs 24.0% less than the untrained baseline on P1, 23.1% on P2 and 33.0% on P3, against 26.3%, 24.8% and 34.3% on the validation prompts. Both stopping rules lower the LoRA drafter's cost on every pair, by 3.7% to 10.5%, and stay within 0.005 of each other. The bridge lowers it too, with a fixed draft length and with the logistic rule. The training-free tier T0 keeps its full saving and recovers about half of the cheapest configuration's saving on P1 and P2 and three quarters on P3.
+
 #figure(
   {
-  show table.cell: set text(size: 10pt)
-  table(inset: (x: 3pt, y: 3pt), columns: (0.9cm, 1.75cm, 2.3cm, 2.4cm, 3.2cm, 2.4cm, 2.9cm), align: (left, left, right, right, right, right, right),
-    table.header[*Pair*][*Prompts*][*Maths*][*Code (MBPP)*][*Code (HumanEval)*][*Instruction*][*Summarization*],
+  table(inset: (x: 4pt, y: 3.5pt), columns: (auto, auto, 1fr, 1fr, 1.1fr, 1.1fr, 1.3fr), align: (left, left, right, right, right, right, right),
+    table.header[*Pair*][*Prompts*][*Maths*][*Code \ (MBPP)*][*Code \ (HumanEval)*][*Instruction*][*Summarization*],
     [P1], [validation], [+14.93], [+20.24], [–], [+2.91], [+9.99],
     [], [test], [+15.43 \ #ci[[13.95, 16.96]]], [+20.76 \ #ci[[18.78, 22.93]]], [+10.95 \ #ci[[9.73, 12.19]]], [+2.83 \ #ci[[1.74, 4.08]]], [+11.48 \ #ci[[9.87, 13.09]]],
     [P2], [validation], [+17.94], [+16.66], [–], [+4.07], [+5.15],
@@ -619,12 +620,12 @@ The gains per task show where the 2 sets differ (@tab:heldout-tasks). On maths, 
     [P3], [validation], [+23.64], [+22.68], [–], [+4.27], [+4.92],
     [], [test], [+22.31 \ #ci[[20.96, 23.70]]], [+22.22 \ #ci[[20.42, 24.16]]], [+13.83 \ #ci[[12.33, 15.29]]], [+4.16 \ #ci[[3.26, 5.13]]], [+5.27 \ #ci[[4.03, 6.47]]],
   )
-    tnote[#items[Percentage points over the untrained drafter of the same pair, with the 95% confidence interval of each test value in grey below it][80 validation prompts per task, 100 test prompts per task, 50 from each code source]]
+    tnote[#items[Percentage points over the untrained drafter of the same pair][In grey below each test value: its 95% confidence interval, the range it would most likely fall in on a fresh set of prompts of the same kind][Example: +2.83 over #ci[[1.74, 4.08]] (P1, instruction) is a small gain, but most likely above 1.7 points, so not chance][80 validation prompts per task, 100 test prompts per task, 50 from each code source]]
   },
   caption: [LoRA's gain in acceptance per task on the validation and test prompts],
 ) <tab:heldout-tasks>
 
-The full method is again the cheapest configuration on every pair (@tab:heldout-cost). It costs 24.0% less than the untrained baseline on P1, 23.1% on P2 and 33.0% on P3, against 26.3%, 24.8% and 34.3% on the validation prompts. Both stopping rules lower the LoRA drafter's cost on every pair, by 3.7% to 10.5%, and stay within 0.005 of each other. The bridge lowers it too, with a fixed draft length and with the logistic rule. The training-free tier T0 keeps its full saving and recovers about half of the cheapest configuration's saving on P1 and P2 and three quarters on P3.
+With the untrained drafter, which @sec:exp-bridge tested on P2 only, the bridge lowers the cost on all 3 pairs, by 6.8% on P1 and P2 and 9.5% on P3. It raises acceptance on P1 and P2 by 1.7 to 1.8 points, but not measurably on P3. One reading of @sec:exp-full does not carry over: the untrained baseline on P3, modeled there as slightly slower than the target alone (1.025 target steps per token), is level with it on the test prompts (0.994).
 
 #figure(
   {
@@ -645,8 +646,6 @@ The full method is again the cheapest configuration on every pair (@tab:heldout-
   },
   caption: [Relative cost on the validation and test prompts],
 ) <tab:heldout-cost>
-
-With the untrained drafter, which @sec:exp-bridge tested on P2 only, the bridge lowers the cost on all 3 pairs, by 6.8% on P1 and P2 and 9.5% on P3. It raises acceptance on P1 and P2 by 1.7 to 1.8 points, but not measurably on P3. One reading of @sec:exp-full does not carry over: the untrained baseline on P3, modeled there as slightly slower than the target alone (1.025 target steps per token), is level with it on the test prompts (0.994).
 
 In summary, the gains found on the validation prompts persist on prompts that selected nothing: LoRA raises acceptance, the stopping rule and the bridge each lower the modeled cost, and the full method is the cheapest on every pair. LoRA's gain and the full method's saving are somewhat smaller than on the validation prompts, and the gain differs most on code, where the 2 sets draw on different sources. The test values are the final results of this thesis. They rest on 1 replay of 400 prompts per pair and on the same modeled cost as before.
 

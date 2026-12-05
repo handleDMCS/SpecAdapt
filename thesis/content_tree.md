@@ -13,7 +13,7 @@ From the mentor (2026-11-28):
 5. Paragraphs, not bullet lists. Three exceptions (author, 2026-12-03), each a short lead-in and items with a hyphen: 1.4 (contributions), 1.5 (chapters) and 5.1 (findings).
 6. Every figure is explained (annotated).
 7. Figures in colour, at most 3 colours each.
-8. No em dash and no semicolon, except a semicolon between listed values inside a table cell (author, 2026-12-05: `3.9; 3.8; 2.9`, `8; 16`, `4,096 entries; cleared when full`). Confidence intervals keep the comma, `[3.31, 4.19]`. Table notes over about 150 characters are bullet lists (`items`), one fact per bullet, capitalised, no full stop (author, 2026-12-05); shorter notes stay prose.
+8. No em dash and no semicolon, except a semicolon between listed values inside a table cell (author, 2026-12-05: `3.9; 3.8; 2.9`, `8; 16`, `4,096 entries; cleared when full`). Confidence intervals keep the comma, `[3.31, 4.19]`. Table notes over about 150 characters are bullet lists (`items`), one fact per bullet, capitalised, no full stop (author, 2026-12-05); shorter notes stay prose. A table with confidence intervals (Tables 4.19 and 4.20) explains them in its note in plain words, the range the value would most likely fall in on a fresh set of prompts of the same kind, with one worked example from the table. Table 4.20 is set at 12 pt like Table 4.19.
 
 From the author's review (2026-11-28), on top of the mentor's. Rules 10, 12 and 17 were replaced after the supervisor consultation of 2026-12-03:
 
