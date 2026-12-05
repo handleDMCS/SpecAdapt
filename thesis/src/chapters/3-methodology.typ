@@ -129,7 +129,7 @@ Lines 10 to 15 are the greedy verification of @sec:lit-spd and treat a proposal 
 #figure(
   {
     set text(size: 11pt)
-    table(inset: (x: 5pt, y: 3pt), columns: (1fr, 1.15fr), align: (left, left),
+    table(inset: (x: 5pt, y: 4pt), columns: (1fr, 1.15fr), align: (left, left),
       table.header[*Hyperparameter*][*Value*],
       [Context window in the translation key], [last 16 target tokens and last 4 draft tokens],
       [Capacity of the translation cache], [4,096 entries (cleared when full)],
@@ -245,7 +245,7 @@ The drafter stays frozen, the rule is fitted once per pair and never reused on a
 #figure(
   {
     set text(size: 11pt)
-    table(inset: (x: 4pt, y: 2.5pt), columns: (0.78fr, 2.02fr), align: (left, left),
+    table(inset: (x: 4pt, y: 4pt), columns: (0.78fr, 2.02fr), align: (left, left),
       table.header[*Hyperparameter*][*Value*],
       [Signals], [computed in FP32 (32-bit floating point)],
       [Labels], [#items[drafter alone][fixed draft length of 8][up to the first rejection]],

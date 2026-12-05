@@ -293,7 +293,7 @@ With LoRA, P1 and P3 end close to 2 in 5 accepted proposals and P2 close to 1 in
 #figure(
   {
   set text(size: 11pt)
-  table(inset: (x: 5pt, y: 3pt), columns: (auto, auto, 1fr, auto, auto), align: (left, left, right, right, right),
+  table(inset: (x: 5pt, y: 4pt), columns: (auto, auto, 1fr, auto, auto), align: (left, left, right, right, right),
     table.header[*Pair*][*Drafter*][*Accepted / proposed*][*Acceptance*][*Gain*],
     [P1], [B1], [19,817 / 79,588], [24.90%], [–],
     [], [T1], [21,614 / 72,883], [29.66%], [+4.76 pp],
@@ -323,7 +323,7 @@ The same holds on P3, the other pair with the Qwen target (@tab:gains). On P1, w
 
 #figure(
   {
-  table(inset: (x: 5pt, y: 3pt), columns: (auto, 1fr, auto, auto, auto, auto), align: (left, left, right, right, right, right),
+  table(inset: (x: 5pt, y: 4pt), columns: (auto, 1fr, auto, auto, auto, auto), align: (left, left, right, right, right, right),
     table.header[*Pair*][*Adapter*][*Maths*][*Code*][*Instruction*][*Summarization*],
     [P1], [T1 (output adapter)], [+4.88], [+8.24], [+0.36], [+0.44],
     [], [T2 (LoRA)], [+14.93], [+20.24], [+2.91], [+9.99],
@@ -425,10 +425,12 @@ The oracle lower bound keeps the rounds of the replay with #box[$K = 8$] and cou
 
 Both stopping rules rank accepted draft tokens above rejected ones far better than random on every pair, with validation AUCs between 0.82 and 0.85 (@tab:k-auc). The logistic rule, which uses all 3 signals, is ahead of entropy alone by at most 0.01. The drafter also looks better on the prompts it was trained on: the fraction of accepted draft tokens among the labels is higher on the training prompts by 3 to 4 percentage points on P1 and P2 and by 10 on P3.
 
+A stopping rule lowers the LoRA drafter's cost on every pair. Compared with a fixed draft length of 3, the logistic rule lowers the modeled cost by 5.4% on P1, 4.5% on P2 and 10.6% on P3, and the entropy rule by 4.7%, 3.8% and 10.7%. The 2 rules end almost level, within 0.005 of each other on every pair, so for the signals tried here the plain entropy carries most of the information.
+
 #figure(
   {
     set text(size: 10.5pt)
-    table(inset: (x: 5pt, y: 3pt), columns: (auto, auto, 1fr, 1fr, 1fr, 1fr), align: (left, left, right, right, right, right),
+    table(inset: (x: 5pt, y: 4pt), columns: (auto, auto, 1fr, 1fr, 1fr, 1fr), align: (left, left, right, right, right, right),
       table.header[*Pair*][*Prompts*][*Labels*][*Share accepted*][*Logistic AUC*][*Entropy AUC*],
       [P1], [training], [106,321], [64.60%], [0.855], [0.843],
       [], [validation], [45,320], [60.85%], [0.842], [0.832],
@@ -441,8 +443,6 @@ Both stopping rules rank accepted draft tokens above rejected ones far better th
   },
   caption: [Labels and AUC of the 2 stopping rules],
 ) <tab:k-auc>
-
-A stopping rule lowers the LoRA drafter's cost on every pair. Compared with a fixed draft length of 3, the logistic rule lowers the modeled cost by 5.4% on P1, 4.5% on P2 and 10.6% on P3, and the entropy rule by 4.7%, 3.8% and 10.7%. The 2 rules end almost level, within 0.005 of each other on every pair, so for the signals tried here the plain entropy carries most of the information.
 
 The oracle lower bound sets the rule's saving in proportion (@tab:k-ceiling). The rule closes about a third of the gap between a fixed draft length of 3 and the bound on P1 and P2, and about half of it on P3. The bound knows the first rejection in advance and cannot be reached, so the true room for improvement is smaller than this gap, by an unknown amount. The same replays show that a fixed $K = 8$ is worse than $K = 3$ on every pair.
 
@@ -548,16 +548,16 @@ Matches of 2 tokens are also the most common, with a little under half of all ca
 #figure(
   {
     set text(size: 11pt)
-    table(inset: (x: 4pt, y: 3.5pt), columns: (auto, auto, 0.75fr, 1.1fr, 1.1fr, 1.15fr), align: (left, left, right, right, right, right),
-      table.header[*Pair*][*Cache proposes*][*2-token matches*][*Acceptance \ (2-token match)*][*Acceptance \ (8-token match)*][*Acceptance \ (drafter's own)*],
-      [P1], [3 tokens], [2,608], [32.94%], [68.86%], [34.51%],
-      [], [8 tokens], [2,641], [18.18%], [49.59%], [39.75%],
-      [P2], [3 tokens], [2,875], [30.19%], [66.44%], [28.64%],
-      [], [8 tokens], [2,951], [14.90%], [46.84%], [31.91%],
-      [P3], [3 tokens], [2,575], [29.78%], [66.26%], [37.59%],
-      [], [8 tokens], [3,095], [14.25%], [49.70%], [53.39%],
+    table(inset: (x: 4pt, y: 4pt), columns: (auto, auto, 1fr, 1fr, 1fr), align: (left, left, right, right, right),
+      table.header[*Pair*][*Cache proposes*][*Acceptance \ (2-token match)*][*Acceptance \ (8-token match)*][*Acceptance \ (drafter's own)*],
+      [P1], [3 tokens], [32.94%], [68.86%], [34.51%],
+      [], [8 tokens], [18.18%], [49.59%], [39.75%],
+      [P2], [3 tokens], [30.19%], [66.44%], [28.64%],
+      [], [8 tokens], [14.90%], [46.84%], [31.91%],
+      [P3], [3 tokens], [29.78%], [66.26%], [37.59%],
+      [], [8 tokens], [14.25%], [49.70%], [53.39%],
     )
-    tnote[LoRA drafter with the full bridge, set against the drafter's own proposals in the same configuration. Matches of 3 to 7 tokens are in @fig:cache-match.]
+    tnote[LoRA drafter with the full bridge, set against the drafter's own proposals in the same configuration. Matches of 2 tokens are 43% to 48% of the cache hits with 3-token proposals and 59% to 63% with 8. Matches of 3 to 7 tokens are in @fig:cache-match.]
   },
   caption: [Acceptance of cache proposals, shortest and longest matches],
 ) <tab:k-cache>
@@ -570,6 +570,16 @@ Every result since the live check comes from the validation prompts, which also 
 
 The adapters, the stopping rules with their thresholds and the step ratios are those of the earlier experiments, and they were fixed and recorded before the first test prompt was replayed. On each pair, the run first reproduced the validation counts of B1, T1 and T2. It then replayed 9 configurations once on the 400 test prompts, 100 per task: the 7 of @sec:exp-full, the output adapter, and the untrained drafter with the full bridge, the last two with a fixed draft length of 3.
 
+This experiment adds 1 measure, a 95% confidence interval (@eq:interval) from a paired bootstrap. In each repetition, the prompts of every task are drawn again with replacement, the same draw is used for all configurations, and the quantity is recomputed from the pooled counts. The interval covers the choice of prompts. It does not cover a second training run, because each adapter was trained once.
+
+#formula([$ I_95 (theta) = [thin q_(2.5), thin q_(97.5) thin] #h(3em) q_p = "percentile"_p (hat(theta)_1, dots, hat(theta)_J) $ <eq:interval>],
+  ($theta$, [a quantity on the test prompts: an acceptance, a gain or a relative cost]),
+  ($hat(theta)_j$, [the same quantity on the prompts drawn in repetition $j$]),
+  ($J$, [number of repetitions, 10,000]),
+  ($q_p$, [$p$-th percentile of the $J$ repeated values]),
+  ($I_95 (theta)$, [95% confidence interval of $theta$]),
+)
+
 Both adapters raise acceptance on every pair again, and LoRA gains about 3 times as much as the output adapter (@tab:heldout-acceptance). The LoRA drafter's acceptance is within 0.6 points of its validation value on every pair. The untrained drafter does better on the test prompts than on the validation prompts, by 1.2 to 2.0 points, so LoRA's gain over it is smaller, by 1.7 to 2.3 points.
 
 // A 95% confidence interval, smaller and grey, on the line under its estimate.
@@ -578,7 +588,7 @@ Both adapters raise acceptance on every pair again, and LoRA gains about 3 times
 #figure(
   {
   set text(size: 11pt)
-  table(inset: (x: 5pt, y: 2.5pt), columns: (auto, auto, 1fr, 1fr, 1.35fr, 1fr), align: (left, left, right, right, right, right),
+  table(inset: (x: 5pt, y: 3.5pt), columns: (auto, auto, 1fr, 1fr, 1.35fr, 1fr), align: (left, left, right, right, right, right),
     table.header[*Pair*][*Drafter*][*Validation*][*Test*][*Gain (validation)*][*Gain (test)*],
     [P1], [B1], [24.90%], [26.12%], [–], [–],
     [], [T1], [29.66%], [29.85%], [+4.76], [+3.74 \ #ci[[3.31, 4.19]]],
@@ -595,22 +605,12 @@ Both adapters raise acceptance on every pair again, and LoRA gains about 3 times
   caption: [Acceptance on the validation and test prompts],
 ) <tab:heldout-acceptance>
 
-This experiment adds 1 measure, a 95% confidence interval (@eq:interval) from a paired bootstrap. In each repetition, the prompts of every task are drawn again with replacement, the same draw is used for all configurations, and the quantity is recomputed from the pooled counts. The interval covers the choice of prompts. It does not cover a second training run, because each adapter was trained once.
-
-#formula([$ I_95 (theta) = [thin q_(2.5), thin q_(97.5) thin] #h(3em) q_p = "percentile"_p (hat(theta)_1, dots, hat(theta)_J) $ <eq:interval>],
-  ($theta$, [a quantity on the test prompts: an acceptance, a gain or a relative cost]),
-  ($hat(theta)_j$, [the same quantity on the prompts drawn in repetition $j$]),
-  ($J$, [number of repetitions, 10,000]),
-  ($q_p$, [$p$-th percentile of the $J$ repeated values]),
-  ($I_95 (theta)$, [95% confidence interval of $theta$]),
-)
-
 The gains per task show where the 2 sets differ (@tab:heldout-tasks). On maths, instruction following, summarization and the MBPP code prompts, the sources that both sets share, LoRA's gain is within 1.5 points of its validation value on every pair, above it in some cases and below it in others. On HumanEval, which the validation set does not contain, LoRA also gains on every pair, but clearly less than on MBPP. The output adapter gains on every pair as well, but not on every task: on P1, its gains on instruction following (−0.19 points) and summarization (+0.17 points) are indistinguishable from zero.
 
 #figure(
   {
   show table.cell: set text(size: 10pt)
-  table(inset: (x: 3pt, y: 2.5pt), columns: (0.9cm, 1.75cm, 2.3cm, 2.4cm, 3.2cm, 2.4cm, 2.9cm), align: (left, left, right, right, right, right, right),
+  table(inset: (x: 3pt, y: 3pt), columns: (0.9cm, 1.75cm, 2.3cm, 2.4cm, 3.2cm, 2.4cm, 2.9cm), align: (left, left, right, right, right, right, right),
     table.header[*Pair*][*Prompts*][*Maths*][*Code (MBPP)*][*Code (HumanEval)*][*Instruction*][*Summarization*],
     [P1], [validation], [+14.93], [+20.24], [–], [+2.91], [+9.99],
     [], [test], [+15.43 \ #ci[[13.95, 16.96]]], [+20.76 \ #ci[[18.78, 22.93]]], [+10.95 \ #ci[[9.73, 12.19]]], [+2.83 \ #ci[[1.74, 4.08]]], [+11.48 \ #ci[[9.87, 13.09]]],
@@ -629,7 +629,7 @@ The full method is again the cheapest configuration on every pair (@tab:heldout-
 #figure(
   {
   show table.cell: set text(size: 10.5pt)
-  table(inset: (x: 4pt, y: 3pt), columns: (5.1cm, 2.35cm, 1.3cm, 2.35cm, 1.3cm, 2.35cm, 1.25cm), align: (left, right, right, right, right, right, right),
+  table(inset: (x: 4pt, y: 3.5pt), columns: (5.1cm, 2.35cm, 1.3cm, 2.35cm, 1.3cm, 2.35cm, 1.25cm), align: (left, right, right, right, right, right, right),
     table.header[*Configuration*][*P1 \ (validation)*][*P1 \ (test)*][*P2 \ (validation)*][*P2 \ (test)*][*P3 \ (validation)*][*P3 \ (test)*],
     [B1 (fixed #box[$K = 3$])], [1.000], [1.000], [1.000], [1.000], [1.000], [1.000],
     [T1 (fixed #box[$K = 3$])], [0.931], [0.948], [0.929], [0.945], [0.914], [0.932],
@@ -688,6 +688,8 @@ The first is that OmniDraft could not be run here. Its code was not released wit
 
 The second is that the two evaluations differ, and the one of this thesis is smaller (@tab:rw-setup). It has 1 run instead of 3 and fewer test prompts per task, and its validation rows rest on prompts that also helped to select the adapter's hyperparameters. The target version differs too, and the draft length may. It matters: in another experiment of the paper, acceptance falls from 46% at a draft length of 3 to 41% at 4.
 
+Within these limits, the result is promising. With training finished before decoding, LoRA reaches, on both sets of prompts, acceptance rates at or above the published ones of a drafter that is distilled online during decoding. Part of the difference comes from the setup, not the adapter, because the untrained drafter already starts higher here, at 17% to 24% on the test prompts against 9% to 14%. Whether the advantage holds can only be settled by running both methods on the same prompts, targets and draft lengths.
+
 #figure(
   {
     set text(size: 10.5pt)
@@ -706,6 +708,4 @@ The second is that the two evaluations differ, and the one of this thesis is sma
   },
   caption: [Evaluation setups of OmniDraft and SpecAdapt],
 ) <tab:rw-setup>
-
-Within these limits, the result is promising. With training finished before decoding, LoRA reaches, on both sets of prompts, acceptance rates at or above the published ones of a drafter that is distilled online during decoding. Part of the difference comes from the setup, not the adapter, because the untrained drafter already starts higher here, at 17% to 24% on the test prompts against 9% to 14%. Whether the advantage holds can only be settled by running both methods on the same prompts, targets and draft lengths.
 
