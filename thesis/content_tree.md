@@ -289,7 +289,7 @@ What Chapter 4 holds, section by section, for whoever edits or fact-checks it. F
 | 4.3.7 Final evaluation | | `eq:interval`, `tab:heldout-acceptance`, `tab:heldout-tasks`, `tab:heldout-cost` |
 | 4.4 Discussion of results | The acceptance reading, the modeled-cost reading with the share recovered by T0, why the two readings differ and why the cost reading has the weaker footing, the relation to Chapter 2 under the rules for numbers from other papers. | `eq:recovered`, `tab:rw-omnidraft` |
 
-In all: 8 figures, 22 tables and 10 displayed formulas. The section labels of the experiments are `sec:exp-live`, `sec:exp-baseline`, `sec:exp-alignment`, `sec:exp-bridge`, `sec:exp-adaptive`, `sec:exp-full` and `sec:exp-heldout`. Chapter 2 points to `sec:exp-alignment` (a table note), Chapter 3 to `sec:exp-alignment` (adapter sizes and folding check), Chapter 5 to `sec:discussion`, and 1.5 to `sec:exp-adaptive` and `sec:exp-full`.
+In all: 9 figures (`fig:oracle-data` in 4.1.1 since 2026-12-05), 22 tables and 10 displayed formulas. The section labels of the experiments are `sec:exp-live`, `sec:exp-baseline`, `sec:exp-alignment`, `sec:exp-bridge`, `sec:exp-adaptive`, `sec:exp-full` and `sec:exp-heldout`. Chapter 2 points to `sec:exp-alignment` (a table note), Chapter 3 to `sec:exp-alignment` (adapter sizes and folding check), Chapter 5 to `sec:discussion`, and 1.5 to `sec:exp-adaptive` and `sec:exp-full`.
 
 ### Every experiment
 

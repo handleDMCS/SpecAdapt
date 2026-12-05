@@ -9,7 +9,7 @@ This chapter evaluates the modules of SpecAdapt, separately and together, in fou
 
 == Experimental configuration <sec:setup>
 
-This section introduces the prompts, the toolchain that records and replays target responses, the model pairs and their configurations, and an overview of the experiments that use them.
+This section introduces the prompts, the toolchain that records and replays target responses, the model pairs and their configurations, and an overview of the experiments.
 
 === Datasets <sec:data>
 
@@ -31,7 +31,7 @@ The prompts cover 4 kinds of task, so that the results are not tied to one style
   caption: [How each dataset row becomes a prompt],
 ) <tab:formats>
 
-The reference answers are left out because a drafter is only useful if it predicts what its own target would generate, so the right label for a prompt is the target's response. Under greedy decoding that response is fixed by the prompt and does not depend on the drafter (@sec:lit-spd). Running a 7B target again for every drafter, hyperparameter and stopping rule would compute the same tokens each time, at by far the largest cost of the experiment. An experiment only needs the target's next token after any prefix of its response.
+The reference answers are left out because a drafter is only useful if it predicts what its own target would generate, so the right label for a prompt is the target's response. Under greedy decoding that response is fixed by the prompt and does not depend on the drafter (@sec:lit-spd). Running a 7B target again for every drafter, hyperparameter and stopping rule would compute the same tokens each time, at by far the experiment's largest cost. An experiment only needs the target's next token after any prefix of its response.
 
 This thesis obtains that token from an oracle. The term comes from computability theory, where an oracle is a black box that answers one fixed kind of question in a single step, however costly the answer is to compute. Here the question is the target's next token. For a prompt $x$, the target's greedy response is the sequence in which every token is the most probable one after the prompt and the tokens before it, and the oracle is the function that returns the tokens of this sequence by position (@eq:oracle).
 
@@ -49,6 +49,10 @@ In practice the oracle is a table: each target responds to every prompt once, th
 In the dataset, the oracle takes the place of the labels. The drafters are trained on the oracle responses of the training prompts and evaluated against those of the validation prompts and, at the end, of the test prompts. The 2 Qwen pairs share one target and therefore one oracle: on the validation prompts, 54,075 response tokens, against 46,349 for Vicuna's shorter ones on P1.
 
 The prompts of each task are split into 4 sets with distinct jobs (@tab:splits). The training set teaches the adapters and the stopping rule, the validation set selects the hyperparameters and gives the development results, the test set is reserved for the final evaluation (@sec:exp-heldout), and the smoke set serves only for the live check.
+
+#figure(fig-oracle-data, caption: [How the oracle becomes the dataset]) <fig:oracle-data>
+
+@fig:oracle-data: Each target answers every prompt once (blue), and the drafter uses the records as training labels or as references for replay (orange).
 
 #figure(
   {
@@ -80,11 +84,11 @@ The oracle is static. Every replay must reproduce the stored response and aborts
 
 @fig:pipeline: The recording step runs the target (blue), every later step runs the drafter alone (orange), and the test set is reserved for the final evaluation.
 
+Every model, dataset and software package is pinned to an exact version, with PyTorch 2.10 and Transformers 4.57.1 @wolf2020transformers at the core, every result records the code version and the hardware it ran on, and the automated test suite, 137 tests by the end, passed in full before the final evaluation. The code, run register, environment, full sweeps, per-task tables and figure scripts are in the project repository @specadapt-repo.
+
 @fig:oracle: The target (blue) runs once per prompt, the drafter and bridge (orange) are replayed as often as needed, and each replay produces only counts (green).
 
 #figure(fig-oracle, caption: [Oracle record-then-replay]) <fig:oracle>
-
-Every model, dataset and software package is pinned to an exact version, with PyTorch 2.10 and Transformers 4.57.1 @wolf2020transformers at the core, every result records the code version and the hardware it ran on, and the automated test suite, 137 tests by the end, passed in full before the final evaluation. The code, the run register, the environment, the full sweeps and per-task tables, and the scripts behind every figure are in the project repository @specadapt-repo.
 
 === Drafter and target pairs <sec:pairs>
 
@@ -103,15 +107,13 @@ The study covers 3 drafter and target pairs (@tab:pairs), chosen so that each co
   caption: [Drafter and target pairs],
 ) <tab:pairs>
 
-How far the pairs can be compared follows from their targets. P2 and P3 share a target, so their drafters are evaluated on the very same recorded responses and their counts can be set side by side. P1 has a different target, whose responses are different and shorter texts (@sec:data), so P1 is not directly comparable with the other two token for token.
+How far the pairs can be compared follows from their targets. P2 and P3 share a target, so their drafters are evaluated on the very same recorded responses and their counts can be set side by side. P1 has a different target with shorter responses (@sec:data), so P1 is not directly comparable with the other two token for token.
 
 The configurations are those of @tab:tiers in Chapter 3, under the same names throughout this chapter: B1 for the untrained drafter with a fixed draft length of 3, T1 and T2 for the drafter with the output adapter and with LoRA, M1 for the full bridge with its caches, and T0 for the training-free tier. Each experiment states which it runs.
 
 === Scenarios <sec:scenarios>
 
 @tab:experiments lists the 7 experiments of @sec:experiments with the question each one answers, its setup and the experiments it builds on.
-
-The first experiment is the only live run: it uses the real target on all 3 pairs before any training. It checks whether the untrained drafters are usable, measures how expensive a drafter step is, and confirms that replay gives the same counts as a live run (@sec:exp-live). It comes first, so that every replay result follows the evidence for replay.
 
 #figure(
   {
@@ -130,6 +132,8 @@ The first experiment is the only live run: it uses the real target on all 3 pair
   },
   caption: [The 7 experiments in the order they are reported],
 ) <tab:experiments>
+
+The first experiment is the only live run: it uses the real target on all 3 pairs before any training. It checks whether the untrained drafters are usable, measures how expensive a drafter step is, and confirms that replay gives the same counts as a live run (@sec:exp-live). It comes first, so that every replay result follows the evidence for replay.
 
 With replay established, the remaining experiments run on the recorded responses at full scale. The untrained drafters are measured first, to fix where each pair starts and what every later gain is measured against (@sec:exp-baseline). The drafter is then trained to imitate the target, to measure how much each of the 2 adapters helps (@sec:exp-alignment).
 
@@ -245,7 +249,7 @@ The whole training and evaluation pipeline, 3 replays of the validation set and 
 Every candidate is trained with the same training configuration (@tab:training). The only difference between pairs is a smaller batch for the 160M drafter.
 
 #figure(
-  table(columns: (1fr, 1fr), align: (left, left),
+  table(columns: (5.2cm, 10.8cm), align: (left, left),
     table.header[*Hyperparameter*][*Value*],
     [Optimiser], [AdamW, no weight decay],
     [Learning-rate schedule], [linear warm-up over the first 5% of steps, then cosine decay],
@@ -264,12 +268,12 @@ With LoRA, P1 and P3 end close to 2 in 5 accepted proposals and P2 close to 1 in
 
 #figure(
   {
-  table(inset: (x: 5pt, y: 4pt), columns: (1fr, 1fr, 1fr), align: (left, left, left),
+  table(inset: (x: 5pt, y: 4pt), columns: (7.2cm, 4.3cm, 4.5cm), align: (left, left, left),
     table.header[][*T1, output adapter*][*T2, LoRA*],
     [Where it acts], [LM head only], [all 7 linear projections in every block],
     [Rank], [8 or 16 (selected: 16)], [16],
-    [Trainable parameters, 68M drafter (P1, P2)], [556,288], [565,248],
-    [Trainable parameters, 160M drafter (P3)], [556,288], [3,391,488],
+    [Trainable parameters, 68M (P1, P2)], [556,288], [565,248],
+    [Trainable parameters, 160M (P3)], [556,288], [3,391,488],
     [Largest logit change after merging, P1], [$3.9 times 10^(-5)$], [$4.1 times 10^(-5)$],
     [Largest logit change after merging, P2], [$3.8 times 10^(-5)$], [$4.2 times 10^(-5)$],
     [Largest logit change after merging, P3], [$2.9 times 10^(-5)$], [$1.4 times 10^(-4)$],
@@ -279,16 +283,14 @@ With LoRA, P1 and P3 end close to 2 in 5 accepted proposals and P2 close to 1 in
   caption: [The 2 alignment adapters and their selected hyperparameters],
 ) <tab:adapters>
 
-On the validation prompts, the improvement holds on every task, but its size varies a great deal. On pair P2, both adapters improve maths and code far more than instruction following and summarization (@fig:acceptance-task).
-
-The same holds on P3, the other pair with the Qwen target (@tab:gains). On P1, with the Vicuna target, the gains are spread more evenly: code gains most, and summarization also gains about 10 points with LoRA. Instruction following gains least with LoRA on every pair. Why the tasks differ and the pattern changes with the target was not tested.
+@fig:acceptance-pairs: The LoRA bars (blue) stand well above the untrained drafter (orange) and the output adapter (green) on every pair, and the callouts give LoRA's gain.
 
 #figure(
   image("../../figures/acceptance_pairs.svg", width: 81%),
   caption: [Acceptance of the 3 drafters on the 3 pairs],
 ) <fig:acceptance-pairs>
 
-@fig:acceptance-pairs: The LoRA bars (blue) stand well above the untrained drafter (orange) and the output adapter (green) on every pair, and the callouts give LoRA's gain.
+On the validation prompts, the improvement holds on every task, but its size varies a great deal. On pair P2, both adapters improve maths and code far more than instruction following and summarization (@fig:acceptance-task).
 
 #figure(
   {
@@ -317,11 +319,11 @@ The same holds on P3, the other pair with the Qwen target (@tab:gains). On P1, w
   caption: [Acceptance per task on pair P2],
 ) <fig:acceptance-task>
 
-The hyperparameter sweep is regular on every pair (@fig:top1). For LoRA, every increase in learning rate helped, and so did training longer. For the output adapter, a higher learning rate also helped at both ranks, and rank 16 was ahead of rank 8 throughout. LoRA's weakest configuration still imitated the target better than the output adapter's best. The selected configuration used the largest learning rate tried for both adapters on all 3 pairs, so the sweep never found the point where a larger value starts to hurt, and the LoRA results are the best of those tried, not the best achievable.
+The same holds on P3, the other pair with the Qwen target (@tab:gains). On P1, with the Vicuna target, the gains are spread more evenly: code gains most, and summarization also gains about 10 points with LoRA. Instruction following gains least with LoRA on every pair. Why the tasks differ and the pattern changes with the target was not tested.
 
 #figure(
   {
-  table(columns: (auto, 1fr, auto, auto, auto, auto), align: (left, left, right, right, right, right),
+  table(inset: (x: 5pt, y: 3pt), columns: (auto, 1fr, auto, auto, auto, auto), align: (left, left, right, right, right, right),
     table.header[*Pair*][*Adapter*][*Maths*][*Code*][*Instruction*][*Summarization*],
     [P1], [T1, output adapter], [+4.88], [+8.24], [+0.36], [+0.44],
     [], [T2, LoRA], [+14.93], [+20.24], [+2.91], [+9.99],
@@ -335,10 +337,12 @@ The hyperparameter sweep is regular on every pair (@fig:top1). For LoRA, every i
   caption: [Gain in acceptance per task over the untrained drafter],
 ) <tab:gains>
 
+The hyperparameter sweep is regular on every pair (@fig:top1). For LoRA, every increase in learning rate helped, and so did training longer. For the output adapter, a higher learning rate also helped at both ranks, and rank 16 was ahead of rank 8 throughout. LoRA's weakest configuration still imitated the target better than the output adapter's best. The selected configuration used the largest learning rate tried for both adapters on all 3 pairs, so the sweep never found the point where a larger value starts to hurt, and the LoRA results are the best of those tried, not the best achievable.
+
 @fig:top1: Panel (a) is LoRA (blue) and panel (b) the output adapter (green), both on P2. The arrow marks the selected configuration of each.
 
 #figure(
-  image("../../figures/top1_sweep.svg", width: 100%),
+  image("../../figures/top1_sweep.svg", width: 80%),
   caption: [Top-1 agreement of every candidate configuration on pair P2],
 ) <fig:top1>
 

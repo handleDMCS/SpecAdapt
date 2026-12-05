@@ -358,6 +358,24 @@
   lb((3.75, -1.8), [the stored token is committed, then the next round starts])
 })
 
+// Figure: how the oracle is assembled into the dataset.
+#let fig-oracle-data = canvas({
+  import draw: *
+  let ys = (2.2, 1.2, 0.2)
+  let h = 0.9
+  for (y, body) in ys.zip(([Training, \ 1,440 prompts], [Validation, \ 320 prompts], [Test, \ 400 prompts])) {
+    nd((1.4, y), 2.4, h, body)
+    ar((2.6, y), (3.2, y))
+  }
+  nd((4.65, 1.2), 2.9, 2.9, [*Each target* \ Vicuna-7B v1.5, \ Qwen2.5-7B \ #v(0.3em) greedy, FP16, at most 256 tokens, once per prompt], fill: tgt)
+  ar((6.1, 1.2), (6.7, 1.2))
+  nd((8.75, 1.2), 4.1, 2.9, align(left)[*One record per prompt* \ - prompt ID and hash \ - prompt tokens \ - response tokens $y^*_1, dots, y^*_N$ \ - stop: EOS or length], fill: tgt)
+  for (y, body) in ys.zip(([Labels: the response in the drafter's own tokens], [Replay: verify drafts, select settings], [Replay once: final evaluation])) {
+    ar((10.8, y), (11.4, y))
+    nd((13.15, y), 3.5, h, body, fill: drf, size: 9pt)
+  }
+})
+
 // Figure: the experimental pipeline.
 #let fig-pipeline = canvas({
   import draw: *
