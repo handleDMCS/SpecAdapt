@@ -683,8 +683,6 @@ Set against the work of @ch:background, and always on the quantity both report, 
 
 The closest work is OmniDraft @ramakrishnan2025omnidraft, which pairs the same 68M drafter with a Qwen target on the same 4 kinds of task. @tab:rw-omnidraft sets the acceptance rates of both works side by side. It is an indication and not a benchmark result, for two reasons.
 
-The first is that OmniDraft could not be run here. Its code was not released with the paper, whose checklist states that the release awaits a legal review. Its rows are therefore the numbers printed in the paper, not measurements on this thesis's prompts and targets.
-
 #figure(
   {
     set text(size: 11pt)
@@ -702,7 +700,7 @@ The first is that OmniDraft could not be run here. Its code was not released wit
   caption: [Indicative comparison of acceptance with OmniDraft],
 ) <tab:rw-omnidraft>
 
-The second is that the two evaluations differ, and the one of this thesis is smaller (@tab:rw-setup). It has 1 run instead of 3 and fewer test prompts per task, and its validation rows rest on prompts that also helped to select the adapter's hyperparameters. The target version differs too, and the draft length may. It matters: in another experiment of the paper, acceptance falls from 46% at a draft length of 3 to 41% at 4.
+The first is that OmniDraft could not be run here. Its code was not released with the paper, whose checklist states that the release awaits a legal review. Its rows are therefore the numbers printed in the paper, not measurements on this thesis's prompts and targets. The second is that the two evaluations differ, and the one of this thesis is smaller (@tab:rw-setup). It has 1 run instead of 3 and fewer test prompts per task, and its validation rows rest on prompts that also helped to select the adapter's hyperparameters. The target version differs too, and the draft length may. It matters: in another experiment of the paper, acceptance falls from 46% at a draft length of 3 to 41% at 4.
 
 #figure(
   {
@@ -724,4 +722,3 @@ The second is that the two evaluations differ, and the one of this thesis is sma
 ) <tab:rw-setup>
 
 Within these limits, the result is promising. With training finished before decoding, LoRA reaches, on both sets of prompts, acceptance rates at or above the published ones of a drafter that is distilled online during decoding. Part of the difference comes from the setup, not the adapter, because the untrained drafter already starts higher here, at 17% to 24% on the test prompts against 9% to 14%. Whether the advantage holds can only be settled by running both methods on the same prompts, targets and draft lengths.
-
