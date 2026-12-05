@@ -700,10 +700,9 @@ The second is that the two evaluations differ, and the one of this thesis is sma
       [Draft length], [not stated], [3],
       [Acceptance], [averaged over rounds], [pooled over all proposed tokens],
       [Runs], [3], [1],
-      [Prompts per task], [test: 200, 228, 100, 100], [test: 100 each, validation: 80 each],
-      [Code sources (test)], [MBPP, HumanEval], [MBPP, HumanEval],
+      [Test prompts per dataset], [#items[GSM8K: 200][MBPP and HumanEval: 228][Alpaca: 100][XSum: 100]], [#items[GSM8K: 100][MBPP: 50][HumanEval: 50][Alpaca: 100][XSum: 100]],
     )
-    tnote[Prompts per task in the order Maths, Code, Instruction, Summarization. The validation code prompts of SpecAdapt come from MBPP alone. OmniDraft @ramakrishnan2025omnidraft as published.]
+    tnote[SpecAdapt also has 80 validation prompts per task, with code from MBPP alone. OmniDraft @ramakrishnan2025omnidraft as published.]
   },
   caption: [Evaluation setups of OmniDraft and SpecAdapt],
 ) <tab:rw-setup>
