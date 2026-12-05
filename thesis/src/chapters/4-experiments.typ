@@ -74,11 +74,11 @@ The oracle is recorded by running each target once over every prompt, with greed
 
 A drafter is evaluated by replaying it against the oracle: in each round, lookups in the oracle replace the target's pass in line 11 of @alg:round, the accepted draft tokens and the next stored token are committed, and the next round starts. Replay is exact, because the committed text is the target's own response whatever the drafter proposes. It is also cheap. A 4-bit target would fit on the T4, but on a check of 12 prompts, replaying instead of running it cut the running time of the evaluation by about 90%.
 
+The oracle is static. Every replay must reproduce the stored response and aborts if it does not, so only the counts of proposed and accepted tokens differ between drafters, and all drafters are evaluated on the same responses. Any change on the drafter's side (its weights, the bridge, the draft length or the stopping rule) is replayed without the target, while a new target, prompt or length limit needs a new recording, and a recording whose versions or prompt tokens do not match is refused. The price is that replay counts tokens and does not measure wall-clock latency, covers greedy decoding only, and cannot show that a live target would generate the same text, which the live check of @sec:exp-live tests.
+
 #figure(fig-pipeline, caption: [The experimental pipeline]) <fig:pipeline>
 
 @fig:pipeline: The recording step runs the target (blue), every later step runs the drafter alone (orange), and the test set is reserved for the final evaluation.
-
-The oracle is static. Every replay must reproduce the stored response and aborts if it does not, so only the counts of proposed and accepted tokens differ between drafters, and all drafters are evaluated on the same responses. Any change on the drafter's side (its weights, the bridge, the draft length or the stopping rule) is replayed without the target, while a new target, prompt or length limit needs a new recording, and a recording whose versions or prompt tokens do not match is refused. The price is that replay counts tokens and does not measure wall-clock latency, covers greedy decoding only, and cannot show that a live target would generate the same text, which the live check of @sec:exp-live tests.
 
 @fig:oracle: The target (blue) runs once per prompt, the drafter and bridge (orange) are replayed as often as needed, and each replay produces only counts (green).
 
@@ -111,6 +111,8 @@ The configurations are those of @tab:tiers in Chapter 3, under the same names th
 
 @tab:experiments lists the 7 experiments of @sec:experiments with the question each one answers, its setup and the experiments it builds on.
 
+The first experiment is the only live run: it uses the real target on all 3 pairs before any training. It checks whether the untrained drafters are usable, measures how expensive a drafter step is, and confirms that replay gives the same counts as a live run (@sec:exp-live). It comes first, so that every replay result follows the evidence for replay.
+
 #figure(
   {
     set text(size: 10.5pt)
@@ -128,8 +130,6 @@ The configurations are those of @tab:tiers in Chapter 3, under the same names th
   },
   caption: [The 7 experiments in the order they are reported],
 ) <tab:experiments>
-
-The first experiment is the only live run: it uses the real target on all 3 pairs before any training. It checks whether the untrained drafters are usable, measures how expensive a drafter step is, and confirms that replay gives the same counts as a live run (@sec:exp-live). It comes first, so that every replay result follows the evidence for replay.
 
 With replay established, the remaining experiments run on the recorded responses at full scale. The untrained drafters are measured first, to fix where each pair starts and what every later gain is measured against (@sec:exp-baseline). The drafter is then trained to imitate the target, to measure how much each of the 2 adapters helps (@sec:exp-alignment).
 
