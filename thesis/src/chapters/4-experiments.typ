@@ -18,7 +18,7 @@ The prompts mix 5 public datasets that cover 4 kinds of task (@tab:formats). A d
 #figure(
   {
   set text(size: 10pt)
-  table(inset: (x: 4pt, y: 3pt), columns: (auto, auto, 1fr), align: left,
+  table(inset: (x: 4pt, y: 4pt), columns: (auto, auto, 1fr), align: left,
     table.header[*Task*][*Source*][*How the prompt is formed*],
     [Maths], [GSM8K @cobbe2021training], [the grade-school word problem],
     [Code], [HumanEval @chen2021evaluating], [the given code stub with its docstring],
