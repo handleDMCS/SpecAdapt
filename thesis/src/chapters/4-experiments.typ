@@ -360,7 +360,7 @@ The experiment replays 4 combinations on 80 validation prompts of pair P2, the f
   {
   set text(size: 10pt)
   table(inset: (x: 3pt, y: 4pt), columns: (1.75cm, 2.85cm, 1.6cm, 1.6cm, 1.65cm, 1.65cm, 2.95cm, 1.8cm), align: (left, right, right, right, right, right, right, right),
-    table.header[*Drafter*][*Accepted / proposed*][*Accept.*][*Rounds*][*Tokens per call*][*Drafter steps*][*Cache hits*][*Modeled cost*],
+    table.header[*Drafter*][*Accepted / proposed*][*Accept*][*Rounds*][*Tokens per call*][*Drafter steps*][*Cache hits*][*Modeled cost*],
     [B1], [5,092 / 27,186], [18.73%], [9,905], [1.512], [29,686], [0], [0.785],
     [B1 + M1], [5,421 / 26,729], [20.28%], [9,578], [1.564], [23,397], [1,773 (18.5%)], [0.737],
     [T2], [6,793 / 21,929], [30.98%], [8,209], [1.824], [24,514], [0], [0.650],
