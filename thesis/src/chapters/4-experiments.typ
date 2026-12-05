@@ -18,7 +18,7 @@ The prompts mix 5 public datasets that cover 4 kinds of task (@tab:formats). A d
 #figure(
   {
   set text(size: 10pt)
-  table(inset: (x: 4pt, y: 4pt), columns: (auto, auto, 1fr), align: left,
+  table(inset: (col, row) => if row in (1, 2) { (x: 4pt, y: 5pt) } else if row == 0 { (x: 4pt, y: 3.5pt) } else { (x: 4pt, top: 3.5pt, bottom: 3pt) }, columns: (auto, auto, 1fr), align: left,
     table.header[*Task*][*Source*][*How the prompt is formed*],
     [Maths], [GSM8K @cobbe2021training], [the grade-school word problem],
     [Code], [HumanEval @chen2021evaluating], [the given code stub with its docstring],
@@ -207,14 +207,14 @@ Each pair starts with between a fifth and a quarter of its proposals accepted, t
 
 #figure(
   {
-    set text(size: 10pt)
-    table(inset: (x: 3pt, y: 4pt), columns: (auto, 1.1fr, 1fr, 1fr, 1fr, 1fr), align: (left, right, right, right, right, right),
+    set text(size: 11pt)
+    table(inset: (x: 5pt, y: 4pt), columns: (auto, 1fr, 1fr, 1fr, 1fr, 1.25fr), align: (left, right, right, right, right, right),
       table.header[*Pair*][*All tasks*][*Maths*][*Code*][*Instruction*][*Summarization*],
-      [P1], [24.90% \ (19,817 / 79,588)], [28.40% \ (5,155 / 18,152)], [19.37% \ (6,454 / 33,313)], [30.76% \ (4,667 / 15,174)], [27.35% \ (3,541 / 12,949)],
-      [P2], [18.63% \ (18,316 / 98,317)], [21.91% \ (7,000 / 31,948)], [16.25% \ (6,006 / 36,951)], [18.33% \ (4,118 / 22,468)], [17.15% \ (1,192 / 6,950)],
-      [P3], [23.93% \ (21,411 / 89,483)], [27.40% \ (8,001 / 29,205)], [21.15% \ (7,123 / 33,685)], [24.23% \ (4,896 / 20,205)], [21.78% \ (1,391 / 6,388)],
+      [P1], [24.90%], [28.40%], [19.37%], [30.76%], [27.35%],
+      [P2], [18.63%], [21.91%], [16.25%], [18.33%], [17.15%],
+      [P3], [23.93%], [27.40%], [21.15%], [24.23%], [21.78%],
     )
-    tnote[80 validation prompts per task. Cells give acceptance and accepted / proposed tokens.]
+    tnote[Acceptance, 80 validation prompts per task. The accepted and proposed tokens over all tasks are in @tab:alignment-headline.]
   },
   caption: [Untrained drafters (B1) per task on the 3 pairs],
 ) <tab:b1-task>
@@ -260,7 +260,7 @@ Every candidate is trained with the same training configuration (@tab:training).
   caption: [Training configuration shared by both adapters and all pairs],
 ) <tab:training>
 
-@tab:adapters gives the size of the selected adapters. On the 68M drafter the 2 adapters have almost the same number of trainable parameters. The 160M drafter's LoRA adapter is about 6 times larger than its output adapter. The merge equivalence check takes the largest absolute difference between the logits of the merged and the unmerged drafter, and the largest change was far below the tolerance at which the run aborts.
+@tab:adapters gives the selected adapters, their settings and their size. On the 68M drafter the 2 adapters have almost the same number of trainable parameters. The 160M drafter's LoRA adapter is about 6 times larger than its output adapter. The merge equivalence check takes the largest absolute difference between the logits of the merged and the unmerged drafter, and the largest change was far below the tolerance at which the run aborts.
 
 #figure(
   {
@@ -268,13 +268,13 @@ Every candidate is trained with the same training configuration (@tab:training).
     table.header[][*T1, output adapter*][*T2, LoRA*],
     [Where it acts], [LM head only], [all 7 linear projections in every block],
     [Rank], [8 or 16 (selected: 16)], [16],
+    [Learning rate (selected)], [$10^(-2)$], [$10^(-3)$],
+    [Epochs (selected)], [2], [4],
     [Trainable parameters, 68M (P1, P2)], [556,288], [565,248],
     [Trainable parameters, 160M (P3)], [556,288], [3,391,488],
-    [Largest logit change after merging, P1], [$3.9 times 10^(-5)$], [$4.1 times 10^(-5)$],
-    [Largest logit change after merging, P2], [$3.8 times 10^(-5)$], [$4.2 times 10^(-5)$],
-    [Largest logit change after merging, P3], [$2.9 times 10^(-5)$], [$1.4 times 10^(-4)$],
+    [Largest logit change after merging, \ P1, P2, P3 ($times 10^(-5)$)], [3.9, 3.8, 2.9], [4.1, 4.2, 14],
   )
-    tnote[Parameter counts are from the saved adapter weights. The merge equivalence check aborts a run if the change reaches $10^(-3)$.]
+    tnote[The same settings were selected on all 3 pairs. Parameter counts are from the saved adapter weights. The merge equivalence check aborts a run if the change reaches $10^(-3)$.]
   },
   caption: [The 2 alignment adapters and their selected hyperparameters],
 ) <tab:adapters>
@@ -305,7 +305,7 @@ With LoRA, P1 and P3 end close to 2 in 5 accepted proposals and P2 close to 1 in
     [], [T1], [24,186 / 80,124], [30.19%], [+6.26 pp],
     [], [T2], [28,167 / 69,590], [40.48%], [+16.55 pp],
   )
-    tnote[Simple text bridge. Gains are in pp over each pair's untrained drafter. Selected hyperparameters: LoRA (rank 16, learning rate $10^(-3)$, 4 epochs) and output adapter (rank 16, learning rate $10^(-2)$, 2 epochs).]
+    tnote[Simple text bridge. Gains are in pp over each pair's untrained drafter. Selected hyperparameters in @tab:adapters.]
   },
   caption: [Acceptance of the 2 adapters on the 3 pairs],
 ) <tab:alignment-headline>
@@ -315,7 +315,7 @@ On the validation prompts, the improvement holds on every task, but its size var
 @fig:acceptance-task: B1 is orange, T1 green and LoRA blue. The callout marks the 2 tasks with the largest LoRA gains, and the labels above the LoRA bars give its gain per task.
 
 #figure(
-  image("../../figures/acceptance_per_task.svg", width: 100%),
+  image("../../figures/acceptance_per_task.svg", width: 88%),
   caption: [Acceptance per task on pair P2],
 ) <fig:acceptance-task>
 
@@ -430,11 +430,14 @@ A stopping rule lowers the LoRA drafter's cost on every pair. Compared with a fi
 #figure(
   {
     set text(size: 11pt)
-    table(columns: (auto, 1fr, 1fr, 1fr, 1fr), align: (left, right, right, right, right),
-      table.header[*Pair*][*Labelled draft tokens, training / validation*][*Accepted, training / validation*][*Logistic AUC, training / validation*][*Entropy AUC, training / validation*],
-      [P1], [106,321 / 45,320], [64.60% / 60.85%], [0.855 / 0.842], [0.843 / 0.832],
-      [P2], [128,996 / 56,872], [59.05% / 55.85%], [0.844 / 0.831], [0.834 / 0.823],
-      [P3], [129,830 / 57,342], [75.34% / 65.34%], [0.874 / 0.849], [0.865 / 0.847],
+    table(inset: (x: 5pt, y: 3.5pt), columns: (auto, auto, 1fr, 1fr, 1fr, 1fr), align: (left, left, right, right, right, right),
+      table.header[*Pair*][*Prompts*][*Labelled draft tokens*][*Share of labels accepted*][*Logistic AUC*][*Entropy AUC*],
+      [P1], [training], [106,321], [64.60%], [0.855], [0.843],
+      [], [validation], [45,320], [60.85%], [0.842], [0.832],
+      [P2], [training], [128,996], [59.05%], [0.844], [0.834],
+      [], [validation], [56,872], [55.85%], [0.831], [0.823],
+      [P3], [training], [129,830], [75.34%], [0.874], [0.865],
+      [], [validation], [57,342], [65.34%], [0.849], [0.847],
     )
     tnote[LoRA drafter, $K = 8$, 720 training and 320 validation prompts per pair.]
   },
@@ -545,14 +548,14 @@ Matches of 2 tokens are also the most common, with a little under half of all ca
 #figure(
   {
     set text(size: 11pt)
-    table(inset: (x: 4pt, y: 3.5pt), columns: (auto, 1.2fr, 1fr, 1fr, 1fr), align: (left, left, right, right, right),
-      table.header[*Pair*][*Cache proposes*][*2-token match: rounds, accepted*][*8-token match: accepted*][*Drafter rounds: accepted*],
-      [P1], [3 tokens], [2,608, 32.94%], [68.86%], [34.51%],
-      [], [8 tokens], [2,641, 18.18%], [49.59%], [39.75%],
-      [P2], [3 tokens], [2,875, 30.19%], [66.44%], [28.64%],
-      [], [8 tokens], [2,951, 14.90%], [46.84%], [31.91%],
-      [P3], [3 tokens], [2,575, 29.78%], [66.26%], [37.59%],
-      [], [8 tokens], [3,095, 14.25%], [49.70%], [53.39%],
+    table(inset: (x: 4pt, y: 3.5pt), columns: (auto, auto, 1fr, 1fr, 1fr, 1fr), align: (left, left, right, right, right, right),
+      table.header[*Pair*][*Cache proposes*][*2-token matches*][*Acceptance, \ 2-token match*][*Acceptance, \ 8-token match*][*Acceptance, \ drafter's own*],
+      [P1], [3 tokens], [2,608], [32.94%], [68.86%], [34.51%],
+      [], [8 tokens], [2,641], [18.18%], [49.59%], [39.75%],
+      [P2], [3 tokens], [2,875], [30.19%], [66.44%], [28.64%],
+      [], [8 tokens], [2,951], [14.90%], [46.84%], [31.91%],
+      [P3], [3 tokens], [2,575], [29.78%], [66.26%], [37.59%],
+      [], [8 tokens], [3,095], [14.25%], [49.70%], [53.39%],
     )
     tnote[LoRA drafter with the full bridge, set against the drafter's own proposals in the same configuration. Matches of 3 to 7 tokens are in @fig:cache-match.]
   },
@@ -604,14 +607,14 @@ The gains per task show where the 2 sets differ (@tab:heldout-tasks). On maths, 
 #figure(
   {
   show table.cell: set text(size: 10pt)
-  table(inset: (x: 3pt, y: 3pt), columns: (0.95cm, 1.85cm, 2.45cm, 2.4cm, 2.9cm, 2.5cm, 2.8cm), align: (left, left, right, right, right, right, right),
-    table.header[*Pair*][*Prompts*][*Maths*][*Instruction*][*Summarization*][*Code (MBPP)*][*Code (HumanEval)*],
-    [P1], [validation], [+14.93], [+2.91], [+9.99], [+20.24], [–],
-    [], [test], [+15.43 \ #box[[13.95, 16.96]]], [+2.83 \ #box[[1.74, 4.08]]], [+11.48 \ #box[[9.87, 13.09]]], [+20.76 \ #box[[18.78, 22.93]]], [+10.95 \ #box[[9.73, 12.19]]],
-    [P2], [validation], [+17.94], [+4.07], [+5.15], [+16.66], [–],
-    [], [test], [+17.69 \ #box[[16.50, 18.90]]], [+3.98 \ #box[[3.35, 4.66]]], [+5.32 \ #box[[4.35, 6.30]]], [+16.45 \ #box[[14.92, 18.02]]], [+9.27 \ #box[[8.30, 10.22]]],
-    [P3], [validation], [+23.64], [+4.27], [+4.92], [+22.68], [–],
-    [], [test], [+22.31 \ #box[[20.96, 23.70]]], [+4.16 \ #box[[3.26, 5.13]]], [+5.27 \ #box[[4.03, 6.47]]], [+22.22 \ #box[[20.42, 24.16]]], [+13.83 \ #box[[12.33, 15.29]]],
+  table(inset: (x: 3pt, y: 3pt), columns: (0.95cm, 1.85cm, 2.45cm, 2.5cm, 2.8cm, 2.4cm, 2.9cm), align: (left, left, right, right, right, right, right),
+    table.header[*Pair*][*Prompts*][*Maths*][*Code (MBPP)*][*Code (HumanEval)*][*Instruction*][*Summarization*],
+    [P1], [validation], [+14.93], [+20.24], [–], [+2.91], [+9.99],
+    [], [test], [+15.43 \ #box[[13.95, 16.96]]], [+20.76 \ #box[[18.78, 22.93]]], [+10.95 \ #box[[9.73, 12.19]]], [+2.83 \ #box[[1.74, 4.08]]], [+11.48 \ #box[[9.87, 13.09]]],
+    [P2], [validation], [+17.94], [+16.66], [–], [+4.07], [+5.15],
+    [], [test], [+17.69 \ #box[[16.50, 18.90]]], [+16.45 \ #box[[14.92, 18.02]]], [+9.27 \ #box[[8.30, 10.22]]], [+3.98 \ #box[[3.35, 4.66]]], [+5.32 \ #box[[4.35, 6.30]]],
+    [P3], [validation], [+23.64], [+22.68], [–], [+4.27], [+4.92],
+    [], [test], [+22.31 \ #box[[20.96, 23.70]]], [+22.22 \ #box[[20.42, 24.16]]], [+13.83 \ #box[[12.33, 15.29]]], [+4.16 \ #box[[3.26, 5.13]]], [+5.27 \ #box[[4.03, 6.47]]],
   )
     tnote[Percentage points over the untrained drafter of the same pair, with 95% confidence intervals for the test prompts. 80 validation prompts per task, 100 test prompts per task, 50 from each code source.]
   },
@@ -663,26 +666,23 @@ The closest work is OmniDraft @ramakrishnan2025omnidraft, which pairs the same 6
 
 The first is that OmniDraft could not be run here. Its code was not released with the paper, whose checklist states that the release awaits a legal review. Its rows are therefore the numbers printed in the paper, not measurements on this thesis's prompts and targets.
 
-The second is that the two evaluations differ, and the one of this thesis is smaller. OmniDraft averages 3 runs on 100 to 228 test prompts per task. This thesis has 1 run on 100 test prompts per task, and its validation rows rest on 80 prompts per task that also helped to select the adapter's hyperparameters, with code from MBPP alone. The test code prompts come from MBPP and HumanEval, as OmniDraft's do, but in a smaller number. The target version differs too, and the draft length may. It matters: in another experiment of the paper, acceptance falls from 0.46 at a draft length of 3 to 0.41 at 4.
+The second is that the two evaluations differ, and the one of this thesis is smaller. OmniDraft averages 3 runs on 100 to 228 test prompts per task. This thesis has 1 run on 100 test prompts per task, and its validation rows rest on 80 prompts per task that also helped to select the adapter's hyperparameters, with code from MBPP alone. The test code prompts come from MBPP and HumanEval, as OmniDraft's do, but in a smaller number. The target version differs too, and the draft length may. It matters: in another experiment of the paper, acceptance falls from 46% at a draft length of 3 to 41% at 4.
 
 #figure(
   {
     set text(size: 11pt)
     table(inset: (x: 5pt, y: 4.5pt), columns: (1fr, auto, auto, auto, auto), align: (left, right, right, right, right),
       table.header[*Llama-68M drafter, Qwen 7B target*][*Maths*][*Code*][*Instruction*][*Summarization*],
-      [OmniDraft, before adaptation (Qwen2)], [0.14], [0.09], [0.13], [0.12],
-      [OmniDraft, after adaptation (Qwen2)], [0.37], [0.26], [0.20], [0.22],
-      [OmniDraft, test prompts], [200], [228], [100], [100],
-      [SpecAdapt, untrained, validation], [0.22], [0.16], [0.18], [0.17],
-      [SpecAdapt, LoRA, validation], [0.40], [0.33], [0.22], [0.22],
-      [SpecAdapt, validation prompts], [80], [80], [80], [80],
-      [SpecAdapt, untrained, test], [0.24], [0.18], [0.20], [0.17],
-      [SpecAdapt, LoRA, test], [0.42], [0.31], [0.24], [0.22],
-      [SpecAdapt, test prompts], [100], [100], [100], [100],
+      [OmniDraft, before adaptation (Qwen2)], [14%], [9%], [13%], [12%],
+      [OmniDraft, after adaptation (Qwen2)], [37%], [26%], [20%], [22%],
+      [SpecAdapt, untrained, validation], [22%], [16%], [18%], [17%],
+      [SpecAdapt, LoRA, validation], [40%], [33%], [22%], [22%],
+      [SpecAdapt, untrained, test], [24%], [18%], [20%], [17%],
+      [SpecAdapt, LoRA, test], [42%], [31%], [24%], [22%],
     )
-    tnote[OmniDraft @ramakrishnan2025omnidraft: as published, full fine-tuning while decoding, temperature 0.01, acceptance averaged over rounds, draft length of these rows not stated. SpecAdapt: pair P2 (Qwen2.5), greedy replay, $K = 3$, text bridge, acceptance pooled over all proposed tokens.]
+    tnote[Acceptance in whole percent, the precision OmniDraft publishes. OmniDraft @ramakrishnan2025omnidraft: as published, full fine-tuning while decoding, temperature 0.01, acceptance averaged over rounds, draft length not stated, 200, 228, 100 and 100 test prompts per task. SpecAdapt: pair P2 (Qwen2.5), greedy replay, $K = 3$, text bridge, acceptance pooled over all proposed tokens, 80 validation and 100 test prompts per task.]
   },
   caption: [Indicative comparison of acceptance with OmniDraft],
 ) <tab:rw-omnidraft>
 
-Within these limits, the result is promising. With training finished before decoding, LoRA reaches, on both sets of prompts, acceptance rates at or above the published ones of a drafter that is distilled online during decoding. Part of the difference comes from the setup, not the adapter, because the untrained drafter already starts higher here, at 0.17 to 0.24 on the test prompts against 0.09 to 0.14. Whether the advantage holds can only be settled by running both methods on the same prompts, targets and draft lengths.
+Within these limits, the result is promising. With training finished before decoding, LoRA reaches, on both sets of prompts, acceptance rates at or above the published ones of a drafter that is distilled online during decoding. Part of the difference comes from the setup, not the adapter, because the untrained drafter already starts higher here, at 17% to 24% on the test prompts against 9% to 14%. Whether the advantage holds can only be settled by running both methods on the same prompts, targets and draft lengths.
