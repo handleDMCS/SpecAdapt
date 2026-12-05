@@ -26,7 +26,7 @@ The prompts mix 5 public datasets that cover 4 kinds of task (@tab:formats). A d
     [Instruction], [Alpaca @taori2023alpaca], [the instruction and, if the row has an input, a blank line, "Input:" and the input],
     [Summarization], [XSum @narayan2018dont], [the line "Summarize the following article in one sentence.", a blank line and the news article],
   )
-    tnote[The target reads the prompt in its own chat template (for Vicuna, the standard Vicuna v1.1 system prompt). The drafter reads the plain prompt, a blank line and the response committed so far.]
+    tnote[#items[The target reads the prompt in its own chat template (Vicuna: the standard v1.1 system prompt)][The drafter reads the plain prompt, a blank line and the response committed so far]]
   },
   caption: [How each dataset row becomes a prompt],
 ) <tab:formats>
@@ -128,7 +128,7 @@ The configurations are those of @tab:tiers in Chapter 3, under the same names th
       [#ref(<sec:exp-full>, supplement: none)], [Full method comparison], [#items[Which configuration is cheapest?][Which cache proposals are accepted?]], [#items[320 validation prompts][replay]],
       [#ref(<sec:exp-heldout>, supplement: none)], [Final evaluation], [Do the gains persist on prompts that selected nothing?], [#items[400 test prompts][replay]],
     )
-    tnote[All 3 pairs unless stated otherwise. Greedy decoding throughout. Live runs decode with the real target. Replays verify the drafter against the oracle of @sec:toolchain.]
+    tnote[#items[All 3 pairs unless stated otherwise][Greedy decoding throughout][Live runs decode with the real target][Replays verify the drafter against the oracle of @sec:toolchain]]
   },
   caption: [The 7 experiments in the order they are reported],
 ) <tab:experiments>
@@ -188,7 +188,7 @@ A few prompts per pair ended with a different response from the target alone (la
     [P2], [20.20% (2,454 / 12,146)], [0.062], [34 / 40],
     [P3], [26.35% (2,878 / 10,921)], [0.231], [36 / 40],
   )
-    tnote[FP16 targets on an NVIDIA A10, $K = 3$. The step ratio includes the time of B1’s simple text bridge. In a repeat on T4 GPUs (38, 38 and 36 matches), every mismatch began where the logit margin between the target's top-1 and top-2 tokens was below 0.03, small enough for FP16 rounding to swap them.]
+    tnote[#items[FP16 targets on an NVIDIA A10, $K = 3$][The step ratio includes the time of B1’s simple text bridge][In a repeat on T4 GPUs (38, 38 and 36 matches), every mismatch began where the logit margin between the target's top-1 and top-2 tokens was below 0.03, small enough for FP16 rounding to swap them]]
   },
   caption: [Live check on 40 smoke prompts],
 ) <tab:stage1>
@@ -274,7 +274,7 @@ Every candidate is trained with the same training configuration (@tab:training).
     [Trainable parameters (160M): P3], [556,288], [3,391,488],
     [Largest logit change after merging \ ($times 10^(-5)$): P1; P2; P3], [3.9; 3.8; 2.9], [4.1; 4.2; 14],
   )
-    tnote[The same settings were selected on all 3 pairs. Parameter counts are from the saved adapter weights. The merge equivalence check aborts a run if the change reaches $10^(-3)$.]
+    tnote[#items[The same settings were selected on all 3 pairs][Parameter counts are from the saved adapter weights][The merge equivalence check aborts a run if the change reaches $10^(-3)$]]
   },
   caption: [The 2 alignment adapters and their selected hyperparameters],
 ) <tab:adapters>
@@ -366,7 +366,7 @@ The experiment replays 4 combinations on 80 validation prompts of pair P2, the f
     [T2], [6,793 / 21,929], [30.98%], [8,209], [1.824], [24,514], [0], [0.650],
     [T2 + M1], [6,776 / 22,411], [30.24%], [8,224], [1.821], [19,662], [1,636 (19.9%)], [0.631],
   )
-    tnote[80 validation prompts, $K = 3$, no seed cache. Calls are target calls, cache hits come with the cache hit rate, and modeled cost is per token, with the P2 step ratio of @tab:stage1.]
+    tnote[#items[80 validation prompts, $K = 3$, no seed cache][Calls are target calls][Cache hits come with the cache hit rate][Modeled cost is per token, with the P2 step ratio of @tab:stage1]]
   },
   caption: [The bridge with the untrained and LoRA drafters on P2],
 ) <tab:m1-arms>
@@ -454,7 +454,7 @@ The oracle lower bound sets the rule's saving in proportion (@tab:k-ceiling). Th
     [P2], [0.719], [0.644], [0.615], [0.549], [4.5%], [14.7%],
     [P3], [1.119], [0.813], [0.727], [0.644], [10.6%], [20.7%],
   )
-    tnote[Modeled cost per token of the LoRA drafter without the bridge. The cuts are relative to fixed $K = 3$. The oracle lower bound keeps the rounds of the replay with #box[$K = 8$] and assumes the first rejection is known in advance.]
+    tnote[#items[Modeled cost per token of the LoRA drafter without the bridge][The cuts are relative to fixed $K = 3$][The oracle lower bound keeps the rounds of the replay with #box[$K = 8$] and assumes the first rejection is known in advance]]
   },
   caption: [Modeled cost of the LoRA drafter against the oracle lower bound],
 ) <tab:k-ceiling>
@@ -557,7 +557,7 @@ Matches of 2 tokens are also the most common, with a little under half of all ca
       [P3], [3 tokens], [29.78%], [66.26%], [37.59%],
       [], [8 tokens], [14.25%], [49.70%], [53.39%],
     )
-    tnote[LoRA drafter with the full bridge, set against the drafter's own proposals in the same configuration. Matches of 2 tokens are 43% to 48% of the cache hits with 3-token proposals and 59% to 63% with 8. Matches of 3 to 7 tokens are in @fig:cache-match.]
+    tnote[#items[LoRA drafter with the full bridge, set against the drafter's own proposals in the same configuration][Matches of 2 tokens are 43% to 48% of the cache hits with 3-token proposals and 59% to 63% with 8][Matches of 3 to 7 tokens are in @fig:cache-match]]
   },
   caption: [Acceptance of cache proposals, shortest and longest matches],
 ) <tab:k-cache>
@@ -600,7 +600,7 @@ Both adapters raise acceptance on every pair again, and LoRA gains about 3 times
     [], [T1], [30.19%], [30.94%], [+6.26], [+5.05 \ #ci[[4.64, 5.46]]],
     [], [T2], [40.48%], [40.13%], [+16.55], [+14.24 \ #ci[[13.51, 14.99]]],
   )
-    tnote[Simple text bridge, $K = 3$, 320 validation and 400 test prompts per pair. Gains are in pp over each pair's untrained drafter, with the 95% confidence interval in grey below.]
+    tnote[#items[Simple text bridge, $K = 3$, 320 validation and 400 test prompts per pair][Gains are in pp over each pair's untrained drafter, with the 95% confidence interval in grey below]]
   },
   caption: [Acceptance on the validation and test prompts],
 ) <tab:heldout-acceptance>
@@ -619,7 +619,7 @@ The gains per task show where the 2 sets differ (@tab:heldout-tasks). On maths, 
     [P3], [validation], [+23.64], [+22.68], [–], [+4.27], [+4.92],
     [], [test], [+22.31 \ #ci[[20.96, 23.70]]], [+22.22 \ #ci[[20.42, 24.16]]], [+13.83 \ #ci[[12.33, 15.29]]], [+4.16 \ #ci[[3.26, 5.13]]], [+5.27 \ #ci[[4.03, 6.47]]],
   )
-    tnote[Percentage points over the untrained drafter of the same pair, with the 95% confidence interval of each test value in grey below it. 80 validation prompts per task, 100 test prompts per task, 50 from each code source.]
+    tnote[#items[Percentage points over the untrained drafter of the same pair, with the 95% confidence interval of each test value in grey below it][80 validation prompts per task, 100 test prompts per task, 50 from each code source]]
   },
   caption: [LoRA's gain in acceptance per task on the validation and test prompts],
 ) <tab:heldout-tasks>
@@ -641,7 +641,7 @@ The full method is again the cheapest configuration on every pair (@tab:heldout-
     [T2 + logistic rule], [0.771], [0.801], [0.782], [0.809], [0.709], [0.737],
     [T2 + logistic rule + M1], [0.737], [*0.760*], [0.752], [*0.769*], [0.657], [*0.670*],
   )
-    tnote[Modeled cost relative to B1 on the same pair and prompts. The cheapest test value of each pair is in bold. The 95% confidence intervals of the test values reach at most 0.014 to either side. B1 + M1 was not replayed on all 320 validation prompts.]
+    tnote[#items[Modeled cost relative to B1 on the same pair and prompts][The cheapest test value of each pair is in bold][The 95% confidence intervals of the test values reach at most 0.014 to either side][B1 + M1 was not replayed on all 320 validation prompts]]
   },
   caption: [Relative cost on the validation and test prompts],
 ) <tab:heldout-cost>
@@ -679,7 +679,7 @@ The closest work is OmniDraft @ramakrishnan2025omnidraft, which pairs the same 6
       [SpecAdapt untrained (test)], [24%], [18%], [20%], [17%],
       [SpecAdapt LoRA (test)], [42%], [31%], [24%], [22%],
     )
-    tnote[Acceptance in whole percent, the precision OmniDraft publishes. The target is Qwen2-7B for OmniDraft and Qwen2.5-7B for SpecAdapt (P2). The setups are compared in @tab:rw-setup.]
+    tnote[#items[Acceptance in whole percent, the precision OmniDraft publishes][The target is Qwen2-7B for OmniDraft and Qwen2.5-7B for SpecAdapt (P2)][The setups are compared in @tab:rw-setup]]
   },
   caption: [Indicative comparison of acceptance with OmniDraft],
 ) <tab:rw-omnidraft>

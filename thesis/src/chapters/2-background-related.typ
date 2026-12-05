@@ -195,7 +195,7 @@ Compared with DistillSpec, SpecAdapt learns from the tokens the target generates
       [OmniDraft], [probabilities], [whole drafter, during decoding], [may differ],
       [SpecAdapt (this thesis)], [tokens], [small adapter, before decoding], [may differ],
     )
-    tnote[Target output: what the method reads from the target. Timor et al.: the translation through text. SpecAdapt: a LoRA adapter of 0.57M to 3.4M parameters, trained in 1 T4 session per pair (@sec:exp-alignment).]
+    tnote[#items[Target output: what the method reads from the target][Timor et al.: the translation through text][SpecAdapt: a LoRA adapter of 0.57M to 3.4M parameters, trained in 1 T4 session per pair (@sec:exp-alignment)]]
   },
   caption: [The three closest works and this thesis],
 ) <tab:rw-position>

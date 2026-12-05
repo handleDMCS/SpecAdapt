@@ -6,7 +6,7 @@ from _style import TRAIN, PAIRS, PAIR_LABELS, OUT, TIER_COLOURS, BLUE, INK, load
 
 tiers = [("B1", "B1 (untrained)"), ("T1", "T1 (output adapter)"), ("T2", "T2 (LoRA)")]
 setup()
-fig, ax = plt.subplots(figsize=(6.0, 3.1))
+fig, ax = plt.subplots(figsize=(6.0, 2.75))
 width = 0.26
 for index, (tier, label) in enumerate(tiers):
     values = [100 * load(TRAIN[pair])["tiers"][tier]["acceptance"] for pair in PAIRS]

@@ -8,7 +8,7 @@ summary = load(P2_FULL)
 tasks = ["math", "code", "instruction", "summarization"]
 tiers = [("B1", "B1 (untrained)"), ("T1", "T1 (output adapter)"), ("T2", "T2 (LoRA)")]
 setup()
-fig, ax = plt.subplots(figsize=(6.0, 3.1))
+fig, ax = plt.subplots(figsize=(6.0, 2.75))
 width = 0.26
 for index, (tier, label) in enumerate(tiers):
     values = [100 * summary["tiers"][tier]["per_task"][task]["acceptance"] for task in tasks]
