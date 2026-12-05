@@ -96,13 +96,11 @@ Cross-tokenizer speculative decoding lifts this requirement by mapping between t
 
 === N-gram caches <sec:bg-cache>
 
-Generated responses frequently repeat expressions, identifiers or values that already appeared in the prompt or earlier in the response. Prompt lookup decoding @saxena2023pld exploits this repetition without any draft model. It matches the trailing n-gram, the last $n$ committed tokens, against earlier context and proposes the tokens that followed it there, leaving verification to the target so that any wrong proposal is simply rejected.
+Generated responses frequently repeat expressions, identifiers or values that already appeared in the prompt or earlier in the response. Prompt lookup decoding#footnote[A. Saxena, Prompt Lookup Decoding, 2023: #web("https://github.com/apoorvumang/prompt-lookup-decoding").] exploits this repetition without any draft model. It matches the trailing n-gram, the last $n$ committed tokens, against earlier context and proposes the tokens that followed it there, leaving verification to the target so that any wrong proposal is simply rejected.
 
-Because it relies purely on matching seen tokens, prompt lookup needs neither training nor a second model, yet its speed-up varies strongly with how repetitive the task is. On Spec-Bench @specbench-leaderboard, it reaches 2.46x on summarization while dropping to 1.15x on translation. Rather than replacing a neural drafter, which can predict novel text, such a cache offers a complementary, zero-cost shortcut whenever text recurs.
+Because it relies purely on matching seen tokens, prompt lookup needs neither training nor a second model, yet its speed-up varies strongly with how repetitive the task is. On Spec-Bench @xia2024unlocking, it reaches 2.46x on summarization while dropping to 1.15x on translation.#footnote[Accessed 2026-11-28: #web("https://github.com/hemingkx/Spec-Bench/blob/main/Leaderboard.md").] Rather than replacing a neural drafter, which can predict novel text, such a cache offers a complementary, zero-cost shortcut whenever text recurs.
 
 The same idea serves the translation between vocabularies. When one target token corresponds to several draft tokens, the mapping can be cached the first time it appears and reused later instead of translating again, as in the cache of OmniDraft (@fig:omnidraft-cache). Both caches are built only from text that has already been processed. A continuation cache saves drafter calls, a translation cache saves repeated translations.
-
-@fig:omnidraft-cache: The draft tokens enter the cross-vocabulary translator from the left. The drafter has split one word into 'f', 'la' and 'ke', and because the cache maps these 3 subword tokens to the single target token 'flake', the translator merges them before the target verifies the proposal. The target accepts 'Snow' and 'flake' and replaces the next token with its own prediction. Its output goes back to the drafter through the translator, and a new mapping, from 'st' and 'amps' to 'stamps', is added to the cache.
 
 #figure(
   {
@@ -112,6 +110,8 @@ The same idea serves the translation between vocabularies. When one target token
   },
   caption: [The cross-vocabulary n-gram cache of OmniDraft],
 ) <fig:omnidraft-cache>
+
+@fig:omnidraft-cache: The draft tokens enter the cross-vocabulary translator from the left. The drafter has split one word into 'f', 'la' and 'ke', and because the cache maps these 3 subword tokens to the single target token 'flake', the translator merges them before the target verifies the proposal. The target accepts 'Snow' and 'flake' and replaces the next token with its own prediction. Its output goes back to the drafter through the translator, and a new mapping, from 'st' and 'amps' to 'stamps', is added to the cache.
 
 === Distillation and low-rank adaptation <sec:bg-lora>
 

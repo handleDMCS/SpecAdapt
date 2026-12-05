@@ -5,7 +5,7 @@
 
 #chapter-overview
 
-This chapter evaluates the modules of SpecAdapt, separately and together, in four parts. @sec:setup describes the experimental configuration: the datasets with the recorded target responses that serve as labels, the toolchain, the model pairs and configurations, and the experiment scenarios. @sec:measures gives the evaluation methods shared by all experiments. @sec:experiments reports the 7 experiments in detail, from a live check of the 3 pairs to the final evaluation on the test set. @sec:discussion discusses the results, read against the research question and prior work.
+This chapter evaluates the modules of SpecAdapt, separately and together, in four parts. @sec:setup describes the experimental configuration, and @sec:measures the evaluation methods shared by all experiments. @sec:experiments reports the 7 experiments in detail, from a live check of the 3 pairs to the final evaluation on the test set. @sec:discussion discusses the results, read against the research question and prior work.
 
 == Experimental configuration <sec:setup>
 
@@ -23,7 +23,7 @@ The prompts mix 5 public datasets that cover 4 kinds of task (@tab:formats). A d
     [Maths], [GSM8K @cobbe2021training], [the grade-school word problem],
     [Code], [HumanEval @chen2021evaluating], [the given code stub with its docstring],
     [Code], [MBPP @austin2021program], [the task description, a blank line, "Example test:" and the first test case],
-    [Instruction], [Alpaca @taori2023alpaca], [the instruction and, if the row has an input, a blank line, "Input:" and the input],
+    [Instruction], [Alpaca#footnote[R. Taori et al., Stanford Alpaca, 2023: #web("https://github.com/tatsu-lab/stanford_alpaca").]], [the instruction and, if the row has an input, a blank line, "Input:" and the input],
     [Summarization], [XSum @narayan2018dont], [the line "Summarize the following article in one sentence.", a blank line and the news article],
   )
     tnote[#items[The target reads the prompt in its own chat template (Vicuna: the standard v1.1 system prompt)][The drafter reads the plain prompt, a blank line and the response committed so far]]
@@ -84,7 +84,7 @@ The oracle is static. Every replay must reproduce the stored response and aborts
 
 @fig:pipeline: The recording step runs the target (blue), every later step runs the drafter alone (orange), and the test set is reserved for the final evaluation.
 
-Every model, dataset and software package is pinned to an exact version, with PyTorch 2.10 and Transformers 4.57.1 @wolf2020transformers at the core, every result records the code version and the hardware it ran on, and the automated test suite, 137 tests by the end, passed in full before the final evaluation. The code, run register, environment, full sweeps, per-task tables and figure scripts are in the project repository @specadapt-repo.
+Every model, dataset and software package is pinned to an exact version, with PyTorch 2.10 and Transformers 4.57.1 @wolf2020transformers at the core, every result records the code version and the hardware it ran on, and the automated test suite, 137 tests by the end, passed in full before the final evaluation. The code, run register, environment, full sweeps, per-task tables and figure scripts are in the project repository.
 
 @fig:oracle: The target (blue) runs once per prompt, the drafter and bridge (orange) are replayed as often as needed, and each replay produces only counts (green).
 
@@ -679,7 +679,7 @@ T0 uses no training at all and gets there mainly by drafting less: its drafter s
   caption: [The training-free tier against the untrained baseline on the test prompts],
 ) <tab:heldout-t0>
 
-Set against the work of @ch:background, and always on the quantity both report, the results sit in the range of comparable methods. On the validation prompts of the same-tokenizer pair, LoRA lifts the tokens per target call from 1.75 to 2.14, and the stopping rule to 2.27 (@tab:k-arms-p1), the level of the 2.28 tokens per step of the two-model baseline of Spec-Bench @specbench-leaderboard, whose drafter was trained for Vicuna. The stopping rule's 3.7% to 10.5% against a fixed length of 3 is in line with the 2% to 10% that the token rates of AdaEDL @agrawal2024adaedl show against the same baseline. The untrained baseline on P3, modeled as slightly slower than the target alone on the validation prompts and level with it on the test prompts, fits the warning of Timor et al. @timor2025heterogeneous about inaccurate drafters. Each work has its own models, prompts and hardware, so only the order of magnitude is comparable.
+Set against the work of @ch:background, and always on the quantity both report, the results sit in the range of comparable methods. On the validation prompts of the same-tokenizer pair, LoRA lifts the tokens per target call from 1.75 to 2.14, and the stopping rule to 2.27 (@tab:k-arms-p1), the level of the 2.28 tokens per step of the two-model baseline of Spec-Bench @xia2024unlocking, whose drafter was trained for Vicuna.#footnote[Accessed 2026-11-28: #web("https://github.com/hemingkx/Spec-Bench/blob/main/Leaderboard.md").] The stopping rule's 3.7% to 10.5% against a fixed length of 3 is in line with the 2% to 10% that the token rates of AdaEDL @agrawal2024adaedl show against the same baseline. The untrained baseline on P3, modeled as slightly slower than the target alone on the validation prompts and level with it on the test prompts, fits the warning of Timor et al. @timor2025heterogeneous about inaccurate drafters. Each work has its own models, prompts and hardware, so only the order of magnitude is comparable.
 
 The closest work is OmniDraft @ramakrishnan2025omnidraft, which pairs the same 68M drafter with a Qwen target on the same 4 kinds of task. @tab:rw-omnidraft sets the acceptance rates of both works side by side. It is an indication and not a benchmark result, for two reasons.
 

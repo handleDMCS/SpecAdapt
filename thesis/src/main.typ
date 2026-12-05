@@ -55,7 +55,7 @@
 #include "chapters/5-conclusion.typ"
 
 // IEEE style without "Available: URL" (author, 2026-12-04). In the reference lists the title of every entry links to
-// its url field instead, in blue so that the link shows. The repositories also print their address.
+// its url field instead, in blue so that the link shows.
 #let linked-titles(source, body) = {
   for entry in source.split("@").slice(1) {
     let field(name) = {
@@ -68,14 +68,6 @@
   body
 }
 
-// Papers and GitHub repositories are listed apart (advisor, 2026-12-04), numbered consecutively: the papers first.
+// One list of papers (author, 2026-12-05). GitHub repositories are footnotes at their first mention, not references.
 #heading(level: 1, numbering: none)[References]
-#heading(level: 2, numbering: none)[Papers]
 #linked-titles(read("refs.bib"), bibliography("refs.bib", title: none, style: "ieee.csl"))
-#heading(level: 2, numbering: none)[GitHub repositories]
-#linked-titles(read("repos.bib"), {
-  // An address is never broken over two lines, which would add a hyphen that is not part of it.
-  set par(justify: false)
-  show regex("https://[^ ]+"): it => box(it.text.trim("https://", at: start))
-  bibliography("repos.bib", title: none, style: "ieee.csl")
-})

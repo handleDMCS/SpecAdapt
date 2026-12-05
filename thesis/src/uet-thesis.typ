@@ -189,6 +189,9 @@
   })
   show figure: set block(above: figure-gap, below: figure-gap)
   set figure(gap: 12pt)
+  // Footnotes (the repositories, author 2026-12-05): clear of the text above, like a figure.
+  set footnote.entry(clearance: 20pt)
+  show footnote.entry: set par(justify: false)
   show table: set text(size: 12pt)
   show table: set par(justify: false, leading: 0.6em, first-line-indent: 0pt)
   show figure: set par(first-line-indent: 0pt)
@@ -277,3 +280,7 @@
   in-appendix.update(true)
   body
 }
+
+// A web address in a footnote (the repositories are footnotes, not references, author 2026-12-05):
+// printed without "https://", in blue like the titles in the reference list, as a link, and never broken over two lines.
+#let web(url) = link(url, box(text(fill: rgb("#0072B2"), url.trim("https://", at: start))))

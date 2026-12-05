@@ -705,7 +705,7 @@ Charts are drawn from these files by one script each in `thesis/figures/` (`make
 
 ## References
 
-Thirty entries, the repository included, which is the top of the range: a new one replaces one of these. Since 2026-12-04 they are printed as two lists (advisor): 26 papers (`refs.bib`, [1] to [26]) and 4 GitHub repositories (`repos.bib`, [27] to [30]: specadapt-repo, saxena2023pld, specbench-leaderboard, taori2023alpaca), each in the order of first citation, each entry with a checked link. Ten were checked on 2026-11-28, the other twenty on 2026-12-03 (Y. Hu et al. replaced PyTorch that day, at the author's request), when LoRA and EAGLE were also raised from preprints to their venues and page numbers were added to Leviathan et al., Xia et al. and Timor et al. All are in `refs.bib` and all are cited.
+Twenty-six papers in one list (`refs.bib`), in the order of first citation, each entry with a checked link. Since 2026-12-05 (author) the 4 GitHub repositories are footnotes at their first mention, not references: the project repository (1.4, no note at its later mention in 4.1.2), prompt lookup decoding (2.1.4, and 3.3 points to 2.1.4), Stanford Alpaca (4.1.1, in `tab:formats`) and the Spec-Bench leaderboard (2.1.4 and 4.4, address and access date). The leaderboard numbers (prompt lookup 2.46x and 1.15x, the two-model baseline's 2.28 tokens per step) are cited to Xia et al., the paper that defines Spec-Bench, with the leaderboard in the footnote, because the paper does not print them: arXiv 2401.07851v3, the ACL camera-ready, gives prompt lookup 2.41x and 1.11x on a 3090 in Table 5 and no mean accepted tokens (checked 2026-12-05). Ten were checked on 2026-11-28, the other twenty on 2026-12-03 (Y. Hu et al. replaced PyTorch that day, at the author's request), when LoRA and EAGLE were also raised from preprints to their venues and page numbers were added to Leviathan et al., Xia et al. and Timor et al. All are in `refs.bib` and all are cited.
 
 The table is in the order of first citation, which is the numbering of the PDF. "First" is the section of the first mention, "Again" the places with their own reason to cite (a definition, an equation, a figure, a number).
 
@@ -718,17 +718,14 @@ The table is in the order of first citation, which is the numbering of the PDF. 
 | timor2025heterogeneous | Timor et al., heterogeneous vocabularies (ICML 2025) | the string-level bridge, our baseline | 1.2 | 2.1.3, 2.2.2, 3.3, 4.4 | PMLR 267 |
 | ramakrishnan2025omnidraft | OmniDraft (NeurIPS 2025) | the closest work, compared on acceptance | 1.2 | 2.1.4 (figure source), 2.2.3, 4.4 | arXiv |
 | hu2021lora | LoRA (ICLR 2022) | the adapter, folded without latency | 1.4 | 2.1.5, 3.4 | iclr.cc (ICLR 2022) |
-| specadapt-repo | The project repository | code, run register, environment, full tables | 1.4 | 4.1.2 | repository |
 | vaswani2017attention | Vaswani et al., the Transformer (NeurIPS 2017) | the architecture of every model used | 2.1.1 | none | NeurIPS proceedings |
 | touvron2023llama | LLaMA (arXiv 2302.13971) | the block design the drafters follow | 2.1.1 | none | arXiv |
 | hu2025speculative | Y. Hu et al., survey (arXiv 2502.19732). Written "Y. Hu et al." in the text, never "Hu et al.", which is LoRA | source of `fig:llm` | 2.1.1 | none | arXiv and the PDF |
 | pope2023efficiently | Pope et al., efficient Transformer inference (MLSys 2023) | the key-value cache | 2.1.1 | none | MLSys proceedings, author list from the paper |
 | chen2023accelerating | Chen et al., speculative sampling (arXiv 2302.01318) | scoring several tokens in parallel costs about one pass, modified rejection sampling. Never next to Leviathan et al. | 2.1.1 | 2.1.2 | arXiv |
-| xia2024unlocking | Xia et al., survey and Spec-Bench (ACL 2024 Findings) | source of `fig:spec-round`, the taxonomy of the field | 2.1.2 | 2.2 | ACL Anthology |
+| xia2024unlocking | Xia et al., survey and Spec-Bench (ACL 2024 Findings) | source of `fig:spec-round`, the taxonomy of the field, Spec-Bench (with the leaderboard in a footnote) | 2.1.2 | 2.1.4, 2.2, 4.4 | ACL Anthology |
 | sennrich2016neural | Sennrich et al., byte-pair encoding (ACL 2016) | the principle of the target's tokenizer | 2.1.3 | none | ACL Anthology |
 | kudo2018sentencepiece | SentencePiece (EMNLP 2018 demo) | the drafter's tokenizer | 2.1.3 | none | ACL Anthology |
-| saxena2023pld | Prompt lookup decoding (GitHub) | precedent of the continuation cache | 2.1.4 | 3.3 | repository |
-| specbench-leaderboard | Spec-Bench leaderboard | the two-model baseline numbers | 2.1.4 | 4.4 | repository |
 | hinton2015distilling | Hinton et al., knowledge distillation (arXiv 1503.02531) | the student and teacher idea | 2.1.5 | none | arXiv |
 | kim2016sequence | Kim and Rush, sequence-level distillation (EMNLP 2016) | training on the teacher's own text, as logit alignment does | 2.1.5 | none | ACL Anthology |
 | agrawal2024adaedl | AdaEDL (NeurIPS 2024 workshop) | precedent of the entropy stopping rule | 2.1.6 | 3.5, 4.4 | arXiv |
@@ -737,7 +734,6 @@ The table is in the order of first citation, which is the numbering of the PDF. 
 | cobbe2021training | GSM8K (arXiv 2110.14168) | maths prompts | 4.1.1 | none | arXiv |
 | chen2021evaluating | HumanEval (arXiv 2107.03374) | code prompts | 4.1.1 | none | arXiv |
 | austin2021program | MBPP (arXiv 2108.07732) | code prompts | 4.1.1 | none | arXiv |
-| taori2023alpaca | Stanford Alpaca (GitHub) | instruction prompts | 4.1.1 | none | the citation given in its repository |
 | narayan2018dont | XSum (EMNLP 2018) | summarization prompts | 4.1.1 | none | ACL Anthology |
 | wolf2020transformers | Hugging Face Transformers (EMNLP 2020 demo) | the library that loads and runs the models | 4.1.2 | none | ACL Anthology |
 | zheng2023judging | Zheng et al., MT-Bench and Vicuna (NeurIPS 2023) | target of P1 | 4.1.3 | none | NeurIPS proceedings, the paper named by the model card |

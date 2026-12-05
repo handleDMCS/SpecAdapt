@@ -123,7 +123,7 @@ VN and EN both allow appendices. This thesis has none (author, 2026-11-28): the 
 
 - Cited in the text by number in square brackets: `[12]` (VN App. 04 §7; EN).
 - Only works actually read and cited or used (VN §2).
-- 20 to 30 references in total, the repository included (supervisor, 2026-12-03, replacing 6 to 10). Papers and GitHub repositories have separate lists, numbered consecutively, and the title of every entry is its link, without "Available: URL" (advisor and author, 2026-12-04).
+- 20 to 30 references in total (supervisor, 2026-12-03, replacing 6 to 10), papers only, in one list. GitHub repositories are footnotes at their first mention (author, 2026-12-05, replacing the separate list of 2026-12-04). The title of every entry is its link, without "Available: URL" (advisor and author, 2026-12-04).
 - Named architectures, algorithms, pretrained models, datasets and core frameworks are cited at their first substantive mention in the prose, and again in Chapter 2 where formally defined or where a specific equation, figure or baseline number is used. Not on every occurrence of a keyword (supervisor, 2026-12-03).
 - One source per concept, never two markers side by side, and at most one marker per work in a numbered section at its lowest level (2.1.3), source lines and table notes aside (author, 2026-12-03).
 - A citation stands directly after the method, model, dataset or author it belongs to, not at the end of the sentence (author, 2026-12-03).

@@ -48,7 +48,7 @@ BANNED = {"—": "em dash", "―": "em dash", ";": "semicolon"}
 CELL_OK = {";"}
 MIN_PARAGRAPHS = 3
 
-# Supervisor consultation (2026-12-03): 20 to 30 references in total, the repository included, none of
+# Supervisor consultation (2026-12-03): 20 to 30 references in total (papers only since 2026-12-05), none of
 # them cited in the abstract, numbered by first citation. Chapter 2 is a bottom-up foundation, so it is no
 # longer required to be shorter than Methodology: chapter lengths are printed for information only.
 REFERENCES = (20, 30)
@@ -303,7 +303,8 @@ def check(pdf_path, chapters=None):
             references_label, in_references = label, True
         # Skip the cover, the title page and the reference list, whose URLs break across lines.
         if index >= 2 and not in_references:
-            paths.extend((label, found) for found in PATHS.findall(re.sub(r"https?://\S+", "", text)))
+            # Web addresses are not file paths: the repositories are footnotes printed without "https://" (2026-12-05).
+            paths.extend((label, found) for found in PATHS.findall(re.sub(r"(?:https?://|github\.com/)\S+", "", text)))
         if any(re.fullmatch(r"Appendix [A-Z]", entry[1]) for entry in lines):
             appendix_pages.append(label)
         if index >= 2 and not in_references:
@@ -419,13 +420,13 @@ def check(pdf_path, chapters=None):
     if chapters is not None and chapters.is_dir():
         bib = chapters.parent / "refs.bib"
         if bib.exists():
-            # Papers are in refs.bib, GitHub repositories in repos.bib; each has its own list in the PDF.
+            # Papers are in refs.bib, one list. GitHub repositories are footnotes since 2026-12-05.
             sources = "\n".join(path.read_text(encoding="utf-8") for path in sorted(chapters.parent.glob("*.bib")))
             keys = set(re.findall(r"^@\w+\{([^,\s]+),", sources, re.M))
             cited_in = {path.name: {key for key in CITATION.findall(path.read_text(encoding="utf-8")) if key in keys}
                         for path in chapters.glob("*.typ")}
             cited = set().union(*cited_in.values())
-            print(f"References cited: {len(cited)} (rule: {REFERENCES[0]} to {REFERENCES[1]}, the repository included)")
+            print(f"References cited: {len(cited)} (rule: {REFERENCES[0]} to {REFERENCES[1]}, papers only)")
             if not REFERENCES[0] <= len(cited) <= REFERENCES[1]:
                 warnings.append(f"{len(cited)} references cited; the rule is {REFERENCES[0]} to {REFERENCES[1]}: "
                                 "building blocks, models, datasets, frameworks and key related methods")

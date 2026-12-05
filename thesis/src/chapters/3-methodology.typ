@@ -74,7 +74,7 @@ The full bridge adds a translation cache, which is created for each request. A t
 
 === Continuation caches <sec:m1-caches>
 
-Responses often repeat earlier text: operands recur in the intermediate steps of a solution, identifiers throughout a program, and phrases of an article in its summary. Following prompt lookup decoding @saxena2023pld, the request cache $cal(C)$ maps each n-gram of 2 to 8 target tokens to the subsequent target tokens, at most $K$ of them. It serves a single request. It is filled from the user's prompt, encoded as target tokens, and extended after each round with the newly committed tokens, never with rejected draft tokens. When an n-gram recurs, its new continuation replaces the stored one unless it is shorter.
+Responses often repeat earlier text: operands recur in the intermediate steps of a solution, identifiers throughout a program, and phrases of an article in its summary. Following prompt lookup decoding (@sec:bg-cache), the request cache $cal(C)$ maps each n-gram of 2 to 8 target tokens to the subsequent target tokens, at most $K$ of them. It serves a single request. It is filled from the user's prompt, encoded as target tokens, and extended after each round with the newly committed tokens, never with rejected draft tokens. When an n-gram recurs, its new continuation replaces the stored one unless it is shorter.
 
 Each round starts by finding the longest trailing n-gram of the committed response that is stored in $cal(C)$. On a match, the round proposes the stored continuation without calling the drafter. The lookup reads the response only, not the prompt before it. No match is therefore possible until the response has 2 tokens, and the first round always calls the drafter.
 
