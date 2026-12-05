@@ -671,15 +671,15 @@ The closest work is OmniDraft @ramakrishnan2025omnidraft, which pairs the same 6
   {
     set text(size: 11pt)
     table(inset: (x: 5pt, y: 4.5pt), columns: (1fr, auto, auto, auto, auto), align: (left, right, right, right, right),
-      table.header[*Llama-68M drafter, Qwen 7B target*][*Maths*][*Code*][*Instruction*][*Summarization*],
-      [OmniDraft before adaptation (Qwen2)], [14%], [9%], [13%], [12%],
-      [OmniDraft after adaptation (Qwen2)], [37%], [26%], [20%], [22%],
+      table.header[*Llama-68M → Qwen 7B*][*Maths*][*Code*][*Instruction*][*Summarization*],
+      [OmniDraft before adaptation], [14%], [9%], [13%], [12%],
+      [OmniDraft after adaptation], [37%], [26%], [20%], [22%],
       [SpecAdapt untrained (validation)], [22%], [16%], [18%], [17%],
       [SpecAdapt LoRA (validation)], [40%], [33%], [22%], [22%],
       [SpecAdapt untrained (test)], [24%], [18%], [20%], [17%],
       [SpecAdapt LoRA (test)], [42%], [31%], [24%], [22%],
     )
-    tnote[Acceptance in whole percent, the precision OmniDraft publishes. The setups are compared in @tab:rw-setup.]
+    tnote[Acceptance in whole percent, the precision OmniDraft publishes. The target is Qwen2-7B for OmniDraft and Qwen2.5-7B for SpecAdapt (P2). The setups are compared in @tab:rw-setup.]
   },
   caption: [Indicative comparison of acceptance with OmniDraft],
 ) <tab:rw-omnidraft>

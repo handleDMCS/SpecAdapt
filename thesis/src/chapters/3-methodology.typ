@@ -38,16 +38,16 @@ The adapted configurations separate into a training-free path and the 2 gradient
   set text(size: 11.5pt)
   table(inset: (x: 5pt, y: 4pt), columns: (auto, 1fr), align: (left, left),
     table.header[*Run*][*What it is*],
-    [B0], [Standard autoregressive decoding (target alone, 1 token per forward pass), the reference for target step time and exact output.],
-    [B1], [Plain speculative decoding: untrained drafter, fixed draft length $K = 3$, and the simple text bridge if the tokenizers differ.],
+    [B0], [Standard autoregressive decoding: #items[target alone, 1 token per forward pass][the reference for target step time and exact output]],
+    [B1], [Plain speculative decoding: #items[untrained drafter][fixed draft length $K = 3$][the simple text bridge if the tokenizers differ]],
     [B1 + M1], [As B1, with the full vocabulary bridge and its caches.],
-    [T0], [The training-free tier: B1 with the full bridge and the entropy rule setting the draft length.],
+    [T0], [The training-free tier: #items[B1 with the full bridge][the entropy rule setting the draft length]],
     [T1], [As B1, with M2 in output-adapter mode (LM head adapted).],
     [T2], [As B1, with M2 in LoRA mode (LoRA throughout the drafter).],
     [T2 + M1], [The LoRA drafter with the full vocabulary bridge.],
     [T2 + entropy rule], [The LoRA drafter with the draft length set by the entropy rule.],
     [T2 + logistic rule], [The LoRA drafter with the draft length set by the logistic rule.],
-    [T2 + logistic rule + M1], [The full method: LoRA drafter, logistic rule and full bridge.],
+    [T2 + logistic rule \ + M1], [The full method: #items[LoRA drafter][logistic rule][full bridge]],
   )
     tnote[The stopping rules were run with M2 in LoRA mode (T2) and, in T0, with the untrained drafter. Output-adapter mode (T1) was not combined with them.]
   },
@@ -151,8 +151,6 @@ An untrained drafter is rejected mostly because its predictions differ from the 
 
 M2 provides 2 adaptation modes, which differ in where they correct the drafter. The output adapter (T1) corrects only its LM head, and the LoRA adapter (T2) corrects the layers inside its blocks.
 
-In both modes, the up-projection $U$ starts at zero, so training begins from the untrained drafter. After training, the corrections are merged into the frozen weights once and for all (@sec:bg-lora), so the adapted drafter has the same shape as the original and runs at the same speed. A merge equivalence check in the training run compares the drafter's logits before and after weight merging and aborts if they differ by more than a small tolerance. The adapter sizes and the result of this check are in @sec:exp-alignment.
-
 @fig:adapters: The 68M drafter has 2 blocks, with frozen parts in orange and adapted parts in blue. The output adapter (a) changes only the LM head, while LoRA (b) corrects each of the 7 linear projections in both blocks.
 
 #figure(fig-adapters, caption: [Where the 2 adapters act in the 68M drafter]) <fig:adapters>
@@ -183,6 +181,8 @@ The LoRA adapter places a low-rank correction inside every linear layer of every
 #figure(fig-adapter-t2, caption: [The LoRA adapter (T2) in the 68M drafter]) <fig:adapter-t2>
 
 On the 68M drafter the 2 adapters have almost the same number of trainable parameters, so the comparison is about where the adaptation sits, not how large it is.
+
+In both modes, the up-projection $U$ starts at zero, so training begins from the untrained drafter. After training, the corrections are merged into the frozen weights once and for all (@sec:bg-lora), so the adapted drafter has the same shape as the original and runs at the same speed. A merge equivalence check in the training run compares the drafter's logits before and after weight merging and aborts if they differ by more than a small tolerance. The adapter sizes and the result of this check are in @sec:exp-alignment.
 
 == Adaptive draft length <sec:m3>
 
