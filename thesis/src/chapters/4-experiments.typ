@@ -183,7 +183,7 @@ A few prompts per pair ended with a different response from the target alone (la
 #figure(
   {
   table(columns: (auto, 1.2fr, 1fr, 1.2fr), align: (left, right, right, right),
-    table.header[*Pair*][*Live acceptance, untrained drafter*][*Drafter step ÷ target step*][*Responses identical to the target alone*],
+    table.header[*Pair*][*Live acceptance (untrained drafter)*][*Drafter step ÷ target step*][*Responses identical to the target alone*],
     [P1], [25.19% (2,582 / 10,250)], [0.058], [39 / 40],
     [P2], [20.20% (2,454 / 12,146)], [0.062], [34 / 40],
     [P3], [26.35% (2,878 / 10,921)], [0.231], [36 / 40],
@@ -238,8 +238,8 @@ The whole training and evaluation pipeline, 3 replays of the validation set and 
   {
   table(columns: (auto, auto, auto, auto, auto), align: left,
     table.header[*Adapter*][*Rank*][*Learning rates tried*][*Training length*][*Evaluated after*],
-    [T2, LoRA], [16], [$10^(-4)$, $3 times 10^(-4)$, $10^(-3)$], [4 epochs], [epochs 2 and 4],
-    [T1, output], [8, 16], [$10^(-3)$, $3 times 10^(-3)$, $10^(-2)$], [2 epochs], [epoch 2],
+    [T2 (LoRA)], [16], [$10^(-4)$, $3 times 10^(-4)$, $10^(-3)$], [4 epochs], [epochs 2 and 4],
+    [T1 (output adapter)], [8, 16], [$10^(-3)$, $3 times 10^(-3)$, $10^(-2)$], [2 epochs], [epoch 2],
   )
     tnote[Each adapter has 6 evaluated candidates.]
   },
@@ -264,15 +264,15 @@ Every candidate is trained with the same training configuration (@tab:training).
 
 #figure(
   {
-  table(inset: (x: 5pt, y: 4pt), columns: (7.2cm, 4.3cm, 4.5cm), align: (left, left, left),
-    table.header[][*T1, output adapter*][*T2, LoRA*],
+  table(inset: (x: 5pt, y: 4pt), columns: (7.6cm, 4.2cm, 4.2cm), align: (left, left, left),
+    table.header[][*T1 (output adapter)*][*T2 (LoRA)*],
     [Where it acts], [LM head only], [all 7 linear projections in every block],
     [Rank], [8 or 16 (selected: 16)], [16],
     [Learning rate (selected)], [$10^(-2)$], [$10^(-3)$],
     [Epochs (selected)], [2], [4],
-    [Trainable parameters, 68M (P1, P2)], [556,288], [565,248],
-    [Trainable parameters, 160M (P3)], [556,288], [3,391,488],
-    [Largest logit change after merging, \ P1, P2, P3 ($times 10^(-5)$)], [3.9, 3.8, 2.9], [4.1, 4.2, 14],
+    [Trainable parameters (68M): P1, P2], [556,288], [565,248],
+    [Trainable parameters (160M): P3], [556,288], [3,391,488],
+    [Largest logit change after merging \ ($times 10^(-5)$): P1, P2, P3], [3.9, 3.8, 2.9], [4.1, 4.2, 14],
   )
     tnote[The same settings were selected on all 3 pairs. Parameter counts are from the saved adapter weights. The merge equivalence check aborts a run if the change reaches $10^(-3)$.]
   },
@@ -325,12 +325,12 @@ The same holds on P3, the other pair with the Qwen target (@tab:gains). On P1, w
   {
   table(inset: (x: 5pt, y: 3pt), columns: (auto, 1fr, auto, auto, auto, auto), align: (left, left, right, right, right, right),
     table.header[*Pair*][*Adapter*][*Maths*][*Code*][*Instruction*][*Summarization*],
-    [P1], [T1, output adapter], [+4.88], [+8.24], [+0.36], [+0.44],
-    [], [T2, LoRA], [+14.93], [+20.24], [+2.91], [+9.99],
-    [P2], [T1, output adapter], [+7.32], [+5.97], [+0.85], [+1.15],
-    [], [T2, LoRA], [+17.94], [+16.66], [+4.07], [+5.15],
-    [P3], [T1, output adapter], [+9.13], [+8.45], [+1.23], [+0.47],
-    [], [T2, LoRA], [+23.64], [+22.68], [+4.27], [+4.92],
+    [P1], [T1 (output adapter)], [+4.88], [+8.24], [+0.36], [+0.44],
+    [], [T2 (LoRA)], [+14.93], [+20.24], [+2.91], [+9.99],
+    [P2], [T1 (output adapter)], [+7.32], [+5.97], [+0.85], [+1.15],
+    [], [T2 (LoRA)], [+17.94], [+16.66], [+4.07], [+5.15],
+    [P3], [T1 (output adapter)], [+9.13], [+8.45], [+1.23], [+0.47],
+    [], [T2 (LoRA)], [+23.64], [+22.68], [+4.27], [+4.92],
   )
     tnote[Percentage points over the untrained drafter of the same pair, 80 validation prompts per task.]
   },
@@ -501,10 +501,10 @@ This experiment adds 2 measures. The acceptance of cache proposals by matched n-
 The bridge lowers the LoRA drafter's cost on every pair. On P1, the pair that shares a tokenizer, there is nothing to translate and only the continuation cache acts, yet the full method is the cheapest configuration (@tab:k-arms-p1). The bridge lowers the cost there by 2.3% with a fixed draft length of 3 and by 4.3% with the logistic rule, close to its effect on P2 and less than on P3. The cache hit rate is about a quarter, the drafter takes about a quarter fewer steps, and the tokens per target call barely change. The cache therefore saves drafter work, not target work.
 
 #karms([The 7 configurations on pair P1], [Same tokenizer, 68M drafter, $c = 0.0575$, 46,349 generated tokens. The cheapest configuration is in bold.], (
-  [B1, fixed #box[$K = 3$]], [24.90%], [1.745], [79,689], [3.00], [0.0%], [0.672], [1.000],
+  [B1 (fixed #box[$K = 3$])], [24.90%], [1.745], [79,689], [3.00], [0.0%], [0.672], [1.000],
   [T0: B1 + M1 + entropy rule], [25.89%], [1.832], [36,114], [1.85], [22.9%], [0.591], [0.879],
-  [T2, fixed #box[$K = 3$]], [38.73%], [2.140], [64,487], [2.95], [0.0%], [0.547], [0.814],
-  [T2 + M1, fixed #box[$K = 3$]], [37.30%], [2.102], [47,708], [2.95], [27.3%], [0.535], [0.796],
+  [T2 (fixed #box[$K = 3$])], [38.73%], [2.140], [64,487], [2.95], [0.0%], [0.547], [0.814],
+  [T2 + M1 (fixed #box[$K = 3$])], [37.30%], [2.102], [47,708], [2.95], [27.3%], [0.535], [0.796],
   [T2 + entropy rule], [41.32%], [2.256], [63,318], [3.06], [0.0%], [0.522], [0.776],
   [T2 + logistic rule], [42.16%], [2.270], [62,268], [3.02], [0.0%], [0.518], [0.771],
   [T2 + logistic rule + M1], [32.51%], [2.275], [45,065], [2.82], [22.1%], [*0.496*], [*0.737*],
@@ -513,10 +513,10 @@ The bridge lowers the LoRA drafter's cost on every pair. On P1, the pair that sh
 On P2 (@tab:k-arms-p2) the bridge lowers the cost in both cases, and the full method is the cheapest configuration, at three quarters of the untrained baseline's cost. With a fixed draft length of 3, the bridge leaves the LoRA drafter's tokens per target call unchanged on all 320 prompts and removes a fifth of its drafter steps, as in @sec:exp-bridge.
 
 #karms([The 7 configurations on pair P2], [Different tokenizers, 68M drafter, $c = 0.0623$, 54,075 generated tokens. The cheapest configuration is in bold.], (
-  [B1, fixed #box[$K = 3$]], [18.63%], [1.510], [107,338], [3.00], [0.0%], [0.786], [1.000],
+  [B1 (fixed #box[$K = 3$])], [18.63%], [1.510], [107,338], [3.00], [0.0%], [0.786], [1.000],
   [T0: B1 + M1 + entropy rule], [22.05%], [1.534], [37,669], [1.30], [17.8%], [0.695], [0.885],
-  [T2, fixed #box[$K = 3$]], [31.46%], [1.841], [87,607], [2.97], [0.0%], [0.644], [0.820],
-  [T2 + M1, fixed #box[$K = 3$]], [30.79%], [1.841], [69,865], [2.97], [20.2%], [0.624], [0.794],
+  [T2 (fixed #box[$K = 3$])], [31.46%], [1.841], [87,607], [2.97], [0.0%], [0.644], [0.820],
+  [T2 + M1 (fixed #box[$K = 3$])], [30.79%], [1.841], [69,865], [2.97], [20.2%], [0.624], [0.794],
   [T2 + entropy rule], [32.35%], [1.937], [89,650], [3.20], [0.0%], [0.620], [0.788],
   [T2 + logistic rule], [33.36%], [1.947], [87,887], [3.15], [0.0%], [0.615], [0.782],
   [T2 + logistic rule + M1], [26.98%], [1.950], [67,779], [2.93], [17.0%], [*0.591*], [*0.752*],
@@ -525,10 +525,10 @@ On P2 (@tab:k-arms-p2) the bridge lowers the cost in both cases, and the full me
 The rule adapts to the cost of a drafter step. Where drafter steps are cheap (P1, P2), the chosen rule keeps proposals near 3 tokens on average and spends them better, raising tokens per target call. Where they are expensive (P3, @tab:k-arms-p3), it cuts proposals below 2 tokens and saves about a third of the drafter's steps, at slightly fewer tokens per call. Its saving on P3 is therefore about twice as large, and the bridge's effect is larger too because each removed drafter step weighs nearly 4 times as much. The full method is again cheapest, at two thirds of the baseline's cost.
 
 #karms([The 7 configurations on pair P3], [Different tokenizers, 160M drafter, $c = 0.2315$, 54,075 generated tokens. The cheapest configuration is in bold.], (
-  [B1, fixed #box[$K = 3$]], [23.93%], [1.652], [98,032], [3.00], [0.0%], [1.025], [1.000],
+  [B1 (fixed #box[$K = 3$])], [23.93%], [1.652], [98,032], [3.00], [0.0%], [1.025], [1.000],
   [T0: B1 + M1 + entropy rule], [23.48%], [1.546], [29,283], [1.03], [19.1%], [0.772], [0.754],
-  [T2, fixed #box[$K = 3$]], [40.48%], [2.081], [77,582], [2.98], [0.0%], [0.813], [0.793],
-  [T2 + M1, fixed #box[$K = 3$]], [37.84%], [2.034], [62,238], [2.97], [21.5%], [0.758], [0.740],
+  [T2 (fixed #box[$K = 3$])], [40.48%], [2.081], [77,582], [2.98], [0.0%], [0.813], [0.793],
+  [T2 + M1 (fixed #box[$K = 3$])], [37.84%], [2.034], [62,238], [2.97], [21.5%], [0.758], [0.740],
   [T2 + entropy rule], [56.02%], [1.973], [51,081], [1.86], [0.0%], [0.725], [0.708],
   [T2 + logistic rule], [56.09%], [1.967], [51,000], [1.85], [0.0%], [0.727], [0.709],
   [T2 + logistic rule + M1], [34.81%], [1.971], [38,779], [1.74], [18.8%], [*0.673*], [*0.657*],
@@ -548,8 +548,8 @@ Matches of 2 tokens are also the most common, with a little under half of all ca
 #figure(
   {
     set text(size: 11pt)
-    table(inset: (x: 4pt, y: 3.5pt), columns: (auto, auto, 1fr, 1fr, 1fr, 1fr), align: (left, left, right, right, right, right),
-      table.header[*Pair*][*Cache proposes*][*2-token matches*][*Acceptance, \ 2-token match*][*Acceptance, \ 8-token match*][*Acceptance, \ drafter's own*],
+    table(inset: (x: 4pt, y: 3.5pt), columns: (auto, auto, 0.75fr, 1.1fr, 1.1fr, 1.15fr), align: (left, left, right, right, right, right),
+      table.header[*Pair*][*Cache proposes*][*2-token matches*][*Acceptance \ (2-token match)*][*Acceptance \ (8-token match)*][*Acceptance \ (drafter's own)*],
       [P1], [3 tokens], [2,608], [32.94%], [68.86%], [34.51%],
       [], [8 tokens], [2,641], [18.18%], [49.59%], [39.75%],
       [P2], [3 tokens], [2,875], [30.19%], [66.44%], [28.64%],
@@ -578,8 +578,8 @@ Both adapters raise acceptance on every pair again, and LoRA gains about 3 times
 #figure(
   {
   set text(size: 11pt)
-  table(inset: (x: 5pt, y: 2.5pt), columns: (auto, auto, 1fr, 1fr, 1fr, 1fr), align: (left, left, right, right, right, right),
-    table.header[*Pair*][*Drafter*][*Validation*][*Test*][*Gain, validation*][*Gain, test*],
+  table(inset: (x: 5pt, y: 2.5pt), columns: (auto, auto, 1fr, 1fr, 1.35fr, 1fr), align: (left, left, right, right, right, right),
+    table.header[*Pair*][*Drafter*][*Validation*][*Test*][*Gain (validation)*][*Gain (test)*],
     [P1], [B1], [24.90%], [26.12%], [–], [–],
     [], [T1], [29.66%], [29.85%], [+4.76], [+3.74 \ #ci[[3.31, 4.19]]],
     [], [T2], [38.73%], [38.14%], [+13.83], [+12.02 \ #ci[[11.24, 12.83]]],
@@ -628,15 +628,15 @@ The full method is again the cheapest configuration on every pair (@tab:heldout-
 
 #figure(
   {
-  set text(size: 11pt)
-  table(inset: (x: 5pt, y: 3pt), columns: (5.2cm, 2.1cm, 1.5cm, 2.1cm, 1.5cm, 2.1cm, 1.5cm), align: (left, right, right, right, right, right, right),
-    table.header[*Configuration*][*P1, \ validation*][*P1, \ test*][*P2, \ validation*][*P2, \ test*][*P3, \ validation*][*P3, \ test*],
-    [B1, fixed #box[$K = 3$]], [1.000], [1.000], [1.000], [1.000], [1.000], [1.000],
-    [T1, fixed #box[$K = 3$]], [0.931], [0.948], [0.929], [0.945], [0.914], [0.932],
-    [B1 + M1, fixed #box[$K = 3$]], [–], [0.932], [–], [0.932], [–], [0.905],
+  show table.cell: set text(size: 10.5pt)
+  table(inset: (x: 4pt, y: 3pt), columns: (5.1cm, 2.35cm, 1.3cm, 2.35cm, 1.3cm, 2.35cm, 1.25cm), align: (left, right, right, right, right, right, right),
+    table.header[*Configuration*][*P1 \ (validation)*][*P1 \ (test)*][*P2 \ (validation)*][*P2 \ (test)*][*P3 \ (validation)*][*P3 \ (test)*],
+    [B1 (fixed #box[$K = 3$])], [1.000], [1.000], [1.000], [1.000], [1.000], [1.000],
+    [T1 (fixed #box[$K = 3$])], [0.931], [0.948], [0.929], [0.945], [0.914], [0.932],
+    [B1 + M1 (fixed #box[$K = 3$])], [–], [0.932], [–], [0.932], [–], [0.905],
     [T0: B1 + M1 + entropy rule], [0.879], [0.875], [0.885], [0.881], [0.754], [0.753],
-    [T2, fixed #box[$K = 3$]], [0.814], [0.838], [0.820], [0.846], [0.793], [0.822],
-    [T2 + M1, fixed #box[$K = 3$]], [0.796], [0.816], [0.794], [0.814], [0.740], [0.757],
+    [T2 (fixed #box[$K = 3$])], [0.814], [0.838], [0.820], [0.846], [0.793], [0.822],
+    [T2 + M1 (fixed #box[$K = 3$])], [0.796], [0.816], [0.794], [0.814], [0.740], [0.757],
     [T2 + entropy rule], [0.776], [0.807], [0.788], [0.815], [0.708], [0.736],
     [T2 + logistic rule], [0.771], [0.801], [0.782], [0.809], [0.709], [0.737],
     [T2 + logistic rule + M1], [0.737], [*0.760*], [0.752], [*0.769*], [0.657], [*0.670*],
@@ -672,12 +672,12 @@ The closest work is OmniDraft @ramakrishnan2025omnidraft, which pairs the same 6
     set text(size: 11pt)
     table(inset: (x: 5pt, y: 4.5pt), columns: (1fr, auto, auto, auto, auto), align: (left, right, right, right, right),
       table.header[*Llama-68M drafter, Qwen 7B target*][*Maths*][*Code*][*Instruction*][*Summarization*],
-      [OmniDraft, before adaptation (Qwen2)], [14%], [9%], [13%], [12%],
-      [OmniDraft, after adaptation (Qwen2)], [37%], [26%], [20%], [22%],
-      [SpecAdapt, untrained, validation], [22%], [16%], [18%], [17%],
-      [SpecAdapt, LoRA, validation], [40%], [33%], [22%], [22%],
-      [SpecAdapt, untrained, test], [24%], [18%], [20%], [17%],
-      [SpecAdapt, LoRA, test], [42%], [31%], [24%], [22%],
+      [OmniDraft before adaptation (Qwen2)], [14%], [9%], [13%], [12%],
+      [OmniDraft after adaptation (Qwen2)], [37%], [26%], [20%], [22%],
+      [SpecAdapt untrained (validation)], [22%], [16%], [18%], [17%],
+      [SpecAdapt LoRA (validation)], [40%], [33%], [22%], [22%],
+      [SpecAdapt untrained (test)], [24%], [18%], [20%], [17%],
+      [SpecAdapt LoRA (test)], [42%], [31%], [24%], [22%],
     )
     tnote[Acceptance in whole percent, the precision OmniDraft publishes. The setups are compared in @tab:rw-setup.]
   },
@@ -701,7 +701,7 @@ The second is that the two evaluations differ, and the one of this thesis is sma
       [Acceptance], [averaged over rounds], [pooled over all proposed tokens],
       [Runs], [3], [1],
       [Prompts per task], [test: 200, 228, 100, 100], [test: 100 each, validation: 80 each],
-      [Code sources, test], [MBPP, HumanEval], [MBPP, HumanEval],
+      [Code sources (test)], [MBPP, HumanEval], [MBPP, HumanEval],
     )
     tnote[Prompts per task in the order Maths, Code, Instruction, Summarization. The validation code prompts of SpecAdapt come from MBPP alone. OmniDraft @ramakrishnan2025omnidraft as published.]
   },

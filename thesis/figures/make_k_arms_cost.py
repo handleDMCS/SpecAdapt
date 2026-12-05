@@ -7,10 +7,10 @@ is the target alone (cost 1).
 from _style import K_POLICY, PAIRS, PAIR_LABELS, OUT, ORANGE, BLUE, GREEN, HATCH, INK, MUTED, GRID, load, setup, plt
 
 ARMS = [  # summary key, label, LoRA drafter, bridge on
-    ("B1-k3", "B1, fixed K = 3", False, False),
+    ("B1-k3", "B1 (fixed K = 3)", False, False),
     ("T0-b1-m1-entropy", "T0: B1 + M1 + entropy rule", False, True),
-    ("T2-k3", "T2, fixed K = 3", True, False),
-    ("T2-k3-m1", "T2 + M1, fixed K = 3", True, True),
+    ("T2-k3", "T2 (fixed K = 3)", True, False),
+    ("T2-k3-m1", "T2 + M1 (fixed K = 3)", True, True),
     ("T2-entropy", "T2 + entropy rule", True, False),
     ("T2-logistic", "T2 + logistic rule", True, False),
     ("T2-logistic-m1", "T2 + logistic rule + M1", True, True),
