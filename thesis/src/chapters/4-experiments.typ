@@ -13,7 +13,7 @@ This section introduces the prompts, the toolchain that records and replays targ
 
 === Datasets <sec:data>
 
-The prompts mix 5 public datasets that cover 4 kinds of task (@tab:formats). A drafter may predict its target well on one style of text and poorly on another, so a single dataset could tie the results to that style. They are also the tasks of OmniDraft @ramakrishnan2025omnidraft, the closest work, so the 2 can be compared (@sec:discussion). Each row becomes a prompt in a fixed way, and the models see only the prompt: the datasets' reference answers are never used.
+The prompts mix 5 public datasets that cover 4 kinds of task (@tab:formats). A drafter may predict its target well on one style of text and poorly on another, so a single dataset could tie the results to that style. They are also the tasks of OmniDraft @ramakrishnan2025omnidraft, the closest work, so the two can be compared (@sec:discussion). Each row becomes a prompt in a fixed way, and the models see only the prompt: the datasets' reference answers are never used.
 
 #figure(
   {
@@ -166,7 +166,7 @@ This section reports the 7 experiments of @sec:scenarios in the order of @tab:ex
 
 Before any training, three facts had to be established on all 3 pairs with the real FP16 target: that the untrained drafters are usable, how expensive a drafter step is compared with a target step, and whether replay gives the same acceptance as a live run. The last is what allows every later experiment to run in replay.
 
-The step ratio (@eq:step-ratio) compares the wall-clock latency of 1 drafter step, including B1’s simple text bridge but not M1’s caches or M3’s stopping rules, with that of 1 target step. It is the $c$ of every modeled cost in this chapter. The output match counts the prompts whose speculative response equals the target-alone response token for token. Replay is compared with live by the absolute difference in acceptance, against a preset tolerance of 0.5 percentage points.
+The step ratio (@eq:step-ratio) compares the wall-clock latency of one drafter step, including B1’s simple text bridge but not M1’s caches or M3’s stopping rules, with that of one target step. It is the $c$ of every modeled cost in this chapter. The output match counts the prompts whose speculative response equals the target-alone response token for token. Replay is compared with live by the absolute difference in acceptance, against a preset tolerance of 0.5 percentage points.
 
 #formula([$ c = t_"draft" / t_"target" $ <eq:step-ratio>],
   ($t_"draft"$, [seconds per drafter step of B1, simple text bridge included, 40 prompts]),
@@ -201,7 +201,7 @@ Every gain and every relative cost in the later experiments is measured against 
 
 The untrained drafter of each pair runs in configuration B1, with the simple text bridge where the tokenizers differ, and is replayed on the 320 validation prompts, 80 per task, with a fixed draft length of 3. The measure is acceptance (@eq:acceptance), over all prompts and over the prompts of each task, so no new measure is needed.
 
-Without any adaptation, about 1 in 4 proposals is accepted on P1 and P3, and fewer than 1 in 5 on P2 (@tab:b1-task). P2, the pair with the small drafter and a different tokenizer, is the lowest overall and on every task, and on these validation prompts code is the hardest task on all 3 pairs. P1 is not directly comparable token for token with the other two (@sec:pairs).
+Without any adaptation, about one in four proposals is accepted on P1 and P3, and fewer than one in five on P2 (@tab:b1-task). P2, the pair with the small drafter and a different tokenizer, is the lowest overall and on every task, and on these validation prompts code is the hardest task on all 3 pairs. P1 is not directly comparable token for token with the other two (@sec:pairs).
 
 Each pair starts with between a fifth and a quarter of its proposals accepted, the cross-tokenizer pair with the small drafter lowest, and code is the hardest task of the validation set whatever the pair. These B1 rows are the reference from which every later gain and relative cost (@eq:relative) is measured.
 
@@ -288,7 +288,7 @@ Both adapters raise acceptance on every pair, and LoRA raises it 2.5 to 3 times 
   caption: [Acceptance of the 3 drafters on the 3 pairs],
 ) <fig:acceptance-pairs>
 
-With LoRA, P1 and P3 end close to 2 in 5 accepted proposals and P2 close to 1 in 3. @tab:alignment-headline gives the counts behind the bars. Since every replay produces the same responses, a drafter with a higher acceptance also proposes fewer tokens in total, which is why the proposed counts fall from the untrained drafter to LoRA on every pair.
+With LoRA, P1 and P3 end close to two in five accepted proposals and P2 close to one in three. @tab:alignment-headline gives the counts behind the bars. Since every replay produces the same responses, a drafter with a higher acceptance also proposes fewer tokens in total, which is why the proposed counts fall from the untrained drafter to LoRA on every pair.
 
 #figure(
   {
@@ -350,7 +350,7 @@ Taken together, both adapters raise acceptance on every pair and, on the validat
 
 === The bridge with a trained drafter <sec:exp-bridge>
 
-The bridge was designed to help an untrained drafter whose tokenizer differs from the target's. With a trained drafter now available, this experiment asks whether the bridge helps it in the same way, or whether the 2 modules compete for the same gain.
+The bridge was designed to help an untrained drafter whose tokenizer differs from the target's. With a trained drafter now available, this experiment asks whether the bridge helps it in the same way, or whether the two modules compete for the same gain.
 
 The experiment replays 4 combinations on 80 validation prompts of pair P2, the first 20 of each task: the untrained and the LoRA drafter, each with the simple text bridge and with the full bridge and its caches (M1), without a seed cache and with a fixed draft length of 3. All 4 produced the same 14,976 tokens, so their counts compare directly.
 
@@ -378,7 +378,7 @@ Besides tokens per target call, drafter steps and modeled cost, the experiment r
   ($R$, [rounds, each 1 call of the target]),
 )
 
-The 2 drafters respond differently. With the untrained drafter, the bridge helps on both fronts: more proposals are accepted, each target call yields a few more tokens, and the drafter is called noticeably less often, because the cache hit rate is almost a fifth. Replay captures only these savings of the continuation cache, not the latency the translation cache may save by reusing a translation.
+The two drafters respond differently. With the untrained drafter, the bridge helps on both fronts: more proposals are accepted, each target call yields a few more tokens, and the drafter is called noticeably less often, because the cache hit rate is almost a fifth. Replay captures only these savings of the continuation cache, not the latency the translation cache may save by reusing a translation.
 
 With the LoRA drafter, the cache hit rate is similar and the drafter is again called about a fifth less often, but the tokens per target call do not move, as the bracket in @fig:m1-arms(a) marks, while the arrows in (b) show the cut in drafter steps for both drafters. Here the bridge saves drafter work without saving target work. In both cases the modeled cost goes down with the bridge, but training the drafter lowers it considerably more. The LoRA half of this result is checked on all 320 prompts in @sec:exp-full.
 
@@ -395,7 +395,7 @@ Once the drafter is trained, the bridge mainly saves drafter steps rather than a
 
 The last module is adaptive draft length. This experiment asks whether a stopping rule on the drafter's confidence lowers the cost of the LoRA drafter, whether the fitted logistic rule does better than a plain entropy threshold, and how far either rule is from the oracle lower bound. The full bridge is left out, so any change in cost comes from the rule.
 
-The stopping rules are evaluated by 1 evaluation pipeline per pair, which runs 5 stages in order. It first replays the untrained and the LoRA drafter with #box[$K = 3$] on all 320 validation prompts and stops unless both reproduce the counts of @sec:exp-alignment. All 3 pairs passed, the untrained drafter exactly and the LoRA drafter with no gap at the precision reported. It then collects labels by replaying the LoRA drafter alone with #box[$K = 8$] on 720 training prompts and on the validation prompts, and fits the logistic rule on the training ones only.
+The stopping rules are evaluated by one evaluation pipeline per pair, which runs 5 stages in order. It first replays the untrained and the LoRA drafter with #box[$K = 3$] on all 320 validation prompts and stops unless both reproduce the counts of @sec:exp-alignment. All 3 pairs passed, the untrained drafter exactly and the LoRA drafter with no gap at the precision reported. It then collects labels by replaying the LoRA drafter alone with #box[$K = 8$] on 720 training prompts and on the validation prompts, and fits the logistic rule on the training ones only.
 
 From the validation replay with #box[$K = 8$], the pipeline next computes an oracle lower bound on the modeled cost: the cost the drafter would have reached had every round stopped right after its first rejected draft token (@eq:ceiling). Only a rule that could query the oracle while drafting would know the rejection in advance, so no real rule reaches this bound. Each rule is then tried with 5 thresholds, at the 10th, 30th, 50th, 70th and 90th percentiles of its own signal on the training labels, on an 80-prompt validation subset, and the threshold with the lowest modeled cost is kept. The kept thresholds lie at the 30th or 50th percentile for the logistic rule and the 50th or 70th for the entropy rule. Finally, the pipeline replays its configurations on all 320 validation prompts with the chosen thresholds. Those that add a rule to the LoRA drafter are read here, and the full set follows in @sec:exp-full.
 
@@ -425,7 +425,7 @@ The oracle lower bound keeps the rounds of the replay with #box[$K = 8$] and cou
 
 Both stopping rules rank accepted draft tokens above rejected ones far better than random on every pair, with validation AUCs between 0.82 and 0.85 (@tab:k-auc). The logistic rule, which uses all 3 signals, is ahead of entropy alone by at most 0.01. The drafter also looks better on the prompts it was trained on: the fraction of accepted draft tokens among the labels is higher on the training prompts by 3 to 4 percentage points on P1 and P2 and by 10 on P3.
 
-A stopping rule lowers the LoRA drafter's cost on every pair. Compared with a fixed draft length of 3, the logistic rule lowers the modeled cost by 5.4% on P1, 4.5% on P2 and 10.6% on P3, and the entropy rule by 4.7%, 3.8% and 10.7%. The 2 rules end almost level, within 0.005 of each other on every pair, so for the signals tried here the plain entropy carries most of the information.
+A stopping rule lowers the LoRA drafter's cost on every pair. Compared with a fixed draft length of 3, the logistic rule lowers the modeled cost by 5.4% on P1, 4.5% on P2 and 10.6% on P3, and the entropy rule by 4.7%, 3.8% and 10.7%. The two rules end almost level, within 0.005 of each other on every pair, so for the signals tried here the plain entropy carries most of the information.
 
 #figure(
   {
@@ -543,7 +543,7 @@ With a stopping rule, a cache hit may propose up to 8 tokens instead of 3. On ev
   caption: [Acceptance of cache proposals by matched n-gram length],
 ) <fig:cache-match>
 
-Matches of 2 tokens are also the most common, with a little under half of all cache hits with 3-token proposals and about 6 in 10 with 8 (@tab:k-cache). When such a match leads to an 8-token proposal, only about 1 in 6 proposed tokens is accepted. In that case the drafter's own proposals in the same configuration are accepted far more often, so the full method's low overall acceptance in the tables above comes from its cache hits, a further reason to compare configurations by cost, not by acceptance.
+Matches of 2 tokens are also the most common, with a little under half of all cache hits with 3-token proposals and about six in ten with 8 (@tab:k-cache). When such a match leads to an 8-token proposal, only about one in six proposed tokens is accepted. In that case the drafter's own proposals in the same configuration are accepted far more often, so the full method's low overall acceptance in the tables above comes from its cache hits, a further reason to compare configurations by cost, not by acceptance.
 
 #figure(
   {
@@ -605,7 +605,7 @@ Both adapters raise acceptance on every pair again, and LoRA gains about 3 times
   caption: [Acceptance on the validation and test prompts],
 ) <tab:heldout-acceptance>
 
-The gains per task show where the 2 sets differ (@tab:heldout-tasks). On maths, instruction following, summarization and the MBPP code prompts, the sources that both sets share, LoRA's gain is within 1.5 points of its validation value on every pair, above it in some cases and below it in others. On HumanEval, which the validation set does not contain, LoRA also gains on every pair, but clearly less than on MBPP. The output adapter gains on every pair as well, but not on every task: on P1, its gains on instruction following (−0.19 points) and summarization (+0.17 points) are indistinguishable from zero.
+The gains per task show where the two sets differ (@tab:heldout-tasks). On maths, instruction following, summarization and the MBPP code prompts, the sources that both sets share, LoRA's gain is within 1.5 points of its validation value on every pair, above it in some cases and below it in others. On HumanEval, which the validation set does not contain, LoRA also gains on every pair, but clearly less than on MBPP. The output adapter gains on every pair as well, but not on every task: on P1, its gains on instruction following (−0.19 points) and summarization (+0.17 points) are indistinguishable from zero.
 
 The full method is again the cheapest configuration on every pair (@tab:heldout-cost). It costs 24.0% less than the untrained baseline on P1, 23.1% on P2 and 33.0% on P3, against 26.3%, 24.8% and 34.3% on the validation prompts. Both stopping rules lower the LoRA drafter's cost on every pair, by 3.7% to 10.5%, and stay within 0.005 of each other. The bridge lowers it too, with a fixed draft length and with the logistic rule. The training-free tier T0 keeps its full saving and recovers about half of the cheapest configuration's saving on P1 and P2 and three quarters on P3.
 
@@ -647,7 +647,7 @@ With the untrained drafter, which @sec:exp-bridge tested on P2 only, the bridge 
   caption: [Relative cost on the validation and test prompts],
 ) <tab:heldout-cost>
 
-In summary, the gains found on the validation prompts persist on prompts that selected nothing: LoRA raises acceptance, the stopping rule and the bridge each lower the modeled cost, and the full method is the cheapest on every pair. LoRA's gain and the full method's saving are somewhat smaller than on the validation prompts, and the gain differs most on code, where the 2 sets draw on different sources. The test values are the final results of this thesis. They rest on 1 replay of 400 prompts per pair and on the same modeled cost as before.
+In summary, the gains found on the validation prompts persist on prompts that selected nothing: LoRA raises acceptance, the stopping rule and the bridge each lower the modeled cost, and the full method is the cheapest on every pair. LoRA's gain and the full method's saving are somewhat smaller than on the validation prompts, and the gain differs most on code, where the two sets draw on different sources. The test values are the final results of this thesis. They rest on 1 replay of 400 prompts per pair and on the same modeled cost as before.
 
 == Discussion of results <sec:discussion>
 
