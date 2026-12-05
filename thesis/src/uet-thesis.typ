@@ -41,6 +41,12 @@
 
 // Note under a table: the setting (pair, prompts, decoding) and footnotes that do not fit the
 // one-line caption. Used inside the figure body, after the table.
+// Items stacked one per line in a table cell, each with a bullet and a hanging indent.
+#let items(..xs) = {
+  set list(marker: [•], indent: 0pt, body-indent: 0.35em, spacing: 0.6em)
+  list(..xs.pos())
+}
+
 #let tnote(body) = block(width: 100%, above: 0.35em, {
   set par(first-line-indent: 0pt, justify: true, leading: 0.5em)
   set text(size: 11pt)

@@ -248,9 +248,9 @@ The drafter stays frozen, the rule is fitted once per pair and never reused on a
     table(inset: (x: 4pt, y: 2.5pt), columns: (0.78fr, 2.02fr), align: (left, left),
       table.header[*Hyperparameter*][*Value*],
       [Signals], [computed in FP32 (32-bit floating point)],
-      [Labels], [drafter alone, fixed draft length of 8, up to the first rejection],
+      [Labels], [#items[drafter alone][fixed draft length of 8][up to the first rejection]],
       [Cache hit], [proposes up to 8 tokens with a rule, 3 with a fixed draft length],
-      [Drafters], [LoRA drafter (both rules), untrained drafter (entropy rule, in T0)],
+      [Drafters], [#items[LoRA drafter (both rules)][untrained drafter (entropy rule, in T0)]],
     )
   },
   caption: [Configuration of adaptive draft length],

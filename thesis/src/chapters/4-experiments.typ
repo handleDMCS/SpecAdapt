@@ -117,16 +117,16 @@ The configurations are those of @tab:tiers in Chapter 3, under the same names th
 
 #figure(
   {
-    set text(size: 11pt)
-    table(inset: (x: 5pt, y: 4pt), columns: (1.55cm, 3.2cm, 6.25cm, 5cm), align: (center, left, left, left),
+    set text(size: 10.5pt)
+    table(inset: (x: 4pt, y: 3.5pt), columns: (1.55cm, 3.2cm, 6.25cm, 5cm), align: (center, left, left, left),
       table.header[*Section*][*Experiment*][*Question*][*Setup*],
-      [#ref(<sec:exp-live>, supplement: none)], [Live check of the 3 pairs], [Are the untrained pairs usable, what does a drafter step cost, and does replay agree with live?], [40 smoke prompts, live with FP16 targets on the A10, plus replay],
-      [#ref(<sec:exp-baseline>, supplement: none)], [Untrained baseline], [Where does each pair start?], [320 validation prompts, replay],
-      [#ref(<sec:exp-alignment>, supplement: none)], [Logit alignment], [How much does each adapter raise acceptance?], [1,440 training and 320 validation prompts, replay],
-      [#ref(<sec:exp-bridge>, supplement: none)], [The bridge with a trained drafter], [Does the bridge still help once the drafter is trained?], [P2 only, 80 validation prompts, replay],
-      [#ref(<sec:exp-adaptive>, supplement: none)], [Adaptive draft length], [Does a stopping rule lower the cost, and how far is it from the oracle lower bound?], [720 training prompts for labels, 320 validation prompts, replay],
-      [#ref(<sec:exp-full>, supplement: none)], [Full method comparison], [Which configuration is cheapest, and which cache proposals are accepted?], [320 validation prompts, replay],
-      [#ref(<sec:exp-heldout>, supplement: none)], [Final evaluation], [Do the gains persist on prompts that selected nothing?], [400 test prompts, replay],
+      [#ref(<sec:exp-live>, supplement: none)], [Live check of the 3 pairs], [#items[Are the untrained pairs usable?][What does a drafter step cost?][Does replay agree with live?]], [#items[40 smoke prompts][live, FP16 targets on the A10][plus replay]],
+      [#ref(<sec:exp-baseline>, supplement: none)], [Untrained baseline], [Where does each pair start?], [#items[320 validation prompts][replay]],
+      [#ref(<sec:exp-alignment>, supplement: none)], [Logit alignment], [How much does each adapter raise acceptance?], [#items[1,440 training and 320 validation prompts][replay]],
+      [#ref(<sec:exp-bridge>, supplement: none)], [The bridge with a trained drafter], [Does the bridge still help once the drafter is trained?], [#items[P2 only][80 validation prompts][replay]],
+      [#ref(<sec:exp-adaptive>, supplement: none)], [Adaptive draft length], [#items[Does a stopping rule lower the cost?][How far is it from the oracle lower bound?]], [#items[720 training prompts for labels][320 validation prompts][replay]],
+      [#ref(<sec:exp-full>, supplement: none)], [Full method comparison], [#items[Which configuration is cheapest?][Which cache proposals are accepted?]], [#items[320 validation prompts][replay]],
+      [#ref(<sec:exp-heldout>, supplement: none)], [Final evaluation], [Do the gains persist on prompts that selected nothing?], [#items[400 test prompts][replay]],
     )
     tnote[All 3 pairs unless stated otherwise. Greedy decoding throughout. Live runs decode with the real target. Replays verify the drafter against the oracle of @sec:toolchain.]
   },
@@ -254,7 +254,7 @@ Every candidate is trained with the same training configuration (@tab:training).
     [Optimiser], [AdamW, no weight decay],
     [Learning-rate schedule], [linear warm-up over the first 5% of steps, then cosine decay],
     [Precision], [FP32 for training, FP16 for replay],
-    [Batches], [sorted by length, at most 16 sequences and 16,000 tokens (8 sequences and 8,000 tokens for the 160M drafter)],
+    [Batches], [#items[sorted by length][at most 16 sequences and 16,000 tokens][8 sequences and 8,000 tokens for the 160M drafter]],
     [Random seed], [42],
   ),
   caption: [Training configuration shared by both adapters and all pairs],
