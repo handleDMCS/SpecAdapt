@@ -13,18 +13,18 @@ This section introduces the prompts, the toolchain that records and replays targ
 
 === Datasets <sec:data>
 
-The prompts cover 4 kinds of task, so that the results are not tied to one style of text: grade-school maths word problems (GSM8K @cobbe2021training), programming (HumanEval @chen2021evaluating and MBPP @austin2021program), general instructions (Alpaca @taori2023alpaca) and one-sentence news summaries (XSum @narayan2018dont). Each dataset row is turned into a prompt in a fixed way (@tab:formats). The prompt is all the models see of a row: the reference answers of the datasets are never used.
+The prompts mix 5 public datasets that cover 4 kinds of task (@tab:formats). A drafter may predict its target well on one style of text and poorly on another, so a single dataset could tie the results to that style. They are also the tasks of OmniDraft @ramakrishnan2025omnidraft, the closest work, so the 2 can be compared (@sec:discussion). Each row becomes a prompt in a fixed way, and the models see only the prompt: the datasets' reference answers are never used.
 
 #figure(
   {
-  set text(size: 11pt)
-  table(inset: (x: 5pt, y: 4pt), columns: (auto, 1fr), align: left,
-    table.header[*Source*][*How the prompt is formed*],
-    [GSM8K], [the question],
-    [HumanEval], [the given code stub with its docstring],
-    [MBPP], [the task description, a blank line, "Example test:" and the first test case],
-    [Alpaca], [the instruction and, if the row has an input, a blank line, "Input:" and the input],
-    [XSum], [the line "Summarize the following article in one sentence.", a blank line and the article],
+  set text(size: 10pt)
+  table(inset: (x: 4pt, y: 3pt), columns: (auto, auto, 1fr), align: left,
+    table.header[*Task*][*Source*][*How the prompt is formed*],
+    [Maths], [GSM8K @cobbe2021training], [the grade-school word problem],
+    [Code], [HumanEval @chen2021evaluating], [the given code stub with its docstring],
+    [Code], [MBPP @austin2021program], [the task description, a blank line, "Example test:" and the first test case],
+    [Instruction], [Alpaca @taori2023alpaca], [the instruction and, if the row has an input, a blank line, "Input:" and the input],
+    [Summarization], [XSum @narayan2018dont], [the line "Summarize the following article in one sentence.", a blank line and the news article],
   )
     tnote[The target reads the prompt in its own chat template (for Vicuna, the standard Vicuna v1.1 system prompt). The drafter reads the plain prompt, a blank line and the response committed so far.]
   },
