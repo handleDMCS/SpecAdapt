@@ -13,7 +13,7 @@ From the mentor (2026-11-28):
 5. Paragraphs, not bullet lists. Three exceptions (author, 2026-12-03), each a short lead-in and items with a hyphen: 1.4 (contributions), 1.5 (chapters) and 5.1 (findings).
 6. Every figure is explained (annotated).
 7. Figures in colour, at most 3 colours each.
-8. No em dash and no semicolon.
+8. No em dash and no semicolon, except a semicolon between listed values inside a table cell (author, 2026-12-05: `3.9; 3.8; 2.9`, `8; 16`, `4,096 entries; cleared when full`). Confidence intervals keep the comma, `[3.31, 4.19]`.
 
 From the author's review (2026-11-28), on top of the mentor's. Rules 10, 12 and 17 were replaced after the supervisor consultation of 2026-12-03:
 

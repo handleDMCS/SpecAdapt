@@ -44,6 +44,8 @@ GUIDE = re.compile(r"^@(?:fig|tab|alg):[\w-]+:")
 # Checked on the chapter sources: prose instead of lists, and at least three paragraphs per
 # numbered section (X.Y), counting the paragraphs of its subsections.
 BANNED = {"—": "em dash", "―": "em dash", ";": "semicolon"}
+# A semicolon may separate the values listed in a table cell (author, 2026-12-05), never prose.
+CELL_OK = {";"}
 MIN_PARAGRAPHS = 3
 
 # Supervisor consultation (2026-12-03): 20 to 30 references in total, the repository included, none of
@@ -240,6 +242,33 @@ def page_fill(page, top, footer):
     return max(1 - (bottom + bands) / height, 0.0), bottom, bands
 
 
+def cell_boxes(page):
+    """Rectangles of table cells: areas closed by drawn horizontal and vertical rules."""
+    horizontal, vertical = [], []
+    for drawing in page.get_drawings():
+        for item in drawing["items"]:
+            if item[0] != "l":
+                continue
+            start, end = item[1], item[2]
+            if abs(start.y - end.y) < 0.5:
+                horizontal.append((min(start.x, end.x), max(start.x, end.x), start.y))
+            elif abs(start.x - end.x) < 0.5:
+                vertical.append((min(start.y, end.y), max(start.y, end.y), start.x))
+    return horizontal, vertical
+
+
+def in_cell(bbox, rules):
+    """True when a text line has a rule above, below, left and right of it, as inside a table."""
+    horizontal, vertical = rules
+    x0, y0, x1, y1 = bbox
+    middle_x, middle_y = (x0 + x1) / 2, (y0 + y1) / 2
+    above = any(left <= middle_x <= right and y <= y0 + 1 for left, right, y in horizontal)
+    below = any(left <= middle_x <= right and y >= y1 - 1 for left, right, y in horizontal)
+    left = any(top <= middle_y <= bottom and x <= x0 + 1 for top, bottom, x in vertical)
+    right = any(top <= middle_y <= bottom and x >= x1 - 1 for top, bottom, x in vertical)
+    return above and below and left and right
+
+
 def text_lines(page):
     for block in page.get_text("dict")["blocks"]:
         for line in block.get("lines", []):
@@ -278,10 +307,14 @@ def check(pdf_path, chapters=None):
         if any(re.fullmatch(r"Appendix [A-Z]", entry[1]) for entry in lines):
             appendix_pages.append(label)
         if index >= 2 and not in_references:
-            for _, line_text, spans in lines:
+            rules = cell_boxes(page)
+            for bbox, line_text, spans in lines:
                 # Times spans only: code listings and mathematics are set in other fonts.
                 prose = "".join(span["text"] for span in spans if span["font"].startswith("TimesNewRoman"))
-                for character in sorted(set(prose) & set(BANNED)):
+                found = set(prose) & set(BANNED)
+                if found & CELL_OK and in_cell(bbox, rules):
+                    found -= CELL_OK
+                for character in sorted(found):
                     banned.append((label, BANNED[character], line_text))
         if any(entry[1] == "ABSTRACT" for entry in lines):
             body = text.split("ABSTRACT", 1)[1]

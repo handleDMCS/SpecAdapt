@@ -238,8 +238,8 @@ The whole training and evaluation pipeline, 3 replays of the validation set and 
   {
   table(columns: (auto, auto, auto, auto, auto), align: left,
     table.header[*Adapter*][*Rank*][*Learning rates tried*][*Training length*][*Evaluated after*],
-    [T2 (LoRA)], [16], [$10^(-4)$, $3 times 10^(-4)$, $10^(-3)$], [4 epochs], [epochs 2 and 4],
-    [T1 (output adapter)], [8, 16], [$10^(-3)$, $3 times 10^(-3)$, $10^(-2)$], [2 epochs], [epoch 2],
+    [T2 (LoRA)], [16], [$10^(-4)$; $3 times 10^(-4)$; $10^(-3)$], [4 epochs], [epochs 2 and 4],
+    [T1 (output adapter)], [8; 16], [$10^(-3)$; $3 times 10^(-3)$; $10^(-2)$], [2 epochs], [epoch 2],
   )
     tnote[Each adapter has 6 evaluated candidates.]
   },
@@ -272,7 +272,7 @@ Every candidate is trained with the same training configuration (@tab:training).
     [Epochs (selected)], [2], [4],
     [Trainable parameters (68M): P1, P2], [556,288], [565,248],
     [Trainable parameters (160M): P3], [556,288], [3,391,488],
-    [Largest logit change after merging \ ($times 10^(-5)$): P1, P2, P3], [3.9, 3.8, 2.9], [4.1, 4.2, 14],
+    [Largest logit change after merging \ ($times 10^(-5)$): P1; P2; P3], [3.9; 3.8; 2.9], [4.1; 4.2; 14],
   )
     tnote[The same settings were selected on all 3 pairs. Parameter counts are from the saved adapter weights. The merge equivalence check aborts a run if the change reaches $10^(-3)$.]
   },

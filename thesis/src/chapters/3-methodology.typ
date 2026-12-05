@@ -132,9 +132,9 @@ Lines 10 to 15 are the greedy verification of @sec:lit-spd and treat a proposal 
     table(inset: (x: 5pt, y: 3pt), columns: (1fr, 1.15fr), align: (left, left),
       table.header[*Hyperparameter*][*Value*],
       [Context window in the translation key], [last 16 target tokens and last 4 draft tokens],
-      [Capacity of the translation cache], [4,096 entries, cleared when full],
+      [Capacity of the translation cache], [4,096 entries; cleared when full],
       [N-gram length in the request cache], [2 to 8 target tokens],
-      [Capacity of the request cache], [32,768 entries, least recently written evicted],
+      [Capacity of the request cache], [32,768 entries; least recently written evicted],
       [Tokens proposed from a cache hit], [up to $K$],
     )
   },
