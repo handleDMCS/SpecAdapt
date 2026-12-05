@@ -358,21 +358,36 @@
   lb((3.75, -1.8), [the stored token is committed, then the next round starts])
 })
 
-// Figure: how the oracle is assembled into the dataset.
+// Figure: how the oracle is merged into the dataset.
 #let fig-oracle-data = canvas({
   import draw: *
-  let ys = (2.2, 1.2, 0.2)
-  let h = 0.9
-  for (y, body) in ys.zip(([Training, \ 1,440 prompts], [Validation, \ 320 prompts], [Test, \ 400 prompts])) {
-    nd((1.4, y), 2.4, h, body)
-    ar((2.6, y), (3.2, y))
+  // Boxes of this figure share one size, leading and padding so their text does not touch the frame.
+  let bx(c, w, h, body, fill: white) = {
+    let (x, y) = c
+    draw.rect((x - w / 2, y - h / 2), (x + w / 2, y + h / 2), fill: fill, radius: 0.08,
+         stroke: (paint: black, thickness: 0.6pt))
+    draw.content((x, y), box(width: (w - 0.5) * 1cm, {
+      set par(justify: false, first-line-indent: 0pt, leading: 0.55em)
+      set text(size: 9pt, hyphenate: false)
+      align(center, body)
+    }))
   }
-  nd((4.65, 1.2), 2.9, 2.9, [*Each target* \ Vicuna-7B v1.5, \ Qwen2.5-7B \ #v(0.3em) greedy, FP16, at most 256 tokens, once per prompt], fill: tgt)
-  ar((6.1, 1.2), (6.7, 1.2))
-  nd((8.75, 1.2), 4.1, 2.9, align(left)[*One record per prompt* \ - prompt ID and hash \ - prompt tokens \ - response tokens $y^*_1, dots, y^*_N$ \ - stop: EOS or length], fill: tgt)
-  for (y, body) in ys.zip(([Labels: the response in the drafter's own tokens], [Replay: verify drafts, select settings], [Replay once: final evaluation])) {
-    ar((10.8, y), (11.4, y))
-    nd((13.15, y), 3.5, h, body, fill: drf, size: 9pt)
+  let top = 2.85
+  bx((2.0, top), 3.2, 2.5, [*Prompt sets* \ Training, 1,440 \ Validation, 320 \ Test, 400])
+  bx((6.75, top), 3.9, 2.5, [*Each target* \ Vicuna-7B v1.5 and Qwen2.5-7B, \ greedy, FP16, at most 256 tokens, once per prompt], fill: tgt)
+  bx((12.1, top), 4.4, 2.5, [*Oracle record* \ prompt ID and hash \ response tokens $y^*_1, dots, y^*_N$ \ stop: EOS or length], fill: tgt)
+  bx((12.1, 0.45), 4.4, 1.3, [*Merge* \ join by prompt ID, \ check the prompt hash])
+  ar((3.6, top), (4.8, top))
+  ar((8.7, top), (9.9, top))
+  ar((12.1, top - 1.25), (12.1, 0.45 + 0.65))
+  ar((2.0, top - 1.25), (2.0, 0.45), (9.9, 0.45))
+  let xs = (2.6, 7.35, 12.1)
+  let bodies = ([*Training:* labels, the response in the drafter's own tokens], [*Validation:* replay, verify drafts and select settings], [*Test:* replay once, final evaluation])
+  ln((12.1, 0.45 - 0.65), (12.1, -0.45))
+  ln((2.6, -0.45), (12.1, -0.45))
+  for (x, body) in xs.zip(bodies) {
+    ar((x, -0.45), (x, -0.85))
+    bx((x, -1.45), 4.4, 1.2, body, fill: drf)
   }
 })
 
