@@ -320,8 +320,10 @@ def check(pdf_path, chapters=None):
         if any(entry[1] == "ABSTRACT" for entry in lines):
             body = text.split("ABSTRACT", 1)[1]
             # The closing sentence with the project address is a pointer, not abstract prose, and is not
-            # counted (author, 2026-12-06), like a keywords line.
+            # counted (author, 2026-12-06).
             body = re.sub(r"[^.]*https://github\.com/handleDMCS/SpecAdapt\S*", "", body)
+            # Nor is the keywords line that closes the page (author, 2026-12-06).
+            body = body.split("Keywords:", 1)[0]
             abstract_words = len(body.split())
         if index < body_start:
             continue  # front matter: cover frames and centred pages are laid out by the template

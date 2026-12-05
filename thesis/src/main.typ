@@ -14,6 +14,7 @@
   acknowledgement: include "chapters/0-acknowledgement.typ",
   logo: image("../assets/logo.png", width: 2.6cm),
   abstract: include "chapters/0-abstract.typ",
+  keywords: [speculative decoding, cross-tokenizer drafting, knowledge distillation, low-rank adaptation, adaptive draft length],
   abbreviations: (
     ("AdaEDL", "Adaptive entropy-based draft length"),
     ("AUC", "Area under the ROC curve: how well a score ranks accepted draft tokens above rejected ones"),

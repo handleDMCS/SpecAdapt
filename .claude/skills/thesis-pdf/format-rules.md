@@ -75,7 +75,7 @@ VN and EN both allow appendices. This thesis has none (author, 2026-11-28): the 
 
 - Heading `ABSTRACT`, upper case, bold, centred.
 - At most about 360 words, 12 pt (VN). One page, two at most (EN). The mentor asked on 2026-11-28 for a short abstract focused on the results, so 360 words is a ceiling.
-- No keywords line (author, 2026-11-30), although VN asks for one.
+- A keywords line closes the abstract (author, 2026-12-06, replacing "no keywords line" of 2026-11-30, and as VN asks): 4 to 6 terms, set in `main.typ` (`keywords:`), not counted in the 360 words.
 - Cover these seven points in order (EN): context; the problem; motivation and idea; methodology; the methods used with their main parameters; results (at most the 3 most important); conclusions and their impact on the problem and the wider context.
 
 **Preface** (EN, optional): the only place for personal remarks such as tasks that could not be finished. Goes before the abstract.

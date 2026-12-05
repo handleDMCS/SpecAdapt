@@ -131,6 +131,7 @@
   preface: none,
   acknowledgement: [\[TO FILL: acknowledgement, written by the author\]],
   abstract: [\[TO FILL: abstract\]],
+  keywords: none,
   abbreviations: (),          // array of (short, long) pairs
   list-of-algorithms: false,
   body-font: ("Times New Roman", "New Computer Modern"),
@@ -246,6 +247,10 @@
   {
     set text(size: 12pt)
     abstract
+    // The keywords line closes the abstract page (author, 2026-12-06, replacing "no keywords line").
+    if keywords != none {
+      par(first-line-indent: 0pt, justify: false)[#text(weight: "bold")[Keywords:] #keywords]
+    }
   }
 
   {
