@@ -35,8 +35,9 @@ MAX_BLANK_BAND = 48
 # Caption labels end with a full stop: "Figure 2.1. Caption" (author, 2026-11-28).
 CAPTION = re.compile(r"^(Figure|Table|Algorithm) [A-Z0-9]+\.\d+\.(?:\s|$)")
 # A figure, table or pseudo-code block in a chapter source. Two of them with no paragraph of
-# prose in between are stacked back to back, which the author does not allow (2026-11-28).
+# narrative prose in between are stacked back to back, which the author does not allow (2026-11-28).
 FIGURE_START = re.compile(r"^#(?:figure|algorithm|karms)\(")
+GUIDE = re.compile(r"^@(?:fig|tab|alg):[\w-]+:")
 
 # Mentor's style rules (2026-11-28). Checked on the PDF: no em dash and no semicolon in the text
 # (the en dash of caption labels and page ranges is allowed, reference entries are exempt).
@@ -135,7 +136,9 @@ def source_style(chapters):
                 if not lists_allowed:
                     items.append((path.name, number, line.strip()))
             elif block_start and PROSE.match(line):
-                last_block = "prose"
+                # A reading guide belongs to its figure and does not separate two blocks (2026-12-05).
+                if not GUIDE.match(line):
+                    last_block = "prose"
                 if section:
                     section[2] += 1
             block_start = False

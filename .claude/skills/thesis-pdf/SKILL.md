@@ -62,17 +62,17 @@ Set by the author on 2026-11-24 and 2026-11-28. These outrank the template.
     caption: [The bridge with the untrained and LoRA drafters on P2]) <fig:m1-arms>
   ```
 - **Caption labels end with a full stop** (author, 2026-11-28): "Figure 2.1. Caption" and "Table 2.1. Caption", never a dash between the label and the caption. The template sets the separator once.
-- **No figure or table directly after another** (author, 2026-11-28). Between two figures, tables or pseudo-code blocks that follow each other down the page there is always a paragraph of text, such as the reading guide of either figure:
+- **No figure or table directly after another** (author, 2026-11-28, tightened 2026-12-05). Figures, tables and pseudo-code blocks alternate with text: any two of them, figure and figure, figure and table, table and table, have at least one narrative paragraph between them. A reading guide alone does not separate two blocks, because it belongs to its figure:
 
   ```text
   {figure or table}
 
-  {paragraph: the reading guide of the first or of the next one, or narrative}
+  {narrative paragraph, with the reading guide of the next figure directly above or below that figure}
 
   {next figure or table}
   ```
 
-  Two small items may sit side by side in one figure (a `grid`, parts (a) and (b)). The build lists every stacked pair.
+  Two small items may sit side by side in one figure (a `grid`, parts (a) and (b)). The build lists every stacked pair, including pairs separated only by a reading guide. When reordering to fill a page, keep this rule: never trade a gap for a stacked pair.
 
 ### Terminology
 
@@ -277,7 +277,7 @@ The template lives only in `thesis/src/uet-thesis.typ` and `thesis/src/main.typ`
 3. Tables: build them from the result files, with counts as well as percentages where the evidence pack gives both. Caption above, one line.
 4. Figures: one script per figure in `thesis/figures/`, reading the result files named in the content tree (the run register and the evidence packs) and writing SVG. Load the `dataviz` skill before writing chart code. Every chart is in colour, with at most three colours from the thesis palette, direct labels and a callout on the feature the text discusses (see "Colour in figures"). Markers, line styles or hatches stay distinct, so no meaning is carried by colour alone. Caption below, one line.
 5. Diagrams of mechanisms (inference flow, bridge steps, caches, adapter placement, pipelines) go in `thesis/src/diagrams.typ`, drawn with CeTZ (`@preview/cetz:0.4.2`): dark strokes, fills in at most three palette colours (tints allowed), labels on every box and arrow, dashed outlines for optional or held-back parts. Inside CeTZ helpers call `draw.rect`/`draw.content` explicitly (`import draw: *` shadows a `fill` parameter), and set `par(first-line-indent: 0pt, justify: false)` for box text. Example tokens in a diagram are made up, but neither the caption nor the figure tags them "illustrative" (author, 2026-11-28: redundant). Never show a made-up number that could be read as a result, such as a threshold value: label the idea instead ("stop once the entropy passes the threshold"). A process the method depends on gets one diagram; do not draw what a sentence can say.
-6. Mention every figure, table and pseudo-code block in the text before it appears, by reference (`@fig:name`, `@tab:name`, `@alg:name`, `@eq:name`), never by a typed number. Write the reading guide of each figure directly above or below it, opening with `@fig:name:`. Put a paragraph between any two blocks that follow each other.
+6. Mention every figure, table and pseudo-code block in the text before it appears, by reference (`@fig:name`, `@tab:name`, `@alg:name`, `@eq:name`), never by a typed number. Write the reading guide of each figure directly above or below it, opening with `@fig:name:`. Put a narrative paragraph, not only a reading guide, between any two blocks that follow each other.
 7. Build and check (next section). Fix every `FAIL`, every margin warning, every tight-padding warning, every caption over one line, every stacked figure or table, every em dash, semicolon, list item and thin section, the reference count, any citation in the abstract, any adjacent or repeated citation, any forced reference order and any appendix the build lists. Then tighten the pages the build lists as under 90% full in the chapters you worked on, following "Page fill": smallest change first, and a page that cannot be tightened without a cost to the content is left and reported.
 8. Look at the PDF once: render the pages you changed to PNG and read them for overflow, orphaned headings, captions on the wrong side, and figures that sit too close to the text. For each figure on those pages, check that it is in colour, uses at most three colours, carries its labels and callout, and has its reading guide directly above or below it. Inside each figure, check the spacing at a zoom where the text is readable: no label touching or crossing a box edge, an arrow or another label, no text running out of its box, no callout far from what it points at, and no large empty band.
 9. Add any open check on the writing to the "Open items" of `thesis/content_tree.md`, then report: what was written, what was cut, the pages still under 90% full and why each was left, the `[TO FILL]` markers from the build, and the open format points that affect this draft.
@@ -298,7 +298,7 @@ uv run --no-project --with pymupdf python -c "import pymupdf; d = pymupdf.open('
 
 The line-pitch check needs a page of running text; on a near-empty draft it can warn without cause.
 
-Notes on the style checks. A caption with a semicolon is listed twice, once on its own page and once in the list of figures or tables: fixing the caption clears both. The paragraph count reads the chapter sources and counts blocks of unindented prose between blank lines, so a paragraph that starts with a `#` call is not counted: begin paragraphs with words or a reference. A reading guide that opens with `@fig:name:` counts as a paragraph, and as the text between two figures. The build does not check that each figure has one: look for it on the page. Future work and the three list sections, 1.4 "Contributions of the thesis", 1.5 "Thesis structure" and 5.1 "Summary of findings", are not counted, and only those three may hold list items. Every other section, 5.2 "Limitations" included, is checked for both. The acknowledgement is not checked for lists or paragraph counts. The 50-page body rule is the university's; the author prefers a concise thesis, so report the count rather than pad.
+Notes on the style checks. A caption with a semicolon is listed twice, once on its own page and once in the list of figures or tables: fixing the caption clears both. The paragraph count reads the chapter sources and counts blocks of unindented prose between blank lines, so a paragraph that starts with a `#` call is not counted: begin paragraphs with words or a reference. A reading guide that opens with `@fig:name:` counts as a paragraph, but not as the text between two figures or tables. The build does not check that each figure has one: look for it on the page. Future work and the three list sections, 1.4 "Contributions of the thesis", 1.5 "Thesis structure" and 5.1 "Summary of findings", are not counted, and only those three may hold list items. Every other section, 5.2 "Limitations" included, is checked for both. The acknowledgement is not checked for lists or paragraph counts. The 50-page body rule is the university's; the author prefers a concise thesis, so report the count rather than pad.
 
 ## What the template already does
 

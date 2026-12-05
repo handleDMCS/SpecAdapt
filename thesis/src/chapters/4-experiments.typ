@@ -48,11 +48,11 @@ In practice the oracle is a table: each target responds to every prompt once, th
 
 In the dataset, the oracle takes the place of the labels (@fig:oracle-data). The drafters are trained on the oracle responses of the training prompts and evaluated against those of the validation prompts and, at the end, of the test prompts. The 2 Qwen pairs share one target and therefore one oracle: on the validation prompts, 54,075 response tokens, against 46,349 for Vicuna's shorter ones on P1.
 
-The prompts of each task are split into 4 sets with distinct jobs (@tab:splits). The training set teaches the adapters and the stopping rule, the validation set selects the hyperparameters and gives the development results, the test set is reserved for the final evaluation (@sec:exp-heldout), and the smoke set serves only for the live check.
+@fig:oracle-data: Each target answers every prompt once (blue), and the drafter uses the records as training labels or as references for replay (orange).
 
 #figure(fig-oracle-data, caption: [How the oracle becomes the dataset]) <fig:oracle-data>
 
-@fig:oracle-data: Each target answers every prompt once (blue), and the drafter uses the records as training labels or as references for replay (orange).
+The prompts of each task are split into 4 sets with distinct jobs (@tab:splits). The training set teaches the adapters and the stopping rule, the validation set selects the hyperparameters and gives the development results, the test set is reserved for the final evaluation (@sec:exp-heldout), and the smoke set serves only for the live check.
 
 #figure(
   {
@@ -262,10 +262,6 @@ Every candidate is trained with the same training configuration (@tab:training).
 
 @tab:adapters gives the size of the selected adapters. On the 68M drafter the 2 adapters have almost the same number of trainable parameters. The 160M drafter's LoRA adapter is about 6 times larger than its output adapter. The merge equivalence check takes the largest absolute difference between the logits of the merged and the unmerged drafter, and the largest change was far below the tolerance at which the run aborts.
 
-Both adapters raise acceptance on every pair, and LoRA raises it 2.5 to 3 times as much as the output adapter (@fig:acceptance-pairs, @tab:alignment-headline).
-
-With LoRA, P1 and P3 end close to 2 in 5 accepted proposals and P2 close to 1 in 3. @tab:alignment-headline gives the counts behind the bars. Since every replay produces the same responses, a drafter with a higher acceptance also proposes fewer tokens in total, which is why the proposed counts fall from the untrained drafter to LoRA on every pair.
-
 #figure(
   {
   table(inset: (x: 5pt, y: 4pt), columns: (7.2cm, 4.3cm, 4.5cm), align: (left, left, left),
@@ -283,6 +279,8 @@ With LoRA, P1 and P3 end close to 2 in 5 accepted proposals and P2 close to 1 in
   caption: [The 2 alignment adapters and their selected hyperparameters],
 ) <tab:adapters>
 
+Both adapters raise acceptance on every pair, and LoRA raises it 2.5 to 3 times as much as the output adapter (@fig:acceptance-pairs, @tab:alignment-headline).
+
 @fig:acceptance-pairs: The LoRA bars (blue) stand well above the untrained drafter (orange) and the output adapter (green) on every pair, and the callouts give LoRA's gain.
 
 #figure(
@@ -290,7 +288,7 @@ With LoRA, P1 and P3 end close to 2 in 5 accepted proposals and P2 close to 1 in
   caption: [Acceptance of the 3 drafters on the 3 pairs],
 ) <fig:acceptance-pairs>
 
-On the validation prompts, the improvement holds on every task, but its size varies a great deal. On pair P2, both adapters improve maths and code far more than instruction following and summarization (@fig:acceptance-task).
+With LoRA, P1 and P3 end close to 2 in 5 accepted proposals and P2 close to 1 in 3. @tab:alignment-headline gives the counts behind the bars. Since every replay produces the same responses, a drafter with a higher acceptance also proposes fewer tokens in total, which is why the proposed counts fall from the untrained drafter to LoRA on every pair.
 
 #figure(
   {
@@ -311,6 +309,8 @@ On the validation prompts, the improvement holds on every task, but its size var
   },
   caption: [Acceptance of the 2 adapters on the 3 pairs],
 ) <tab:alignment-headline>
+
+On the validation prompts, the improvement holds on every task, but its size varies a great deal. On pair P2, both adapters improve maths and code far more than instruction following and summarization (@fig:acceptance-task).
 
 @fig:acceptance-task: B1 is orange, T1 green and LoRA blue. The callout marks the 2 tasks with the largest LoRA gains, and the labels above the LoRA bars give its gain per task.
 
