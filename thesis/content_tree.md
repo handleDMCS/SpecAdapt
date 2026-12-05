@@ -132,7 +132,7 @@ Where the evidence of each chapter is:
        4.3.4 The bridge with a trained drafter
        4.3.5 Adaptive draft length
        4.3.6 Full method comparison
-       4.3.7 Held-out evaluation
+       4.3.7 Final evaluation
    4.4 Discussion of results
 5. Conclusion
    5.1 Summary of findings
@@ -246,13 +246,14 @@ Files: `training/dataset/splits.toml` (every row with its source, index and hash
 | --- | --- | --- | --- |
 | Training (`train/fit/base`) | 1,440 | 360 | yes |
 | Validation (`train/val`) | 320 | 80 | yes |
-| Test (`test/core` and `test/expansion`) | 200 and 200 | 50 and 50 | yes, read only by the three held-out runs of pack E7 |
+| Test (`test/core` and `test/expansion`) | 200 and 200 | 50 and 50 | yes, read only by the three test runs of pack E7 |
 | Smoke (`smoke`) | 40 | 10 | live check only |
 | Development (`dev`) | 12 | maths only | not in the thesis (rule 23) |
 | Extra training (`train/fit/extra`) | 3,248 | 1,080, code 8 | no, never used. The plan's "up to 3,254" is an upper limit, not the count |
 
+- Upstream splits (`tab:splits`, counted from `splits.toml` and the saved prompt files on 2026-12-05): training `train` everywhere. Test `test`, Alpaca `train`. Validation `train`, MBPP `validation`. Smoke `train` for GSM8K and Alpaca, `validation` for XSum, `prompt` for MBPP. HumanEval is in the test set only.
 - Build order: deduplicate by normalised hash, shuffle with seed 42, fix the test rows first, drop training and validation candidates with a Jaccard similarity of 0.8 or more to a test row of the same task, then slice.
-- Overlap checks: the builder stops if two sets share a row (`validate_splits`), and the trainer stops if training and validation share a prompt (`src/specadapt/training_inputs.py`, `load_target`). The held-out run checks the test prompts against the 1,440 training and 320 validation prompts (`src/specadapt/heldout_inputs.py`). The smoke set is in none of these checks, which 5.2 states.
+- Overlap checks: the builder stops if two sets share a row (`validate_splits`), and the trainer stops if training and validation share a prompt (`src/specadapt/training_inputs.py`, `load_target`). The test run checks the test prompts against the 1,440 training and 320 validation prompts (`src/specadapt/heldout_inputs.py`). The smoke set is in none of these checks, which 5.2 states.
 
 #### Pack D2. Oracle recording, replay and toolchain (4.1.2)
 
@@ -261,7 +262,7 @@ Files: `training/dataset/splits.toml` (every row with its source, index and hash
 - Replay: only the drafter is loaded, on a Kaggle T4 in 16-bit, batch 1. Each proposal is checked against the record, and the job stops if the replayed answer ever differs from it. Code: `src/specadapt/oracle.py`, `training/kaggle/train_pair.py` (`replay`), `notes/oracle-replay.md`.
 - Environment: pinned Docker image (`kernel-metadata.json`), torch 2.10.0+cu128, transformers 4.57.1, accelerate 1.11.0, sentencepiece 0.2.1 (`gpu_config` of each run summary). Dataset revisions: `provenance.dataset_revisions` of each run summary and `asset_plan.toml`.
 - Job pipeline: `src/demo/kaggle_run.py` (submits and collects), `src/demo/kaggle_runtime.py` (runs inside the job), one job file per run in `training/jobs/`.
-- 137 tests: `results/submission-20261204T140934502024Z.json`, sources in `tests/`. 135 passed there, and the 2 that read stored runs passed on the author's machine (116 before the held-out evaluation). Recorded GPU spend of 3.52 US dollars: `training_notes/progress.md`. Every run after 2026-11-24 used free Kaggle sessions (`training_notes/iteration.md`).
+- 137 tests: `results/submission-20261204T140934502024Z.json`, sources in `tests/`. 135 passed there, and the 2 that read stored runs passed on the author's machine (116 before the final evaluation). Recorded GPU spend of 3.52 US dollars: `training_notes/progress.md`. Every run after 2026-11-24 used free Kaggle sessions (`training_notes/iteration.md`).
 
 ## Chapter 4 as written (state of 2026-12-02)
 
@@ -285,7 +286,7 @@ What Chapter 4 holds, section by section, for whoever edits or fact-checks it. F
 | 4.3.4 The bridge with a trained drafter | | `eq:cache-share`, `tab:m1-arms`, `fig:m1-arms` |
 | 4.3.5 Adaptive draft length | | `eq:auc`, `eq:ceiling`, `tab:k-auc`, `tab:k-ceiling` |
 | 4.3.6 Full method comparison | | `eq:mean-k`, `fig:k-arms`, `tab:k-arms-p1`, `tab:k-arms-p2`, `tab:k-arms-p3`, `fig:cache-match`, `tab:k-cache` |
-| 4.3.7 Held-out evaluation | | `eq:interval`, `tab:heldout-acceptance`, `tab:heldout-tasks`, `tab:heldout-cost` |
+| 4.3.7 Final evaluation | | `eq:interval`, `tab:heldout-acceptance`, `tab:heldout-tasks`, `tab:heldout-cost` |
 | 4.4 Discussion of results | The acceptance reading, the modeled-cost reading with the share recovered by T0, why the two readings differ and why the cost reading has the weaker footing, the relation to Chapter 2 under the rules for numbers from other papers. | `eq:recovered`, `tab:rw-omnidraft` |
 
 In all: 8 figures, 22 tables and 10 displayed formulas. The section labels of the experiments are `sec:exp-live`, `sec:exp-baseline`, `sec:exp-alignment`, `sec:exp-bridge`, `sec:exp-adaptive`, `sec:exp-full` and `sec:exp-heldout`. Chapter 2 points to `sec:exp-alignment` (a table note), Chapter 3 to `sec:exp-alignment` (adapter sizes and folding check), Chapter 5 to `sec:discussion`, and 1.5 to `sec:exp-adaptive` and `sec:exp-full`.
@@ -308,7 +309,7 @@ Four parts in this order, as plain paragraphs with no run-in labels (rule 19): t
 
 **4.3.6 Full method comparison.** The final replay of the same job: seven configurations on all 320 validation prompts, with the thresholds of 4.3.5. T0 has its own entropy thresholds, from the untrained drafter's labels on 80 training prompts, and on P3 the kept one is the 10th percentile, the edge of the grid. Measures: cache acceptance by match length, mean draft length (`eq:mean-k`, tokens and not the steps S of the cost). Shows: on P3 the untrained baseline is modeled as slower than the target alone. The bridge lowers the cost on every pair, with a fixed draft length and with the logistic rule. On P1, where nothing is translated and only the request cache acts, it saves about a quarter of the drafter steps at nearly the same tokens per call. Its effect there is close to that on P2 and smaller than on P3. The full method is cheapest on every pair (0.737 of B1 on P1, 0.752 on P2, 0.657 on P3). The LoRA half of 4.3.4 is confirmed on 320 prompts. The rule keeps proposals near three tokens where drafter steps are cheap (P1, P2) and cuts them below two on P3, saving about a third of the drafter's steps there. Two-token matches are the most common cache proposals and the least accepted, and with eight-token proposals the drafter's own rounds are accepted far more often. Limits: those of 4.3.5, and the modeled cost also leaves out the bridge and the caches. Evidence: pack E6.
 
-**4.3.7 Held-out evaluation.** P1, P2, P3, nine configurations (the seven of 4.3.6, T1 and B1 + M1 with K = 3), one replay of the 400 test prompts per pair, 100 per task, code 50 MBPP and 50 HumanEval. Adapters, rules, thresholds and step ratios locked before the run, and B1, T1 and T2 first reproduced on validation. Measure: the 95% interval of a paired bootstrap (`eq:interval`), prompts resampled inside each task, 10,000 repetitions, seed 42. It covers the prompts, not retraining. Shows: every claim of the plan holds on every pair it applies to. LoRA gains 12.02, 11.13 and 14.24 pp, the output adapter 3.74, 3.94 and 5.05 pp. LoRA's acceptance is within 0.6 pp of validation and the untrained drafter's is 1.2 to 2.0 pp higher, so LoRA's gain is 1.7 to 2.3 pp smaller. On the sources both sets share its gain is within 1.5 pp of validation, and on HumanEval it is clearly smaller than on MBPP. The full method is cheapest on every pair (0.760, 0.769, 0.670 of B1). T0 recovers 52%, 52% and 75% of that saving. Does not carry over: T1's gain on instruction following and summarization on P1 (intervals contain zero), and B1 on P3 as slower than the target alone (0.994, validation 1.025). Limits: one replay, adapters trained once, the same modeled cost. Evidence: pack E7.
+**4.3.7 Final evaluation.** (Author, 2026-12-05: the PDF says "final evaluation" and "test prompts", never "held-out" or "held back". Labels, code and file names keep `heldout`.) P1, P2, P3, nine configurations (the seven of 4.3.6, T1 and B1 + M1 with K = 3), one replay of the 400 test prompts per pair, 100 per task, code 50 MBPP and 50 HumanEval. Adapters, rules, thresholds and step ratios locked before the run, and B1, T1 and T2 first reproduced on validation. Measure: the 95% interval of a paired bootstrap (`eq:interval`), prompts resampled inside each task, 10,000 repetitions, seed 42. It covers the prompts, not retraining. Shows: every claim of the plan holds on every pair it applies to. LoRA gains 12.02, 11.13 and 14.24 pp, the output adapter 3.74, 3.94 and 5.05 pp. LoRA's acceptance is within 0.6 pp of validation and the untrained drafter's is 1.2 to 2.0 pp higher, so LoRA's gain is 1.7 to 2.3 pp smaller. On the sources both sets share its gain is within 1.5 pp of validation, and on HumanEval it is clearly smaller than on MBPP. The full method is cheapest on every pair (0.760, 0.769, 0.670 of B1). T0 recovers 52%, 52% and 75% of that saving. Does not carry over: T1's gain on instruction following and summarization on P1 (intervals contain zero), and B1 on P3 as slower than the target alone (0.994, validation 1.025). Limits: one replay, adapters trained once, the same modeled cost. Evidence: pack E7.
 
 **4.4 Discussion of results.** (Since 2026-12-05 the section gives the test values of pack E7: the output adapter recovers 31% to 36% of LoRA's gain, T0 recovers 52%, 52% and 75% of the saving, the rules cut 3.7% to 10.5%, and `tab:rw-omnidraft` has test rows for P2. The tokens per call against Spec-Bench stay validation values and say so. The values below are the validation ones.) By acceptance, LoRA does most of the work, the output adapter recovers about a third of LoRA's gain (34.4%, 37.0%, 37.8%), and the training-free bridge raises only the untrained drafter's acceptance. By modeled cost, T0 recovers a little under half (P1 and P2) and about seven tenths (P3) of the cheapest configuration's saving (`eq:recovered`), and on P3 it is cheaper than the LoRA drafter with three fixed guesses. T0 gets there by drafting less: drafter steps fall by half or more, tokens per call rise somewhat on P1, stay close on P2 and fall somewhat on P3. Relation to Chapter 2: P1 tokens per call 1.75 to 2.14 with LoRA and 2.27 with the rule, against Spec-Bench's 2.28, LoRA's acceptance at or above OmniDraft's published one (`tab:rw-omnidraft`), the rule's 3.8% to 10.7% against AdaEDL's 2% to 10%, the P3 baseline in line with Timor et al.'s warning, none of them a matched run. Evidence: pack 4.4. Comparison with OmniDraft, read in the proceedings PDF (NeurIPS 2025, papers.nips.cc) on 2026-12-04: code not released (checklist item 5, answer No, legal review pending), 3 runs with different seeds (A.2), test sets of 200, 228, 100 and 100 prompts (Table 9), temperature 0.01 and acceptance averaged over decoding steps (§4), draft length of Table 1 not stated. Table 5 (Llama3-8B, GSM8K subset, full method): acceptance 0.46 at k = 3 and 0.41 at k = 4. Ours: 80 validation prompts per task, also used for selection, one seed, code from MBPP only, K = 3, acceptance pooled over all guesses.
 
@@ -542,7 +543,7 @@ Cache proposals by the length of the matched ending (`arms.<arm>.cache.by_match_
 | P3 | `T2-logistic-m1` (up to 8) | 3,095, 14.25% | 1,200, 18.58% | 375, 24.76% | 149, 23.96% | 70, 28.34% | 37, 28.47% | 235, 49.70% | 60.0% | 53.39% |
 | P3 | `T0-b1-m1-entropy` (up to 8, untrained drafter) | 4,398, 14.39% | 1,662, 20.45% | 245, 22.37% | 72, 21.09% | 40, 22.04% | 15, 12.62% | 234, 51.16% | 66.0% | 33.97% |
 
-#### Pack E7. Held-out evaluation (4.3.7)
+#### Pack E7. Final evaluation (4.3.7)
 
 Files: `results/heldout_test_report.json` (written by `training/heldout_report.py`), and the summaries and per-prompt counts in `results/runs/20261204T141206916194Z/` (P1), `20261204T141156340929Z/` (P2) and `20261204T141142498639Z/` (P3, called P4 in code). Plan and claims: `training_notes/heldout_test.md`. Lock: `checkpoints_frozen.toml`, commit `57c134a`, SHA-256 `037072a3...`, committed before any submission. Gate: verdict, controls, nine arms, 400 prompts and lock pass on every pair, branch B.a (every condition holds). Controls on the 320 validation prompts: B1, T1 and T2 reproduce the stored accepted and proposed counts exactly. Generated tokens on the test prompts: 60,283 (P1), 70,064 (P2 and P3). Validation values of T1 come from the control of the same run.
 
@@ -680,10 +681,10 @@ Result files are under `results/`, code states are Git commits of this repositor
 | `20261204T050353039972Z` | 116 tests | `ad2cfc0`, dirty (the changes committed next as `007594d` and `73d4dab`) | `submission-20261204T050353039972Z.json` | none |
 | `20261204T050520390252Z` | P1 final replay, seven configurations | `73d4dab`, clean | `runs/20261204T050520390252Z/` | 4.3.6, 4.4 |
 | `20261204T140934502024Z` | 137 tests (135 passed there, the 2 that read stored runs passed on the author's machine) | `467c78f`, dirty (the changes committed next as `4875cf3` and `57c134a`) | `submission-20261204T140934502024Z.json` | 4.1.2 |
-| `20261204T141142498639Z` | P3 held-out evaluation, nine configurations, 400 test prompts | `57c134a`, clean | `runs/20261204T141142498639Z/` | 4.3.7 |
-| `20261204T141156340929Z` | P2 held-out evaluation, nine configurations, 400 test prompts | `57c134a`, clean | `runs/20261204T141156340929Z/` | 4.3.7 |
-| `20261204T141206916194Z` | P1 held-out evaluation, nine configurations, 400 test prompts, submitted by the cloud trigger `20261204T141627808570Z` | `392ced2`, clean | `runs/20261204T141206916194Z/` | 4.3.7 |
-| none | Report of the three held-out runs, with the bootstrap | `ad8cfff` | `heldout_test_report.json` | 4.3.7 |
+| `20261204T141142498639Z` | P3 final evaluation, nine configurations, 400 test prompts | `57c134a`, clean | `runs/20261204T141142498639Z/` | 4.3.7 |
+| `20261204T141156340929Z` | P2 final evaluation, nine configurations, 400 test prompts | `57c134a`, clean | `runs/20261204T141156340929Z/` | 4.3.7 |
+| `20261204T141206916194Z` | P1 final evaluation, nine configurations, 400 test prompts, submitted by the cloud trigger `20261204T141627808570Z` | `392ced2`, clean | `runs/20261204T141206916194Z/` | 4.3.7 |
+| none | Report of the three test runs, with the bootstrap | `ad8cfff` | `heldout_test_report.json` | 4.3.7 |
 
 Held-out inputs: private Kaggle dataset `specadapt-heldout-inputs`, hashes in `checkpoints_frozen.toml`.
 
@@ -750,7 +751,7 @@ Considered and left out, because the survey covers them or the thesis does not r
 - Answer to the research question (4.4, "Discussion of results"): the draft gives both readings (acceptance: training-free changes do not recover the gain, the lightweight LoRA adapter does (author, 2026-12-04); modeled cost: the training-free tier recovers nearly half to seven tenths). If the headline changes, edit the abstract, 1.4, 4.4 and 5.1.
 - Title "Improving Speculative Decoding via Draft Adapters": does it still fit, with the bridge and the stopping rule as contributions?
 - Chapter 4 as of 2026-12-02 (see "Chapter 4 as written"): the mentor's tree stops at 4.2, so the detailed experiments are 4.3 and the discussion is 4.4 (confirmed by the author, 2026-12-03).
-- Build of 2026-12-05, after the held-out evaluation: 71 pages, 58 body pages, Chapter 1 5 pages, Chapter 2 11 pages, Chapter 3 12 pages, Chapter 4 28 pages, Chapter 5 2 pages. The only pages under 90% are the last pages of Chapters 1 to 4: 5 (46%), 16 (63%), 28 (46%) and 56 (45%). Reported, not padded.
+- Build of 2026-12-05, after the final evaluation: 71 pages, 58 body pages, Chapter 1 5 pages, Chapter 2 11 pages, Chapter 3 12 pages, Chapter 4 28 pages, Chapter 5 2 pages. The only pages under 90% are the last pages of Chapters 1 to 4: 5 (46%), 16 (63%), 28 (46%) and 56 (45%). Reported, not padded.
 
 **Numbers from other papers to re-read in the PDFs** (OmniDraft Table 1 and Timor et al. Table 1 were re-read and confirmed on 2026-12-04) (read through a machine summary, not verbatim): AdaEDL Table 1 (the 2% to 10% at static length 3 is derived). The 1.79x of Spec-Bench is no longer in the thesis. Confirm that Spec-Bench's mean accepted tokens counts the target's own token, as our tokens per target call does.
 

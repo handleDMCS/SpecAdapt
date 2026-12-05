@@ -5,7 +5,7 @@
 
 #chapter-overview
 
-This chapter evaluates the modules of SpecAdapt, separately and together, in four parts. @sec:setup describes the experimental configuration: the datasets with the recorded target responses that serve as labels, the toolchain, the model pairs and configurations, and the experiment scenarios. @sec:measures gives the evaluation methods shared by all experiments. @sec:experiments reports the 7 experiments in detail, from a live check of the 3 pairs to the held-out evaluation. @sec:discussion discusses the results, read against the research question and prior work.
+This chapter evaluates the modules of SpecAdapt, separately and together, in four parts. @sec:setup describes the experimental configuration: the datasets with the recorded target responses that serve as labels, the toolchain, the model pairs and configurations, and the experiment scenarios. @sec:measures gives the evaluation methods shared by all experiments. @sec:experiments reports the 7 experiments in detail, from a live check of the 3 pairs to the final evaluation on the test set. @sec:discussion discusses the results, read against the research question and prior work.
 
 == Experimental configuration <sec:setup>
 
@@ -48,26 +48,25 @@ In practice the oracle is a table: each target responds to every prompt once, th
 
 In the dataset, the oracle takes the place of the labels. The drafters are trained on the oracle responses of the training prompts and evaluated against those of the validation prompts and, at the end, of the test prompts. The 2 Qwen pairs share one target and therefore one oracle: on the validation prompts, 54,075 response tokens, against 46,349 for Vicuna's shorter ones on P1.
 
-The prompts of each task are split into 4 sets with distinct jobs (@tab:splits). The training set teaches the adapters and the stopping rule, the validation set selects the hyperparameters and gives the development results, the test set is held back for the final evaluation (@sec:exp-heldout), and the smoke set serves only for the live check.
+The prompts of each task are split into 4 sets with distinct jobs (@tab:splits). The training set teaches the adapters and the stopping rule, the validation set selects the hyperparameters and gives the development results, the test set is reserved for the final evaluation (@sec:exp-heldout), and the smoke set serves only for the live check.
 
 #figure(
   {
     set text(size: 11pt)
-    // Explicit widths summing to the 16 cm text width: fractional columns wrapped "80 validation" mid-cell.
-    table(inset: (x: 4pt, y: 4pt), columns: (4.6cm, 2.6cm, 3.2cm, 2.4cm, 3.2cm), align: (left, center, center, center, center),
+    table(inset: (x: 4pt, y: 4pt), columns: (1.8fr, 1fr, 1fr, 1fr, 1fr), align: (left, center, center, center, center),
       table.header[*Task (source)*][*Training*][*Validation*][*Test*][*Smoke*],
-      [Maths (GSM8K)], [360 train], [80 train], [100 test], [10 train],
-      [Code (MBPP)], [360 train], [80 validation], [50 test], [10 prompt],
-      [Code (HumanEval)], [none], [none], [50 test], [none],
+      [Maths (GSM8K)], [360], [80], [100], [10],
+      [Code (MBPP)], [360], [80], [50], [10],
+      [Code (HumanEval)], [–], [–], [50], [–],
       [Instruction (Alpaca)], [360], [80], [100], [10],
-      [Summarization (XSum)], [360 train], [80 train], [100 test], [10 validation],
+      [Summarization (XSum)], [360], [80], [100], [10],
+      [*Total*], [*1,440*], [*320*], [*400*], [*40*],
     )
-    tnote[Prompts per task and set, with the dataset split they are drawn from. The code task takes its training, validation and smoke prompts from MBPP, and its test prompts from both sources. Within a source, the sets take disjoint slices of the deduplicated, shuffled rows. Alpaca has only a training split, so all its sets are disjoint slices of it.]
   },
   caption: [Prompt sets per task and their sources],
 ) <tab:splits>
 
-The sets are built by a fixed, deterministic procedure. Exact duplicates are removed first. The test prompts are chosen next, and any other prompt too similar to a test prompt of the same task (a word-overlap Jaccard similarity of 0.8 or more) is discarded, so that near-duplicates of test questions cannot leak into training. The remaining prompts are shuffled with a fixed seed and sliced into the other sets, and the training run checks on loading that no prompt is in both the training and the validation set. The held-out run checks the test prompts against both.
+The sets are disjoint and built by a fixed, deterministic procedure. Exact duplicates are removed first, and the rows of each source are shuffled with a fixed seed. The test prompts are taken next, and any other prompt too similar to a test prompt of the same task (a word-overlap Jaccard similarity of 0.8 or more) is discarded, so that near-duplicates of test questions cannot leak into training. The remaining prompts are sliced into the other sets, and the training run checks on loading that no prompt is in both the training and the validation set. The final evaluation checks the test prompts against both.
 
 === Toolchain <sec:toolchain>
 
@@ -77,7 +76,7 @@ A drafter is evaluated by replaying it against the oracle: in each round, lookup
 
 #figure(fig-pipeline, caption: [The experimental pipeline]) <fig:pipeline>
 
-@fig:pipeline: The recording step runs the target (blue), every later step runs the drafter alone (orange), and the test set is held back until the final evaluation.
+@fig:pipeline: The recording step runs the target (blue), every later step runs the drafter alone (orange), and the test set is reserved for the final evaluation.
 
 The oracle is static. Every replay must reproduce the stored response and aborts if it does not, so only the counts of proposed and accepted tokens differ between drafters, and all drafters are evaluated on the same responses. Any change on the drafter's side (its weights, the bridge, the draft length or the stopping rule) is replayed without the target, while a new target, prompt or length limit needs a new recording, and a recording whose versions or prompt tokens do not match is refused. The price is that replay counts tokens and does not measure wall-clock latency, covers greedy decoding only, and cannot show that a live target would generate the same text, which the live check of @sec:exp-live tests.
 
@@ -85,7 +84,7 @@ The oracle is static. Every replay must reproduce the stored response and aborts
 
 #figure(fig-oracle, caption: [Oracle record-then-replay]) <fig:oracle>
 
-Every model, dataset and software package is pinned to an exact version, with PyTorch 2.10 and Transformers 4.57.1 @wolf2020transformers at the core, every result records the code version and the hardware it ran on, and the automated test suite, 137 tests by the end, passed in full before the held-out evaluation. The code, the run register, the environment, the full sweeps and per-task tables, and the scripts behind every figure are in the project repository @specadapt-repo.
+Every model, dataset and software package is pinned to an exact version, with PyTorch 2.10 and Transformers 4.57.1 @wolf2020transformers at the core, every result records the code version and the hardware it ran on, and the automated test suite, 137 tests by the end, passed in full before the final evaluation. The code, the run register, the environment, the full sweeps and per-task tables, and the scripts behind every figure are in the project repository @specadapt-repo.
 
 === Drafter and target pairs <sec:pairs>
 
@@ -123,7 +122,7 @@ The configurations are those of @tab:tiers in Chapter 3, under the same names th
       [#ref(<sec:exp-bridge>, supplement: none)], [The bridge with a trained drafter], [Does the bridge still help once the drafter is trained?], [P2, 80 validation prompts, replay], [#ref(<sec:exp-live>, supplement: none): step ratio, #ref(<sec:exp-alignment>, supplement: none): LoRA drafter],
       [#ref(<sec:exp-adaptive>, supplement: none)], [Adaptive draft length], [Does a stopping rule lower the cost, and how far is it from the oracle lower bound?], [P1, P2, P3, 720 training prompts for labels, 320 validation prompts, replay], [#ref(<sec:exp-live>, supplement: none): step ratio, #ref(<sec:exp-alignment>, supplement: none): LoRA drafter],
       [#ref(<sec:exp-full>, supplement: none)], [Full method comparison], [Which configuration is cheapest, and which cache proposals are accepted?], [P1, P2, P3, 320 validation prompts, replay], [#ref(<sec:exp-live>, supplement: none), #ref(<sec:exp-alignment>, supplement: none), #ref(<sec:exp-bridge>, supplement: none) and #ref(<sec:exp-adaptive>, supplement: none)],
-      [#ref(<sec:exp-heldout>, supplement: none)], [Held-out evaluation], [Do the gains persist on prompts that selected nothing?], [P1, P2, P3, 400 test prompts, replay], [#ref(<sec:exp-alignment>, supplement: none), #ref(<sec:exp-adaptive>, supplement: none) and #ref(<sec:exp-full>, supplement: none)],
+      [#ref(<sec:exp-heldout>, supplement: none)], [Final evaluation], [Do the gains persist on prompts that selected nothing?], [P1, P2, P3, 400 test prompts, replay], [#ref(<sec:exp-alignment>, supplement: none), #ref(<sec:exp-adaptive>, supplement: none) and #ref(<sec:exp-full>, supplement: none)],
     )
     tnote[Greedy decoding throughout. Live runs decode with the real target. Replays verify the drafter against the oracle of @sec:toolchain.]
   },
@@ -153,7 +152,7 @@ In addition, 2 derived quantities compare a configuration with the untrained bas
 
 Acceptance alone can mislead when configurations propose different numbers of tokens, since a rule with a very short draft length reaches a high acceptance and a cache that proposes 8 tokens at a time a low one. Configurations with different draft lengths are therefore compared by tokens per target call and modeled cost.
 
-Unless stated otherwise, every result is an oracle replay on the 320 validation prompts, with greedy decoding, draft length 3, responses up to 256 tokens, and no wall-clock latency. Each is 1 run (seed 42) with no confidence intervals. The exception is @sec:exp-heldout, which replays the 400 held-out test prompts and gives 95% confidence intervals. Modeled cost uses the step ratio of @sec:exp-live, a single measurement that includes B1’s simple text bridge but not M1’s caches or M3’s stopping rules. Within a pair, all responses are identical by construction, because replay commits the recorded ones (@sec:toolchain). Only the live run of @sec:exp-live shows FP16 mismatches.
+Unless stated otherwise, every result is an oracle replay on the 320 validation prompts, with greedy decoding, draft length 3, responses up to 256 tokens, and no wall-clock latency. Each is 1 run (seed 42) with no confidence intervals. The exception is @sec:exp-heldout, which replays the 400 test prompts and gives 95% confidence intervals. Modeled cost uses the step ratio of @sec:exp-live, a single measurement that includes B1’s simple text bridge but not M1’s caches or M3’s stopping rules. Within a pair, all responses are identical by construction, because replay commits the recorded ones (@sec:toolchain). Only the live run of @sec:exp-live shows FP16 mismatches.
 
 == Experiments <sec:experiments>
 
@@ -558,7 +557,7 @@ Matches of 2 tokens are also the most common, with a little under half of all ca
 
 In summary, the bridge lowers the LoRA drafter's cost on all 3 pairs, whether or not the tokenizers differ, and the full method is the cheapest configuration on each. Cache proposals resting on 2-token matches are the most common and the least accepted.
 
-=== Held-out evaluation <sec:exp-heldout>
+=== Final evaluation <sec:exp-heldout>
 
 Every result since the live check comes from the validation prompts, which also selected the hyperparameters of the adapters and, for 80 of them, the thresholds of the stopping rules. This last experiment asks whether the gains persist on the test prompts, which selected nothing. Half of their code prompts come from HumanEval, a source that no adapter saw in training.
 

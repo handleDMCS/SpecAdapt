@@ -369,7 +369,7 @@
   nd((8.45, 0), 2.9, 1.1, [Merge the adapter, fit the rule], fill: drf)
   nd((4.85, 0), 3.1, 1.1, [Replay on the validation prompts])
   nd((1.4, 0), 2.4, 1.1, [Results], fill: hi)
-  nd((4.85, 3.7), 3.1, 1.1, [Test set, held back until the end], dash: "dashed")
+  nd((4.85, 3.7), 3.1, 1.1, [Test set, for the final evaluation], dash: "dashed")
   ar((2.6, 1.8), (3.3, 1.8))
   ar((6.4, 1.8), (7.0, 1.8))
   ar((9.9, 1.8), (10.6, 1.8))
