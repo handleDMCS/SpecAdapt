@@ -20,6 +20,9 @@ logs/
 target_references.toml
 *.txt
 
+# Personal details of the author (student number, supervisor): kept on the author's machine only
+thesis/personal_info/
+
 # Local clone of the Overleaf thesis project (made by the author, see thesis/migration.md)
 thesis/.overleaf/
 

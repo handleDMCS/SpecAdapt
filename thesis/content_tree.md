@@ -268,7 +268,7 @@ Files: `training/dataset/splits.toml` (every row with its source, index and hash
 
 ## Chapter 4 as written (state of 2026-12-02)
 
-What Chapter 4 holds, section by section, for whoever edits or fact-checks it. Figures and tables are listed in reading order, and every number is backed by the evidence packs below. The brief that produced this chapter (the re-plan of 2026-12-02, with its mapping from the older chapter and its formula drafts) is in git history: commit `d000377` and `thesis/archive/2026-12-02-chapter4-replan.patch`.
+What Chapter 4 holds, section by section, for whoever edits or fact-checks it. Figures and tables are listed in reading order, and every number is backed by the evidence packs below. The brief that produced this chapter (the re-plan of 2026-12-02, with its mapping from the older chapter and its formula drafts) is in git history: commit `d000377`.
 
 ### Layout
 
