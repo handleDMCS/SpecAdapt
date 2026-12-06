@@ -4,6 +4,8 @@
 *.json
 # Shared Claude Code settings (no secrets): the Overleaf sync guardrail
 !.claude/settings.json
+# Template of the Kaggle notebook settings (no secrets); the real kernel-metadata.json stays local
+!reproduce/kernel-metadata.example.json
 
 # Virtual Environment & Python cache
 .venv/

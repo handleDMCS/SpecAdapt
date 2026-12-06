@@ -82,14 +82,12 @@ The full run register, with the runs left out of the thesis, is in `thesis/conte
 
 ## Re-running an experiment (GPU)
 
-Not needed to check the numbers. Every job that produced a run is in `training/jobs/` (settings) and
-`training/kaggle/` (script), and its submission record names both. Replays load only the drafter, on a
-free Kaggle T4, and check every step against the published oracle. The setup (Kaggle token, model and
-dataset caches, the job runner) is in [notes/kaggle-workflow.md](notes/kaggle-workflow.md), and the
-oracle replay in [notes/oracle-replay.md](notes/oracle-replay.md). The prompt sets are rebuilt from the
-public datasets at the revisions pinned in `training/dataset/splits.toml` by `training/build_*.py`, and
-the test inputs must hash to `checkpoints_frozen.toml` or the test job refuses to start. Recording the
-oracle and the live check run the 7B targets on a rented A10 (`modal/`).
+Not needed to check the numbers. [`reproduce/README.md`](reproduce/README.md) is the step-by-step guide for
+running the experiments again on your own accounts, with scripts that check for missing credentials,
+packages and inputs before any GPU time is spent. It has three routes: replaying the final evaluation with
+the published adapters on a free Kaggle T4 (6.2 GPU hours), training the adapters again, and recording the
+oracle again on a rented Modal A10. Each job checks itself against the published counts. The guide states
+which of its steps were tested; no job was run a second time.
 
 ## What the result files do not cover
 
@@ -117,6 +115,7 @@ oracle and the live check run the 7B targets on a rented A10 (`modal/`).
 | `modal/` | Oracle recording and live check on Modal |
 | `tests/` | Unit and workflow tests |
 | `results/` | The published runs (see above) |
+| `reproduce/` | Guide and check scripts for running the experiments again |
 | `thesis/` | Typst source of the thesis (`src/`), figure scripts, `verify_thesis.py`, `EVIDENCE.md` and `content_tree.md` |
 | `checkpoints_frozen.toml` | Lock of the final evaluation: adapters, rules, thresholds, inputs |
 | `asset_plan.toml` | Pinned revisions of the models and datasets |
