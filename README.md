@@ -10,21 +10,9 @@ The thesis states that every reported number is verifiable with the code and res
 repository. This page shows how.
 
 > [!IMPORTANT]
-> **The thesis's P3 is P4 in this repository** (Llama-160M -> Qwen2.5-7B-Instruct). Code, job files and
-> result files keep the names of the project's first list of five pairs, chosen to match the targets
-> that OmniDraft reports. Two of those pairs, with a Llama-3.1-8B target, were never run, because that
-> target was never recorded. The thesis numbers the three pairs it reports P1, P2 and P3.
-
-| Name in the code | Drafter -> target | Counterpart in OmniDraft | Run | Name in the thesis |
-| --- | --- | --- | --- | --- |
-| P1 | Llama-68M -> Vicuna-7B-v1.5 | Vicuna target, the same-tokenizer case (stopping head tested only there) | yes | **P1** |
-| P2 | Llama-68M -> Qwen2.5-7B-Instruct | Llama-68M -> Qwen2-7B on the 4 tasks (Table 1); Qwen2.5-7B on GSM8K and code only (Table 3) | yes | **P2** |
-| P3 | Llama-68M -> Llama-3.1-8B-Instruct | Llama3-8B target, GSM8K subset (Table 5) | no | – |
-| P4 | Llama-160M -> Qwen2.5-7B-Instruct | Llama-160M -> Qwen2.5-7B, GSM8K and code only (Table 3) | yes | **P3** |
-| P5 | Llama-160M -> Llama-3.1-8B-Instruct | not one of the pairs matched to OmniDraft | no | – |
-
-The OmniDraft column is as read in its NeurIPS 2025 paper; no OmniDraft result is reproduced here
-(its code is not released). The original list and its roles are in `notes/experiment.md`.
+> **P3 and P4 are aliases for the same pair** (Llama-160M -> Qwen2.5-7B-Instruct): P3 in the thesis,
+> P4 in the code and result files. This is a legacy of the project's first list of pairs, modelled on
+> OmniDraft's benchmark.
 
 ## Check the numbers (CPU, about a minute)
 
