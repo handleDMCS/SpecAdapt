@@ -1,6 +1,6 @@
 # Progress against the training plan
 
-Snapshot from 2026-11-24 at base commit `640c25f`, with uncommitted Modal scripts. [Training plan](training.md) · [Kaggle handoff](kaggle_training_handoff.md)
+Snapshot from 2026-11-24 at base commit `640c25f`, with uncommitted Modal scripts. [Training plan](training.md)
 
 Wave 1 test and training oracle recordings are complete for P1, P2, and P4. Kaggle passed both the same-prompt smoke replay and the validation replay. Stage 4 fitting and selection is pending, and the stage 5 live sweep remains outstanding.
 

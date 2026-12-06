@@ -59,7 +59,7 @@ RANK = {GREEN: 0, NEUTRAL: 1, RED: 2}
 VERDICT = {
     GREEN: "On track. Nothing to do.",
     NEUTRAL: "Nothing is wrong yet, but something is mildly off. Check again in 10 minutes.",
-    RED: "Act now. See 'If something goes wrong' in training_notes/babysitter.md.",
+    RED: "Act now: the job is stalled or failing.",
 }
 EXIT = {GREEN: 0, NEUTRAL: 3, RED: 2}
 HEARTBEAT = re.compile(r"\[heartbeat (\d\d):(\d\d):(\d\d)Z\] (.*)")

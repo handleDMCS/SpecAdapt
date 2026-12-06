@@ -762,7 +762,6 @@ Considered and left out, because the survey covers them or the thesis does not r
 **Evidence notes.**
 
 - The replay-vs-live agreement (within half a point on all three pairs) is stated as "recorded in the project log". Its result file `results/submission-20261123T144002663579Z.json` was collected on 2026-12-06 (gaps 0.00112, 0.00183, 0.00053, all passed) and is published, so the thesis could cite the result file instead (author's call).
-- `training_notes/training_phases.md` still says 3,254 extra training prompts. The file has 3,248 (pack D1). The thesis prints neither.
 - `build/` and the unpublished part of `results/` are git-ignored: back them up.
 - Checked on 2026-12-02 against the result files: every results and settings table of Chapter 4 (the two dataset tables excepted, see the next item), the selection sweeps, the adapter sizes (counted from the saved weights), the shared training recipe, the 105-test run and every derived share and percentage quoted in the chapter. The eight wording points found then are applied in the thesis. The P1 values of 4.3.6 and 4.4 were read from the run of 2026-12-04.
 - Not backed by a result file, only by the project notes: the quota of 30 GPU-hours a week and the cap of 25 US dollars (`training_notes/training.md`). The set sizes per task in `tab:splits` were counted from the split files on 2026-12-03 (pack D1). `tab:formats` was not re-derived: its source is `training_notes/training.md` §3.
