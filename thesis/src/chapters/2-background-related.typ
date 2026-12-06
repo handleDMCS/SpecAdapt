@@ -153,7 +153,7 @@ A fixed $K$ optimizes only for an average over the sequence, yet the acceptance 
   ($V$, [the drafter's vocabulary]),
 )
 
-AdaEDL @agrawal2024adaedl converts this entropy into an approximate lower bound on token acceptance probability, $1 - sqrt(gamma H)$ for a constant $gamma$, and stops drafting once the bound falls below a threshold. It is "training-free", in contrast to methods that train a predictor of when to stop, and reports speed-ups of 10% to 57% over fixed draft lengths of 3, 7 or 16, while its own token rates show 2% to 10% over a fixed length of 3. The trained alternative is a small classifier that predicts from the drafter's state whether a draft token will be accepted and ends the round once a rejection becomes likely. Both work on the drafter's side alone and leave the target's output unchanged.
+AdaEDL @agrawal2024adaedl converts this entropy into an approximate lower bound on token acceptance probability, $1 - sqrt(gamma H)$ for a constant $gamma$, and stops drafting once the bound falls below a threshold. It is "training-free", in contrast to methods that train a predictor of when to stop, and reports speed-ups of 10% to 57% over fixed draft lengths, while its own token rates show 2% to 10% over a fixed length of 3. The trained alternative is a small classifier that predicts from the drafter's state whether a draft token will be accepted and ends the round once a rejection becomes likely. Both work on the drafter's side alone and leave the target's output unchanged.
 
 == Related work <sec:related>
 

@@ -78,7 +78,7 @@ Responses often repeat earlier text: operands recur in the intermediate steps of
 
 Each round starts by finding the longest trailing n-gram of the committed response that is stored in $cal(C)$. On a match, the round proposes the stored continuation without calling the drafter. The lookup reads the response only, not the prompt before it. No match is therefore possible until the response has 2 tokens, and the first round always calls the drafter.
 
-@fig:cache: The response ends with the same trailing n-gram of 3 tokens (green) as one in the prompt, so the token that followed it there becomes the proposal (blue).
+@fig:cache: The response ends with the same trailing n-gram of 3 tokens (green) as one in the prompt, so the 3 tokens that followed it there become the proposal (blue).
 
 #figure(fig-cache, caption: [The continuation cache]) <fig:cache>
 
@@ -182,7 +182,7 @@ The LoRA adapter places a low-rank correction inside every linear layer of every
 
 On the 68M drafter the 2 adapters have almost the same number of trainable parameters, so the comparison is about where the adaptation sits, not how large it is.
 
-In both modes, the up-projection $U$ starts at zero, so training begins from the untrained drafter. After training, the corrections are merged into the frozen weights once and for all (@sec:bg-lora), so the adapted drafter has the same shape as the original and runs at the same speed. A merge equivalence check in the training run compares the drafter's logits before and after weight merging and aborts if they differ by more than a small tolerance. The adapter sizes and the result of this check are in @sec:exp-alignment.
+In both modes, the up-projection $U$ starts at zero, so training begins from the untrained drafter. After training, the corrections are merged into the frozen weights once and for all (@sec:bg-lora), so the adapted drafter keeps its architecture, with only a bias added by T1. A merge equivalence check in the training run compares the drafter's logits before and after weight merging and aborts if they differ by more than a small tolerance. The adapter sizes and the result of this check are in @sec:exp-alignment.
 
 == Adaptive draft length <sec:m3>
 
@@ -196,7 +196,7 @@ With a fixed draft length, predictable spans waste the opportunity for a long ac
   ($m_i$, [margin between the top-1 and top-2 probabilities]),
 )
 
-Two rules are compared: one needs no training, the other is fitted per pair. Under both, the token on which the rule stops is still proposed, because the drafter has already paid for it, and every round proposes at least 1 and at most 8 tokens. A rule only changes how many tokens are proposed, never the output under exact greedy verification.
+Two rules are compared: one needs no training, the other is fitted per pair. Under both, the token on which the rule stops is still proposed, because the drafter has already paid for it, and every round drafts 1 to 8 tokens, none if the first is EOS. A rule only changes how many tokens are proposed, never the output under exact greedy verification.
 
 === Entropy rule <sec:m3-entropy>
 

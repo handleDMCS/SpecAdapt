@@ -31,7 +31,7 @@ OmniDraft @ramakrishnan2025omnidraft is the closest, because it addresses both i
 
 The objective of this thesis is to make a cross-family drafter usable for a fixed target by attaching a draft adapter to it, as @fig:intro-adapter shows. The adapter is called SpecAdapt, short for speculative decoding with a draft adapter. The target is never changed. Its weights and its tokenizer stay as they are, and it verifies every proposal, so under exact greedy verification the generated text is the target's own. In live runs, rounding in half precision (FP16) can occasionally change a response (@sec:exp-live). All changes happen on the small model's side, in the drafter itself and in the code that maps and caches its proposals.
 
-#figure(fig-intro-adapter, caption: [A cross-family drafter, off the shelf and with a draft adapter]) <fig:intro-adapter>
+#figure(fig-intro-adapter, caption: [A cross-family drafter with SpecAdapt]) <fig:intro-adapter>
 
 @fig:intro-adapter: In the upper row, the drafter (orange) is used off the shelf: its draft tokens are IDs from its own vocabulary, which are invalid for the target (blue). In the lower row, SpecAdapt (green) is attached to it, and the target receives draft tokens from its own vocabulary.
 

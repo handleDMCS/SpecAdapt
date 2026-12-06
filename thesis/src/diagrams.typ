@@ -186,13 +186,15 @@
   let w = 1.35
   tag((0, 1.8), [Prompt])
   for (i, t) in ([Tom], [has], [12], [apples], [and], [buys], [5], [more]).enumerate() {
-    nd((x(i), 1.8), w, 0.6, t, fill: if i in (0, 1, 2) { hi } else if i == 3 { tgt } else { white })
+    nd((x(i), 1.8), w, 0.6, t, fill: if i in (0, 1, 2) { hi } else if i in (3, 4, 5) { tgt } else { white })
   }
   tag((0, 0), [Response so far])
   for (i, t) in ([So], [Tom], [has], [12]).enumerate() {
     nd((x(i), 0), w, 0.6, t, fill: if i in (1, 2, 3) { hi } else { white })
   }
-  nd((x(4), 0), w, 0.6, [apples], dash: "dashed", fill: tgt)
+  for (i, t) in ([apples], [and], [buys]).enumerate() {
+    nd((x(4 + i), 0), w, 0.6, t, dash: "dashed", fill: tgt)
+  }
   ar((x(2), 0.35), (x(1), 1.45))
   lb((x(1) - 0.05, 0.9), [(1) match the longest \ trailing n-gram], anchor: "east")
   ar((x(3), 1.45), (x(4), 0.35))
@@ -438,7 +440,7 @@
   nd((12.15, -0.75), 2.9, 1.05, [Target verifies it in 1 pass], fill: tgt)
   ar((9.35, 0.27), (9.35, -0.225))
   ar((9.5, -0.75), (10.7, -0.75))
-  lb((6.45, -1.65), [stop once the entropy passes the threshold, at least 1 and at most 8 tokens per round], style: "normal")
+  lb((6.45, -1.65), [stop once the entropy passes the threshold, at most 8 draft tokens per round], style: "normal")
 })
 
 // Figure: a cross-family drafter, off the shelf and with a draft adapter attached (Chapter 1).
@@ -451,7 +453,7 @@
   lb((9.6, ya + 0.3), [draft tokens from the Llama vocabulary])
   lb((9.6, ya - 0.3), [invalid token IDs for the target])
   nd((14.2, ya), 2.6, 1.0, [Qwen target \ (7B)], fill: tgt)
-  tag((0, yb), [With a draft adapter])
+  tag((0, yb), [With SpecAdapt])
   nd((5.0, yb), 2.6, 1.0, [Llama drafter \ (68M)], fill: drf)
   nd((7.4, yb), 2.2, 1.0, [SpecAdapt], fill: hi, weight: "bold")
   lb((7.4, yb - 0.8), [attached: bridge, LoRA, stopping rule], size: 8pt)

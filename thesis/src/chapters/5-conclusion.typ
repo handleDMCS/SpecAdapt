@@ -6,7 +6,7 @@
 
 This thesis asked how far speculative decoding with a cross-family drafter can be improved on the drafter's side alone, with the target fixed and seen only through the tokens it generates. Its answer is the draft adapter SpecAdapt. Replaying the targets' recorded responses allowed comparing more than a dozen configurations on 3 pairs with 1 free GPU. The main findings follow, with test values. Costs are modeled and omit the time of the caches and stopping rules (@sec:limitations).
 
-- A LoRA adapter of 0.57 to 3.4 million parameters, trained in a run of 22 to 97 minutes and merged into the drafter, raised acceptance from #box[20–26%] to #box[32–40%] across the pairs, about 3 times the gain of the output adapter.
+- A LoRA adapter of 0.57 to 3.4 million parameters, trained in a run of 21 to 97 minutes and merged into the drafter, raised acceptance from #box[20–26%] to #box[32–40%] across the pairs, about 3 times the gain of the output adapter.
 - A stopping rule lowered the LoRA drafter's modeled cost on every pair, most on P3, and an entropy threshold nearly matched the learned rule.
 - The vocabulary bridge with its caches saved drafter steps and lowered the modeled cost on every pair, and the full method was the cheapest on each.
 - The answer to the research question is that training-free changes save drafting work, and lightweight training makes the drafts more accurate. Without training, the bridge and the entropy rule recover #box[52–75%] of the largest saving in modeled cost, but acceptance stays at #box[23–26%]. A LoRA adapter raises it on every pair.
