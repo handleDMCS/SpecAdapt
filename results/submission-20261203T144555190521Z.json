@@ -1,0 +1,906 @@
+{
+  "schema_version": 2,
+  "timestamp": "20261203T144555190521Z",
+  "scripts": [
+    "exactness_probe.py"
+  ],
+  "script_sha256": {
+    "exactness_probe.py": "6964e621f75dd468603081ab3a48269a5aea9546388f09e56c78e837f7f145cd"
+  },
+  "cache_owner": "dungg1810",
+  "git_sha": null,
+  "git_dirty": null,
+  "job": "exactness.toml",
+  "status": "complete",
+  "error": null,
+  "elapsed_seconds": 2440.902,
+  "artifacts": {
+    "artifacts/qwen_7b.json": {
+      "bytes": 549697,
+      "sha256": "31338319ac77158da00637b7df0114a3958cdb1ed9cd17751986de1e105e3c54"
+    },
+    "artifacts/vicuna_7b.json": {
+      "bytes": 258297,
+      "sha256": "ad77c6697177d36d70051ec387ea57a6f9e2dae6687f68335af7ddaaf98642d8"
+    }
+  },
+  "outputs": {
+    "summary.json": {
+      "gpus": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "dtype": "float16",
+      "versions": {
+        "torch": "2.10.0+cu128",
+        "transformers": "4.57.1",
+        "accelerate": "1.11.0"
+      },
+      "targets": {
+        "qwen_7b": {
+          "placement": {
+            "0": 13,
+            "1": 19
+          },
+          "b0_same_as_a10_recording": 34,
+          "b0_first_difference_from_a10": {
+            "gsm8k/train/3620": 105,
+            "gsm8k/train/1914": 129,
+            "mbpp/prompt/7": 239,
+            "mbpp/prompt/8": 171,
+            "mbpp/prompt/9": 209,
+            "alpaca/train/28687": 125
+          },
+          "leak_prompts_bitwise_equal": 40,
+          "leak_prompts": 40,
+          "leak_max_change": 0.0,
+          "fp16_margin_error_std": 0.014448211129990162,
+          "pairs": {
+            "P2": {
+              "matched": "38/40",
+              "state_errors": 0,
+              "bad_ids": 0,
+              "accepted": 2469,
+              "proposed": 12110,
+              "compared_positions": 6762,
+              "margin_shift_std": 0.0173055463859262,
+              "margin_shift_max": 0.1015625,
+              "b0_margin_quantiles": {
+                "0.001": 0.0,
+                "0.01": 0.0625,
+                "0.05": 0.375,
+                "0.5": 7.671875
+              },
+              "positions_with_margin_below": {
+                "0.0625": 47,
+                "0.125": 121,
+                "0.25": 228
+              },
+              "mismatches": [
+                {
+                  "pair": "P2",
+                  "prompt_id": "mbpp/prompt/8",
+                  "match": false,
+                  "first": 171,
+                  "accepted": 74,
+                  "proposed": 503,
+                  "rounds": 183,
+                  "state_errors": 0,
+                  "bad_ids": 0,
+                  "context": "aaaa\") == 1\n```\n\n### Explanation:\n1. **Concatenation**: By concatenating the string with itself",
+                  "b0_token": [
+                    28654,
+                    " (`"
+                  ],
+                  "b1_token": [
+                    11,
+                    ","
+                  ],
+                  "b0_next": " (`s + s`), we create a new string that contains all possible",
+                  "b1_next": ", we create a new string that contains all possible rotations of the original string",
+                  "b0_top": [
+                    [
+                      28654,
+                      " (`",
+                      36.5
+                    ],
+                    [
+                      11,
+                      ",",
+                      36.46875
+                    ]
+                  ],
+                  "b1_top": [
+                    [
+                      28654,
+                      " (`",
+                      36.5
+                    ],
+                    [
+                      11,
+                      ",",
+                      36.5
+                    ]
+                  ],
+                  "round": {
+                    "pass_length": 4,
+                    "offset": 1,
+                    "candidates": [
+                      " itself",
+                      " and",
+                      " then"
+                    ],
+                    "proposed_here": " and",
+                    "dropped_before": 0,
+                    "round_number": 127
+                  },
+                  "probe": {
+                    "whole_prefix": 0.03125,
+                    "one_token": 0.0,
+                    "four_tokens": [
+                      0.03125,
+                      0.03125,
+                      0.03125,
+                      0.03125,
+                      0.03125
+                    ],
+                    "leak": {
+                      "bitwise_equal": true,
+                      "max_change": 0.0
+                    }
+                  },
+                  "fp32": {
+                    "margin_b0_minus_b1": 0.0167999267578125,
+                    "top": [
+                      [
+                        28654,
+                        " (`",
+                        36.49711227416992
+                      ],
+                      [
+                        11,
+                        ",",
+                        36.48031234741211
+                      ],
+                      [
+                        320,
+                        " (",
+                        30.143577575683594
+                      ]
+                    ]
+                  },
+                  "b1_repeats_exactly": true
+                },
+                {
+                  "pair": "P2",
+                  "prompt_id": "mbpp/prompt/4",
+                  "match": false,
+                  "first": 251,
+                  "accepted": 96,
+                  "proposed": 450,
+                  "rounds": 160,
+                  "state_errors": 0,
+                  "bad_ids": 0,
+                  "context": "2]\n    \n    return dp[n]\n\n# Example test\nassert count_ways(2) == 3\n```\n\n",
+                  "b0_token": [
+                    14374,
+                    "###"
+                  ],
+                  "b1_token": [
+                    69769,
+                    "Explanation"
+                  ],
+                  "b0_next": "### Explanation:\n1.",
+                  "b1_next": "Explanation:\n1. **",
+                  "b0_top": [
+                    [
+                      14374,
+                      "###",
+                      28.90625
+                    ],
+                    [
+                      69769,
+                      "Explanation",
+                      28.890625
+                    ]
+                  ],
+                  "b1_top": [
+                    [
+                      69769,
+                      "Explanation",
+                      28.90625
+                    ],
+                    [
+                      14374,
+                      "###",
+                      28.890625
+                    ]
+                  ],
+                  "round": {
+                    "pass_length": 4,
+                    "offset": 0,
+                    "candidates": [
+                      "#",
+                      " ",
+                      "3"
+                    ],
+                    "proposed_here": "#",
+                    "dropped_before": 3,
+                    "round_number": 157
+                  },
+                  "probe": {
+                    "whole_prefix": -0.015625,
+                    "one_token": -0.015625,
+                    "four_tokens": [
+                      -0.015625,
+                      -0.015625,
+                      -0.015625,
+                      -0.015625,
+                      -0.015625
+                    ],
+                    "leak": {
+                      "bitwise_equal": true,
+                      "max_change": 0.0
+                    },
+                    "real_candidates": -0.015625
+                  },
+                  "fp32": {
+                    "margin_b0_minus_b1": 0.0074253082275390625,
+                    "top": [
+                      [
+                        14374,
+                        "###",
+                        28.90589714050293
+                      ],
+                      [
+                        69769,
+                        "Explanation",
+                        28.89847183227539
+                      ],
+                      [
+                        10061,
+                        "Let",
+                        26.261489868164062
+                      ]
+                    ]
+                  },
+                  "b1_repeats_exactly": true
+                }
+              ]
+            },
+            "P4": {
+              "matched": "36/40",
+              "state_errors": 0,
+              "bad_ids": 0,
+              "accepted": 2875,
+              "proposed": 10934,
+              "compared_positions": 6381,
+              "margin_shift_std": 0.01718527992592254,
+              "margin_shift_max": 0.09375,
+              "b0_margin_quantiles": {
+                "0.001": 0.0,
+                "0.01": 0.078125,
+                "0.05": 0.375,
+                "0.5": 7.5625
+              },
+              "positions_with_margin_below": {
+                "0.0625": 41,
+                "0.125": 113,
+                "0.25": 209
+              },
+              "mismatches": [
+                {
+                  "pair": "P4",
+                  "prompt_id": "gsm8k/train/3620",
+                  "match": false,
+                  "first": 105,
+                  "accepted": 101,
+                  "proposed": 449,
+                  "rounds": 155,
+                  "state_errors": 0,
+                  "bad_ids": 0,
+                  "context": " of water in the tank after adding 16 gallons is equal to the full capacity \\( C \\). We can express this",
+                  "b0_token": [
+                    5025,
+                    " relationship"
+                  ],
+                  "b1_token": [
+                    438,
+                    " as"
+                  ],
+                  "b0_next": " relationship with the following equation:\n\n\\[\n\\frac{1}{3}",
+                  "b1_next": " as:\n\n\\[ \\frac{1}{3}C + 16",
+                  "b0_top": [
+                    [
+                      5025,
+                      " relationship",
+                      32.78125
+                    ],
+                    [
+                      438,
+                      " as",
+                      32.75
+                    ]
+                  ],
+                  "b1_top": [
+                    [
+                      5025,
+                      " relationship",
+                      32.78125
+                    ],
+                    [
+                      438,
+                      " as",
+                      32.78125
+                    ]
+                  ],
+                  "round": {
+                    "pass_length": 4,
+                    "offset": 1,
+                    "candidates": [
+                      " this",
+                      " as",
+                      " \\("
+                    ],
+                    "proposed_here": " as",
+                    "dropped_before": 2,
+                    "round_number": 66
+                  },
+                  "probe": {
+                    "whole_prefix": 0.0,
+                    "one_token": 0.0,
+                    "four_tokens": [
+                      0.03125,
+                      0.03125,
+                      0.03125,
+                      0.03125,
+                      0.03125
+                    ],
+                    "leak": {
+                      "bitwise_equal": true,
+                      "max_change": 0.0
+                    }
+                  },
+                  "fp32": {
+                    "margin_b0_minus_b1": 0.023868560791015625,
+                    "top": [
+                      [
+                        5025,
+                        " relationship",
+                        32.785152435302734
+                      ],
+                      [
+                        438,
+                        " as",
+                        32.76128387451172
+                      ],
+                      [
+                        6534,
+                        " situation",
+                        30.193897247314453
+                      ]
+                    ]
+                  },
+                  "b1_repeats_exactly": true
+                },
+                {
+                  "pair": "P4",
+                  "prompt_id": "gsm8k/train/5032",
+                  "match": false,
+                  "first": 39,
+                  "accepted": 95,
+                  "proposed": 342,
+                  "rounds": 126,
+                  "state_errors": 0,
+                  "bad_ids": 0,
+                  "context": " smartphone halfway, we need to calculate the charging times for each device separately and then sum them up.\n\n1. **Charging",
+                  "b0_token": [
+                    279,
+                    " the"
+                  ],
+                  "b1_token": [
+                    4120,
+                    " Time"
+                  ],
+                  "b0_next": " the Tablet Fully:**\n   - The portable battery charger takes 53",
+                  "b1_next": " Time for the Tablet:**\n   - The tablet takes 53 minutes",
+                  "b0_top": [
+                    [
+                      4120,
+                      " Time",
+                      31.828125
+                    ],
+                    [
+                      279,
+                      " the",
+                      31.828125
+                    ]
+                  ],
+                  "b1_top": [
+                    [
+                      4120,
+                      " Time",
+                      31.84375
+                    ],
+                    [
+                      279,
+                      " the",
+                      31.828125
+                    ]
+                  ],
+                  "round": {
+                    "pass_length": 3,
+                    "offset": 1,
+                    "candidates": [
+                      "arging",
+                      " times"
+                    ],
+                    "proposed_here": " times",
+                    "dropped_before": 2,
+                    "round_number": 26
+                  },
+                  "probe": {
+                    "whole_prefix": 0.0,
+                    "one_token": -0.015625,
+                    "four_tokens": [
+                      -0.015625,
+                      -0.015625,
+                      -0.015625,
+                      -0.015625,
+                      -0.015625
+                    ],
+                    "leak": {
+                      "bitwise_equal": true,
+                      "max_change": 0.0
+                    }
+                  },
+                  "fp32": {
+                    "margin_b0_minus_b1": -0.008394241333007812,
+                    "top": [
+                      [
+                        4120,
+                        " Time",
+                        31.828561782836914
+                      ],
+                      [
+                        279,
+                        " the",
+                        31.820167541503906
+                      ],
+                      [
+                        882,
+                        " time",
+                        30.518573760986328
+                      ]
+                    ]
+                  },
+                  "b1_repeats_exactly": true
+                },
+                {
+                  "pair": "P4",
+                  "prompt_id": "mbpp/prompt/4",
+                  "match": false,
+                  "first": 251,
+                  "accepted": 99,
+                  "proposed": 438,
+                  "rounds": 157,
+                  "state_errors": 0,
+                  "bad_ids": 0,
+                  "context": "2]\n    \n    return dp[n]\n\n# Example test\nassert count_ways(2) == 3\n```\n\n",
+                  "b0_token": [
+                    14374,
+                    "###"
+                  ],
+                  "b1_token": [
+                    69769,
+                    "Explanation"
+                  ],
+                  "b0_next": "### Explanation:\n1.",
+                  "b1_next": "Explanation:\n1. **",
+                  "b0_top": [
+                    [
+                      14374,
+                      "###",
+                      28.90625
+                    ],
+                    [
+                      69769,
+                      "Explanation",
+                      28.890625
+                    ]
+                  ],
+                  "b1_top": [
+                    [
+                      69769,
+                      "Explanation",
+                      28.921875
+                    ],
+                    [
+                      14374,
+                      "###",
+                      28.90625
+                    ]
+                  ],
+                  "round": {
+                    "pass_length": 4,
+                    "offset": 0,
+                    "candidates": [
+                      "assert",
+                      " count",
+                      "_"
+                    ],
+                    "proposed_here": "assert",
+                    "dropped_before": 3,
+                    "round_number": 154
+                  },
+                  "probe": {
+                    "whole_prefix": -0.015625,
+                    "one_token": -0.015625,
+                    "four_tokens": [
+                      -0.015625,
+                      -0.015625,
+                      -0.015625,
+                      -0.015625,
+                      -0.015625
+                    ],
+                    "leak": {
+                      "bitwise_equal": true,
+                      "max_change": 0.0
+                    },
+                    "real_candidates": -0.015625
+                  },
+                  "fp32": {
+                    "margin_b0_minus_b1": 0.0074253082275390625,
+                    "top": [
+                      [
+                        14374,
+                        "###",
+                        28.90589714050293
+                      ],
+                      [
+                        69769,
+                        "Explanation",
+                        28.89847183227539
+                      ],
+                      [
+                        10061,
+                        "Let",
+                        26.261489868164062
+                      ]
+                    ]
+                  },
+                  "b1_repeats_exactly": true
+                },
+                {
+                  "pair": "P4",
+                  "prompt_id": "alpaca/train/28687",
+                  "match": false,
+                  "first": 125,
+                  "accepted": 108,
+                  "proposed": 387,
+                  "rounds": 148,
+                  "state_errors": 0,
+                  "bad_ids": 0,
+                  "context": " real estate, etc.) and geographic regions can help reduce risk. No single investment is a guarantee, but diversification can help",
+                  "b0_token": [
+                    8865,
+                    " spread"
+                  ],
+                  "b1_token": [
+                    49360,
+                    " mitigate"
+                  ],
+                  "b0_next": " spread risk.\n\n3. **Market Conditions**: While it's difficult to predict",
+                  "b1_next": " mitigate the impact of poor performance in any one area.\n\n3. **Market",
+                  "b0_top": [
+                    [
+                      49360,
+                      " mitigate",
+                      24.875
+                    ],
+                    [
+                      8865,
+                      " spread",
+                      24.875
+                    ]
+                  ],
+                  "b1_top": [
+                    [
+                      49360,
+                      " mitigate",
+                      24.890625
+                    ],
+                    [
+                      8865,
+                      " spread",
+                      24.875
+                    ]
+                  ],
+                  "round": {
+                    "pass_length": 4,
+                    "offset": 1,
+                    "candidates": [
+                      " help",
+                      " reduce",
+                      " risk"
+                    ],
+                    "proposed_here": " reduce",
+                    "dropped_before": 0,
+                    "round_number": 71
+                  },
+                  "probe": {
+                    "whole_prefix": -0.015625,
+                    "one_token": -0.015625,
+                    "four_tokens": [
+                      -0.015625,
+                      -0.015625,
+                      -0.015625,
+                      -0.015625,
+                      -0.015625
+                    ],
+                    "leak": {
+                      "bitwise_equal": true,
+                      "max_change": 0.0
+                    }
+                  },
+                  "fp32": {
+                    "margin_b0_minus_b1": -0.0086669921875,
+                    "top": [
+                      [
+                        49360,
+                        " mitigate",
+                        24.876842498779297
+                      ],
+                      [
+                        8865,
+                        " spread",
+                        24.868175506591797
+                      ],
+                      [
+                        8172,
+                        " balance",
+                        23.949642181396484
+                      ]
+                    ]
+                  },
+                  "b1_repeats_exactly": true
+                }
+              ]
+            }
+          }
+        },
+        "vicuna_7b": {
+          "placement": {
+            "0": 17,
+            "1": 19
+          },
+          "b0_same_as_a10_recording": 38,
+          "b0_first_difference_from_a10": {
+            "mbpp/prompt/3": 8,
+            "mbpp/prompt/9": 129
+          },
+          "leak_prompts_bitwise_equal": 40,
+          "leak_prompts": 40,
+          "leak_max_change": 0.0,
+          "fp16_margin_error_std": 0.010822848624428973,
+          "pairs": {
+            "P1": {
+              "matched": "38/40",
+              "state_errors": 0,
+              "bad_ids": 0,
+              "accepted": 2585,
+              "proposed": 10241,
+              "compared_positions": 5733,
+              "margin_shift_std": 0.012132897644394096,
+              "margin_shift_max": 0.046875,
+              "b0_margin_quantiles": {
+                "0.001": 0.015625,
+                "0.01": 0.0859375,
+                "0.05": 0.46875,
+                "0.5": 6.828125
+              },
+              "positions_with_margin_below": {
+                "0.0625": 36,
+                "0.125": 75,
+                "0.25": 149
+              },
+              "mismatches": [
+                {
+                  "pair": "P1",
+                  "prompt_id": "mbpp/prompt/9",
+                  "match": false,
+                  "first": 129,
+                  "accepted": 91,
+                  "proposed": 402,
+                  "rounds": 134,
+                  "state_errors": 0,
+                  "bad_ids": 0,
+                  "context": "list. The `[:n]` slice returns a list of the first `n` elements of the input list.\n\n",
+                  "b0_token": [
+                    1762,
+                    "To"
+                  ],
+                  "b1_token": [
+                    10605,
+                    "Here"
+                  ],
+                  "b0_next": "To test the function, you can use the `assert` statement as shown",
+                  "b1_next": "Here's an example of how to use the function:\n```python",
+                  "b0_top": [
+                    [
+                      10605,
+                      "Here",
+                      23.734375
+                    ],
+                    [
+                      1762,
+                      "To",
+                      23.734375
+                    ]
+                  ],
+                  "b1_top": [
+                    [
+                      10605,
+                      "Here",
+                      23.734375
+                    ],
+                    [
+                      1762,
+                      "To",
+                      23.71875
+                    ]
+                  ],
+                  "round": {
+                    "pass_length": 4,
+                    "offset": 0,
+                    "candidates": [
+                      "The",
+                      "`",
+                      "array"
+                    ],
+                    "proposed_here": "The",
+                    "dropped_before": 1,
+                    "round_number": 90
+                  },
+                  "probe": {
+                    "whole_prefix": 0.0,
+                    "one_token": 0.0,
+                    "four_tokens": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "leak": {
+                      "bitwise_equal": true,
+                      "max_change": 0.0
+                    },
+                    "real_candidates": 0.0
+                  },
+                  "fp32": {
+                    "margin_b0_minus_b1": -0.0035877227783203125,
+                    "top": [
+                      [
+                        10605,
+                        "Here",
+                        23.731483459472656
+                      ],
+                      [
+                        1762,
+                        "To",
+                        23.727895736694336
+                      ],
+                      [
+                        3492,
+                        "You",
+                        23.5552921295166
+                      ]
+                    ]
+                  },
+                  "b1_repeats_exactly": true
+                },
+                {
+                  "pair": "P1",
+                  "prompt_id": "mbpp/prompt/4",
+                  "match": false,
+                  "first": 98,
+                  "accepted": 121,
+                  "proposed": 403,
+                  "rounds": 135,
+                  "state_errors": 0,
+                  "bad_ids": 0,
+                  "context": "1) * (n - 2)\n```\nThis function uses dynamic programming to count the number of ways to fill",
+                  "b0_token": [
+                    278,
+                    "the"
+                  ],
+                  "b1_token": [
+                    263,
+                    "a"
+                  ],
+                  "b0_next": "the 2x1 domino. If `n` is 2",
+                  "b1_next": "a 2x1 domino with 2x1 dominoes",
+                  "b0_top": [
+                    [
+                      278,
+                      "the",
+                      25.234375
+                    ],
+                    [
+                      263,
+                      "a",
+                      25.21875
+                    ]
+                  ],
+                  "b1_top": [
+                    [
+                      278,
+                      "the",
+                      25.234375
+                    ],
+                    [
+                      263,
+                      "a",
+                      25.234375
+                    ]
+                  ],
+                  "round": {
+                    "pass_length": 4,
+                    "offset": 2,
+                    "candidates": [
+                      "to",
+                      "fill",
+                      "a"
+                    ],
+                    "proposed_here": "a",
+                    "dropped_before": 0,
+                    "round_number": 62
+                  },
+                  "probe": {
+                    "whole_prefix": 0.0,
+                    "one_token": 0.015625,
+                    "four_tokens": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "leak": {
+                      "bitwise_equal": true,
+                      "max_change": 0.0
+                    }
+                  },
+                  "fp32": {
+                    "margin_b0_minus_b1": 0.0046405792236328125,
+                    "top": [
+                      [
+                        278,
+                        "the",
+                        25.22979736328125
+                      ],
+                      [
+                        263,
+                        "a",
+                        25.225156784057617
+                      ],
+                      [
+                        29871,
+                        "",
+                        21.17530059814453
+                      ]
+                    ]
+                  },
+                  "b1_repeats_exactly": true
+                }
+              ]
+            }
+          }
+        }
+      },
+      "verdict": "pass"
+    }
+  },
+  "run_log": "Submission (UTC): 20261203T144555190521Z\nScripts in order: exactness_probe.py\n\n===== exactness_probe.py =====\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.0/44.0 kB 2.1 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 74.7 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 375.8/375.8 kB 19.0 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.1/60.1 MB 28.3 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 26.9 MB/s eta 0:00:00\n[heartbeat 14:46:22Z] phase=load-qwen_7b\n\nFetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]\nFetching 13 files:   8%|▊         | 1/13 [00:04<00:48,  4.04s/it]\nFetching 13 files:  46%|████▌     | 6/13 [01:03<01:16, 10.86s/it]\nFetching 13 files: 100%|██████████| 13/13 [01:03<00:00,  4.86s/it]\n\nLoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]\nLoading checkpoint shards:  25%|██▌       | 1/4 [00:05<00:15,  5.17s/it]\nLoading checkpoint shards:  50%|█████     | 2/4 [00:11<00:12,  6.05s/it]\nLoading checkpoint shards:  75%|███████▌  | 3/4 [00:20<00:07,  7.38s/it]\nLoading checkpoint shards: 100%|██████████| 4/4 [00:33<00:00,  9.62s/it]\nLoading checkpoint shards: 100%|██████████| 4/4 [00:33<00:00,  8.46s/it]\n[heartbeat 14:48:55Z] phase=B0-qwen_7b step=1/40 eta=0m00s\n[heartbeat 14:49:57Z] phase=B0-qwen_7b step=5/40 eta=7m14s\n[heartbeat 14:51:13Z] phase=B0-qwen_7b step=10/40 eta=6m54s\n[heartbeat 14:52:38Z] phase=B0-qwen_7b step=15/40 eta=6m12s\n[heartbeat 14:54:00Z] phase=B0-qwen_7b step=20/40 eta=5m05s\n[heartbeat 14:55:05Z] phase=B0-qwen_7b step=25/40 eta=3m41s\n[heartbeat 14:55:48Z] phase=B0-qwen_7b step=30/40 eta=2m17s\n[heartbeat 14:56:09Z] phase=B0-qwen_7b step=35/40 eta=1m02s\n[heartbeat 14:56:27Z] phase=B0-qwen_7b step=40/40 eta=0m00s\n\nFetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]\nFetching 7 files:  29%|██▊       | 2/7 [00:00<00:00, 11.35it/s]\nFetching 7 files:  57%|█████▋    | 4/7 [00:03<00:02,  1.12it/s]\nFetching 7 files: 100%|██████████| 7/7 [00:03<00:00,  2.26it/s]\nYou are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message\nYou are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama_fast.LlamaTokenizerFast'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message.\n[heartbeat 14:57:32Z] phase=P2 step=1/40 eta=0m00s mismatches=0\n[heartbeat 14:58:21Z] phase=P2 step=5/40 eta=5m41s mismatches=0\n[heartbeat 14:59:15Z] phase=P2 step=10/40 eta=5m07s mismatches=0\n[heartbeat 15:00:39Z] phase=P2 step=15/40 eta=5m11s mismatches=1\n[heartbeat 15:02:01Z] phase=P2 step=20/40 eta=4m28s mismatches=2\n[heartbeat 15:02:54Z] phase=P2 step=25/40 eta=3m12s mismatches=2\n[heartbeat 15:03:28Z] phase=P2 step=30/40 eta=1m58s mismatches=2\n[heartbeat 15:03:45Z] phase=P2 step=35/40 eta=0m53s mismatches=2\n[heartbeat 15:04:01Z] phase=P2 step=40/40 eta=0m00s mismatches=2\n\nFetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]\nFetching 8 files:  12%|█▎        | 1/8 [00:00<00:00,  7.50it/s]\nFetching 8 files:  50%|█████     | 4/8 [00:05<00:06,  1.55s/it]\nFetching 8 files: 100%|██████████| 8/8 [00:05<00:00,  1.38it/s]\n[heartbeat 15:04:24Z] phase=P4 step=1/40 eta=0m00s mismatches=0\n[heartbeat 15:06:01Z] phase=P4 step=5/40 eta=11m14s mismatches=2\n[heartbeat 15:07:07Z] phase=P4 step=10/40 eta=8m07s mismatches=2\n[heartbeat 15:08:33Z] phase=P4 step=15/40 eta=6m54s mismatches=2\n[heartbeat 15:10:19Z] phase=P4 step=20/40 eta=5m55s mismatches=3\n[heartbeat 15:11:45Z] phase=P4 step=25/40 eta=4m24s mismatches=4\n[heartbeat 15:12:28Z] phase=P4 step=30/40 eta=2m41s mismatches=4\n[heartbeat 15:12:48Z] phase=P4 step=35/40 eta=1m11s mismatches=4\n[heartbeat 15:13:08Z] phase=P4 step=40/40 eta=0m00s mismatches=4\n[heartbeat 15:13:09Z] phase=load-vicuna_7b\n\nFetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]\nFetching 9 files:  11%|█         | 1/9 [00:00<00:01,  4.74it/s]\nFetching 9 files:  44%|████▍     | 4/9 [00:47<01:04, 12.85s/it]\nFetching 9 files: 100%|██████████| 9/9 [00:47<00:00,  5.29s/it]\n\nLoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]\nLoading checkpoint shards:  50%|█████     | 1/2 [00:17<00:17, 17.45s/it]\nLoading checkpoint shards: 100%|██████████| 2/2 [00:26<00:00, 12.58s/it]\nLoading checkpoint shards: 100%|██████████| 2/2 [00:26<00:00, 13.31s/it]\nThe following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n[heartbeat 15:14:33Z] phase=B0-vicuna_7b step=1/40 eta=0m00s\n[heartbeat 15:15:08Z] phase=B0-vicuna_7b step=5/40 eta=4m07s\n[heartbeat 15:15:44Z] phase=B0-vicuna_7b step=10/40 eta=3m31s\n[heartbeat 15:16:52Z] phase=B0-vicuna_7b step=15/40 eta=3m51s\n[heartbeat 15:18:04Z] phase=B0-vicuna_7b step=20/40 eta=3m31s\n[heartbeat 15:18:43Z] phase=B0-vicuna_7b step=25/40 eta=2m29s\n[heartbeat 15:19:17Z] phase=B0-vicuna_7b step=30/40 eta=1m34s\n[heartbeat 15:19:54Z] phase=B0-vicuna_7b step=35/40 eta=0m45s\n[heartbeat 15:20:36Z] phase=B0-vicuna_7b step=40/40 eta=0m00s\n\nFetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]\nFetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 909.80it/s]\n[heartbeat 15:21:28Z] phase=P1 step=1/40 eta=0m00s mismatches=0\n[heartbeat 15:21:55Z] phase=P1 step=5/40 eta=3m09s mismatches=0\n[heartbeat 15:22:18Z] phase=P1 step=10/40 eta=2m30s mismatches=0\n[heartbeat 15:23:14Z] phase=P1 step=15/40 eta=2m57s mismatches=0\n[heartbeat 15:24:35Z] phase=P1 step=20/40 eta=3m07s mismatches=2\n[heartbeat 15:25:04Z] phase=P1 step=25/40 eta=2m09s mismatches=2\n[heartbeat 15:25:25Z] phase=P1 step=30/40 eta=1m19s mismatches=2\n[heartbeat 15:25:53Z] phase=P1 step=35/40 eta=0m37s mismatches=2\n[heartbeat 15:26:22Z] phase=P1 step=40/40 eta=0m00s mismatches=2\n\nSubmission status: complete\n"
+}

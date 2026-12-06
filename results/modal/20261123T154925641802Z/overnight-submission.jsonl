@@ -1,0 +1,4 @@
+{"target": "vicuna_7b", "oracle": "test", "function_call": "fc-01M84HHTNT9QP8D1599CVP5S9A"}
+{"target": "qwen_7b", "oracle": "test", "function_call": "fc-01M84HHTZ5BXPVBDCD3VB8SK80"}
+{"target": "vicuna_7b", "oracle": "train", "function_call": "fc-01M84HHV8KR66E3REKG4K3XVDV"}
+{"target": "qwen_7b", "oracle": "train", "function_call": "fc-01M84HHVJ0ANXZNWA4K1HSHS5Q"}

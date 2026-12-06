@@ -1,0 +1,313 @@
+{
+  "verdict": "pass",
+  "pair": "P2",
+  "k": 3,
+  "max_new_tokens": 256,
+  "seed_cache": false,
+  "provenance": {
+    "git_sha": "1812446afda406e37b48760136f81d6fcec934b8",
+    "git_dirty": false,
+    "timestamp": "20261124T063633692969Z",
+    "replay_gpu": "Tesla T4",
+    "torch": "2.10.0+cu128",
+    "draft_revision": "9de84537b6aa98de634ad0fbb1608e9d6a019355",
+    "target_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "t2_sha256": "fe8bf05e3b77ff9460e9ff61f73bef4d28c1992cf0d9a2d773510d360506bcfb",
+    "inputs_sha256": "133e54e7fda48d97788a4af6bf82c389fc8ee709cacce06733366fd4c91fac68"
+  },
+  "job": {
+    "pair": "P2",
+    "k": 3,
+    "prompts_per_task": 20,
+    "t2_sha256": "fe8bf05e3b77ff9460e9ff61f73bef4d28c1992cf0d9a2d773510d360506bcfb",
+    "cost_ratio": 0.0623,
+    "max_minutes": 45,
+    "preflight_minutes": 5
+  },
+  "arms": {
+    "B1-baseline": {
+      "accepted": 5092,
+      "proposed": 27186,
+      "rounds": 9905,
+      "generated_tokens": 14976,
+      "draft_steps": 29686,
+      "cache_rounds": 0,
+      "acceptance": 0.18730228794232326,
+      "tokens_per_round": 1.5119636547198385,
+      "modeled_cost_per_token": 0.7848850026709402,
+      "cache_round_share": 0.0,
+      "per_task": {
+        "math": {
+          "accepted": 1899,
+          "proposed": 8338,
+          "rounds": 2975,
+          "generated_tokens": 4868,
+          "draft_steps": 8921,
+          "cache_rounds": 0,
+          "acceptance": 0.22775245862317103,
+          "tokens_per_round": 1.6363025210084035,
+          "modeled_cost_per_token": 0.7253036770747741,
+          "cache_round_share": 0.0
+        },
+        "code": {
+          "accepted": 1553,
+          "proposed": 9310,
+          "rounds": 3395,
+          "generated_tokens": 4937,
+          "draft_steps": 10175,
+          "cache_rounds": 0,
+          "acceptance": 0.16680988184747583,
+          "tokens_per_round": 1.4541973490427098,
+          "modeled_cost_per_token": 0.8160628924448046,
+          "cache_round_share": 0.0
+        },
+        "instruction": {
+          "accepted": 1313,
+          "proposed": 7704,
+          "rounds": 2835,
+          "generated_tokens": 4144,
+          "draft_steps": 8494,
+          "cache_rounds": 0,
+          "acceptance": 0.17043094496365524,
+          "tokens_per_round": 1.4617283950617284,
+          "modeled_cost_per_token": 0.8118185810810811,
+          "cache_round_share": 0.0
+        },
+        "summarization": {
+          "accepted": 327,
+          "proposed": 1834,
+          "rounds": 700,
+          "generated_tokens": 1027,
+          "draft_steps": 2096,
+          "cache_rounds": 0,
+          "acceptance": 0.17829880043620502,
+          "tokens_per_round": 1.467142857142857,
+          "modeled_cost_per_token": 0.8087446932814021,
+          "cache_round_share": 0.0
+        }
+      },
+      "prompts": 80
+    },
+    "B1-m1": {
+      "accepted": 5421,
+      "proposed": 26729,
+      "rounds": 9578,
+      "generated_tokens": 14976,
+      "draft_steps": 23397,
+      "cache_rounds": 1773,
+      "acceptance": 0.2028134236222829,
+      "tokens_per_round": 1.5635832115264148,
+      "modeled_cost_per_token": 0.7368878939636752,
+      "cache_round_share": 0.18511171434537482,
+      "per_task": {
+        "math": {
+          "accepted": 2116,
+          "proposed": 7920,
+          "rounds": 2760,
+          "generated_tokens": 4868,
+          "draft_steps": 5756,
+          "cache_rounds": 841,
+          "acceptance": 0.26717171717171717,
+          "tokens_per_round": 1.763768115942029,
+          "modeled_cost_per_token": 0.6406324568611339,
+          "cache_round_share": 0.30471014492753623
+        },
+        "code": {
+          "accepted": 1624,
+          "proposed": 9250,
+          "rounds": 3324,
+          "generated_tokens": 4937,
+          "draft_steps": 8396,
+          "cache_rounds": 523,
+          "acceptance": 0.17556756756756756,
+          "tokens_per_round": 1.4852587244283995,
+          "modeled_cost_per_token": 0.7792324893660117,
+          "cache_round_share": 0.15734055354993984
+        },
+        "instruction": {
+          "accepted": 1343,
+          "proposed": 7706,
+          "rounds": 2805,
+          "generated_tokens": 4144,
+          "draft_steps": 7486,
+          "cache_rounds": 307,
+          "acceptance": 0.17427978198806124,
+          "tokens_per_round": 1.477361853832442,
+          "modeled_cost_per_token": 0.7894251447876448,
+          "cache_round_share": 0.10944741532976827
+        },
+        "summarization": {
+          "accepted": 338,
+          "proposed": 1853,
+          "rounds": 689,
+          "generated_tokens": 1027,
+          "draft_steps": 1759,
+          "cache_rounds": 102,
+          "acceptance": 0.18240690771721532,
+          "tokens_per_round": 1.490566037735849,
+          "modeled_cost_per_token": 0.7775907497565725,
+          "cache_round_share": 0.14804063860667635
+        }
+      },
+      "prompts": 80
+    },
+    "T2-baseline": {
+      "accepted": 6793,
+      "proposed": 21929,
+      "rounds": 8209,
+      "generated_tokens": 14976,
+      "draft_steps": 24514,
+      "cache_rounds": 0,
+      "acceptance": 0.3097724474440239,
+      "tokens_per_round": 1.8243391399683275,
+      "modeled_cost_per_token": 0.6501216746794872,
+      "cache_round_share": 0.0,
+      "per_task": {
+        "math": {
+          "accepted": 2575,
+          "proposed": 6333,
+          "rounds": 2302,
+          "generated_tokens": 4868,
+          "draft_steps": 6882,
+          "cache_rounds": 0,
+          "acceptance": 0.4066003473867046,
+          "tokens_per_round": 2.114682884448306,
+          "modeled_cost_per_token": 0.5609590386195563,
+          "cache_round_share": 0.0
+        },
+        "code": {
+          "accepted": 2341,
+          "proposed": 7010,
+          "rounds": 2607,
+          "generated_tokens": 4937,
+          "draft_steps": 7814,
+          "cache_rounds": 0,
+          "acceptance": 0.33395149786019973,
+          "tokens_per_round": 1.8937476026083622,
+          "modeled_cost_per_token": 0.626658335021268,
+          "cache_round_share": 0.0
+        },
+        "instruction": {
+          "accepted": 1489,
+          "proposed": 6935,
+          "rounds": 2661,
+          "generated_tokens": 4144,
+          "draft_steps": 7940,
+          "cache_rounds": 0,
+          "acceptance": 0.21470800288392214,
+          "tokens_per_round": 1.5573092822247276,
+          "modeled_cost_per_token": 0.7615014478764479,
+          "cache_round_share": 0.0
+        },
+        "summarization": {
+          "accepted": 388,
+          "proposed": 1651,
+          "rounds": 639,
+          "generated_tokens": 1027,
+          "draft_steps": 1878,
+          "cache_rounds": 0,
+          "acceptance": 0.2350090854027862,
+          "tokens_per_round": 1.6071987480438186,
+          "modeled_cost_per_token": 0.7361240506329114,
+          "cache_round_share": 0.0
+        }
+      },
+      "prompts": 80
+    },
+    "T2-m1": {
+      "accepted": 6776,
+      "proposed": 22411,
+      "rounds": 8224,
+      "generated_tokens": 14976,
+      "draft_steps": 19662,
+      "cache_rounds": 1636,
+      "acceptance": 0.3023515238052742,
+      "tokens_per_round": 1.821011673151751,
+      "modeled_cost_per_token": 0.6309390090811966,
+      "cache_round_share": 0.19892996108949415,
+      "per_task": {
+        "math": {
+          "accepted": 2562,
+          "proposed": 6562,
+          "rounds": 2315,
+          "generated_tokens": 4868,
+          "draft_steps": 4606,
+          "cache_rounds": 774,
+          "acceptance": 0.39042974702834504,
+          "tokens_per_round": 2.1028077753779697,
+          "modeled_cost_per_token": 0.5345016023007396,
+          "cache_round_share": 0.33434125269978404
+        },
+        "code": {
+          "accepted": 2342,
+          "proposed": 7121,
+          "rounds": 2605,
+          "generated_tokens": 4937,
+          "draft_steps": 6381,
+          "cache_rounds": 476,
+          "acceptance": 0.3288863923606235,
+          "tokens_per_round": 1.8952015355086371,
+          "modeled_cost_per_token": 0.6081702045776787,
+          "cache_round_share": 0.18272552783109405
+        },
+        "instruction": {
+          "accepted": 1486,
+          "proposed": 7043,
+          "rounds": 2663,
+          "generated_tokens": 4144,
+          "draft_steps": 7066,
+          "cache_rounds": 295,
+          "acceptance": 0.21098963509867955,
+          "tokens_per_round": 1.5561396920766053,
+          "modeled_cost_per_token": 0.7488445463320463,
+          "cache_round_share": 0.11077731881336839
+        },
+        "summarization": {
+          "accepted": 386,
+          "proposed": 1685,
+          "rounds": 641,
+          "generated_tokens": 1027,
+          "draft_steps": 1609,
+          "cache_rounds": 91,
+          "acceptance": 0.229080118694362,
+          "tokens_per_round": 1.6021840873634945,
+          "modeled_cost_per_token": 0.721753359298929,
+          "cache_round_share": 0.1419656786271451
+        }
+      },
+      "prompts": 80
+    }
+  },
+  "t2": {
+    "config": {
+      "rank": 16,
+      "lr": 0.001,
+      "epochs": 4,
+      "schedule_epochs": 4
+    },
+    "merge_error": 4.1961669921875e-05
+  },
+  "prompts": 80,
+  "vs_b1_baseline": {
+    "B1-baseline": {
+      "acceptance_pp": 0.0,
+      "tokens_per_round": 1.0,
+      "modeled_cost": 1.0
+    },
+    "B1-m1": {
+      "acceptance_pp": 1.5511135679959653,
+      "tokens_per_round": 1.0341407391939863,
+      "modeled_cost": 0.9388482280283961
+    },
+    "T2-baseline": {
+      "acceptance_pp": 12.247015950170063,
+      "tokens_per_round": 1.2066025094408577,
+      "modeled_cost": 0.8283018180588781
+    },
+    "T2-m1": {
+      "acceptance_pp": 11.504923586295094,
+      "tokens_per_round": 1.2044017509727627,
+      "modeled_cost": 0.8038617210599387
+    }
+  }
+}

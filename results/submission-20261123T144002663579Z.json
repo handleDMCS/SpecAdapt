@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "timestamp": "20261123T144002663579Z",
+  "scripts": [
+    "modal/stage1_smoke.py"
+  ],
+  "script_sha256": {
+    "modal/stage1_smoke.py": "41ce27295455d928e21cf29fc76366b7c376a2f6d941f2a010a2a98ab53d5219"
+  },
+  "cache_owner": "dungg1810",
+  "status": "complete",
+  "error": null,
+  "elapsed_seconds": 351.987,
+  "outputs": {
+    "smoke_replay.json": {
+      "P1": {
+        "accepted": 2576,
+        "proposed": 10272,
+        "acceptance": 0.2507788161993769,
+        "live_acceptance": 0.25190243902439025,
+        "delta": 0.0011236228250133262,
+        "passed": true,
+        "recording_gpu": "NVIDIA A10",
+        "replay_gpu": "Tesla T4",
+        "git_sha": "8c3dea71b29c4e2652ab0296aacf69a344a5e1bb",
+        "draft_revision": "9de84537b6aa98de634ad0fbb1608e9d6a019355",
+        "target_revision": "3321f76e3f527bd14065daf69dad9344000a201d"
+      },
+      "P2": {
+        "accepted": 2467,
+        "proposed": 12101,
+        "acceptance": 0.2038674489711594,
+        "live_acceptance": 0.20204182446896096,
+        "delta": 0.0018256245021984474,
+        "passed": true,
+        "recording_gpu": "NVIDIA A10",
+        "replay_gpu": "Tesla T4",
+        "git_sha": "8c3dea71b29c4e2652ab0296aacf69a344a5e1bb",
+        "draft_revision": "9de84537b6aa98de634ad0fbb1608e9d6a019355",
+        "target_revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+      },
+      "P4": {
+        "accepted": 2879,
+        "proposed": 10903,
+        "acceptance": 0.26405576446849494,
+        "live_acceptance": 0.2635289808625584,
+        "delta": 0.0005267836059365538,
+        "passed": true,
+        "recording_gpu": "NVIDIA A10",
+        "replay_gpu": "Tesla T4",
+        "git_sha": "8c3dea71b29c4e2652ab0296aacf69a344a5e1bb",
+        "draft_revision": "aca9b687d1425f863dcf5de9a4c96e3fe36266dd",
+        "target_revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+      }
+    }
+  },
+  "run_log": "Submission (UTC): 20261123T144002663579Z\nScripts in order: modal/stage1_smoke.py\n\n===== modal/stage1_smoke.py =====\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.0/44.0 kB 1.3 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 87.3 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 375.8/375.8 kB 16.6 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.1/60.1 MB 33.4 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 25.5 MB/s eta 0:00:00\n\nFetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]\nFetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  5.67it/s]\nFetching 4 files:  75%|███████▌  | 3/4 [00:00<00:00,  3.43it/s]\nFetching 4 files: 100%|██████████| 4/4 [00:00<00:00,  4.77it/s]\n\nFetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]\nFetching 7 files:  57%|█████▋    | 4/7 [00:02<00:02,  1.48it/s]\nFetching 7 files: 100%|██████████| 7/7 [00:02<00:00,  2.58it/s]\nYou are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message\nYou are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama_fast.LlamaTokenizerFast'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message.\nP1: live=0.251902, replay=0.250779, delta=0.001124\n\nFetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]\nFetching 5 files:  20%|██        | 1/5 [00:00<00:00,  7.92it/s]\nFetching 5 files:  60%|██████    | 3/5 [00:00<00:00, 14.28it/s]\nFetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 22.01it/s]\n\nFetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]\nFetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 21700.02it/s]\nP2: live=0.202042, replay=0.203867, delta=0.001826\n\nFetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]\nFetching 8 files:  38%|███▊      | 3/8 [00:00<00:00, 28.58it/s]\nFetching 8 files:  75%|███████▌  | 6/8 [00:04<00:01,  1.14it/s]\nFetching 8 files: 100%|██████████| 8/8 [00:04<00:00,  1.78it/s]\nP4: live=0.263529, replay=0.264056, delta=0.000527\n\nSubmission status: complete\n"
+}

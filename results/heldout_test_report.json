@@ -1,0 +1,2717 @@
+{
+  "schema_version": 1,
+  "lock_sha256": "037072a39926b503e34d31407187ae97307ce2321956361c421ceb59b5e7eb05",
+  "branch": "B.a",
+  "failed_claims": [],
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 42,
+    "interval": "2.5th to 97.5th percentile",
+    "unit": "prompt, resampled within its task, the same draw for every arm"
+  },
+  "pairs": {
+    "P1": {
+      "thesis_name": "P1",
+      "run": "20261204T141206916194Z",
+      "validation_run": "20261204T050520390252Z",
+      "cost_ratio": 0.0575,
+      "prompts": {
+        "test": 400,
+        "validation": 320
+      },
+      "provenance": {
+        "git_sha": "392ced208ee325e732aaae1465127c33ffe74b5d",
+        "git_dirty": false,
+        "timestamp": "20261204T141206916194Z",
+        "replay_gpu": "Tesla T4",
+        "torch": "2.10.0+cu128",
+        "draft_revision": "9de84537b6aa98de634ad0fbb1608e9d6a019355",
+        "target_revision": "3321f76e3f527bd14065daf69dad9344000a201d",
+        "t2_sha256": "67959a571603d9be20842b019109b684b7a91e7caf8cf34ba0d1413be9a26787",
+        "inputs_sha256": "133e54e7fda48d97788a4af6bf82c389fc8ee709cacce06733366fd4c91fac68",
+        "t1_sha256": "0a84c05249ce8a9c15e15cbb8d80d3429ef75bda475726f9a8c339bde23ac764",
+        "heldout_inputs_sha256": "93d162b2a375dd77edfb4496875c7f6cad8aec94db1dab18607651f88bc081ba",
+        "test_recording_gpu": "NVIDIA A10",
+        "test_oracle_sha256": {
+          "core.jsonl": "cf759a94fe06072eb238b554c09a8b4f236f94025ea447c49ab28f3dde51ef8f",
+          "expansion.jsonl": "5e46df96b0844531ef0120078b25c1a3e49b1ba91dcceb553a5cf722e0581cc2"
+        }
+      },
+      "controls": {
+        "B1-k3": {
+          "accepted": 19817,
+          "proposed": 79588,
+          "rounds": 26563,
+          "draft_steps": 79689,
+          "acceptance": 0.24899482334020204,
+          "stored": {
+            "accepted": 19817,
+            "proposed": 79588,
+            "rounds": 26563,
+            "draft_steps": 79689
+          },
+          "passed": true
+        },
+        "T2-k3": {
+          "accepted": 24732,
+          "proposed": 63853,
+          "rounds": 21656,
+          "draft_steps": 64487,
+          "acceptance": 0.38732714202934865,
+          "stored": {
+            "accepted": 24732,
+            "proposed": 63853,
+            "rounds": 21656,
+            "draft_steps": 64487
+          },
+          "passed": true
+        },
+        "T1-k3": {
+          "accepted": 21614,
+          "proposed": 72883,
+          "rounds": 24768,
+          "draft_steps": 73730,
+          "acceptance": 0.29655749626113087,
+          "stored": {
+            "accepted": 21614,
+            "proposed": 72883
+          },
+          "gap_pp": 0.0,
+          "tolerance_pp": 0.1,
+          "passed": true
+        }
+      },
+      "cheapest": {
+        "test": "T2-logistic-m1",
+        "validation": "T2-logistic-m1"
+      },
+      "arms": {
+        "B1-k3": {
+          "test": {
+            "acceptance": 0.26115127069752764,
+            "tokens_per_call": 1.7808336533632685,
+            "draft_steps": 101552,
+            "mean_draft_length": 3.0,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.658398553489375,
+            "relative_cost": 1.0,
+            "accepted": 26481,
+            "proposed": 101401,
+            "rounds": 33851,
+            "generated_tokens": 60283,
+            "acceptance_interval": {
+              "value": 0.26115127069752764,
+              "low": 0.25353293215325123,
+              "high": 0.2691136330754201
+            },
+            "relative_cost_interval": {
+              "value": 1.0,
+              "low": 1.0,
+              "high": 1.0
+            }
+          },
+          "validation": {
+            "acceptance": 0.24899482334020204,
+            "tokens_per_call": 1.7448706847871098,
+            "draft_steps": 79689,
+            "mean_draft_length": 3.0,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.6719695678439664,
+            "relative_cost": 1.0,
+            "accepted": 19817,
+            "proposed": 79588,
+            "rounds": 26563,
+            "generated_tokens": 46349
+          }
+        },
+        "T1-k3": {
+          "test": {
+            "acceptance": 0.29853132710003283,
+            "tokens_per_call": 1.8760464320169297,
+            "draft_steps": 95614,
+            "mean_draft_length": 2.9436716148507767,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.6242357712788017,
+            "relative_cost": 0.9481123067031091,
+            "accepted": 28193,
+            "proposed": 94439,
+            "rounds": 32133,
+            "generated_tokens": 60283,
+            "acceptance_interval": {
+              "value": 0.29853132710003283,
+              "low": 0.2903980767975768,
+              "high": 0.3071113786266925
+            },
+            "relative_cost_interval": {
+              "value": 0.9481123067031091,
+              "low": 0.9413425366447623,
+              "high": 0.9545799941831774
+            }
+          },
+          "validation": {
+            "acceptance": 0.29655749626113087,
+            "tokens_per_call": 1.8713259043927648,
+            "draft_steps": 73730,
+            "mean_draft_length": 2.94702842377261,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.6258489935057929,
+            "relative_cost": 0.931365084752048,
+            "accepted": 21614,
+            "proposed": 72883,
+            "rounds": 24768,
+            "generated_tokens": 46349
+          }
+        },
+        "T2-k3": {
+          "test": {
+            "acceptance": 0.38138779797786876,
+            "tokens_per_call": 2.123762550642945,
+            "draft_steps": 84563,
+            "mean_draft_length": 2.9562444953320415,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.5515215317751273,
+            "relative_cost": 0.8376712385714977,
+            "accepted": 31950,
+            "proposed": 83773,
+            "rounds": 28385,
+            "generated_tokens": 60283,
+            "acceptance_interval": {
+              "value": 0.38138779797786876,
+              "low": 0.37216644162515783,
+              "high": 0.39131420360193886
+            },
+            "relative_cost_interval": {
+              "value": 0.8376712385714977,
+              "low": 0.8278299556697825,
+              "high": 0.8475554196460123
+            }
+          },
+          "validation": {
+            "acceptance": 0.38732714202934865,
+            "tokens_per_call": 2.140238271148873,
+            "draft_steps": 64487,
+            "mean_draft_length": 2.95289988917621,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.5472394765798615,
+            "relative_cost": 0.8143813392259638,
+            "accepted": 24732,
+            "proposed": 63853,
+            "rounds": 21656,
+            "generated_tokens": 46349
+          }
+        },
+        "B1-k3-m1": {
+          "test": {
+            "acceptance": 0.2785457645697582,
+            "tokens_per_call": 1.8326999665582342,
+            "draft_steps": 71525,
+            "mean_draft_length": 3.0,
+            "cache_hit_rate": 0.2751649287082358,
+            "modeled_cost": 0.6138660567655889,
+            "relative_cost": 0.9323624019406282,
+            "accepted": 27444,
+            "proposed": 98526,
+            "rounds": 32893,
+            "generated_tokens": 60283,
+            "acceptance_interval": {
+              "value": 0.2785457645697582,
+              "low": 0.27044612924730926,
+              "high": 0.287055350810937
+            },
+            "relative_cost_interval": {
+              "value": 0.9323624019406282,
+              "low": 0.922509950546855,
+              "high": 0.9410557417284005
+            }
+          },
+          "validation": null
+        },
+        "T0-b1-m1-entropy": {
+          "test": {
+            "acceptance": 0.2626504458858792,
+            "tokens_per_call": 1.881668071292568,
+            "draft_steps": 47049,
+            "mean_draft_length": 1.937144974067671,
+            "cache_hit_rate": 0.24168929675063208,
+            "modeled_cost": 0.5763203141847618,
+            "relative_cost": 0.8753365436943692,
+            "accepted": 28304,
+            "proposed": 107763,
+            "rounds": 32037,
+            "generated_tokens": 60283,
+            "acceptance_interval": {
+              "value": 0.2626504458858792,
+              "low": 0.25422501703810335,
+              "high": 0.2714621617954707
+            },
+            "relative_cost_interval": {
+              "value": 0.8753365436943692,
+              "low": 0.8624995050327535,
+              "high": 0.8871716588646322
+            }
+          },
+          "validation": {
+            "acceptance": 0.2588558869393318,
+            "tokens_per_call": 1.8319762845849803,
+            "draft_steps": 36114,
+            "mean_draft_length": 1.850971147440168,
+            "cache_hit_rate": 0.22873517786561265,
+            "modeled_cost": 0.5906611793134695,
+            "relative_cost": 0.8789998946062733,
+            "accepted": 21082,
+            "proposed": 81443,
+            "rounds": 25300,
+            "generated_tokens": 46349
+          }
+        },
+        "T2-k3-m1": {
+          "test": {
+            "acceptance": 0.36811638268760744,
+            "tokens_per_call": 2.0885909295638014,
+            "draft_steps": 61601,
+            "mean_draft_length": 2.954910110187512,
+            "cache_hit_rate": 0.28309600526625783,
+            "modeled_cost": 0.5375488529104391,
+            "relative_cost": 0.8164490187008192,
+            "accepted": 31478,
+            "proposed": 85511,
+            "rounds": 28863,
+            "generated_tokens": 60283,
+            "acceptance_interval": {
+              "value": 0.36811638268760744,
+              "low": 0.3589836323829645,
+              "high": 0.37779910192055155
+            },
+            "relative_cost_interval": {
+              "value": 0.8164490187008192,
+              "low": 0.8052193646966828,
+              "high": 0.8274061412473113
+            }
+          },
+          "validation": {
+            "acceptance": 0.3730130750011496,
+            "tokens_per_call": 2.1022814895450628,
+            "draft_steps": 47708,
+            "mean_draft_length": 2.9511571330547066,
+            "cache_hit_rate": 0.27287159250691706,
+            "modeled_cost": 0.5348596517724222,
+            "relative_cost": 0.7959581465698435,
+            "accepted": 24335,
+            "proposed": 65239,
+            "rounds": 22047,
+            "generated_tokens": 46349
+          }
+        },
+        "T2-entropy": {
+          "test": {
+            "acceptance": 0.40607035817815557,
+            "tokens_per_call": 2.2095444049408055,
+            "draft_steps": 82358,
+            "mean_draft_length": 2.993842319393029,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.5311378829852529,
+            "relative_cost": 0.8067118011884031,
+            "accepted": 33059,
+            "proposed": 81412,
+            "rounds": 27283,
+            "generated_tokens": 60283,
+            "acceptance_interval": {
+              "value": 0.40607035817815557,
+              "low": 0.39760607051370583,
+              "high": 0.41471315910486256
+            },
+            "relative_cost_interval": {
+              "value": 0.8067118011884031,
+              "low": 0.7956275313973886,
+              "high": 0.8177423035216622
+            }
+          },
+          "validation": {
+            "acceptance": 0.413189448441247,
+            "tokens_per_call": 2.256194324100667,
+            "draft_steps": 63318,
+            "mean_draft_length": 3.0558341040743806,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.5217757664674535,
+            "relative_cost": 0.7764871973913728,
+            "accepted": 25845,
+            "proposed": 62550,
+            "rounds": 20543,
+            "generated_tokens": 46349
+          }
+        },
+        "T2-logistic": {
+          "test": {
+            "acceptance": 0.41212263917116937,
+            "tokens_per_call": 2.225614708705604,
+            "draft_steps": 81535,
+            "mean_draft_length": 2.9882226980728053,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.5270849576165751,
+            "relative_cost": 0.8005560686959817,
+            "accepted": 33255,
+            "proposed": 80692,
+            "rounds": 27086,
+            "generated_tokens": 60283,
+            "acceptance_interval": {
+              "value": 0.41212263917116937,
+              "low": 0.40345179985602014,
+              "high": 0.4210440047638867
+            },
+            "relative_cost_interval": {
+              "value": 0.8005560686959817,
+              "low": 0.7894162147419489,
+              "high": 0.8115497349793138
+            }
+          },
+          "validation": {
+            "acceptance": 0.4216380346182574,
+            "tokens_per_call": 2.269673375446844,
+            "draft_steps": 62268,
+            "mean_draft_length": 3.024484599187111,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.5178409458672247,
+            "relative_cost": 0.7706315444146261,
+            "accepted": 25967,
+            "proposed": 61586,
+            "rounds": 20421,
+            "generated_tokens": 46349
+          }
+        },
+        "T2-logistic-m1": {
+          "test": {
+            "acceptance": 0.31752618434921326,
+            "tokens_per_call": 2.2403374461126804,
+            "draft_steps": 56841,
+            "mean_draft_length": 2.727250761126951,
+            "cache_hit_rate": 0.23097220157573956,
+            "modeled_cost": 0.5005782310104009,
+            "relative_cost": 0.7602966749508191,
+            "accepted": 33439,
+            "proposed": 105311,
+            "rounds": 26908,
+            "generated_tokens": 60283,
+            "acceptance_interval": {
+              "value": 0.31752618434921326,
+              "low": 0.3088320058098614,
+              "high": 0.3267357680464271
+            },
+            "relative_cost_interval": {
+              "value": 0.7602966749508191,
+              "low": 0.7467379780589868,
+              "high": 0.7737065846060455
+            }
+          },
+          "validation": {
+            "acceptance": 0.32507530967588716,
+            "tokens_per_call": 2.27479754601227,
+            "draft_steps": 45065,
+            "mean_draft_length": 2.8150434673050273,
+            "cache_hit_rate": 0.2209079754601227,
+            "modeled_cost": 0.4955066452350644,
+            "relative_cost": 0.7373944728254758,
+            "accepted": 26007,
+            "proposed": 80003,
+            "rounds": 20375,
+            "generated_tokens": 46349
+          }
+        }
+      },
+      "claims": {
+        "C1": {
+          "claim": "LoRA raises acceptance",
+          "holds": true,
+          "test": {
+            "lora_gain_pp": {
+              "arm": "T2-k3",
+              "reference": "B1-k3",
+              "value": 12.023652728034111,
+              "low": 11.241523198787837,
+              "high": 12.827099678562467
+            }
+          },
+          "validation": {
+            "lora_gain_pp": {
+              "arm": "T2-k3",
+              "reference": "B1-k3",
+              "value": 13.83323186891466
+            }
+          }
+        },
+        "C2": {
+          "claim": "LoRA gains more than the output adapter, which gains over B1",
+          "holds": true,
+          "test": {
+            "output_adapter_gain_pp": {
+              "arm": "T1-k3",
+              "reference": "B1-k3",
+              "value": 3.738005640250519,
+              "low": 3.3095750172749736,
+              "high": 4.190448359390518
+            },
+            "lora_over_output_adapter_pp": {
+              "arm": "T2-k3",
+              "reference": "T1-k3",
+              "value": 8.285647087783593,
+              "low": 7.672973751194303,
+              "high": 8.900708008422079
+            }
+          },
+          "validation": {
+            "output_adapter_gain_pp": {
+              "arm": "T1-k3",
+              "reference": "B1-k3",
+              "value": 4.7562672920928835
+            },
+            "lora_over_output_adapter_pp": {
+              "arm": "T2-k3",
+              "reference": "T1-k3",
+              "value": 9.076964576821778
+            }
+          }
+        },
+        "C3": {
+          "claim": "both stopping rules lower the trained drafter's cost",
+          "holds": true,
+          "test": {
+            "logistic_cost_cut": {
+              "arm": "T2-logistic",
+              "reference": "T2-k3",
+              "value": 0.04430756144714898,
+              "low": 0.039520916884478056,
+              "high": 0.04915480391685101
+            },
+            "entropy_cost_cut": {
+              "arm": "T2-entropy",
+              "reference": "T2-k3",
+              "value": 0.036958935627168676,
+              "low": 0.03222450588489045,
+              "high": 0.041618863141551
+            }
+          },
+          "validation": {
+            "logistic_cost_cut": {
+              "arm": "T2-logistic",
+              "reference": "T2-k3",
+              "value": 0.053721509450253446
+            },
+            "entropy_cost_cut": {
+              "arm": "T2-entropy",
+              "reference": "T2-k3",
+              "value": 0.046531201059454186
+            }
+          }
+        },
+        "C4": {
+          "claim": "the two rules are nearly level (reported)",
+          "holds": null,
+          "test": {
+            "logistic_minus_entropy_cost": {
+              "arm": "T2-logistic",
+              "reference": "T2-entropy",
+              "value": -0.00405292536867774,
+              "low": -0.0051680091497042615,
+              "high": -0.002928260789358087
+            }
+          },
+          "validation": {
+            "logistic_minus_entropy_cost": {
+              "arm": "T2-logistic",
+              "reference": "T2-entropy",
+              "value": -0.003934820600228761
+            }
+          }
+        },
+        "C5": {
+          "claim": "the bridge lowers the trained drafter's cost",
+          "holds": true,
+          "test": {
+            "bridge_cut_fixed_k": {
+              "arm": "T2-k3-m1",
+              "reference": "T2-k3",
+              "value": 0.02533478397428246,
+              "low": 0.0183033634533052,
+              "high": 0.03315490248144319
+            },
+            "bridge_cut_logistic": {
+              "arm": "T2-logistic-m1",
+              "reference": "T2-logistic",
+              "value": 0.0502892868087812,
+              "low": 0.04062884471569928,
+              "high": 0.0609297743508021
+            }
+          },
+          "validation": {
+            "bridge_cut_fixed_k": {
+              "arm": "T2-k3-m1",
+              "reference": "T2-k3",
+              "value": 0.022622316805086418
+            },
+            "bridge_cut_logistic": {
+              "arm": "T2-logistic-m1",
+              "reference": "T2-logistic",
+              "value": 0.04312965363284904
+            }
+          }
+        },
+        "C6": {
+          "claim": "the full method is the cheapest of the nine",
+          "holds": true,
+          "test": {
+            "full_method_cut_vs_b1": {
+              "arm": "T2-logistic-m1",
+              "reference": "B1-k3",
+              "value": 0.2397033250491809,
+              "low": 0.2262934153939545,
+              "high": 0.2532620219410132
+            },
+            "full_method_cut_vs_next_cheapest": {
+              "arm": "T2-logistic-m1",
+              "reference": "T2-logistic",
+              "value": 0.0502892868087812,
+              "low": 0.04062884471569928,
+              "high": 0.0609297743508021
+            }
+          },
+          "validation": {
+            "full_method_cut_vs_b1": {
+              "arm": "T2-logistic-m1",
+              "reference": "B1-k3",
+              "value": 0.26260552717452423
+            },
+            "full_method_cut_vs_next_cheapest": {
+              "arm": "T2-logistic-m1",
+              "reference": "T2-logistic",
+              "value": 0.04312965363284904
+            }
+          }
+        },
+        "C7": {
+          "claim": "training-free T0 is cheaper than B1",
+          "holds": true,
+          "test": {
+            "t0_cut_vs_b1": {
+              "arm": "T0-b1-m1-entropy",
+              "reference": "B1-k3",
+              "value": 0.1246634563056308,
+              "low": 0.11282834113536774,
+              "high": 0.13750049496724645
+            },
+            "t0_share_recovered": {
+              "arm": "T0-b1-m1-entropy",
+              "reference": "T2-logistic-m1",
+              "value": 0.5200739550861595,
+              "low": 0.4863593340327535,
+              "high": 0.5540874854983491
+            }
+          },
+          "validation": {
+            "t0_cut_vs_b1": {
+              "arm": "T0-b1-m1-entropy",
+              "reference": "B1-k3",
+              "value": 0.12100010539372674
+            },
+            "t0_share_recovered": {
+              "arm": "T0-b1-m1-entropy",
+              "reference": "T2-logistic-m1",
+              "value": 0.460767550080207
+            }
+          }
+        },
+        "C8": {
+          "claim": "the bridge helps the untrained drafter (condition on P2 only)",
+          "holds": null,
+          "test": {
+            "bridge_gain_untrained_pp": {
+              "arm": "B1-k3-m1",
+              "reference": "B1-k3",
+              "value": 1.7394493872230576,
+              "low": 1.2380624936952251,
+              "high": 2.3240774252164074
+            },
+            "bridge_cut_untrained": {
+              "arm": "B1-k3-m1",
+              "reference": "B1-k3",
+              "value": 0.06763759805937175,
+              "low": 0.05894425827159955,
+              "high": 0.07749004945314499
+            }
+          },
+          "validation": {}
+        }
+      },
+      "gains": {
+        "test": {
+          "math": {
+            "prompts": 100,
+            "B1-k3": {
+              "acceptance": 0.296023296023296,
+              "accepted": 6506,
+              "proposed": 21978
+            },
+            "T1-k3": {
+              "acceptance": 0.3469540115468843,
+              "accepted": 6971,
+              "proposed": 20092,
+              "gain_pp": {
+                "value": 5.09307155235883,
+                "low": 4.1951848387160275,
+                "high": 6.009617774768711
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.4503224333732808,
+              "accepted": 7891,
+              "proposed": 17523,
+              "gain_pp": {
+                "value": 15.429913734998479,
+                "low": 13.954989043655566,
+                "high": 16.95797932541288
+              }
+            }
+          },
+          "code": {
+            "prompts": 100,
+            "B1-k3": {
+              "acceptance": 0.21603383547973198,
+              "accepted": 9092,
+              "proposed": 42086
+            },
+            "T1-k3": {
+              "acceptance": 0.27992765765046945,
+              "accepted": 10525,
+              "proposed": 37599,
+              "gain_pp": {
+                "value": 6.389382217073747,
+                "low": 5.684750151727706,
+                "high": 7.122936412470834
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.3724656738326045,
+              "accepted": 12180,
+              "proposed": 32701,
+              "gain_pp": {
+                "value": 15.64318383528725,
+                "low": 14.279820495132194,
+                "high": 17.110744888749483
+              }
+            }
+          },
+          "instruction": {
+            "prompts": 100,
+            "B1-k3": {
+              "acceptance": 0.287646782527008,
+              "accepted": 6124,
+              "proposed": 21290
+            },
+            "T1-k3": {
+              "acceptance": 0.2857074933434766,
+              "accepted": 6009,
+              "proposed": 21032,
+              "gain_pp": {
+                "value": -0.19392891835313675,
+                "low": -1.0432646250303281,
+                "high": 0.7450417422930276
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.31599324928025413,
+              "accepted": 6366,
+              "proposed": 20146,
+              "gain_pp": {
+                "value": 2.8346466753246147,
+                "low": 1.740156747534468,
+                "high": 4.084975061742199
+              }
+            }
+          },
+          "summarization": {
+            "prompts": 100,
+            "B1-k3": {
+              "acceptance": 0.2965663363868636,
+              "accepted": 4759,
+              "proposed": 16047
+            },
+            "T1-k3": {
+              "acceptance": 0.2982947314838381,
+              "accepted": 4688,
+              "proposed": 15716,
+              "gain_pp": {
+                "value": 0.17283950969745332,
+                "low": -0.4513943080384462,
+                "high": 0.832028713258066
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.411325822577035,
+              "accepted": 5513,
+              "proposed": 13403,
+              "gain_pp": {
+                "value": 11.47594861901714,
+                "low": 9.865682367024196,
+                "high": 13.086005486664634
+              }
+            }
+          },
+          "code/humaneval": {
+            "prompts": 50,
+            "B1-k3": {
+              "acceptance": 0.23618521341463414,
+              "accepted": 4958,
+              "proposed": 20992
+            },
+            "T1-k3": {
+              "acceptance": 0.28128540529405704,
+              "accepted": 5462,
+              "proposed": 19418,
+              "gain_pp": {
+                "value": 4.510019187942291,
+                "low": 3.6985634513854513,
+                "high": 5.355382571120883
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.3457162362043463,
+              "accepted": 6077,
+              "proposed": 17578,
+              "gain_pp": {
+                "value": 10.953102278971219,
+                "low": 9.728332131640201,
+                "high": 12.191929363461037
+              }
+            }
+          },
+          "code/mbpp": {
+            "prompts": 50,
+            "B1-k3": {
+              "acceptance": 0.19597989949748743,
+              "accepted": 4134,
+              "proposed": 21094
+            },
+            "T1-k3": {
+              "acceptance": 0.278477531488917,
+              "accepted": 5063,
+              "proposed": 18181,
+              "gain_pp": {
+                "value": 8.24976319914296,
+                "low": 7.297007749043835,
+                "high": 9.283858261833636
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.40355749520597767,
+              "accepted": 6103,
+              "proposed": 15123,
+              "gain_pp": {
+                "value": 20.757759570849025,
+                "low": 18.784977852448364,
+                "high": 22.927608165409627
+              }
+            }
+          }
+        },
+        "validation": {
+          "math": {
+            "prompts": 80,
+            "B1-k3": {
+              "acceptance": 0.28399074482150727,
+              "accepted": 5155,
+              "proposed": 18152
+            },
+            "T1-k3": {
+              "acceptance": 0.33279318209098546,
+              "accepted": 5545,
+              "proposed": 16662,
+              "gain_pp": {
+                "value": 4.880243726947819
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.43331039229181006,
+              "accepted": 6296,
+              "proposed": 14530,
+              "gain_pp": {
+                "value": 14.93196474703028
+              }
+            }
+          },
+          "code": {
+            "prompts": 80,
+            "B1-k3": {
+              "acceptance": 0.19373818028997689,
+              "accepted": 6454,
+              "proposed": 33313
+            },
+            "T1-k3": {
+              "acceptance": 0.2761516481984807,
+              "accepted": 7925,
+              "proposed": 28698,
+              "gain_pp": {
+                "value": 8.241346790850383
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.3961588134816481,
+              "accepted": 9509,
+              "proposed": 24003,
+              "gain_pp": {
+                "value": 20.242063319167123
+              }
+            }
+          },
+          "instruction": {
+            "prompts": 80,
+            "B1-k3": {
+              "acceptance": 0.30756557269012785,
+              "accepted": 4667,
+              "proposed": 15174
+            },
+            "T1-k3": {
+              "acceptance": 0.31121419927390076,
+              "accepted": 4629,
+              "proposed": 14874,
+              "gain_pp": {
+                "value": 0.3648626583772907
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.3366578323336588,
+              "accepted": 4827,
+              "proposed": 14338,
+              "gain_pp": {
+                "value": 2.909225964353096
+              }
+            }
+          },
+          "summarization": {
+            "prompts": 80,
+            "B1-k3": {
+              "acceptance": 0.27345740983859756,
+              "accepted": 3541,
+              "proposed": 12949
+            },
+            "T1-k3": {
+              "acceptance": 0.2778875800458534,
+              "accepted": 3515,
+              "proposed": 12649,
+              "gain_pp": {
+                "value": 0.44301702072558347
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.3733381897650701,
+              "accepted": 4100,
+              "proposed": 10982,
+              "gain_pp": {
+                "value": 9.988077992647254
+              }
+            }
+          }
+        }
+      }
+    },
+    "P2": {
+      "thesis_name": "P2",
+      "run": "20261204T141156340929Z",
+      "validation_run": "20261126T142508996346Z",
+      "cost_ratio": 0.0623,
+      "prompts": {
+        "test": 400,
+        "validation": 320
+      },
+      "provenance": {
+        "git_sha": "57c134ac0be4f2aaac97a067d2a289d93aa6f7ce",
+        "git_dirty": false,
+        "timestamp": "20261204T141156340929Z",
+        "replay_gpu": "Tesla T4",
+        "torch": "2.10.0+cu128",
+        "draft_revision": "9de84537b6aa98de634ad0fbb1608e9d6a019355",
+        "target_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+        "t2_sha256": "fe8bf05e3b77ff9460e9ff61f73bef4d28c1992cf0d9a2d773510d360506bcfb",
+        "inputs_sha256": "133e54e7fda48d97788a4af6bf82c389fc8ee709cacce06733366fd4c91fac68",
+        "t1_sha256": "b1dc958c3c1c1a640e67509b6fe0403927ca88a256ed7e6dd74e4a2f9a84bf87",
+        "heldout_inputs_sha256": "93d162b2a375dd77edfb4496875c7f6cad8aec94db1dab18607651f88bc081ba",
+        "test_recording_gpu": "NVIDIA A10",
+        "test_oracle_sha256": {
+          "core.jsonl": "818221c867f20fa20f4344116e54a57ee4a87d2fe724d211a9b8f525347f9511",
+          "expansion.jsonl": "cf78f2f80646123f0f282ea3f92677d19c12de18ef38ae468c96145f2753deb0"
+        }
+      },
+      "controls": {
+        "B1-k3": {
+          "accepted": 18316,
+          "proposed": 98317,
+          "rounds": 35811,
+          "draft_steps": 107338,
+          "acceptance": 0.18629535075317596,
+          "stored": {
+            "accepted": 18316,
+            "proposed": 98317,
+            "rounds": 35811,
+            "draft_steps": 107338
+          },
+          "passed": true
+        },
+        "T2-k3": {
+          "accepted": 24772,
+          "proposed": 78735,
+          "rounds": 29371,
+          "draft_steps": 87607,
+          "acceptance": 0.31462500793801995,
+          "stored": {
+            "accepted": 24772,
+            "proposed": 78735,
+            "rounds": 29371,
+            "draft_steps": 87607
+          },
+          "passed": true
+        },
+        "T1-k3": {
+          "accepted": 20836,
+          "proposed": 89120,
+          "rounds": 33297,
+          "draft_steps": 99335,
+          "acceptance": 0.2337971274685817,
+          "stored": {
+            "accepted": 20836,
+            "proposed": 89120
+          },
+          "gap_pp": 0.0,
+          "tolerance_pp": 0.1,
+          "passed": true
+        }
+      },
+      "cheapest": {
+        "test": "T2-logistic-m1",
+        "validation": "T2-logistic-m1"
+      },
+      "arms": {
+        "B1-k3": {
+          "test": {
+            "acceptance": 0.20396798337473415,
+            "tokens_per_call": 1.5562169605970415,
+            "draft_steps": 134917,
+            "mean_draft_length": 3.0,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.7625503696620234,
+            "relative_cost": 1.0,
+            "accepted": 25126,
+            "proposed": 123186,
+            "rounds": 45022,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.20396798337473415,
+              "low": 0.19890656173310345,
+              "high": 0.2089615777374952
+            },
+            "relative_cost_interval": {
+              "value": 1.0,
+              "low": 1.0,
+              "high": 1.0
+            }
+          },
+          "validation": {
+            "acceptance": 0.18629535075317596,
+            "tokens_per_call": 1.510010890508503,
+            "draft_steps": 107338,
+            "mean_draft_length": 3.0,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.7859113712436431,
+            "relative_cost": 1.0,
+            "accepted": 18316,
+            "proposed": 98317,
+            "rounds": 35811,
+            "generated_tokens": 54075
+          }
+        },
+        "T1-k3": {
+          "test": {
+            "acceptance": 0.24341361774261902,
+            "tokens_per_call": 1.6455446474705246,
+            "draft_steps": 127055,
+            "mean_draft_length": 2.9769834186669173,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.7206771879995433,
+            "relative_cost": 0.945087979327793,
+            "accepted": 27570,
+            "proposed": 113264,
+            "rounds": 42578,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.24341361774261902,
+              "low": 0.2377596876525268,
+              "high": 0.24905856565657603
+            },
+            "relative_cost_interval": {
+              "value": 0.945087979327793,
+              "low": 0.9395090358644735,
+              "high": 0.9507441344881716
+            }
+          },
+          "validation": {
+            "acceptance": 0.2337971274685817,
+            "tokens_per_call": 1.6240201819983782,
+            "draft_steps": 99335,
+            "mean_draft_length": 2.9756434513619845,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.7302001017105871,
+            "relative_cost": 0.929112529005787,
+            "accepted": 20836,
+            "proposed": 89120,
+            "rounds": 33297,
+            "generated_tokens": 54075
+          }
+        },
+        "T2-k3": {
+          "test": {
+            "acceptance": 0.31524028901620305,
+            "tokens_per_call": 1.8376478610958114,
+            "draft_steps": 113745,
+            "mean_draft_length": 2.97510950245233,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.6453144767641015,
+            "relative_cost": 0.8462581652804351,
+            "accepted": 32024,
+            "proposed": 101586,
+            "rounds": 38127,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.31524028901620305,
+              "low": 0.30824535316780666,
+              "high": 0.3226087071871965
+            },
+            "relative_cost_interval": {
+              "value": 0.8462581652804351,
+              "low": 0.8385476959456358,
+              "high": 0.8538706010321442
+            }
+          },
+          "validation": {
+            "acceptance": 0.31462500793801995,
+            "tokens_per_call": 1.84110176704913,
+            "draft_steps": 87607,
+            "mean_draft_length": 2.9718089271730617,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.6440853647711512,
+            "relative_cost": 0.8195394396087394,
+            "accepted": 24772,
+            "proposed": 78735,
+            "rounds": 29371,
+            "generated_tokens": 54075
+          }
+        },
+        "B1-k3-m1": {
+          "test": {
+            "acceptance": 0.22156222892312777,
+            "tokens_per_call": 1.6168366640513223,
+            "draft_steps": 103368,
+            "mean_draft_length": 3.0,
+            "cache_hit_rate": 0.2042737804033784,
+            "modeled_cost": 0.7104051495775291,
+            "relative_cost": 0.9316173433794203,
+            "accepted": 26819,
+            "proposed": 121045,
+            "rounds": 43334,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.22156222892312777,
+              "low": 0.21570069250886978,
+              "high": 0.2276421630714954
+            },
+            "relative_cost_interval": {
+              "value": 0.9316173433794203,
+              "low": 0.9265413675192034,
+              "high": 0.9364641777808674
+            }
+          },
+          "validation": null
+        },
+        "T0-b1-m1-entropy": {
+          "test": {
+            "acceptance": 0.2317843105870636,
+            "tokens_per_call": 1.5894376261881535,
+            "draft_steps": 47707,
+            "mean_draft_length": 1.3415791542651767,
+            "cache_hit_rate": 0.1920782196411152,
+            "modeled_cost": 0.6715737911052752,
+            "relative_cost": 0.8806943355137697,
+            "accepted": 26066,
+            "proposed": 112458,
+            "rounds": 44081,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.2317843105870636,
+              "low": 0.225376361645395,
+              "high": 0.2386179186541158
+            },
+            "relative_cost_interval": {
+              "value": 0.8806943355137697,
+              "low": 0.8735186370564864,
+              "high": 0.887723533771031
+            }
+          },
+          "validation": {
+            "acceptance": 0.22049341183067003,
+            "tokens_per_call": 1.5337814840027229,
+            "draft_steps": 37669,
+            "mean_draft_length": 1.301660166361785,
+            "cache_hit_rate": 0.1782108009984116,
+            "modeled_cost": 0.6953819454461396,
+            "relative_cost": 0.8848096247109293,
+            "accepted": 18876,
+            "proposed": 85608,
+            "rounds": 35256,
+            "generated_tokens": 54075
+          }
+        },
+        "T2-k3-m1": {
+          "test": {
+            "acceptance": 0.3099261942843929,
+            "tokens_per_call": 1.8446146960482321,
+            "draft_steps": 88194,
+            "mean_draft_length": 2.9699746407438714,
+            "cache_hit_rate": 0.22136218834741858,
+            "modeled_cost": 0.6205395952272208,
+            "relative_cost": 0.8137686635733395,
+            "accepted": 32166,
+            "proposed": 103786,
+            "rounds": 37983,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.3099261942843929,
+              "low": 0.3029186044367199,
+              "high": 0.31740175056294406
+            },
+            "relative_cost_interval": {
+              "value": 0.8137686635733395,
+              "low": 0.8062494541426724,
+              "high": 0.8211328428315056
+            }
+          },
+          "validation": {
+            "acceptance": 0.30793907367112217,
+            "tokens_per_call": 1.8408510638297872,
+            "draft_steps": 69865,
+            "mean_draft_length": 2.968376579037214,
+            "cache_hit_rate": 0.20231489361702126,
+            "modeled_cost": 0.6237187147480352,
+            "relative_cost": 0.7936247490108831,
+            "accepted": 24766,
+            "proposed": 80425,
+            "rounds": 29375,
+            "generated_tokens": 54075
+          }
+        },
+        "T2-entropy": {
+          "test": {
+            "acceptance": 0.32302408776532315,
+            "tokens_per_call": 1.930297269746811,
+            "draft_steps": 116485,
+            "mean_draft_length": 3.19874920792352,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.6216318722881937,
+            "relative_cost": 0.815201063457241,
+            "accepted": 33861,
+            "proposed": 104825,
+            "rounds": 36297,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.32302408776532315,
+              "low": 0.31559638609270263,
+              "high": 0.3307143790513037
+            },
+            "relative_cost_interval": {
+              "value": 0.815201063457241,
+              "low": 0.8058586396420754,
+              "high": 0.824260519561278
+            }
+          },
+          "validation": {
+            "acceptance": 0.323513446829509,
+            "tokens_per_call": 1.9367836676217765,
+            "draft_steps": 89650,
+            "mean_draft_length": 3.1982091690544414,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.6196060101710588,
+            "relative_cost": 0.7883917103662477,
+            "accepted": 26224,
+            "proposed": 81060,
+            "rounds": 27920,
+            "generated_tokens": 54075
+          }
+        },
+        "T2-logistic": {
+          "test": {
+            "acceptance": 0.3333170134638923,
+            "tokens_per_call": 1.9398637798327705,
+            "draft_steps": 114118,
+            "mean_draft_length": 3.150423611495653,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.6169723595569764,
+            "relative_cost": 0.8090906307348983,
+            "accepted": 34040,
+            "proposed": 102125,
+            "rounds": 36118,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.3333170134638923,
+              "low": 0.3259963896185465,
+              "high": 0.34086351598582804
+            },
+            "relative_cost_interval": {
+              "value": 0.8090906307348983,
+              "low": 0.7999797360828261,
+              "high": 0.818094385359133
+            }
+          },
+          "validation": {
+            "acceptance": 0.3336158477963872,
+            "tokens_per_call": 1.9471751107270174,
+            "draft_steps": 87887,
+            "mean_draft_length": 3.153073349897375,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.6148194193250115,
+            "relative_cost": 0.7823012133697824,
+            "accepted": 26373,
+            "proposed": 79052,
+            "rounds": 27771,
+            "generated_tokens": 54075
+          }
+        },
+        "T2-logistic-m1": {
+          "test": {
+            "acceptance": 0.26931017969712906,
+            "tokens_per_call": 1.9541473754671723,
+            "draft_steps": 84095,
+            "mean_draft_length": 2.863866292979698,
+            "cache_hit_rate": 0.18396831594801138,
+            "modeled_cost": 0.5865083138273578,
+            "relative_cost": 0.7691404229301066,
+            "accepted": 34305,
+            "proposed": 127381,
+            "rounds": 35854,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.26931017969712906,
+              "low": 0.26240264390398715,
+              "high": 0.2764631345446947
+            },
+            "relative_cost_interval": {
+              "value": 0.7691404229301066,
+              "low": 0.7600001519144015,
+              "high": 0.7782170653597894
+            }
+          },
+          "validation": {
+            "acceptance": 0.2698357574767119,
+            "tokens_per_call": 1.9502650845746023,
+            "draft_steps": 67779,
+            "mean_draft_length": 2.9315901489814533,
+            "cache_hit_rate": 0.1696541277455188,
+            "modeled_cost": 0.5908392362459547,
+            "relative_cost": 0.7517886340173421,
+            "accepted": 26418,
+            "proposed": 97904,
+            "rounds": 27727,
+            "generated_tokens": 54075
+          }
+        }
+      },
+      "claims": {
+        "C1": {
+          "claim": "LoRA raises acceptance",
+          "holds": true,
+          "test": {
+            "lora_gain_pp": {
+              "arm": "T2-k3",
+              "reference": "B1-k3",
+              "value": 11.12723056414689,
+              "low": 10.552792406110795,
+              "high": 11.719994471083393
+            }
+          },
+          "validation": {
+            "lora_gain_pp": {
+              "arm": "T2-k3",
+              "reference": "B1-k3",
+              "value": 12.832965718484399
+            }
+          }
+        },
+        "C2": {
+          "claim": "LoRA gains more than the output adapter, which gains over B1",
+          "holds": true,
+          "test": {
+            "output_adapter_gain_pp": {
+              "arm": "T1-k3",
+              "reference": "B1-k3",
+              "value": 3.9445634367884868,
+              "low": 3.595518593469756,
+              "high": 4.297099369532519
+            },
+            "lora_over_output_adapter_pp": {
+              "arm": "T2-k3",
+              "reference": "T1-k3",
+              "value": 7.182667127358402,
+              "low": 6.762977253540641,
+              "high": 7.623149888964411
+            }
+          },
+          "validation": {
+            "output_adapter_gain_pp": {
+              "arm": "T1-k3",
+              "reference": "B1-k3",
+              "value": 4.750177671540573
+            },
+            "lora_over_output_adapter_pp": {
+              "arm": "T2-k3",
+              "reference": "T1-k3",
+              "value": 8.082788046943826
+            }
+          }
+        },
+        "C3": {
+          "claim": "both stopping rules lower the trained drafter's cost",
+          "holds": true,
+          "test": {
+            "logistic_cost_cut": {
+              "arm": "T2-logistic",
+              "reference": "T2-k3",
+              "value": 0.043919853385662844,
+              "low": 0.03997016445512883,
+              "high": 0.048107286088078544
+            },
+            "entropy_cost_cut": {
+              "arm": "T2-entropy",
+              "reference": "T2-k3",
+              "value": 0.036699323087656444,
+              "low": 0.03256998667268994,
+              "high": 0.04103736024784735
+            }
+          },
+          "validation": {
+            "logistic_cost_cut": {
+              "arm": "T2-logistic",
+              "reference": "T2-k3",
+              "value": 0.04543799168071161
+            },
+            "entropy_cost_cut": {
+              "arm": "T2-entropy",
+              "reference": "T2-k3",
+              "value": 0.03800638228876718
+            }
+          }
+        },
+        "C4": {
+          "claim": "the two rules are nearly level (reported)",
+          "holds": null,
+          "test": {
+            "logistic_minus_entropy_cost": {
+              "arm": "T2-logistic",
+              "reference": "T2-entropy",
+              "value": -0.004659512731217341,
+              "low": -0.005864162598333294,
+              "high": -0.0034340117951079502
+            }
+          },
+          "validation": {
+            "logistic_minus_entropy_cost": {
+              "arm": "T2-logistic",
+              "reference": "T2-entropy",
+              "value": -0.004786590846047267
+            }
+          }
+        },
+        "C5": {
+          "claim": "the bridge lowers the trained drafter's cost",
+          "holds": true,
+          "test": {
+            "bridge_cut_fixed_k": {
+              "arm": "T2-k3-m1",
+              "reference": "T2-k3",
+              "value": 0.03839195063639844,
+              "low": 0.03384255870074723,
+              "high": 0.04345858114531006
+            },
+            "bridge_cut_logistic": {
+              "arm": "T2-logistic-m1",
+              "reference": "T2-logistic",
+              "value": 0.0493766783190962,
+              "low": 0.043502012641000364,
+              "high": 0.055743018407644965
+            }
+          },
+          "validation": {
+            "bridge_cut_fixed_k": {
+              "arm": "T2-k3-m1",
+              "reference": "T2-k3",
+              "value": 0.031621041459857446
+            },
+            "bridge_cut_logistic": {
+              "arm": "T2-logistic-m1",
+              "reference": "T2-logistic",
+              "value": 0.03900362012862868
+            }
+          }
+        },
+        "C6": {
+          "claim": "the full method is the cheapest of the nine",
+          "holds": true,
+          "test": {
+            "full_method_cut_vs_b1": {
+              "arm": "T2-logistic-m1",
+              "reference": "B1-k3",
+              "value": 0.23085957706989335,
+              "low": 0.22178293464021054,
+              "high": 0.23999984808559852
+            },
+            "full_method_cut_vs_next_cheapest": {
+              "arm": "T2-logistic-m1",
+              "reference": "T2-logistic",
+              "value": 0.0493766783190962,
+              "low": 0.043502012641000364,
+              "high": 0.055743018407644965
+            }
+          },
+          "validation": {
+            "full_method_cut_vs_b1": {
+              "arm": "T2-logistic-m1",
+              "reference": "B1-k3",
+              "value": 0.24821136598265792
+            },
+            "full_method_cut_vs_next_cheapest": {
+              "arm": "T2-logistic-m1",
+              "reference": "T2-logistic",
+              "value": 0.03900362012862868
+            }
+          }
+        },
+        "C7": {
+          "claim": "training-free T0 is cheaper than B1",
+          "holds": true,
+          "test": {
+            "t0_cut_vs_b1": {
+              "arm": "T0-b1-m1-entropy",
+              "reference": "B1-k3",
+              "value": 0.11930566448623026,
+              "low": 0.112276466228969,
+              "high": 0.12648136294351367
+            },
+            "t0_share_recovered": {
+              "arm": "T0-b1-m1-entropy",
+              "reference": "T2-logistic-m1",
+              "value": 0.5167888895946047,
+              "low": 0.49341890506125446,
+              "high": 0.540133461927975
+            }
+          },
+          "validation": {
+            "t0_cut_vs_b1": {
+              "arm": "T0-b1-m1-entropy",
+              "reference": "B1-k3",
+              "value": 0.11519037528907072
+            },
+            "t0_share_recovered": {
+              "arm": "T0-b1-m1-entropy",
+              "reference": "T2-logistic-m1",
+              "value": 0.4640817910696276
+            }
+          }
+        },
+        "C8": {
+          "claim": "the bridge helps the untrained drafter (condition on P2 only)",
+          "holds": true,
+          "test": {
+            "bridge_gain_untrained_pp": {
+              "arm": "B1-k3-m1",
+              "reference": "B1-k3",
+              "value": 1.7594245548393617,
+              "low": 1.5101563294601705,
+              "high": 2.0222294555767872
+            },
+            "bridge_cut_untrained": {
+              "arm": "B1-k3-m1",
+              "reference": "B1-k3",
+              "value": 0.06838265662057974,
+              "low": 0.06353582221913258,
+              "high": 0.0734586324807966
+            }
+          },
+          "validation": {}
+        }
+      },
+      "gains": {
+        "test": {
+          "math": {
+            "prompts": 100,
+            "B1-k3": {
+              "acceptance": 0.24109813143835793,
+              "accepted": 9432,
+              "proposed": 39121
+            },
+            "T1-k3": {
+              "acceptance": 0.3116706264124703,
+              "accepted": 10757,
+              "proposed": 34514,
+              "gain_pp": {
+                "value": 7.057249497411236,
+                "low": 6.37000726541212,
+                "high": 7.7449724773967885
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.418031690847095,
+              "accepted": 12505,
+              "proposed": 29914,
+              "gain_pp": {
+                "value": 17.693355940873708,
+                "low": 16.49703192525344,
+                "high": 18.900930373533974
+              }
+            }
+          },
+          "code": {
+            "prompts": 100,
+            "B1-k3": {
+              "acceptance": 0.18335373317013465,
+              "accepted": 8239,
+              "proposed": 44935
+            },
+            "T1-k3": {
+              "acceptance": 0.22660207544385974,
+              "accepted": 9215,
+              "proposed": 40666,
+              "gain_pp": {
+                "value": 4.324834227372509,
+                "low": 3.73650319711891,
+                "high": 4.9117589594361535
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.31065621450929337,
+              "accepted": 11215,
+              "proposed": 36101,
+              "gain_pp": {
+                "value": 12.730248133915872,
+                "low": 11.66908870339741,
+                "high": 13.80955875118676
+              }
+            }
+          },
+          "instruction": {
+            "prompts": 100,
+            "B1-k3": {
+              "acceptance": 0.19724816378078366,
+              "accepted": 5935,
+              "proposed": 30089
+            },
+            "T1-k3": {
+              "acceptance": 0.20401189215049723,
+              "accepted": 5970,
+              "proposed": 29263,
+              "gain_pp": {
+                "value": 0.6763728369713562,
+                "low": 0.17078703263865785,
+                "high": 1.1701146758270649
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.23706487630445888,
+              "accepted": 6497,
+              "proposed": 27406,
+              "gain_pp": {
+                "value": 3.981671252367522,
+                "low": 3.3505898010007065,
+                "high": 4.66119213104528
+              }
+            }
+          },
+          "summarization": {
+            "prompts": 100,
+            "B1-k3": {
+              "acceptance": 0.16812299524388896,
+              "accepted": 1520,
+              "proposed": 9041
+            },
+            "T1-k3": {
+              "acceptance": 0.1845595737444734,
+              "accepted": 1628,
+              "proposed": 8821,
+              "gain_pp": {
+                "value": 1.6436578500584442,
+                "low": 0.7301256506675033,
+                "high": 2.533836356114668
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.221310471524801,
+              "accepted": 1807,
+              "proposed": 8165,
+              "gain_pp": {
+                "value": 5.318747628091202,
+                "low": 4.352595383118137,
+                "high": 6.3000840517410355
+              }
+            }
+          },
+          "code/humaneval": {
+            "prompts": 50,
+            "B1-k3": {
+              "acceptance": 0.19623129009265858,
+              "accepted": 4405,
+              "proposed": 22448
+            },
+            "T1-k3": {
+              "acceptance": 0.22344781079909445,
+              "accepted": 4639,
+              "proposed": 20761,
+              "gain_pp": {
+                "value": 2.7216520706435876,
+                "low": 1.9738850594001986,
+                "high": 3.4205276904323565
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.28892152748636174,
+              "accepted": 5508,
+              "proposed": 19064,
+              "gain_pp": {
+                "value": 9.269023739370317,
+                "low": 8.296022251357742,
+                "high": 10.221189002965037
+              }
+            }
+          },
+          "code/mbpp": {
+            "prompts": 50,
+            "B1-k3": {
+              "acceptance": 0.17049851025036689,
+              "accepted": 3834,
+              "proposed": 22487
+            },
+            "T1-k3": {
+              "acceptance": 0.2298919869379553,
+              "accepted": 4576,
+              "proposed": 19905,
+              "gain_pp": {
+                "value": 5.93934766875884,
+                "low": 5.222115982050736,
+                "high": 6.6661119477189725
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.3349768151669895,
+              "accepted": 5707,
+              "proposed": 17037,
+              "gain_pp": {
+                "value": 16.447830491662263,
+                "low": 14.91839526976907,
+                "high": 18.015658870852022
+              }
+            }
+          }
+        },
+        "validation": {
+          "math": {
+            "prompts": 80,
+            "B1-k3": {
+              "acceptance": 0.21910604732690622,
+              "accepted": 7000,
+              "proposed": 31948
+            },
+            "T1-k3": {
+              "acceptance": 0.29235226784947776,
+              "accepted": 8173,
+              "proposed": 27956,
+              "gain_pp": {
+                "value": 7.324622052257154
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.39854382989285564,
+              "accepted": 9634,
+              "proposed": 24173,
+              "gain_pp": {
+                "value": 17.943778256594943
+              }
+            }
+          },
+          "code": {
+            "prompts": 80,
+            "B1-k3": {
+              "acceptance": 0.1625395794430462,
+              "accepted": 6006,
+              "proposed": 36951
+            },
+            "T1-k3": {
+              "acceptance": 0.22220521142717167,
+              "accepted": 7257,
+              "proposed": 32659,
+              "gain_pp": {
+                "value": 5.966563198412548
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.3291375962022585,
+              "accepted": 9152,
+              "proposed": 27806,
+              "gain_pp": {
+                "value": 16.659801675921234
+              }
+            }
+          },
+          "instruction": {
+            "prompts": 80,
+            "B1-k3": {
+              "acceptance": 0.1832828912230728,
+              "accepted": 4118,
+              "proposed": 22468
+            },
+            "T1-k3": {
+              "acceptance": 0.19173538489888053,
+              "accepted": 4162,
+              "proposed": 21707,
+              "gain_pp": {
+                "value": 0.8452493675807721
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.2239389790729513,
+              "accepted": 4580,
+              "proposed": 20452,
+              "gain_pp": {
+                "value": 4.065608784987848
+              }
+            }
+          },
+          "summarization": {
+            "prompts": 80,
+            "B1-k3": {
+              "acceptance": 0.17151079136690647,
+              "accepted": 1192,
+              "proposed": 6950
+            },
+            "T1-k3": {
+              "acceptance": 0.1829949985289791,
+              "accepted": 1244,
+              "proposed": 6798,
+              "gain_pp": {
+                "value": 1.148420716207263
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.22303299492385786,
+              "accepted": 1406,
+              "proposed": 6304,
+              "gain_pp": {
+                "value": 5.152220355695139
+              }
+            }
+          }
+        }
+      }
+    },
+    "P4": {
+      "thesis_name": "P3",
+      "run": "20261204T141142498639Z",
+      "validation_run": "20261127T021748338460Z",
+      "cost_ratio": 0.2315,
+      "prompts": {
+        "test": 400,
+        "validation": 320
+      },
+      "provenance": {
+        "git_sha": "57c134ac0be4f2aaac97a067d2a289d93aa6f7ce",
+        "git_dirty": false,
+        "timestamp": "20261204T141142498639Z",
+        "replay_gpu": "Tesla T4",
+        "torch": "2.10.0+cu128",
+        "draft_revision": "aca9b687d1425f863dcf5de9a4c96e3fe36266dd",
+        "target_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+        "t2_sha256": "fa56c53f141833ca04eeb4c1a2ac6d2a6a6a03c145791b10625af5fa462b740d",
+        "inputs_sha256": "133e54e7fda48d97788a4af6bf82c389fc8ee709cacce06733366fd4c91fac68",
+        "t1_sha256": "376d5083c5b9089e2bea8871d07144684cd3dffa7a0ff88e0d9692143a47c38b",
+        "heldout_inputs_sha256": "93d162b2a375dd77edfb4496875c7f6cad8aec94db1dab18607651f88bc081ba",
+        "test_recording_gpu": "NVIDIA A10",
+        "test_oracle_sha256": {
+          "core.jsonl": "818221c867f20fa20f4344116e54a57ee4a87d2fe724d211a9b8f525347f9511",
+          "expansion.jsonl": "cf78f2f80646123f0f282ea3f92677d19c12de18ef38ae468c96145f2753deb0"
+        }
+      },
+      "controls": {
+        "B1-k3": {
+          "accepted": 21411,
+          "proposed": 89483,
+          "rounds": 32725,
+          "draft_steps": 98032,
+          "acceptance": 0.23927449906686185,
+          "stored": {
+            "accepted": 21411,
+            "proposed": 89483,
+            "rounds": 32725,
+            "draft_steps": 98032
+          },
+          "passed": true
+        },
+        "T2-k3": {
+          "accepted": 28167,
+          "proposed": 69590,
+          "rounds": 25981,
+          "draft_steps": 77582,
+          "acceptance": 0.4047564305216267,
+          "stored": {
+            "accepted": 28167,
+            "proposed": 69590,
+            "rounds": 25981,
+            "draft_steps": 77582
+          },
+          "passed": true
+        },
+        "T1-k3": {
+          "accepted": 24186,
+          "proposed": 80124,
+          "rounds": 29964,
+          "draft_steps": 89327,
+          "acceptance": 0.3018571214617343,
+          "stored": {
+            "accepted": 24186,
+            "proposed": 80124
+          },
+          "gap_pp": 0.0,
+          "tolerance_pp": 0.1,
+          "passed": true
+        }
+      },
+      "cheapest": {
+        "test": "T2-logistic-m1",
+        "validation": "T2-logistic-m1"
+      },
+      "arms": {
+        "B1-k3": {
+          "test": {
+            "acceptance": 0.25884387704158046,
+            "tokens_per_call": 1.70393248863056,
+            "draft_steps": 123184,
+            "mean_draft_length": 3.0,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.9938926695592601,
+            "relative_cost": 1.0,
+            "accepted": 29034,
+            "proposed": 112168,
+            "rounds": 41119,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.25884387704158046,
+              "low": 0.2525901752772647,
+              "high": 0.26518106617366943
+            },
+            "relative_cost_interval": {
+              "value": 1.0,
+              "low": 1.0,
+              "high": 1.0
+            }
+          },
+          "validation": {
+            "acceptance": 0.23927449906686185,
+            "tokens_per_call": 1.6524064171122994,
+            "draft_steps": 98032,
+            "mean_draft_length": 3.0,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 1.0248619140083217,
+            "relative_cost": 1.0,
+            "accepted": 21411,
+            "proposed": 89483,
+            "rounds": 32725,
+            "generated_tokens": 54075
+          }
+        },
+        "T1-k3": {
+          "test": {
+            "acceptance": 0.30935104652635065,
+            "tokens_per_call": 1.824916000312557,
+            "draft_steps": 114508,
+            "mean_draft_length": 2.9732242856770768,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.9263188227905914,
+            "relative_cost": 0.9320109214623403,
+            "accepted": 31762,
+            "proposed": 102673,
+            "rounds": 38393,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.30935104652635065,
+              "low": 0.30298376739952726,
+              "high": 0.31594462867682727
+            },
+            "relative_cost_interval": {
+              "value": 0.9320109214623403,
+              "low": 0.9259371256641568,
+              "high": 0.9378683026678255
+            }
+          },
+          "validation": {
+            "acceptance": 0.3018571214617343,
+            "tokens_per_call": 1.804665598718462,
+            "draft_steps": 89327,
+            "mean_draft_length": 2.9691963689761045,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.9365363014331948,
+            "relative_cost": 0.9138170602616327,
+            "accepted": 24186,
+            "proposed": 80124,
+            "rounds": 29964,
+            "generated_tokens": 54075
+          }
+        },
+        "T2-k3": {
+          "test": {
+            "acceptance": 0.40127128012381164,
+            "tokens_per_call": 2.0692262256349676,
+            "draft_steps": 101129,
+            "mean_draft_length": 2.9822504430005905,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.8174149848709751,
+            "relative_cost": 0.8224378848004344,
+            "accepted": 36299,
+            "proposed": 90460,
+            "rounds": 33860,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.40127128012381164,
+              "low": 0.39295573569050773,
+              "high": 0.40967579016152716
+            },
+            "relative_cost_interval": {
+              "value": 0.8224378848004344,
+              "low": 0.8139244993719827,
+              "high": 0.8308750561559625
+            }
+          },
+          "validation": {
+            "acceptance": 0.4047564305216267,
+            "tokens_per_call": 2.0813286632539163,
+            "draft_steps": 77582,
+            "mean_draft_length": 2.978676725299257,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.812597928802589,
+            "relative_cost": 0.7928852830762826,
+            "accepted": 28167,
+            "proposed": 69590,
+            "rounds": 25981,
+            "generated_tokens": 54075
+          }
+        },
+        "B1-k3-m1": {
+          "test": {
+            "acceptance": 0.2602093039672455,
+            "tokens_per_call": 1.7229982293920914,
+            "draft_steps": 96493,
+            "mean_draft_length": 3.0,
+            "cache_hit_rate": 0.20816938815660044,
+            "modeled_cost": 0.899208288136561,
+            "relative_cost": 0.9047337963920321,
+            "accepted": 29489,
+            "proposed": 113328,
+            "rounds": 40664,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.2602093039672455,
+              "low": 0.253902119187206,
+              "high": 0.2666483182200262
+            },
+            "relative_cost_interval": {
+              "value": 0.9047337963920321,
+              "low": 0.899656398490611,
+              "high": 0.9096382532004345
+            }
+          },
+          "validation": null
+        },
+        "T0-b1-m1-entropy": {
+          "test": {
+            "acceptance": 0.24174074074074073,
+            "tokens_per_call": 1.5910257283647842,
+            "draft_steps": 36180,
+            "mean_draft_length": 1.0372069024823711,
+            "cache_hit_rate": 0.2078025296909417,
+            "modeled_cost": 0.7480684802466316,
+            "relative_cost": 0.7526652556742985,
+            "accepted": 26108,
+            "proposed": 108000,
+            "rounds": 44037,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.24174074074074073,
+              "low": 0.235437819442948,
+              "high": 0.24841861028241774
+            },
+            "relative_cost_interval": {
+              "value": 0.7526652556742985,
+              "low": 0.7459885299383793,
+              "high": 0.759203229415272
+            }
+          },
+          "validation": {
+            "acceptance": 0.2348092726603704,
+            "tokens_per_call": 1.5456624267543233,
+            "draft_steps": 29283,
+            "mean_draft_length": 1.0341466859705497,
+            "cache_hit_rate": 0.19053880234386167,
+            "modeled_cost": 0.7723349884419787,
+            "relative_cost": 0.7535990730900626,
+            "accepted": 19144,
+            "proposed": 81530,
+            "rounds": 34985,
+            "generated_tokens": 54075
+          }
+        },
+        "T2-k3-m1": {
+          "test": {
+            "acceptance": 0.37634908230722114,
+            "tokens_per_call": 2.0295463762238573,
+            "draft_steps": 78670,
+            "mean_draft_length": 2.977195977992791,
+            "cache_hit_rate": 0.2365737790394531,
+            "modeled_cost": 0.7526562143183375,
+            "relative_cost": 0.7572811807255823,
+            "accepted": 35638,
+            "proposed": 94694,
+            "rounds": 34522,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.37634908230722114,
+              "low": 0.3688143185658023,
+              "high": 0.38416469462398106
+            },
+            "relative_cost_interval": {
+              "value": 0.7572811807255823,
+              "low": 0.7488937404641952,
+              "high": 0.7654675238880114
+            }
+          },
+          "validation": {
+            "acceptance": 0.37836168197355957,
+            "tokens_per_call": 2.0340417528681587,
+            "draft_steps": 62238,
+            "mean_draft_length": 2.9746835443037973,
+            "cache_hit_rate": 0.21549746097423358,
+            "modeled_cost": 0.7580785390661119,
+            "relative_cost": 0.7396884679821915,
+            "accepted": 27561,
+            "proposed": 72843,
+            "rounds": 26585,
+            "generated_tokens": 54075
+          }
+        },
+        "T2-entropy": {
+          "test": {
+            "acceptance": 0.5550350526195936,
+            "tokens_per_call": 1.944601720788232,
+            "draft_steps": 65784,
+            "mean_draft_length": 1.823841243408271,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.7316024777346426,
+            "relative_cost": 0.736098071896506,
+            "accepted": 34123,
+            "proposed": 61479,
+            "rounds": 36030,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.5550350526195936,
+              "low": 0.5465692239380153,
+              "high": 0.5636959388087336
+            },
+            "relative_cost_interval": {
+              "value": 0.736098071896506,
+              "low": 0.7290876901308417,
+              "high": 0.7430498625990873
+            }
+          },
+          "validation": {
+            "acceptance": 0.5601533690915186,
+            "tokens_per_call": 1.9732520799883229,
+            "draft_steps": 51081,
+            "mean_draft_length": 1.8610421836228288,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.7254600369856681,
+            "relative_cost": 0.7078612514229673,
+            "accepted": 26735,
+            "proposed": 47728,
+            "rounds": 27404,
+            "generated_tokens": 54075
+          }
+        },
+        "T2-logistic": {
+          "test": {
+            "acceptance": 0.5559983015971519,
+            "tokens_per_call": 1.9404547594649237,
+            "draft_steps": 65633,
+            "mean_draft_length": 1.8160190544769712,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.7322025505252341,
+            "relative_cost": 0.7367018320498611,
+            "accepted": 34046,
+            "proposed": 61234,
+            "rounds": 36107,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.5559983015971519,
+              "low": 0.547637432300071,
+              "high": 0.5647148323741631
+            },
+            "relative_cost_interval": {
+              "value": 0.7367018320498611,
+              "low": 0.7296195974943526,
+              "high": 0.7437099533711667
+            }
+          },
+          "validation": {
+            "acceptance": 0.5608888701837083,
+            "tokens_per_call": 1.9673652041039074,
+            "draft_steps": 51000,
+            "mean_draft_length": 1.8527977879647821,
+            "cache_hit_rate": 0.0,
+            "modeled_cost": 0.726629680998613,
+            "relative_cost": 0.7090025212827968,
+            "accepted": 26654,
+            "proposed": 47521,
+            "rounds": 27486,
+            "generated_tokens": 54075
+          }
+        },
+        "T2-logistic-m1": {
+          "test": {
+            "acceptance": 0.33823370764478006,
+            "tokens_per_call": 1.9644479336062357,
+            "draft_steps": 47440,
+            "mean_draft_length": 1.6697237997812975,
+            "cache_hit_rate": 0.2051533673526608,
+            "modeled_cost": 0.665796414706554,
+            "relative_cost": 0.6698876398814776,
+            "accepted": 34488,
+            "proposed": 101965,
+            "rounds": 35666,
+            "generated_tokens": 70064,
+            "acceptance_interval": {
+              "value": 0.33823370764478006,
+              "low": 0.33080804826212273,
+              "high": 0.34609970468927453
+            },
+            "relative_cost_interval": {
+              "value": 0.6698876398814776,
+              "low": 0.6625593823472553,
+              "high": 0.6770368271149466
+            }
+          },
+          "validation": {
+            "acceptance": 0.3480675226487649,
+            "tokens_per_call": 1.9705914507488793,
+            "draft_steps": 38779,
+            "mean_draft_length": 1.735592459605027,
+            "cache_hit_rate": 0.188076236288765,
+            "modeled_cost": 0.6734782894128525,
+            "relative_cost": 0.6571405183541477,
+            "accepted": 26702,
+            "proposed": 76715,
+            "rounds": 27441,
+            "generated_tokens": 54075
+          }
+        }
+      },
+      "claims": {
+        "C1": {
+          "claim": "LoRA raises acceptance",
+          "holds": true,
+          "test": {
+            "lora_gain_pp": {
+              "arm": "T2-k3",
+              "reference": "B1-k3",
+              "value": 14.242740308223118,
+              "low": 13.513449887619334,
+              "high": 14.988133151263625
+            }
+          },
+          "validation": {
+            "lora_gain_pp": {
+              "arm": "T2-k3",
+              "reference": "B1-k3",
+              "value": 16.548193145476482
+            }
+          }
+        },
+        "C2": {
+          "claim": "LoRA gains more than the output adapter, which gains over B1",
+          "holds": true,
+          "test": {
+            "output_adapter_gain_pp": {
+              "arm": "T1-k3",
+              "reference": "B1-k3",
+              "value": 5.050716948477019,
+              "low": 4.644679940612928,
+              "high": 5.461015259707106
+            },
+            "lora_over_output_adapter_pp": {
+              "arm": "T2-k3",
+              "reference": "T1-k3",
+              "value": 9.192023359746099,
+              "low": 8.655221196701248,
+              "high": 9.730185021000311
+            }
+          },
+          "validation": {
+            "output_adapter_gain_pp": {
+              "arm": "T1-k3",
+              "reference": "B1-k3",
+              "value": 6.258262239487247
+            },
+            "lora_over_output_adapter_pp": {
+              "arm": "T2-k3",
+              "reference": "T1-k3",
+              "value": 10.289930905989236
+            }
+          }
+        },
+        "C3": {
+          "claim": "both stopping rules lower the trained drafter's cost",
+          "holds": true,
+          "test": {
+            "logistic_cost_cut": {
+              "arm": "T2-logistic",
+              "reference": "T2-k3",
+              "value": 0.10424623468236438,
+              "low": 0.10058398625282691,
+              "high": 0.10792415139434716
+            },
+            "entropy_cost_cut": {
+              "arm": "T2-entropy",
+              "reference": "T2-k3",
+              "value": 0.1049803450200727,
+              "low": 0.10131609855758529,
+              "high": 0.1086664173802795
+            }
+          },
+          "validation": {
+            "logistic_cost_cut": {
+              "arm": "T2-logistic",
+              "reference": "T2-k3",
+              "value": 0.10579432306781189
+            },
+            "entropy_cost_cut": {
+              "arm": "T2-entropy",
+              "reference": "T2-k3",
+              "value": 0.10723371144364557
+            }
+          }
+        },
+        "C4": {
+          "claim": "the two rules are nearly level (reported)",
+          "holds": null,
+          "test": {
+            "logistic_minus_entropy_cost": {
+              "arm": "T2-logistic",
+              "reference": "T2-entropy",
+              "value": 0.0006000727905914882,
+              "low": -0.00034786175712426534,
+              "high": 0.0015704085613162774
+            }
+          },
+          "validation": {
+            "logistic_minus_entropy_cost": {
+              "arm": "T2-logistic",
+              "reference": "T2-entropy",
+              "value": 0.0011696440129449481
+            }
+          }
+        },
+        "C5": {
+          "claim": "the bridge lowers the trained drafter's cost",
+          "holds": true,
+          "test": {
+            "bridge_cut_fixed_k": {
+              "arm": "T2-k3-m1",
+              "reference": "T2-k3",
+              "value": 0.07922386028053963,
+              "low": 0.07422133198738547,
+              "high": 0.08451867474050259
+            },
+            "bridge_cut_logistic": {
+              "arm": "T2-logistic-m1",
+              "reference": "T2-logistic",
+              "value": 0.09069366908247534,
+              "low": 0.08411036388532449,
+              "high": 0.09760137031871521
+            }
+          },
+          "validation": {
+            "bridge_cut_fixed_k": {
+              "arm": "T2-k3-m1",
+              "reference": "T2-k3",
+              "value": 0.06709270083522689
+            },
+            "bridge_cut_logistic": {
+              "arm": "T2-logistic-m1",
+              "reference": "T2-logistic",
+              "value": 0.07314783991855955
+            }
+          }
+        },
+        "C6": {
+          "claim": "the full method is the cheapest of the nine",
+          "holds": true,
+          "test": {
+            "full_method_cut_vs_b1": {
+              "arm": "T2-logistic-m1",
+              "reference": "B1-k3",
+              "value": 0.3301123601185224,
+              "low": 0.3229631728850534,
+              "high": 0.33744061765274463
+            },
+            "full_method_cut_vs_next_cheapest": {
+              "arm": "T2-logistic-m1",
+              "reference": "T2-entropy",
+              "value": 0.08994784057026783,
+              "low": 0.08333148530252571,
+              "high": 0.0968068950189117
+            }
+          },
+          "validation": {
+            "full_method_cut_vs_b1": {
+              "arm": "T2-logistic-m1",
+              "reference": "B1-k3",
+              "value": 0.34285948164585234
+            },
+            "full_method_cut_vs_next_cheapest": {
+              "arm": "T2-logistic-m1",
+              "reference": "T2-entropy",
+              "value": 0.07165349560646095
+            }
+          }
+        },
+        "C7": {
+          "claim": "training-free T0 is cheaper than B1",
+          "holds": true,
+          "test": {
+            "t0_cut_vs_b1": {
+              "arm": "T0-b1-m1-entropy",
+              "reference": "B1-k3",
+              "value": 0.24733474432570146,
+              "low": 0.24079677058472804,
+              "high": 0.2540114700616207
+            },
+            "t0_share_recovered": {
+              "arm": "T0-b1-m1-entropy",
+              "reference": "T2-logistic-m1",
+              "value": 0.7492441186900703,
+              "low": 0.7372073009972814,
+              "high": 0.7609401030052879
+            }
+          },
+          "validation": {
+            "t0_cut_vs_b1": {
+              "arm": "T0-b1-m1-entropy",
+              "reference": "B1-k3",
+              "value": 0.24640092690993742
+            },
+            "t0_share_recovered": {
+              "arm": "T0-b1-m1-entropy",
+              "reference": "T2-logistic-m1",
+              "value": 0.7186644678079831
+            }
+          }
+        },
+        "C8": {
+          "claim": "the bridge helps the untrained drafter (condition on P2 only)",
+          "holds": null,
+          "test": {
+            "bridge_gain_untrained_pp": {
+              "arm": "B1-k3-m1",
+              "reference": "B1-k3",
+              "value": 0.13654269256650475,
+              "low": -0.07427751802149468,
+              "high": 0.35217583236260935
+            },
+            "bridge_cut_untrained": {
+              "arm": "B1-k3-m1",
+              "reference": "B1-k3",
+              "value": 0.09526620360796789,
+              "low": 0.09036174679956553,
+              "high": 0.10034360150938905
+            }
+          },
+          "validation": {}
+        }
+      },
+      "gains": {
+        "test": {
+          "math": {
+            "prompts": 100,
+            "B1-k3": {
+              "acceptance": 0.2979891334789671,
+              "accepted": 10640,
+              "proposed": 35706
+            },
+            "T1-k3": {
+              "acceptance": 0.38276060296372,
+              "accepted": 11985,
+              "proposed": 31312,
+              "gain_pp": {
+                "value": 8.477146948475289,
+                "low": 7.755853707616105,
+                "high": 9.208102058906627
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.5210751143537595,
+              "accepted": 13784,
+              "proposed": 26453,
+              "gain_pp": {
+                "value": 22.308598087479243,
+                "low": 20.963998245744428,
+                "high": 23.704083830236108
+              }
+            }
+          },
+          "code": {
+            "prompts": 100,
+            "B1-k3": {
+              "acceptance": 0.23304889018549582,
+              "accepted": 9586,
+              "proposed": 41133
+            },
+            "T1-k3": {
+              "acceptance": 0.2960184182015168,
+              "accepted": 10929,
+              "proposed": 36920,
+              "gain_pp": {
+                "value": 6.296952801602099,
+                "low": 5.552240646501599,
+                "high": 7.037983615935662
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.4119684739083455,
+              "accepted": 12963,
+              "proposed": 31466,
+              "gain_pp": {
+                "value": 17.891958372284968,
+                "low": 16.538447402482998,
+                "high": 19.271288180921612
+              }
+            }
+          },
+          "instruction": {
+            "prompts": 100,
+            "B1-k3": {
+              "acceptance": 0.2579705871512292,
+              "accepted": 6999,
+              "proposed": 27131
+            },
+            "T1-k3": {
+              "acceptance": 0.26410518737448374,
+              "accepted": 6970,
+              "proposed": 26391,
+              "gain_pp": {
+                "value": 0.6134600223254516,
+                "low": 0.012971138017914894,
+                "high": 1.1959959263516724
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.2995728372390115,
+              "accepted": 7504,
+              "proposed": 25049,
+              "gain_pp": {
+                "value": 4.160225008778228,
+                "low": 3.2606364628779545,
+                "high": 5.129094200317653
+              }
+            }
+          },
+          "summarization": {
+            "prompts": 100,
+            "B1-k3": {
+              "acceptance": 0.2206635764820688,
+              "accepted": 1809,
+              "proposed": 8198
+            },
+            "T1-k3": {
+              "acceptance": 0.23329192546583852,
+              "accepted": 1878,
+              "proposed": 8050,
+              "gain_pp": {
+                "value": 1.2628348983769717,
+                "low": 0.3519350255334082,
+                "high": 2.1475415717678836
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.2733582487987186,
+              "accepted": 2048,
+              "proposed": 7492,
+              "gain_pp": {
+                "value": 5.269467231664981,
+                "low": 4.027578345446325,
+                "high": 6.470299390765639
+              }
+            }
+          },
+          "code/humaneval": {
+            "prompts": 50,
+            "B1-k3": {
+              "acceptance": 0.2506231366990861,
+              "accepted": 5128,
+              "proposed": 20461
+            },
+            "T1-k3": {
+              "acceptance": 0.2880789514907838,
+              "accepted": 5517,
+              "proposed": 19151,
+              "gain_pp": {
+                "value": 3.7455814791697684,
+                "low": 2.904961375424146,
+                "high": 4.576466263200793
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.38888221153846153,
+              "accepted": 6471,
+              "proposed": 16640,
+              "gain_pp": {
+                "value": 13.825907483937543,
+                "low": 12.331691323451254,
+                "high": 15.290138168901054
+              }
+            }
+          },
+          "code/mbpp": {
+            "prompts": 50,
+            "B1-k3": {
+              "acceptance": 0.21565402476780185,
+              "accepted": 4458,
+              "proposed": 20672
+            },
+            "T1-k3": {
+              "acceptance": 0.30457538409589735,
+              "accepted": 5412,
+              "proposed": 17769,
+              "gain_pp": {
+                "value": 8.89213593280955,
+                "low": 8.095678752855616,
+                "high": 9.673983817861075
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.4378794010522056,
+              "accepted": 6492,
+              "proposed": 14826,
+              "gain_pp": {
+                "value": 22.22253762844037,
+                "low": 20.423095343209468,
+                "high": 24.15827585272857
+              }
+            }
+          }
+        },
+        "validation": {
+          "math": {
+            "prompts": 80,
+            "B1-k3": {
+              "acceptance": 0.273959938366718,
+              "accepted": 8001,
+              "proposed": 29205
+            },
+            "T1-k3": {
+              "acceptance": 0.3652511795725784,
+              "accepted": 9212,
+              "proposed": 25221,
+              "gain_pp": {
+                "value": 9.129124120586042
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.5103673546676766,
+              "accepted": 10781,
+              "proposed": 21124,
+              "gain_pp": {
+                "value": 23.640741630095857
+              }
+            }
+          },
+          "code": {
+            "prompts": 80,
+            "B1-k3": {
+              "acceptance": 0.21145910642719312,
+              "accepted": 7123,
+              "proposed": 33685
+            },
+            "T1-k3": {
+              "acceptance": 0.295954553279394,
+              "accepted": 8596,
+              "proposed": 29045,
+              "gain_pp": {
+                "value": 8.44954468522009
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.4382209636446925,
+              "accepted": 10523,
+              "proposed": 24013,
+              "gain_pp": {
+                "value": 22.676185721749935
+              }
+            }
+          },
+          "instruction": {
+            "prompts": 80,
+            "B1-k3": {
+              "acceptance": 0.2423162583518931,
+              "accepted": 4896,
+              "proposed": 20205
+            },
+            "T1-k3": {
+              "acceptance": 0.2545809166966073,
+              "accepted": 4960,
+              "proposed": 19483,
+              "gain_pp": {
+                "value": 1.2264658344714214
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.2849768792343263,
+              "accepted": 5300,
+              "proposed": 18598,
+              "gain_pp": {
+                "value": 4.266062088243319
+              }
+            }
+          },
+          "summarization": {
+            "prompts": 80,
+            "B1-k3": {
+              "acceptance": 0.21775203506574828,
+              "accepted": 1391,
+              "proposed": 6388
+            },
+            "T1-k3": {
+              "acceptance": 0.2224313725490196,
+              "accepted": 1418,
+              "proposed": 6375,
+              "gain_pp": {
+                "value": 0.46793374832713175
+              }
+            },
+            "T2-k3": {
+              "acceptance": 0.26695132365499574,
+              "accepted": 1563,
+              "proposed": 5855,
+              "gain_pp": {
+                "value": 4.919928858924746
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

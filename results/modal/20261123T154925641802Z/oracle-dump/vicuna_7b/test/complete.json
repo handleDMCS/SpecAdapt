@@ -1,0 +1,17 @@
+{
+  "target": "vicuna_7b",
+  "oracle": "test",
+  "rows": 400,
+  "files": {
+    "core.jsonl": {
+      "rows": 200,
+      "sha256": "cf759a94fe06072eb238b554c09a8b4f236f94025ea447c49ab28f3dde51ef8f"
+    },
+    "expansion.jsonl": {
+      "rows": 200,
+      "sha256": "5e46df96b0844531ef0120078b25c1a3e49b1ba91dcceb553a5cf722e0581cc2"
+    }
+  },
+  "manifest_sha256": "99358f71a7bb484cce7fc3b98c8ec5a19ee805b9ac1160322647fa8ee7c13138",
+  "recording_gpu": "NVIDIA A10"
+}

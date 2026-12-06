@@ -1,0 +1,17 @@
+{
+  "target": "qwen_7b",
+  "oracle": "train",
+  "rows": 1760,
+  "files": {
+    "fit-base.jsonl": {
+      "rows": 1440,
+      "sha256": "c4c4682268cdf76cb67f06cda38fb6a41c4c295038166755097de1bb767c9d60"
+    },
+    "val.jsonl": {
+      "rows": 320,
+      "sha256": "5724167c66ca1785b31e3be24589519a960527ea5128ad770e60732092626b7a"
+    }
+  },
+  "manifest_sha256": "41776640b43246995fe074ee224766ccb2835410d514e3908254de08da112c4c",
+  "recording_gpu": "NVIDIA A10G"
+}

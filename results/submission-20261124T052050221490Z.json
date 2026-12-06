@@ -1,0 +1,429 @@
+{
+  "schema_version": 2,
+  "timestamp": "20261124T052050221490Z",
+  "scripts": [
+    "training/kaggle/train_pair.py"
+  ],
+  "script_sha256": {
+    "training/kaggle/train_pair.py": "f7f7798596b2cbd7b2539305ba8f0d8f48ea8d717c9395e3ba2937d267a21200"
+  },
+  "cache_owner": "dungg1810",
+  "git_sha": "f5f17679d77ac81cbefa2209304a3cccf93e8df4",
+  "git_dirty": true,
+  "job": "training/jobs/p2.toml",
+  "status": "complete",
+  "error": null,
+  "elapsed_seconds": 1787.21,
+  "artifacts": {
+    "artifacts/t1.safetensors": {
+      "bytes": 2226568,
+      "sha256": "b1dc958c3c1c1a640e67509b6fe0403927ca88a256ed7e6dd74e4a2f9a84bf87"
+    },
+    "artifacts/t2.safetensors": {
+      "bytes": 2265208,
+      "sha256": "fe8bf05e3b77ff9460e9ff61f73bef4d28c1992cf0d9a2d773510d360506bcfb"
+    },
+    "artifacts/validation.json": {
+      "bytes": 10210,
+      "sha256": "a95655d3a637ac1c2f10e73c54c504c08c089efa4104b2cea8ddd10da63cd7f6"
+    }
+  },
+  "outputs": {
+    "summary.json": {
+      "verdict": "pass",
+      "pair": "P2",
+      "mode": "full",
+      "validation_split": "train/val",
+      "tier_order": [
+        "T2",
+        "T1"
+      ],
+      "k": 3,
+      "max_new_tokens": 256,
+      "replay_batch": 1,
+      "provenance": {
+        "git_sha": "f5f17679d77ac81cbefa2209304a3cccf93e8df4",
+        "git_dirty": true,
+        "timestamp": "20261124T052050221490Z",
+        "recording_run_id": "20261123T154925641802Z",
+        "recording_gpu": "NVIDIA A10G",
+        "oracle_git_sha": "640c25f5ce04a58e2848b71c96f0b5423e986f2f",
+        "draft_revision": "9de84537b6aa98de634ad0fbb1608e9d6a019355",
+        "target_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+        "dataset_revisions": {
+          "gsm8k": "a05f38c23a0e9ab0b71de8a2b4947e20f74f68f7",
+          "humaneval": "c4dedfa884e8add4c679789be33fe7147d318ca2",
+          "mbpp": "f7f18be5a72d664e3884261303eb5b7f01dd10c2",
+          "alpaca": "3c2d40e7db7d37f75b9cfd5b2685762a1c3c9ae8",
+          "xsum": "03339c27cd655c3369346bacb533293f222a9d42"
+        },
+        "oracle_sha256": {
+          "fit-base": "c4c4682268cdf76cb67f06cda38fb6a41c4c295038166755097de1bb767c9d60",
+          "val": "5724167c66ca1785b31e3be24589519a960527ea5128ad770e60732092626b7a"
+        },
+        "inputs_sha256": "133e54e7fda48d97788a4af6bf82c389fc8ee709cacce06733366fd4c91fac68",
+        "replay_gpu": "Tesla T4"
+      },
+      "gpu_config": {
+        "pair": "P2",
+        "tier_order": [
+          "T2",
+          "T1"
+        ],
+        "smoke": false,
+        "max_minutes": 120,
+        "preflight_minutes": 5,
+        "seed": 42,
+        "training_precision": "float32",
+        "replay_precision": "float16",
+        "optimizer": "adamw",
+        "weight_decay": 0.0,
+        "warmup_fraction": 0.05,
+        "batch_sequences": 16,
+        "batch_tokens": 16000,
+        "t1": {
+          "ranks": [
+            8,
+            16
+          ],
+          "learning_rates": [
+            0.001,
+            0.003,
+            0.01
+          ],
+          "epochs": 2
+        },
+        "t2": {
+          "rank": 16,
+          "learning_rates": [
+            0.0001,
+            0.0003,
+            0.001
+          ],
+          "checkpoints": [
+            2,
+            4
+          ]
+        },
+        "gpu": "Tesla T4",
+        "torch": "2.10.0+cu128",
+        "cuda": "12.8",
+        "device": 0,
+        "attention": "sdpa",
+        "training_autocast": false,
+        "learning_rate_schedule": "cosine",
+        "packages": {
+          "transformers": "4.57.1",
+          "accelerate": "1.11.0",
+          "sentencepiece": "0.2.1",
+          "safetensors": "0.7.0",
+          "tokenizers": "0.22.2",
+          "huggingface-hub": "0.36.2",
+          "bitsandbytes": "0.48.1"
+        }
+      },
+      "tiers": {
+        "B1": {
+          "accepted": 18316,
+          "proposed": 98317,
+          "acceptance": 0.18629535075317596,
+          "per_task": {
+            "math": {
+              "accepted": 7000,
+              "proposed": 31948,
+              "acceptance": 0.21910604732690622
+            },
+            "code": {
+              "accepted": 6006,
+              "proposed": 36951,
+              "acceptance": 0.1625395794430462
+            },
+            "instruction": {
+              "accepted": 4118,
+              "proposed": 22468,
+              "acceptance": 0.1832828912230728
+            },
+            "summarization": {
+              "accepted": 1192,
+              "proposed": 6950,
+              "acceptance": 0.17151079136690647
+            }
+          },
+          "replayed_prompts": 320,
+          "seconds_per_replayed_prompt": 1.240352964531249
+        },
+        "T2": {
+          "config": {
+            "rank": 16,
+            "lr": 0.001,
+            "epochs": 4,
+            "schedule_epochs": 4
+          },
+          "top1_agreement": 0.5995204217747571,
+          "matched_answer_tokens": 37753,
+          "answer_tokens": 62972,
+          "batch_sequences": 16,
+          "batch_tokens": 16000,
+          "weights": "artifacts/t2.safetensors",
+          "weights_sha256": "fe8bf05e3b77ff9460e9ff61f73bef4d28c1992cf0d9a2d773510d360506bcfb",
+          "merge_error": 4.1961669921875e-05,
+          "accepted": 24772,
+          "proposed": 78735,
+          "acceptance": 0.31462500793801995,
+          "per_task": {
+            "math": {
+              "accepted": 9634,
+              "proposed": 24173,
+              "acceptance": 0.39854382989285564
+            },
+            "code": {
+              "accepted": 9152,
+              "proposed": 27806,
+              "acceptance": 0.3291375962022585
+            },
+            "instruction": {
+              "accepted": 4580,
+              "proposed": 20452,
+              "acceptance": 0.2239389790729513
+            },
+            "summarization": {
+              "accepted": 1406,
+              "proposed": 6304,
+              "acceptance": 0.22303299492385786
+            }
+          },
+          "replayed_prompts": 320,
+          "seconds_per_replayed_prompt": 0.9993951467187469
+        },
+        "T1": {
+          "config": {
+            "rank": 16,
+            "lr": 0.01,
+            "epochs": 2,
+            "schedule_epochs": 2
+          },
+          "top1_agreement": 0.49952359778949373,
+          "matched_answer_tokens": 31456,
+          "answer_tokens": 62972,
+          "batch_sequences": 16,
+          "batch_tokens": 16000,
+          "weights": "artifacts/t1.safetensors",
+          "weights_sha256": "b1dc958c3c1c1a640e67509b6fe0403927ca88a256ed7e6dd74e4a2f9a84bf87",
+          "merge_error": 3.814697265625e-05,
+          "accepted": 20836,
+          "proposed": 89120,
+          "acceptance": 0.2337971274685817,
+          "per_task": {
+            "math": {
+              "accepted": 8173,
+              "proposed": 27956,
+              "acceptance": 0.29235226784947776
+            },
+            "code": {
+              "accepted": 7257,
+              "proposed": 32659,
+              "acceptance": 0.22220521142717167
+            },
+            "instruction": {
+              "accepted": 4162,
+              "proposed": 21707,
+              "acceptance": 0.19173538489888053
+            },
+            "summarization": {
+              "accepted": 1244,
+              "proposed": 6798,
+              "acceptance": 0.1829949985289791
+            }
+          },
+          "replayed_prompts": 320,
+          "seconds_per_replayed_prompt": 1.167353721046871
+        }
+      },
+      "trials": {
+        "T2": [
+          {
+            "config": {
+              "rank": 16,
+              "lr": 0.0001,
+              "epochs": 2,
+              "schedule_epochs": 4
+            },
+            "top1_agreement": 0.5048593025471638,
+            "matched_answer_tokens": 31792,
+            "answer_tokens": 62972,
+            "batch_sequences": 16,
+            "batch_tokens": 16000
+          },
+          {
+            "config": {
+              "rank": 16,
+              "lr": 0.0001,
+              "epochs": 4,
+              "schedule_epochs": 4
+            },
+            "top1_agreement": 0.5185638061360605,
+            "matched_answer_tokens": 32655,
+            "answer_tokens": 62972,
+            "batch_sequences": 16,
+            "batch_tokens": 16000
+          },
+          {
+            "config": {
+              "rank": 16,
+              "lr": 0.0003,
+              "epochs": 2,
+              "schedule_epochs": 4
+            },
+            "top1_agreement": 0.5503239535031442,
+            "matched_answer_tokens": 34655,
+            "answer_tokens": 62972,
+            "batch_sequences": 16,
+            "batch_tokens": 16000
+          },
+          {
+            "config": {
+              "rank": 16,
+              "lr": 0.0003,
+              "epochs": 4,
+              "schedule_epochs": 4
+            },
+            "top1_agreement": 0.5638061360604714,
+            "matched_answer_tokens": 35504,
+            "answer_tokens": 62972,
+            "batch_sequences": 16,
+            "batch_tokens": 16000
+          },
+          {
+            "config": {
+              "rank": 16,
+              "lr": 0.001,
+              "epochs": 2,
+              "schedule_epochs": 4
+            },
+            "top1_agreement": 0.5889284126278346,
+            "matched_answer_tokens": 37086,
+            "answer_tokens": 62972,
+            "batch_sequences": 16,
+            "batch_tokens": 16000
+          },
+          {
+            "config": {
+              "rank": 16,
+              "lr": 0.001,
+              "epochs": 4,
+              "schedule_epochs": 4
+            },
+            "top1_agreement": 0.5995204217747571,
+            "matched_answer_tokens": 37753,
+            "answer_tokens": 62972,
+            "batch_sequences": 16,
+            "batch_tokens": 16000
+          }
+        ],
+        "T1": [
+          {
+            "config": {
+              "rank": 8,
+              "lr": 0.001,
+              "epochs": 2,
+              "schedule_epochs": 2
+            },
+            "top1_agreement": 0.44618243028647653,
+            "matched_answer_tokens": 28097,
+            "answer_tokens": 62972,
+            "batch_sequences": 16,
+            "batch_tokens": 16000
+          },
+          {
+            "config": {
+              "rank": 8,
+              "lr": 0.003,
+              "epochs": 2,
+              "schedule_epochs": 2
+            },
+            "top1_agreement": 0.4695261386012831,
+            "matched_answer_tokens": 29567,
+            "answer_tokens": 62972,
+            "batch_sequences": 16,
+            "batch_tokens": 16000
+          },
+          {
+            "config": {
+              "rank": 8,
+              "lr": 0.01,
+              "epochs": 2,
+              "schedule_epochs": 2
+            },
+            "top1_agreement": 0.4873753414215842,
+            "matched_answer_tokens": 30691,
+            "answer_tokens": 62972,
+            "batch_sequences": 16,
+            "batch_tokens": 16000
+          },
+          {
+            "config": {
+              "rank": 16,
+              "lr": 0.001,
+              "epochs": 2,
+              "schedule_epochs": 2
+            },
+            "top1_agreement": 0.4545512291177031,
+            "matched_answer_tokens": 28624,
+            "answer_tokens": 62972,
+            "batch_sequences": 16,
+            "batch_tokens": 16000
+          },
+          {
+            "config": {
+              "rank": 16,
+              "lr": 0.003,
+              "epochs": 2,
+              "schedule_epochs": 2
+            },
+            "top1_agreement": 0.48019754811662324,
+            "matched_answer_tokens": 30239,
+            "answer_tokens": 62972,
+            "batch_sequences": 16,
+            "batch_tokens": 16000
+          },
+          {
+            "config": {
+              "rank": 16,
+              "lr": 0.01,
+              "epochs": 2,
+              "schedule_epochs": 2
+            },
+            "top1_agreement": 0.49952359778949373,
+            "matched_answer_tokens": 31456,
+            "answer_tokens": 62972,
+            "batch_sequences": 16,
+            "batch_tokens": 16000
+          }
+        ]
+      },
+      "minutes_per_phase": {
+        "preflight": 1.2797636472666665,
+        "B1_replay": 6.625173169866668,
+        "T2_train": 6.65882770455,
+        "T2_replay": 5.33600091015,
+        "T1_train": 3.653012306649998,
+        "T1_replay": 6.232288878666668
+      },
+      "phase": "complete",
+      "fit_prompts": 1440,
+      "validation_prompts": 320,
+      "preflight_merge_error": {
+        "T2": 1.52587890625e-05,
+        "T1": 1.33514404296875e-05
+      },
+      "t2_gain_pp": 12.832965718484399,
+      "t1_gain_pp": 4.750177671540573,
+      "seconds_per_replayed_prompt": {
+        "B1": 1.240352964531249,
+        "T2": 0.9993951467187469,
+        "T1": 1.167353721046871
+      }
+    }
+  },
+  "run_log": "Submission (UTC): 20261124T052050221490Z\nScripts in order: training/kaggle/train_pair.py\n\n===== training/kaggle/train_pair.py =====\n[heartbeat 05:46:14Z] phase=preflight action=check_inputs\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.0/44.0 kB 1.5 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 66.5 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 375.8/375.8 kB 12.1 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.1/60.1 MB 24.1 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 20.2 MB/s eta 0:00:00\n[heartbeat 05:46:59Z] phase=preflight action=load_tokenizers\n\nFetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]\nFetching 5 files:  20%|██        | 1/5 [00:00<00:00,  7.33it/s]\nFetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 21.81it/s]\n\nFetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]\nFetching 7 files:  14%|█▍        | 1/7 [00:00<00:01,  4.11it/s]\nFetching 7 files:  57%|█████▋    | 4/7 [00:07<00:06,  2.03s/it]\nFetching 7 files: 100%|██████████| 7/7 [00:07<00:00,  1.08s/it]\nYou are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message\nYou are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama_fast.LlamaTokenizerFast'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message.\n[heartbeat 05:47:29Z] phase=preflight-T2 step=0/1\n[heartbeat 05:47:30Z] phase=preflight-T2 step=1/1 eta=0m00s loss=7.691\n[heartbeat 05:47:31Z] phase=preflight-T1 step=0/1\n[heartbeat 05:47:31Z] phase=preflight-T1 step=1/1 eta=0m00s loss=7.691\n[heartbeat 05:47:31Z] phase=B1-replay action=load_drafter\n[heartbeat 05:47:31Z] phase=B1-replay step=0/320\n[heartbeat 05:48:01Z] phase=B1-replay step=18/320 eta=8m32s acceptance=0.2262\n[heartbeat 05:48:32Z] phase=B1-replay step=37/320 eta=7m46s acceptance=0.2287\n[heartbeat 05:49:03Z] phase=B1-replay step=57/320 eta=7m06s acceptance=0.2241\n[heartbeat 05:49:34Z] phase=B1-replay step=77/320 eta=6m29s acceptance=0.2205\n[heartbeat 05:50:05Z] phase=B1-replay step=94/320 eta=6m09s acceptance=0.2108\n[heartbeat 05:50:35Z] phase=B1-replay step=111/320 eta=5m46s acceptance=0.2029\n[heartbeat 05:51:05Z] phase=B1-replay step=127/320 eta=5m25s acceptance=0.1959\n[heartbeat 05:51:37Z] phase=B1-replay step=144/320 eta=5m00s acceptance=0.1911\n[heartbeat 05:52:08Z] phase=B1-replay step=162/320 eta=4m29s acceptance=0.1891\n[heartbeat 05:52:39Z] phase=B1-replay step=182/320 eta=3m53s acceptance=0.1869\n[heartbeat 05:53:10Z] phase=B1-replay step=213/320 eta=2m50s acceptance=0.1871\n[heartbeat 05:53:40Z] phase=B1-replay step=253/320 eta=1m37s acceptance=0.1874\n[heartbeat 05:54:08Z] phase=B1-replay step=320/320 eta=0m00s acceptance=0.1863\n[heartbeat 05:54:08Z] phase=T2-fit-1 action=load_drafter\n[heartbeat 05:54:09Z] phase=T2-fit-1 step=0/364\n[heartbeat 05:54:39Z] phase=T2-fit-1 step=87/364 eta=1m37s loss=2.817\n[heartbeat 05:55:09Z] phase=T2-fit-1 step=173/364 eta=1m06s loss=2.609\n[heartbeat 05:55:12Z] phase=T2-score-1-epoch-2 step=0/320\n[heartbeat 05:55:16Z] phase=T2-score-1-epoch-2 step=320/320 eta=0m00s top1_agreement=0.5049\n[heartbeat 05:55:16Z] phase=T2-fit-1 step=183/364 eta=1m06s loss=2.497\n[heartbeat 05:55:46Z] phase=T2-fit-1 step=273/364 eta=0m32s loss=2.824\n[heartbeat 05:56:17Z] phase=T2-fit-1 step=360/364 eta=0m01s loss=2.411\n[heartbeat 05:56:18Z] phase=T2-fit-1 step=364/364 eta=0m00s loss=2.249\n[heartbeat 05:56:18Z] phase=T2-score-1-epoch-4 step=0/320\n[heartbeat 05:56:21Z] phase=T2-score-1-epoch-4 step=320/320 eta=0m00s top1_agreement=0.5186\n[heartbeat 05:56:22Z] phase=T2-fit-2 action=load_drafter\n[heartbeat 05:56:22Z] phase=T2-fit-2 step=0/364\n[heartbeat 05:56:52Z] phase=T2-fit-2 step=87/364 eta=1m36s loss=2.543\n[heartbeat 05:57:22Z] phase=T2-fit-2 step=177/364 eta=1m04s loss=1.809\n[heartbeat 05:57:24Z] phase=T2-score-2-epoch-2 step=0/320\n[heartbeat 05:57:28Z] phase=T2-score-2-epoch-2 step=320/320 eta=0m00s top1_agreement=0.5503\n[heartbeat 05:57:28Z] phase=T2-fit-2 step=183/364 eta=1m05s loss=2.252\n[heartbeat 05:57:58Z] phase=T2-fit-2 step=271/364 eta=0m33s loss=1.737\n[heartbeat 05:58:28Z] phase=T2-fit-2 step=357/364 eta=0m02s loss=2.075\n[heartbeat 05:58:30Z] phase=T2-fit-2 step=364/364 eta=0m00s loss=1.923\n[heartbeat 05:58:30Z] phase=T2-score-2-epoch-4 step=0/320\n[heartbeat 05:58:34Z] phase=T2-score-2-epoch-4 step=320/320 eta=0m00s top1_agreement=0.5638\n[heartbeat 05:58:34Z] phase=T2-fit-3 action=load_drafter\n[heartbeat 05:58:34Z] phase=T2-fit-3 step=0/364\n[heartbeat 05:59:05Z] phase=T2-fit-3 step=87/364 eta=1m37s loss=2.331\n[heartbeat 05:59:35Z] phase=T2-fit-3 step=176/364 eta=1m04s loss=2.274\n[heartbeat 05:59:37Z] phase=T2-score-3-epoch-2 step=0/320\n[heartbeat 05:59:41Z] phase=T2-score-3-epoch-2 step=320/320 eta=0m00s top1_agreement=0.5889\n[heartbeat 05:59:41Z] phase=T2-fit-3 step=183/364 eta=1m06s loss=2.025\n[heartbeat 06:00:12Z] phase=T2-fit-3 step=271/364 eta=0m33s loss=1.425\n[heartbeat 06:00:42Z] phase=T2-fit-3 step=357/364 eta=0m02s loss=1.751\n[heartbeat 06:00:44Z] phase=T2-fit-3 step=364/364 eta=0m00s loss=1.58\n[heartbeat 06:00:44Z] phase=T2-score-3-epoch-4 step=0/320\n[heartbeat 06:00:48Z] phase=T2-score-3-epoch-4 step=320/320 eta=0m00s top1_agreement=0.5995\n[heartbeat 06:00:48Z] phase=T2-replay step=0/320\n[heartbeat 06:01:19Z] phase=T2-replay step=25/320 eta=6m04s acceptance=0.4103\n[heartbeat 06:01:49Z] phase=T2-replay step=51/320 eta=5m23s acceptance=0.4043\n[heartbeat 06:02:20Z] phase=T2-replay step=77/320 eta=4m49s acceptance=0.4012\n[heartbeat 06:02:50Z] phase=T2-replay step=99/320 eta=4m32s acceptance=0.385\n[heartbeat 06:03:20Z] phase=T2-replay step=121/320 eta=4m10s acceptance=0.3733\n[heartbeat 06:03:51Z] phase=T2-replay step=142/320 eta=3m48s acceptance=0.3655\n[heartbeat 06:04:21Z] phase=T2-replay step=164/320 eta=3m22s acceptance=0.3568\n[heartbeat 06:04:51Z] phase=T2-replay step=187/320 eta=2m53s acceptance=0.3397\n[heartbeat 06:05:22Z] phase=T2-replay step=221/320 eta=2m02s acceptance=0.3273\n[heartbeat 06:05:52Z] phase=T2-replay step=275/320 eta=0m49s acceptance=0.3189\n[heartbeat 06:06:08Z] phase=T2-replay step=320/320 eta=0m00s acceptance=0.3146\n[heartbeat 06:06:08Z] phase=result tier=T2 acceptance=0.3146 b1=0.1863 gain_pp=12.83 math=0.3985 code=0.3291 instruction=0.2239 summarization=0.223\n[heartbeat 06:06:08Z] phase=T1-fit-1 action=load_drafter\n[heartbeat 06:06:08Z] phase=T1-fit-1 step=0/182\n[heartbeat 06:06:39Z] phase=T1-fit-1 step=160/182 eta=0m04s loss=3.201\n[heartbeat 06:06:43Z] phase=T1-fit-1 step=182/182 eta=0m00s loss=2.95\n[heartbeat 06:06:43Z] phase=T1-score-1-epoch-2 step=0/320\n[heartbeat 06:06:46Z] phase=T1-score-1-epoch-2 step=320/320 eta=0m00s top1_agreement=0.4462\n[heartbeat 06:06:46Z] phase=T1-fit-2 action=load_drafter\n[heartbeat 06:06:46Z] phase=T1-fit-2 step=0/182\n[heartbeat 06:07:17Z] phase=T1-fit-2 step=172/182 eta=0m01s loss=2.65\n[heartbeat 06:07:18Z] phase=T1-fit-2 step=182/182 eta=0m00s loss=2.386\n[heartbeat 06:07:18Z] phase=T1-score-2-epoch-2 step=0/320\n[heartbeat 06:07:22Z] phase=T1-score-2-epoch-2 step=320/320 eta=0m00s top1_agreement=0.4695\n[heartbeat 06:07:22Z] phase=T1-fit-3 action=load_drafter\n[heartbeat 06:07:22Z] phase=T1-fit-3 step=0/182\n[heartbeat 06:07:52Z] phase=T1-fit-3 step=170/182 eta=0m02s loss=3.248\n[heartbeat 06:07:55Z] phase=T1-fit-3 step=182/182 eta=0m00s loss=2.232\n[heartbeat 06:07:55Z] phase=T1-score-3-epoch-2 step=0/320\n[heartbeat 06:07:58Z] phase=T1-score-3-epoch-2 step=320/320 eta=0m00s top1_agreement=0.4874\n[heartbeat 06:07:58Z] phase=T1-fit-4 action=load_drafter\n[heartbeat 06:07:58Z] phase=T1-fit-4 step=0/182\n[heartbeat 06:08:29Z] phase=T1-fit-4 step=169/182 eta=0m02s loss=2.545\n[heartbeat 06:08:31Z] phase=T1-fit-4 step=182/182 eta=0m00s loss=2.75\n[heartbeat 06:08:31Z] phase=T1-score-4-epoch-2 step=0/320\n[heartbeat 06:08:35Z] phase=T1-score-4-epoch-2 step=320/320 eta=0m00s top1_agreement=0.4546\n[heartbeat 06:08:35Z] phase=T1-fit-5 action=load_drafter\n[heartbeat 06:08:35Z] phase=T1-fit-5 step=0/182\n[heartbeat 06:09:05Z] phase=T1-fit-5 step=170/182 eta=0m02s loss=3.303\n[heartbeat 06:09:07Z] phase=T1-fit-5 step=182/182 eta=0m00s loss=2.267\n[heartbeat 06:09:07Z] phase=T1-score-5-epoch-2 step=0/320\n[heartbeat 06:09:11Z] phase=T1-score-5-epoch-2 step=320/320 eta=0m00s top1_agreement=0.4802\n[heartbeat 06:09:11Z] phase=T1-fit-6 action=load_drafter\n[heartbeat 06:09:11Z] phase=T1-fit-6 step=0/182\n[heartbeat 06:09:41Z] phase=T1-fit-6 step=169/182 eta=0m02s loss=2.1\n[heartbeat 06:09:43Z] phase=T1-fit-6 step=182/182 eta=0m00s loss=2.136\n[heartbeat 06:09:43Z] phase=T1-score-6-epoch-2 step=0/320\n[heartbeat 06:09:47Z] phase=T1-score-6-epoch-2 step=320/320 eta=0m00s top1_agreement=0.4995\n[heartbeat 06:09:47Z] phase=T1-replay step=0/320\n[heartbeat 06:10:18Z] phase=T1-replay step=20/320 eta=7m34s acceptance=0.2942\n[heartbeat 06:10:49Z] phase=T1-replay step=42/320 eta=6m45s acceptance=0.2986\n[heartbeat 06:11:19Z] phase=T1-replay step=63/320 eta=6m14s acceptance=0.2964\n[heartbeat 06:11:51Z] phase=T1-replay step=85/320 eta=5m41s acceptance=0.2865\n[heartbeat 06:12:21Z] phase=T1-replay step=103/320 eta=5m24s acceptance=0.2776\n[heartbeat 06:12:53Z] phase=T1-replay step=122/320 eta=5m01s acceptance=0.2673\n[heartbeat 06:13:25Z] phase=T1-replay step=140/320 eta=4m39s acceptance=0.2591\n[heartbeat 06:13:55Z] phase=T1-replay step=158/320 eta=4m14s acceptance=0.2545\n[heartbeat 06:14:25Z] phase=T1-replay step=178/320 eta=3m41s acceptance=0.2476\n[heartbeat 06:14:57Z] phase=T1-replay step=208/320 eta=2m46s acceptance=0.2419\n[heartbeat 06:15:27Z] phase=T1-replay step=238/320 eta=1m57s acceptance=0.238\n[heartbeat 06:15:57Z] phase=T1-replay step=309/320 eta=0m13s acceptance=0.2346\n[heartbeat 06:16:01Z] phase=T1-replay step=320/320 eta=0m00s acceptance=0.2338\n[heartbeat 06:16:01Z] phase=result tier=T1 acceptance=0.2338 b1=0.1863 gain_pp=4.75 math=0.2924 code=0.2222 instruction=0.1917 summarization=0.183\n\nSubmission status: complete\n"
+}

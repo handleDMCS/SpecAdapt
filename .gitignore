@@ -12,8 +12,9 @@ __pycache__/
 *$py.class
 .pytest_cache/
 
-# Local outputs & experiment logs
-results/
+# Local outputs & experiment logs. results/.gitignore publishes the runs the thesis reports.
+results/*
+!results/.gitignore
 build/
 logs/
 target_references.toml

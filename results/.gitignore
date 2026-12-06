@@ -1,0 +1,73 @@
+# The evidence of the thesis. Only the runs the thesis reports are published, at the paths
+# that thesis/verify_thesis.py, thesis/figures/, training/heldout_report.py and the tests read.
+# Everything else under results/ (pilots, smoke runs, probes, older submissions) stays local.
+*
+!.gitignore
+!README.md
+
+# Final evaluation (4.3.7, 4.4): the report and the three test runs.
+!heldout_test_report.json
+
+# Replay against a live 4-bit target, 12 prompts (4.1.2): the summary and its three submissions.
+!oracle_runtime_comparison.json
+!submission-20261121T045555104115Z.json
+!submission-20261121T052243824146Z.json
+!submission-20261121T052835364777Z.json
+
+# The submission record of every published Kaggle run: scripts, hashes, run log.
+!submission-20261124T052050221490Z.json
+!submission-20261124T063633692969Z.json
+!submission-20261126T142508996346Z.json
+!submission-20261126T143216954422Z.json
+!submission-20261126T144529500687Z.json
+!submission-20261127T021748338460Z.json
+!submission-20261127T021809418137Z.json
+!submission-20261203T144555190521Z.json
+!submission-20261204T050520390252Z.json
+!submission-20261204T141142498639Z.json
+!submission-20261204T141156340929Z.json
+!submission-20261204T141206916194Z.json
+# Replay of the live check against the recording (4.3.1), collected again on 2026-12-06.
+!submission-20261123T144002663579Z.json
+# The 137 tests before the final evaluation (4.1.2).
+!submission-20261204T140934502024Z.json
+
+# Oracle recording (every replay) and live check of the three pairs (4.3.1), both on Modal.
+!modal/
+modal/*
+!modal/20261123T141520817523Z/
+!modal/20261123T141520817523Z/**
+!modal/20261123T154925641802Z/
+!modal/20261123T154925641802Z/**
+
+!runs/
+runs/*
+# Training of the adapters, P1, P2, P3 (P4 in code) (4.3.2, 4.3.3).
+!runs/20261126T144529500687Z/
+!runs/20261126T144529500687Z/**
+!runs/20261124T052050221490Z/
+!runs/20261124T052050221490Z/**
+!runs/20261126T143216954422Z/
+!runs/20261126T143216954422Z/**
+# The bridge with a trained drafter, P2 (4.3.4).
+!runs/20261124T063633692969Z/
+!runs/20261124T063633692969Z/**
+# Stopping rules and the full method, P1 (labels, fit, thresholds; final replay), P2, P3 (4.3.5, 4.3.6).
+!runs/20261127T021809418137Z/
+!runs/20261127T021809418137Z/**
+!runs/20261204T050520390252Z/
+!runs/20261204T050520390252Z/**
+!runs/20261126T142508996346Z/
+!runs/20261126T142508996346Z/**
+!runs/20261127T021748338460Z/
+!runs/20261127T021748338460Z/**
+# Output match repeated on two T4s (4.3.1, table note).
+!runs/20261203T144555190521Z/
+!runs/20261203T144555190521Z/**
+# Final evaluation on the test prompts, P3 (P4 in code), P2, P1 (4.3.7).
+!runs/20261204T141142498639Z/
+!runs/20261204T141142498639Z/**
+!runs/20261204T141156340929Z/
+!runs/20261204T141156340929Z/**
+!runs/20261204T141206916194Z/
+!runs/20261204T141206916194Z/**

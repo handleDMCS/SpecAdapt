@@ -1,0 +1,8924 @@
+[
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/4645",
+    "accepted": 102,
+    "proposed": 469,
+    "rounds": 155,
+    "generated_tokens": 256,
+    "draft_steps": 112,
+    "cache_rounds": 46,
+    "draft_tokens": 112,
+    "replay_seconds": 1.6724250940005732,
+    "cache_by_match": {
+      "2": {
+        "rounds": 26,
+        "proposed": 202,
+        "accepted": 41
+      },
+      "3": {
+        "rounds": 16,
+        "proposed": 123,
+        "accepted": 14
+      },
+      "4": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 6
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/6668",
+    "accepted": 100,
+    "proposed": 473,
+    "rounds": 149,
+    "generated_tokens": 249,
+    "draft_steps": 105,
+    "cache_rounds": 46,
+    "draft_tokens": 105,
+    "replay_seconds": 1.599928698999065,
+    "cache_by_match": {
+      "2": {
+        "rounds": 26,
+        "proposed": 208,
+        "accepted": 36
+      },
+      "3": {
+        "rounds": 14,
+        "proposed": 112,
+        "accepted": 23
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      },
+      "4": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 1
+      },
+      "7": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/6870",
+    "accepted": 110,
+    "proposed": 487,
+    "rounds": 146,
+    "generated_tokens": 256,
+    "draft_steps": 96,
+    "cache_rounds": 50,
+    "draft_tokens": 96,
+    "replay_seconds": 1.4731594349996158,
+    "cache_by_match": {
+      "2": {
+        "rounds": 36,
+        "proposed": 285,
+        "accepted": 57
+      },
+      "3": {
+        "rounds": 10,
+        "proposed": 74,
+        "accepted": 7
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/2381",
+    "accepted": 112,
+    "proposed": 488,
+    "rounds": 144,
+    "generated_tokens": 256,
+    "draft_steps": 106,
+    "cache_rounds": 49,
+    "draft_tokens": 106,
+    "replay_seconds": 1.6060120959991764,
+    "cache_by_match": {
+      "3": {
+        "rounds": 7,
+        "proposed": 55,
+        "accepted": 7
+      },
+      "2": {
+        "rounds": 36,
+        "proposed": 283,
+        "accepted": 52
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 1
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      },
+      "6": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/4665",
+    "accepted": 112,
+    "proposed": 429,
+    "rounds": 144,
+    "generated_tokens": 256,
+    "draft_steps": 112,
+    "cache_rounds": 41,
+    "draft_tokens": 112,
+    "replay_seconds": 1.7003788929996517,
+    "cache_by_match": {
+      "3": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 12
+      },
+      "2": {
+        "rounds": 28,
+        "proposed": 223,
+        "accepted": 39
+      },
+      "4": {
+        "rounds": 5,
+        "proposed": 36,
+        "accepted": 8
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      },
+      "7": {
+        "rounds": 1,
+        "proposed": 1,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/1364",
+    "accepted": 104,
+    "proposed": 434,
+    "rounds": 153,
+    "generated_tokens": 256,
+    "draft_steps": 117,
+    "cache_rounds": 41,
+    "draft_tokens": 117,
+    "replay_seconds": 1.7320257509982184,
+    "cache_by_match": {
+      "3": {
+        "rounds": 12,
+        "proposed": 93,
+        "accepted": 11
+      },
+      "2": {
+        "rounds": 27,
+        "proposed": 207,
+        "accepted": 42
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/4066",
+    "accepted": 103,
+    "proposed": 471,
+    "rounds": 153,
+    "generated_tokens": 256,
+    "draft_steps": 114,
+    "cache_rounds": 46,
+    "draft_tokens": 114,
+    "replay_seconds": 1.7053671270004997,
+    "cache_by_match": {
+      "3": {
+        "rounds": 11,
+        "proposed": 88,
+        "accepted": 10
+      },
+      "2": {
+        "rounds": 32,
+        "proposed": 245,
+        "accepted": 46
+      },
+      "5": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/4302",
+    "accepted": 138,
+    "proposed": 456,
+    "rounds": 119,
+    "generated_tokens": 256,
+    "draft_steps": 73,
+    "cache_rounds": 48,
+    "draft_tokens": 73,
+    "replay_seconds": 1.1480217799999082,
+    "cache_by_match": {
+      "3": {
+        "rounds": 11,
+        "proposed": 88,
+        "accepted": 21
+      },
+      "2": {
+        "rounds": 27,
+        "proposed": 216,
+        "accepted": 49
+      },
+      "4": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 26
+      },
+      "5": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 3
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 7,
+        "accepted": 4
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/2333",
+    "accepted": 78,
+    "proposed": 459,
+    "rounds": 162,
+    "generated_tokens": 240,
+    "draft_steps": 119,
+    "cache_rounds": 43,
+    "draft_tokens": 119,
+    "replay_seconds": 1.7793428869990748,
+    "cache_by_match": {
+      "3": {
+        "rounds": 12,
+        "proposed": 96,
+        "accepted": 17
+      },
+      "2": {
+        "rounds": 31,
+        "proposed": 243,
+        "accepted": 21
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/327",
+    "accepted": 101,
+    "proposed": 433,
+    "rounds": 156,
+    "generated_tokens": 256,
+    "draft_steps": 121,
+    "cache_rounds": 40,
+    "draft_tokens": 121,
+    "replay_seconds": 1.780954488000134,
+    "cache_by_match": {
+      "2": {
+        "rounds": 25,
+        "proposed": 191,
+        "accepted": 32
+      },
+      "3": {
+        "rounds": 13,
+        "proposed": 104,
+        "accepted": 19
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/4911",
+    "accepted": 109,
+    "proposed": 451,
+    "rounds": 148,
+    "generated_tokens": 256,
+    "draft_steps": 104,
+    "cache_rounds": 45,
+    "draft_tokens": 104,
+    "replay_seconds": 1.573442711001917,
+    "cache_by_match": {
+      "3": {
+        "rounds": 12,
+        "proposed": 96,
+        "accepted": 21
+      },
+      "2": {
+        "rounds": 25,
+        "proposed": 195,
+        "accepted": 49
+      },
+      "6": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 1
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 7
+      },
+      "8": {
+        "rounds": 3,
+        "proposed": 17,
+        "accepted": 2
+      },
+      "7": {
+        "rounds": 1,
+        "proposed": 3,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/108",
+    "accepted": 92,
+    "proposed": 469,
+    "rounds": 146,
+    "generated_tokens": 238,
+    "draft_steps": 101,
+    "cache_rounds": 46,
+    "draft_tokens": 101,
+    "replay_seconds": 1.5260427049997816,
+    "cache_by_match": {
+      "3": {
+        "rounds": 12,
+        "proposed": 95,
+        "accepted": 17
+      },
+      "2": {
+        "rounds": 30,
+        "proposed": 240,
+        "accepted": 32
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/7238",
+    "accepted": 109,
+    "proposed": 442,
+    "rounds": 148,
+    "generated_tokens": 256,
+    "draft_steps": 109,
+    "cache_rounds": 44,
+    "draft_tokens": 109,
+    "replay_seconds": 1.6500832239999,
+    "cache_by_match": {
+      "3": {
+        "rounds": 11,
+        "proposed": 88,
+        "accepted": 32
+      },
+      "2": {
+        "rounds": 28,
+        "proposed": 212,
+        "accepted": 42
+      },
+      "6": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 11,
+        "accepted": 1
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/720",
+    "accepted": 104,
+    "proposed": 541,
+    "rounds": 152,
+    "generated_tokens": 256,
+    "draft_steps": 100,
+    "cache_rounds": 57,
+    "draft_tokens": 100,
+    "replay_seconds": 1.5117959319995862,
+    "cache_by_match": {
+      "2": {
+        "rounds": 36,
+        "proposed": 279,
+        "accepted": 41
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 8
+      },
+      "3": {
+        "rounds": 16,
+        "proposed": 124,
+        "accepted": 12
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/3025",
+    "accepted": 118,
+    "proposed": 474,
+    "rounds": 138,
+    "generated_tokens": 256,
+    "draft_steps": 92,
+    "cache_rounds": 49,
+    "draft_tokens": 92,
+    "replay_seconds": 1.4351954529993236,
+    "cache_by_match": {
+      "2": {
+        "rounds": 22,
+        "proposed": 174,
+        "accepted": 52
+      },
+      "3": {
+        "rounds": 15,
+        "proposed": 118,
+        "accepted": 16
+      },
+      "4": {
+        "rounds": 6,
+        "proposed": 44,
+        "accepted": 4
+      },
+      "6": {
+        "rounds": 5,
+        "proposed": 34,
+        "accepted": 3
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/2568",
+    "accepted": 67,
+    "proposed": 421,
+    "rounds": 128,
+    "generated_tokens": 195,
+    "draft_steps": 100,
+    "cache_rounds": 41,
+    "draft_tokens": 100,
+    "replay_seconds": 1.4997620760004793,
+    "cache_by_match": {
+      "2": {
+        "rounds": 22,
+        "proposed": 172,
+        "accepted": 11
+      },
+      "3": {
+        "rounds": 13,
+        "proposed": 104,
+        "accepted": 8
+      },
+      "4": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/1175",
+    "accepted": 74,
+    "proposed": 199,
+    "rounds": 73,
+    "generated_tokens": 147,
+    "draft_steps": 57,
+    "cache_rounds": 18,
+    "draft_tokens": 57,
+    "replay_seconds": 0.9190511099986907,
+    "cache_by_match": {
+      "2": {
+        "rounds": 13,
+        "proposed": 104,
+        "accepted": 24
+      },
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 18
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 8
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/1844",
+    "accepted": 98,
+    "proposed": 412,
+    "rounds": 117,
+    "generated_tokens": 215,
+    "draft_steps": 83,
+    "cache_rounds": 41,
+    "draft_tokens": 83,
+    "replay_seconds": 1.3267900759983604,
+    "cache_by_match": {
+      "2": {
+        "rounds": 29,
+        "proposed": 232,
+        "accepted": 43
+      },
+      "3": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 18
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/2244",
+    "accepted": 110,
+    "proposed": 427,
+    "rounds": 147,
+    "generated_tokens": 256,
+    "draft_steps": 114,
+    "cache_rounds": 39,
+    "draft_tokens": 114,
+    "replay_seconds": 1.6858299059986166,
+    "cache_by_match": {
+      "2": {
+        "rounds": 27,
+        "proposed": 216,
+        "accepted": 31
+      },
+      "3": {
+        "rounds": 8,
+        "proposed": 64,
+        "accepted": 16
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 7
+      },
+      "4": {
+        "rounds": 3,
+        "proposed": 23,
+        "accepted": 10
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/7010",
+    "accepted": 111,
+    "proposed": 510,
+    "rounds": 146,
+    "generated_tokens": 256,
+    "draft_steps": 96,
+    "cache_rounds": 53,
+    "draft_tokens": 96,
+    "replay_seconds": 1.5189044620001368,
+    "cache_by_match": {
+      "2": {
+        "rounds": 34,
+        "proposed": 265,
+        "accepted": 46
+      },
+      "3": {
+        "rounds": 13,
+        "proposed": 103,
+        "accepted": 21
+      },
+      "4": {
+        "rounds": 4,
+        "proposed": 30,
+        "accepted": 3
+      },
+      "5": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/502",
+    "accepted": 110,
+    "proposed": 443,
+    "rounds": 147,
+    "generated_tokens": 256,
+    "draft_steps": 106,
+    "cache_rounds": 43,
+    "draft_tokens": 106,
+    "replay_seconds": 1.618450092000785,
+    "cache_by_match": {
+      "2": {
+        "rounds": 29,
+        "proposed": 225,
+        "accepted": 32
+      },
+      "3": {
+        "rounds": 10,
+        "proposed": 80,
+        "accepted": 32
+      },
+      "7": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 6
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/377",
+    "accepted": 128,
+    "proposed": 402,
+    "rounds": 128,
+    "generated_tokens": 256,
+    "draft_steps": 91,
+    "cache_rounds": 40,
+    "draft_tokens": 91,
+    "replay_seconds": 1.372850492998623,
+    "cache_by_match": {
+      "2": {
+        "rounds": 21,
+        "proposed": 159,
+        "accepted": 37
+      },
+      "3": {
+        "rounds": 12,
+        "proposed": 96,
+        "accepted": 30
+      },
+      "5": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 5
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 8
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 12
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/4192",
+    "accepted": 96,
+    "proposed": 417,
+    "rounds": 113,
+    "generated_tokens": 209,
+    "draft_steps": 83,
+    "cache_rounds": 42,
+    "draft_tokens": 83,
+    "replay_seconds": 1.2864819839996926,
+    "cache_by_match": {
+      "2": {
+        "rounds": 23,
+        "proposed": 184,
+        "accepted": 17
+      },
+      "5": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 10
+      },
+      "3": {
+        "rounds": 14,
+        "proposed": 112,
+        "accepted": 22
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 4
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 6
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/754",
+    "accepted": 111,
+    "proposed": 501,
+    "rounds": 145,
+    "generated_tokens": 256,
+    "draft_steps": 99,
+    "cache_rounds": 51,
+    "draft_tokens": 99,
+    "replay_seconds": 1.5110625349989277,
+    "cache_by_match": {
+      "3": {
+        "rounds": 14,
+        "proposed": 112,
+        "accepted": 16
+      },
+      "2": {
+        "rounds": 30,
+        "proposed": 239,
+        "accepted": 54
+      },
+      "4": {
+        "rounds": 7,
+        "proposed": 53,
+        "accepted": 7
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/5349",
+    "accepted": 124,
+    "proposed": 479,
+    "rounds": 133,
+    "generated_tokens": 256,
+    "draft_steps": 85,
+    "cache_rounds": 50,
+    "draft_tokens": 85,
+    "replay_seconds": 1.3433525469972665,
+    "cache_by_match": {
+      "3": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 19
+      },
+      "2": {
+        "rounds": 32,
+        "proposed": 249,
+        "accepted": 59
+      },
+      "8": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 10
+      },
+      "6": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 3
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 5
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/3774",
+    "accepted": 86,
+    "proposed": 361,
+    "rounds": 121,
+    "generated_tokens": 207,
+    "draft_steps": 90,
+    "cache_rounds": 34,
+    "draft_tokens": 90,
+    "replay_seconds": 1.3530636550003692,
+    "cache_by_match": {
+      "2": {
+        "rounds": 24,
+        "proposed": 189,
+        "accepted": 46
+      },
+      "3": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 9
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "5": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 4
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/60",
+    "accepted": 118,
+    "proposed": 434,
+    "rounds": 138,
+    "generated_tokens": 256,
+    "draft_steps": 102,
+    "cache_rounds": 42,
+    "draft_tokens": 102,
+    "replay_seconds": 1.5329178989995853,
+    "cache_by_match": {
+      "2": {
+        "rounds": 23,
+        "proposed": 180,
+        "accepted": 34
+      },
+      "3": {
+        "rounds": 16,
+        "proposed": 128,
+        "accepted": 26
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 7
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/2486",
+    "accepted": 128,
+    "proposed": 413,
+    "rounds": 129,
+    "generated_tokens": 256,
+    "draft_steps": 89,
+    "cache_rounds": 41,
+    "draft_tokens": 89,
+    "replay_seconds": 1.3606963840011304,
+    "cache_by_match": {
+      "2": {
+        "rounds": 27,
+        "proposed": 211,
+        "accepted": 61
+      },
+      "3": {
+        "rounds": 8,
+        "proposed": 64,
+        "accepted": 13
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 6
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 8
+      },
+      "5": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 7
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/99",
+    "accepted": 116,
+    "proposed": 420,
+    "rounds": 141,
+    "generated_tokens": 256,
+    "draft_steps": 102,
+    "cache_rounds": 41,
+    "draft_tokens": 102,
+    "replay_seconds": 1.547318772001745,
+    "cache_by_match": {
+      "2": {
+        "rounds": 24,
+        "proposed": 185,
+        "accepted": 32
+      },
+      "3": {
+        "rounds": 12,
+        "proposed": 96,
+        "accepted": 36
+      },
+      "7": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "4": {
+        "rounds": 3,
+        "proposed": 19,
+        "accepted": 1
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 7
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/4352",
+    "accepted": 101,
+    "proposed": 480,
+    "rounds": 155,
+    "generated_tokens": 256,
+    "draft_steps": 121,
+    "cache_rounds": 45,
+    "draft_tokens": 121,
+    "replay_seconds": 1.8336039719997643,
+    "cache_by_match": {
+      "2": {
+        "rounds": 28,
+        "proposed": 224,
+        "accepted": 29
+      },
+      "3": {
+        "rounds": 11,
+        "proposed": 88,
+        "accepted": 6
+      },
+      "4": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 12
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/5875",
+    "accepted": 58,
+    "proposed": 301,
+    "rounds": 114,
+    "generated_tokens": 172,
+    "draft_steps": 91,
+    "cache_rounds": 26,
+    "draft_tokens": 91,
+    "replay_seconds": 1.377460006999172,
+    "cache_by_match": {
+      "2": {
+        "rounds": 19,
+        "proposed": 152,
+        "accepted": 23
+      },
+      "3": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/5888",
+    "accepted": 98,
+    "proposed": 437,
+    "rounds": 159,
+    "generated_tokens": 256,
+    "draft_steps": 130,
+    "cache_rounds": 41,
+    "draft_tokens": 130,
+    "replay_seconds": 1.9673349860004237,
+    "cache_by_match": {
+      "2": {
+        "rounds": 30,
+        "proposed": 227,
+        "accepted": 30
+      },
+      "3": {
+        "rounds": 10,
+        "proposed": 73,
+        "accepted": 27
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/4707",
+    "accepted": 129,
+    "proposed": 515,
+    "rounds": 127,
+    "generated_tokens": 256,
+    "draft_steps": 80,
+    "cache_rounds": 55,
+    "draft_tokens": 80,
+    "replay_seconds": 1.2627148970004782,
+    "cache_by_match": {
+      "3": {
+        "rounds": 10,
+        "proposed": 76,
+        "accepted": 4
+      },
+      "2": {
+        "rounds": 37,
+        "proposed": 296,
+        "accepted": 83
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 1
+      },
+      "5": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      },
+      "7": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/6304",
+    "accepted": 96,
+    "proposed": 415,
+    "rounds": 113,
+    "generated_tokens": 209,
+    "draft_steps": 72,
+    "cache_rounds": 43,
+    "draft_tokens": 72,
+    "replay_seconds": 1.1213975589998881,
+    "cache_by_match": {
+      "2": {
+        "rounds": 20,
+        "proposed": 159,
+        "accepted": 23
+      },
+      "3": {
+        "rounds": 15,
+        "proposed": 120,
+        "accepted": 19
+      },
+      "4": {
+        "rounds": 8,
+        "proposed": 64,
+        "accepted": 17
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/5952",
+    "accepted": 115,
+    "proposed": 452,
+    "rounds": 141,
+    "generated_tokens": 256,
+    "draft_steps": 100,
+    "cache_rounds": 45,
+    "draft_tokens": 100,
+    "replay_seconds": 1.515581834999466,
+    "cache_by_match": {
+      "2": {
+        "rounds": 30,
+        "proposed": 233,
+        "accepted": 43
+      },
+      "3": {
+        "rounds": 11,
+        "proposed": 88,
+        "accepted": 32
+      },
+      "8": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 5
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/6088",
+    "accepted": 70,
+    "proposed": 378,
+    "rounds": 129,
+    "generated_tokens": 199,
+    "draft_steps": 98,
+    "cache_rounds": 35,
+    "draft_tokens": 98,
+    "replay_seconds": 1.4893236360003357,
+    "cache_by_match": {
+      "2": {
+        "rounds": 25,
+        "proposed": 199,
+        "accepted": 29
+      },
+      "3": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 0
+      },
+      "4": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/5143",
+    "accepted": 61,
+    "proposed": 270,
+    "rounds": 115,
+    "generated_tokens": 176,
+    "draft_steps": 94,
+    "cache_rounds": 22,
+    "draft_tokens": 94,
+    "replay_seconds": 1.4822339929996815,
+    "cache_by_match": {
+      "2": {
+        "rounds": 14,
+        "proposed": 112,
+        "accepted": 10
+      },
+      "3": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 7
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/6039",
+    "accepted": 64,
+    "proposed": 323,
+    "rounds": 112,
+    "generated_tokens": 176,
+    "draft_steps": 84,
+    "cache_rounds": 30,
+    "draft_tokens": 84,
+    "replay_seconds": 1.2841054430009535,
+    "cache_by_match": {
+      "2": {
+        "rounds": 21,
+        "proposed": 167,
+        "accepted": 27
+      },
+      "3": {
+        "rounds": 8,
+        "proposed": 64,
+        "accepted": 10
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/4978",
+    "accepted": 57,
+    "proposed": 359,
+    "rounds": 134,
+    "generated_tokens": 191,
+    "draft_steps": 102,
+    "cache_rounds": 32,
+    "draft_tokens": 102,
+    "replay_seconds": 1.5540341599989915,
+    "cache_by_match": {
+      "2": {
+        "rounds": 20,
+        "proposed": 160,
+        "accepted": 20
+      },
+      "3": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 8
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/2322",
+    "accepted": 86,
+    "proposed": 507,
+    "rounds": 156,
+    "generated_tokens": 242,
+    "draft_steps": 112,
+    "cache_rounds": 50,
+    "draft_tokens": 112,
+    "replay_seconds": 1.6974105890003557,
+    "cache_by_match": {
+      "2": {
+        "rounds": 31,
+        "proposed": 243,
+        "accepted": 27
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "3": {
+        "rounds": 15,
+        "proposed": 120,
+        "accepted": 19
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 4
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/6144",
+    "accepted": 75,
+    "proposed": 306,
+    "rounds": 108,
+    "generated_tokens": 183,
+    "draft_steps": 79,
+    "cache_rounds": 29,
+    "draft_tokens": 79,
+    "replay_seconds": 1.2021870339976886,
+    "cache_by_match": {
+      "3": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 24
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 4
+      },
+      "2": {
+        "rounds": 16,
+        "proposed": 123,
+        "accepted": 10
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 9
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/314",
+    "accepted": 105,
+    "proposed": 455,
+    "rounds": 151,
+    "generated_tokens": 256,
+    "draft_steps": 114,
+    "cache_rounds": 44,
+    "draft_tokens": 114,
+    "replay_seconds": 1.705389782999191,
+    "cache_by_match": {
+      "2": {
+        "rounds": 31,
+        "proposed": 239,
+        "accepted": 31
+      },
+      "3": {
+        "rounds": 10,
+        "proposed": 80,
+        "accepted": 20
+      },
+      "6": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 4
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 6,
+        "accepted": 5
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/5520",
+    "accepted": 104,
+    "proposed": 413,
+    "rounds": 141,
+    "generated_tokens": 245,
+    "draft_steps": 108,
+    "cache_rounds": 39,
+    "draft_tokens": 108,
+    "replay_seconds": 1.5973137149994727,
+    "cache_by_match": {
+      "2": {
+        "rounds": 25,
+        "proposed": 195,
+        "accepted": 43
+      },
+      "3": {
+        "rounds": 14,
+        "proposed": 109,
+        "accepted": 19
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/5494",
+    "accepted": 58,
+    "proposed": 289,
+    "rounds": 113,
+    "generated_tokens": 171,
+    "draft_steps": 89,
+    "cache_rounds": 25,
+    "draft_tokens": 89,
+    "replay_seconds": 1.3638473079990945,
+    "cache_by_match": {
+      "2": {
+        "rounds": 19,
+        "proposed": 152,
+        "accepted": 22
+      },
+      "3": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/6850",
+    "accepted": 78,
+    "proposed": 313,
+    "rounds": 92,
+    "generated_tokens": 170,
+    "draft_steps": 65,
+    "cache_rounds": 31,
+    "draft_tokens": 65,
+    "replay_seconds": 1.0322240849982336,
+    "cache_by_match": {
+      "2": {
+        "rounds": 16,
+        "proposed": 128,
+        "accepted": 34
+      },
+      "4": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 2
+      },
+      "3": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 10
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/1668",
+    "accepted": 81,
+    "proposed": 406,
+    "rounds": 152,
+    "generated_tokens": 233,
+    "draft_steps": 116,
+    "cache_rounds": 37,
+    "draft_tokens": 116,
+    "replay_seconds": 1.7685070229999837,
+    "cache_by_match": {
+      "2": {
+        "rounds": 25,
+        "proposed": 194,
+        "accepted": 31
+      },
+      "3": {
+        "rounds": 11,
+        "proposed": 88,
+        "accepted": 11
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/1446",
+    "accepted": 113,
+    "proposed": 524,
+    "rounds": 143,
+    "generated_tokens": 256,
+    "draft_steps": 95,
+    "cache_rounds": 55,
+    "draft_tokens": 95,
+    "replay_seconds": 1.4708976419988176,
+    "cache_by_match": {
+      "2": {
+        "rounds": 31,
+        "proposed": 244,
+        "accepted": 42
+      },
+      "3": {
+        "rounds": 18,
+        "proposed": 138,
+        "accepted": 22
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "4": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 6
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/3931",
+    "accepted": 104,
+    "proposed": 493,
+    "rounds": 152,
+    "generated_tokens": 256,
+    "draft_steps": 106,
+    "cache_rounds": 49,
+    "draft_tokens": 106,
+    "replay_seconds": 1.601428729998588,
+    "cache_by_match": {
+      "2": {
+        "rounds": 33,
+        "proposed": 259,
+        "accepted": 36
+      },
+      "3": {
+        "rounds": 14,
+        "proposed": 112,
+        "accepted": 20
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 6
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/4807",
+    "accepted": 128,
+    "proposed": 397,
+    "rounds": 129,
+    "generated_tokens": 256,
+    "draft_steps": 100,
+    "cache_rounds": 38,
+    "draft_tokens": 100,
+    "replay_seconds": 1.5155430489994615,
+    "cache_by_match": {
+      "2": {
+        "rounds": 14,
+        "proposed": 112,
+        "accepted": 32
+      },
+      "3": {
+        "rounds": 12,
+        "proposed": 93,
+        "accepted": 18
+      },
+      "4": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 17
+      },
+      "5": {
+        "rounds": 4,
+        "proposed": 27,
+        "accepted": 5
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 5
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/1394",
+    "accepted": 100,
+    "proposed": 480,
+    "rounds": 156,
+    "generated_tokens": 256,
+    "draft_steps": 109,
+    "cache_rounds": 48,
+    "draft_tokens": 109,
+    "replay_seconds": 1.6300628290009627,
+    "cache_by_match": {
+      "2": {
+        "rounds": 29,
+        "proposed": 227,
+        "accepted": 30
+      },
+      "3": {
+        "rounds": 13,
+        "proposed": 103,
+        "accepted": 17
+      },
+      "4": {
+        "rounds": 4,
+        "proposed": 25,
+        "accepted": 8
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/3471",
+    "accepted": 79,
+    "proposed": 405,
+    "rounds": 163,
+    "generated_tokens": 242,
+    "draft_steps": 127,
+    "cache_rounds": 36,
+    "draft_tokens": 127,
+    "replay_seconds": 1.9106611570023233,
+    "cache_by_match": {
+      "2": {
+        "rounds": 24,
+        "proposed": 180,
+        "accepted": 21
+      },
+      "3": {
+        "rounds": 11,
+        "proposed": 87,
+        "accepted": 13
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/147",
+    "accepted": 67,
+    "proposed": 327,
+    "rounds": 112,
+    "generated_tokens": 179,
+    "draft_steps": 98,
+    "cache_rounds": 29,
+    "draft_tokens": 98,
+    "replay_seconds": 1.4787782869989314,
+    "cache_by_match": {
+      "2": {
+        "rounds": 24,
+        "proposed": 192,
+        "accepted": 23
+      },
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 9
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/3538",
+    "accepted": 101,
+    "proposed": 500,
+    "rounds": 155,
+    "generated_tokens": 256,
+    "draft_steps": 112,
+    "cache_rounds": 50,
+    "draft_tokens": 112,
+    "replay_seconds": 1.67611695999949,
+    "cache_by_match": {
+      "3": {
+        "rounds": 26,
+        "proposed": 197,
+        "accepted": 31
+      },
+      "2": {
+        "rounds": 19,
+        "proposed": 152,
+        "accepted": 16
+      },
+      "4": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/1599",
+    "accepted": 45,
+    "proposed": 292,
+    "rounds": 99,
+    "generated_tokens": 144,
+    "draft_steps": 71,
+    "cache_rounds": 28,
+    "draft_tokens": 71,
+    "replay_seconds": 1.114168220998181,
+    "cache_by_match": {
+      "2": {
+        "rounds": 22,
+        "proposed": 173,
+        "accepted": 7
+      },
+      "3": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/6776",
+    "accepted": 109,
+    "proposed": 409,
+    "rounds": 147,
+    "generated_tokens": 256,
+    "draft_steps": 110,
+    "cache_rounds": 38,
+    "draft_tokens": 110,
+    "replay_seconds": 2.0484135249989777,
+    "cache_by_match": {
+      "2": {
+        "rounds": 30,
+        "proposed": 235,
+        "accepted": 35
+      },
+      "3": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 25
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/3894",
+    "accepted": 106,
+    "proposed": 430,
+    "rounds": 150,
+    "generated_tokens": 256,
+    "draft_steps": 111,
+    "cache_rounds": 41,
+    "draft_tokens": 111,
+    "replay_seconds": 1.6770853740017628,
+    "cache_by_match": {
+      "2": {
+        "rounds": 24,
+        "proposed": 182,
+        "accepted": 30
+      },
+      "3": {
+        "rounds": 15,
+        "proposed": 120,
+        "accepted": 32
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/5687",
+    "accepted": 132,
+    "proposed": 499,
+    "rounds": 125,
+    "generated_tokens": 256,
+    "draft_steps": 92,
+    "cache_rounds": 54,
+    "draft_tokens": 92,
+    "replay_seconds": 1.3814232339991577,
+    "cache_by_match": {
+      "2": {
+        "rounds": 25,
+        "proposed": 200,
+        "accepted": 26
+      },
+      "3": {
+        "rounds": 20,
+        "proposed": 154,
+        "accepted": 48
+      },
+      "4": {
+        "rounds": 6,
+        "proposed": 39,
+        "accepted": 15
+      },
+      "6": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 4
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/4825",
+    "accepted": 80,
+    "proposed": 338,
+    "rounds": 130,
+    "generated_tokens": 210,
+    "draft_steps": 106,
+    "cache_rounds": 29,
+    "draft_tokens": 106,
+    "replay_seconds": 1.6218162620007206,
+    "cache_by_match": {
+      "2": {
+        "rounds": 19,
+        "proposed": 152,
+        "accepted": 26
+      },
+      "3": {
+        "rounds": 8,
+        "proposed": 64,
+        "accepted": 7
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/2177",
+    "accepted": 140,
+    "proposed": 387,
+    "rounds": 116,
+    "generated_tokens": 256,
+    "draft_steps": 81,
+    "cache_rounds": 38,
+    "draft_tokens": 81,
+    "replay_seconds": 1.2439915479990304,
+    "cache_by_match": {
+      "2": {
+        "rounds": 16,
+        "proposed": 128,
+        "accepted": 24
+      },
+      "5": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 12
+      },
+      "3": {
+        "rounds": 11,
+        "proposed": 87,
+        "accepted": 37
+      },
+      "8": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 25
+      },
+      "6": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 5
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 11
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/1883",
+    "accepted": 100,
+    "proposed": 441,
+    "rounds": 157,
+    "generated_tokens": 256,
+    "draft_steps": 116,
+    "cache_rounds": 42,
+    "draft_tokens": 116,
+    "replay_seconds": 1.7405382659999304,
+    "cache_by_match": {
+      "2": {
+        "rounds": 30,
+        "proposed": 226,
+        "accepted": 39
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "3": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 12
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 4
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/1011",
+    "accepted": 91,
+    "proposed": 505,
+    "rounds": 152,
+    "generated_tokens": 243,
+    "draft_steps": 105,
+    "cache_rounds": 50,
+    "draft_tokens": 105,
+    "replay_seconds": 1.5741491689987015,
+    "cache_by_match": {
+      "2": {
+        "rounds": 32,
+        "proposed": 256,
+        "accepted": 26
+      },
+      "3": {
+        "rounds": 16,
+        "proposed": 128,
+        "accepted": 22
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/6030",
+    "accepted": 102,
+    "proposed": 479,
+    "rounds": 144,
+    "generated_tokens": 246,
+    "draft_steps": 97,
+    "cache_rounds": 48,
+    "draft_tokens": 97,
+    "replay_seconds": 1.4809510079994652,
+    "cache_by_match": {
+      "3": {
+        "rounds": 17,
+        "proposed": 136,
+        "accepted": 15
+      },
+      "2": {
+        "rounds": 26,
+        "proposed": 205,
+        "accepted": 47
+      },
+      "4": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 1
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/1622",
+    "accepted": 78,
+    "proposed": 377,
+    "rounds": 136,
+    "generated_tokens": 214,
+    "draft_steps": 104,
+    "cache_rounds": 34,
+    "draft_tokens": 104,
+    "replay_seconds": 1.5922526820013445,
+    "cache_by_match": {
+      "2": {
+        "rounds": 25,
+        "proposed": 200,
+        "accepted": 36
+      },
+      "3": {
+        "rounds": 8,
+        "proposed": 64,
+        "accepted": 11
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/4055",
+    "accepted": 92,
+    "proposed": 468,
+    "rounds": 145,
+    "generated_tokens": 237,
+    "draft_steps": 100,
+    "cache_rounds": 46,
+    "draft_tokens": 100,
+    "replay_seconds": 1.5464084870000079,
+    "cache_by_match": {
+      "2": {
+        "rounds": 34,
+        "proposed": 272,
+        "accepted": 37
+      },
+      "3": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 6
+      },
+      "5": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 5
+      },
+      "7": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 5
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/6960",
+    "accepted": 79,
+    "proposed": 387,
+    "rounds": 154,
+    "generated_tokens": 233,
+    "draft_steps": 123,
+    "cache_rounds": 33,
+    "draft_tokens": 123,
+    "replay_seconds": 1.8792776000009326,
+    "cache_by_match": {
+      "2": {
+        "rounds": 26,
+        "proposed": 208,
+        "accepted": 30
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      },
+      "3": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 8
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/2380",
+    "accepted": 77,
+    "proposed": 334,
+    "rounds": 110,
+    "generated_tokens": 187,
+    "draft_steps": 78,
+    "cache_rounds": 32,
+    "draft_tokens": 78,
+    "replay_seconds": 1.2252085699983581,
+    "cache_by_match": {
+      "2": {
+        "rounds": 20,
+        "proposed": 160,
+        "accepted": 25
+      },
+      "3": {
+        "rounds": 10,
+        "proposed": 80,
+        "accepted": 18
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/1415",
+    "accepted": 68,
+    "proposed": 314,
+    "rounds": 119,
+    "generated_tokens": 187,
+    "draft_steps": 94,
+    "cache_rounds": 27,
+    "draft_tokens": 94,
+    "replay_seconds": 1.4031147839996265,
+    "cache_by_match": {
+      "3": {
+        "rounds": 8,
+        "proposed": 64,
+        "accepted": 7
+      },
+      "2": {
+        "rounds": 18,
+        "proposed": 144,
+        "accepted": 34
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/4932",
+    "accepted": 109,
+    "proposed": 514,
+    "rounds": 147,
+    "generated_tokens": 256,
+    "draft_steps": 102,
+    "cache_rounds": 53,
+    "draft_tokens": 102,
+    "replay_seconds": 1.5544888000003994,
+    "cache_by_match": {
+      "3": {
+        "rounds": 13,
+        "proposed": 104,
+        "accepted": 5
+      },
+      "2": {
+        "rounds": 35,
+        "proposed": 270,
+        "accepted": 45
+      },
+      "4": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 10
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/107",
+    "accepted": 107,
+    "proposed": 509,
+    "rounds": 149,
+    "generated_tokens": 256,
+    "draft_steps": 106,
+    "cache_rounds": 51,
+    "draft_tokens": 106,
+    "replay_seconds": 1.6059024989990576,
+    "cache_by_match": {
+      "3": {
+        "rounds": 14,
+        "proposed": 112,
+        "accepted": 19
+      },
+      "2": {
+        "rounds": 32,
+        "proposed": 249,
+        "accepted": 35
+      },
+      "4": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 5
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/5914",
+    "accepted": 125,
+    "proposed": 476,
+    "rounds": 132,
+    "generated_tokens": 256,
+    "draft_steps": 87,
+    "cache_rounds": 49,
+    "draft_tokens": 87,
+    "replay_seconds": 1.3061959719998413,
+    "cache_by_match": {
+      "2": {
+        "rounds": 30,
+        "proposed": 236,
+        "accepted": 48
+      },
+      "8": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 13
+      },
+      "3": {
+        "rounds": 14,
+        "proposed": 112,
+        "accepted": 31
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      },
+      "7": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/5533",
+    "accepted": 79,
+    "proposed": 336,
+    "rounds": 128,
+    "generated_tokens": 207,
+    "draft_steps": 99,
+    "cache_rounds": 30,
+    "draft_tokens": 99,
+    "replay_seconds": 1.5113752069992188,
+    "cache_by_match": {
+      "2": {
+        "rounds": 19,
+        "proposed": 147,
+        "accepted": 26
+      },
+      "3": {
+        "rounds": 10,
+        "proposed": 80,
+        "accepted": 15
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/4390",
+    "accepted": 104,
+    "proposed": 371,
+    "rounds": 112,
+    "generated_tokens": 216,
+    "draft_steps": 75,
+    "cache_rounds": 37,
+    "draft_tokens": 75,
+    "replay_seconds": 1.1639774739996938,
+    "cache_by_match": {
+      "3": {
+        "rounds": 11,
+        "proposed": 88,
+        "accepted": 30
+      },
+      "2": {
+        "rounds": 19,
+        "proposed": 152,
+        "accepted": 24
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "4": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 17
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/168",
+    "accepted": 103,
+    "proposed": 538,
+    "rounds": 154,
+    "generated_tokens": 256,
+    "draft_steps": 101,
+    "cache_rounds": 57,
+    "draft_tokens": 101,
+    "replay_seconds": 1.5281082880010217,
+    "cache_by_match": {
+      "2": {
+        "rounds": 40,
+        "proposed": 313,
+        "accepted": 36
+      },
+      "3": {
+        "rounds": 11,
+        "proposed": 82,
+        "accepted": 17
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "5": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 6
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 10,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/1315",
+    "accepted": 45,
+    "proposed": 215,
+    "rounds": 87,
+    "generated_tokens": 132,
+    "draft_steps": 71,
+    "cache_rounds": 18,
+    "draft_tokens": 71,
+    "replay_seconds": 1.096769382000275,
+    "cache_by_match": {
+      "2": {
+        "rounds": 11,
+        "proposed": 88,
+        "accepted": 17
+      },
+      "3": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 3
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/882",
+    "accepted": 67,
+    "proposed": 275,
+    "rounds": 90,
+    "generated_tokens": 157,
+    "draft_steps": 67,
+    "cache_rounds": 26,
+    "draft_tokens": 67,
+    "replay_seconds": 1.064581750000798,
+    "cache_by_match": {
+      "2": {
+        "rounds": 19,
+        "proposed": 152,
+        "accepted": 27
+      },
+      "3": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 5
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/735",
+    "accepted": 84,
+    "proposed": 447,
+    "rounds": 173,
+    "generated_tokens": 256,
+    "draft_steps": 133,
+    "cache_rounds": 40,
+    "draft_tokens": 133,
+    "replay_seconds": 1.9470013280006242,
+    "cache_by_match": {
+      "2": {
+        "rounds": 28,
+        "proposed": 216,
+        "accepted": 30
+      },
+      "3": {
+        "rounds": 10,
+        "proposed": 74,
+        "accepted": 7
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 4
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/5613",
+    "accepted": 103,
+    "proposed": 376,
+    "rounds": 119,
+    "generated_tokens": 222,
+    "draft_steps": 85,
+    "cache_rounds": 36,
+    "draft_tokens": 85,
+    "replay_seconds": 1.3060659429993393,
+    "cache_by_match": {
+      "2": {
+        "rounds": 18,
+        "proposed": 144,
+        "accepted": 28
+      },
+      "3": {
+        "rounds": 12,
+        "proposed": 96,
+        "accepted": 28
+      },
+      "5": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 8
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 3
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/7196",
+    "accepted": 96,
+    "proposed": 557,
+    "rounds": 161,
+    "generated_tokens": 256,
+    "draft_steps": 104,
+    "cache_rounds": 59,
+    "draft_tokens": 104,
+    "replay_seconds": 1.6052359360000992,
+    "cache_by_match": {
+      "2": {
+        "rounds": 43,
+        "proposed": 328,
+        "accepted": 41
+      },
+      "3": {
+        "rounds": 15,
+        "proposed": 117,
+        "accepted": 12
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/746",
+    "accepted": 62,
+    "proposed": 264,
+    "rounds": 105,
+    "generated_tokens": 167,
+    "draft_steps": 81,
+    "cache_rounds": 24,
+    "draft_tokens": 81,
+    "replay_seconds": 1.2582613929989748,
+    "cache_by_match": {
+      "3": {
+        "rounds": 7,
+        "proposed": 48,
+        "accepted": 14
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      },
+      "2": {
+        "rounds": 15,
+        "proposed": 118,
+        "accepted": 16
+      }
+    }
+  },
+  {
+    "task": "math",
+    "prompt_id": "gsm8k/train/1110",
+    "accepted": 77,
+    "proposed": 396,
+    "rounds": 127,
+    "generated_tokens": 204,
+    "draft_steps": 90,
+    "cache_rounds": 38,
+    "draft_tokens": 90,
+    "replay_seconds": 1.3893180230006692,
+    "cache_by_match": {
+      "2": {
+        "rounds": 28,
+        "proposed": 224,
+        "accepted": 37
+      },
+      "3": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 5
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 3
+      },
+      "7": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/58",
+    "accepted": 75,
+    "proposed": 258,
+    "rounds": 126,
+    "generated_tokens": 201,
+    "draft_steps": 108,
+    "cache_rounds": 19,
+    "draft_tokens": 108,
+    "replay_seconds": 1.6116994750009326,
+    "cache_by_match": {
+      "2": {
+        "rounds": 13,
+        "proposed": 103,
+        "accepted": 17
+      },
+      "3": {
+        "rounds": 3,
+        "proposed": 23,
+        "accepted": 11
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 13
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/10",
+    "accepted": 91,
+    "proposed": 328,
+    "rounds": 165,
+    "generated_tokens": 256,
+    "draft_steps": 147,
+    "cache_rounds": 24,
+    "draft_tokens": 147,
+    "replay_seconds": 2.0997954799986474,
+    "cache_by_match": {
+      "2": {
+        "rounds": 18,
+        "proposed": 133,
+        "accepted": 24
+      },
+      "3": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 12
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/42",
+    "accepted": 51,
+    "proposed": 191,
+    "rounds": 114,
+    "generated_tokens": 165,
+    "draft_steps": 103,
+    "cache_rounds": 11,
+    "draft_tokens": 103,
+    "replay_seconds": 1.5352862319996348,
+    "cache_by_match": {
+      "2": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 6
+      },
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 11
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 5
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/1",
+    "accepted": 93,
+    "proposed": 366,
+    "rounds": 163,
+    "generated_tokens": 256,
+    "draft_steps": 135,
+    "cache_rounds": 29,
+    "draft_tokens": 135,
+    "replay_seconds": 2.0609561759993085,
+    "cache_by_match": {
+      "2": {
+        "rounds": 22,
+        "proposed": 176,
+        "accepted": 21
+      },
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 11
+      },
+      "8": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 30
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/72",
+    "accepted": 59,
+    "proposed": 334,
+    "rounds": 198,
+    "generated_tokens": 256,
+    "draft_steps": 186,
+    "cache_rounds": 19,
+    "draft_tokens": 186,
+    "replay_seconds": 2.6258815210003377,
+    "cache_by_match": {
+      "2": {
+        "rounds": 14,
+        "proposed": 109,
+        "accepted": 6
+      },
+      "3": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 5
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/66",
+    "accepted": 84,
+    "proposed": 383,
+    "rounds": 172,
+    "generated_tokens": 256,
+    "draft_steps": 151,
+    "cache_rounds": 29,
+    "draft_tokens": 151,
+    "replay_seconds": 2.1664135540013376,
+    "cache_by_match": {
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 15
+      },
+      "2": {
+        "rounds": 22,
+        "proposed": 176,
+        "accepted": 18
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/15",
+    "accepted": 79,
+    "proposed": 295,
+    "rounds": 177,
+    "generated_tokens": 256,
+    "draft_steps": 163,
+    "cache_rounds": 17,
+    "draft_tokens": 163,
+    "replay_seconds": 2.3739472269971884,
+    "cache_by_match": {
+      "2": {
+        "rounds": 12,
+        "proposed": 95,
+        "accepted": 20
+      },
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 5
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 3
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 6,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/26",
+    "accepted": 77,
+    "proposed": 328,
+    "rounds": 180,
+    "generated_tokens": 256,
+    "draft_steps": 160,
+    "cache_rounds": 21,
+    "draft_tokens": 160,
+    "replay_seconds": 2.3481435349985986,
+    "cache_by_match": {
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 15
+      },
+      "2": {
+        "rounds": 17,
+        "proposed": 136,
+        "accepted": 12
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/40",
+    "accepted": 81,
+    "proposed": 295,
+    "rounds": 138,
+    "generated_tokens": 219,
+    "draft_steps": 119,
+    "cache_rounds": 22,
+    "draft_tokens": 119,
+    "replay_seconds": 1.792746803997943,
+    "cache_by_match": {
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 22
+      },
+      "2": {
+        "rounds": 13,
+        "proposed": 104,
+        "accepted": 8
+      },
+      "8": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 16
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      },
+      "7": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/32",
+    "accepted": 71,
+    "proposed": 417,
+    "rounds": 185,
+    "generated_tokens": 256,
+    "draft_steps": 156,
+    "cache_rounds": 34,
+    "draft_tokens": 156,
+    "replay_seconds": 2.2739134099992953,
+    "cache_by_match": {
+      "2": {
+        "rounds": 25,
+        "proposed": 197,
+        "accepted": 12
+      },
+      "3": {
+        "rounds": 8,
+        "proposed": 64,
+        "accepted": 9
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 3,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/45",
+    "accepted": 73,
+    "proposed": 444,
+    "rounds": 183,
+    "generated_tokens": 256,
+    "draft_steps": 147,
+    "cache_rounds": 38,
+    "draft_tokens": 147,
+    "replay_seconds": 2.130069241000456,
+    "cache_by_match": {
+      "2": {
+        "rounds": 31,
+        "proposed": 241,
+        "accepted": 17
+      },
+      "3": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 8
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/47",
+    "accepted": 68,
+    "proposed": 370,
+    "rounds": 188,
+    "generated_tokens": 256,
+    "draft_steps": 162,
+    "cache_rounds": 27,
+    "draft_tokens": 162,
+    "replay_seconds": 2.357541132001643,
+    "cache_by_match": {
+      "2": {
+        "rounds": 22,
+        "proposed": 169,
+        "accepted": 15
+      },
+      "3": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 12
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/67",
+    "accepted": 145,
+    "proposed": 292,
+    "rounds": 112,
+    "generated_tokens": 256,
+    "draft_steps": 88,
+    "cache_rounds": 26,
+    "draft_tokens": 88,
+    "replay_seconds": 1.3440082859997347,
+    "cache_by_match": {
+      "2": {
+        "rounds": 6,
+        "proposed": 45,
+        "accepted": 3
+      },
+      "3": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 18
+      },
+      "8": {
+        "rounds": 12,
+        "proposed": 96,
+        "accepted": 88
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 8
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 8
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/19",
+    "accepted": 122,
+    "proposed": 343,
+    "rounds": 134,
+    "generated_tokens": 256,
+    "draft_steps": 107,
+    "cache_rounds": 30,
+    "draft_tokens": 107,
+    "replay_seconds": 1.6468712420009979,
+    "cache_by_match": {
+      "2": {
+        "rounds": 14,
+        "proposed": 112,
+        "accepted": 32
+      },
+      "3": {
+        "rounds": 8,
+        "proposed": 64,
+        "accepted": 23
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "8": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 26
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 5,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/59",
+    "accepted": 79,
+    "proposed": 384,
+    "rounds": 178,
+    "generated_tokens": 256,
+    "draft_steps": 148,
+    "cache_rounds": 30,
+    "draft_tokens": 148,
+    "replay_seconds": 2.1816843189990323,
+    "cache_by_match": {
+      "3": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 13
+      },
+      "2": {
+        "rounds": 23,
+        "proposed": 184,
+        "accepted": 20
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 3,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/55",
+    "accepted": 77,
+    "proposed": 399,
+    "rounds": 179,
+    "generated_tokens": 256,
+    "draft_steps": 154,
+    "cache_rounds": 31,
+    "draft_tokens": 154,
+    "replay_seconds": 2.212055355999837,
+    "cache_by_match": {
+      "2": {
+        "rounds": 23,
+        "proposed": 183,
+        "accepted": 19
+      },
+      "3": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 11
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/62",
+    "accepted": 91,
+    "proposed": 331,
+    "rounds": 165,
+    "generated_tokens": 256,
+    "draft_steps": 142,
+    "cache_rounds": 24,
+    "draft_tokens": 142,
+    "replay_seconds": 2.0577199470008054,
+    "cache_by_match": {
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 12
+      },
+      "2": {
+        "rounds": 17,
+        "proposed": 133,
+        "accepted": 19
+      },
+      "8": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 23
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/70",
+    "accepted": 88,
+    "proposed": 467,
+    "rounds": 169,
+    "generated_tokens": 256,
+    "draft_steps": 128,
+    "cache_rounds": 44,
+    "draft_tokens": 128,
+    "replay_seconds": 1.872780089999651,
+    "cache_by_match": {
+      "2": {
+        "rounds": 31,
+        "proposed": 241,
+        "accepted": 25
+      },
+      "3": {
+        "rounds": 9,
+        "proposed": 65,
+        "accepted": 10
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 5
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/51",
+    "accepted": 79,
+    "proposed": 413,
+    "rounds": 178,
+    "generated_tokens": 256,
+    "draft_steps": 146,
+    "cache_rounds": 34,
+    "draft_tokens": 146,
+    "replay_seconds": 2.1764154259999486,
+    "cache_by_match": {
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 5
+      },
+      "2": {
+        "rounds": 27,
+        "proposed": 212,
+        "accepted": 18
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 8
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/56",
+    "accepted": 58,
+    "proposed": 407,
+    "rounds": 198,
+    "generated_tokens": 256,
+    "draft_steps": 170,
+    "cache_rounds": 31,
+    "draft_tokens": 170,
+    "replay_seconds": 2.463679542997852,
+    "cache_by_match": {
+      "2": {
+        "rounds": 20,
+        "proposed": 155,
+        "accepted": 11
+      },
+      "3": {
+        "rounds": 11,
+        "proposed": 82,
+        "accepted": 6
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/49",
+    "accepted": 89,
+    "proposed": 380,
+    "rounds": 167,
+    "generated_tokens": 256,
+    "draft_steps": 137,
+    "cache_rounds": 31,
+    "draft_tokens": 137,
+    "replay_seconds": 1.9986871359997167,
+    "cache_by_match": {
+      "3": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 12
+      },
+      "2": {
+        "rounds": 20,
+        "proposed": 155,
+        "accepted": 18
+      },
+      "8": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 9
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 7
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/85",
+    "accepted": 83,
+    "proposed": 281,
+    "rounds": 119,
+    "generated_tokens": 202,
+    "draft_steps": 97,
+    "cache_rounds": 23,
+    "draft_tokens": 97,
+    "replay_seconds": 1.4522179479990882,
+    "cache_by_match": {
+      "3": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 20
+      },
+      "2": {
+        "rounds": 12,
+        "proposed": 96,
+        "accepted": 14
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "8": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 16
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/79",
+    "accepted": 100,
+    "proposed": 362,
+    "rounds": 157,
+    "generated_tokens": 256,
+    "draft_steps": 126,
+    "cache_rounds": 31,
+    "draft_tokens": 126,
+    "replay_seconds": 1.8458773040001688,
+    "cache_by_match": {
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 7
+      },
+      "2": {
+        "rounds": 22,
+        "proposed": 164,
+        "accepted": 20
+      },
+      "8": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 35
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/63",
+    "accepted": 87,
+    "proposed": 396,
+    "rounds": 169,
+    "generated_tokens": 256,
+    "draft_steps": 137,
+    "cache_rounds": 33,
+    "draft_tokens": 137,
+    "replay_seconds": 2.026792145001309,
+    "cache_by_match": {
+      "2": {
+        "rounds": 18,
+        "proposed": 144,
+        "accepted": 17
+      },
+      "3": {
+        "rounds": 11,
+        "proposed": 88,
+        "accepted": 17
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 7
+      },
+      "7": {
+        "rounds": 2,
+        "proposed": 11,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/33",
+    "accepted": 95,
+    "proposed": 264,
+    "rounds": 162,
+    "generated_tokens": 256,
+    "draft_steps": 149,
+    "cache_rounds": 15,
+    "draft_tokens": 149,
+    "replay_seconds": 2.177791782998611,
+    "cache_by_match": {
+      "2": {
+        "rounds": 8,
+        "proposed": 59,
+        "accepted": 24
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "8": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 37
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/8",
+    "accepted": 65,
+    "proposed": 321,
+    "rounds": 174,
+    "generated_tokens": 239,
+    "draft_steps": 155,
+    "cache_rounds": 21,
+    "draft_tokens": 155,
+    "replay_seconds": 2.1898719129985693,
+    "cache_by_match": {
+      "2": {
+        "rounds": 16,
+        "proposed": 124,
+        "accepted": 17
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 10
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/37",
+    "accepted": 83,
+    "proposed": 283,
+    "rounds": 173,
+    "generated_tokens": 256,
+    "draft_steps": 156,
+    "cache_rounds": 17,
+    "draft_tokens": 156,
+    "replay_seconds": 2.423284458998751,
+    "cache_by_match": {
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 14
+      },
+      "2": {
+        "rounds": 10,
+        "proposed": 71,
+        "accepted": 10
+      },
+      "8": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 25
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/71",
+    "accepted": 54,
+    "proposed": 235,
+    "rounds": 124,
+    "generated_tokens": 178,
+    "draft_steps": 108,
+    "cache_rounds": 16,
+    "draft_tokens": 108,
+    "replay_seconds": 1.7494191099995078,
+    "cache_by_match": {
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 7
+      },
+      "2": {
+        "rounds": 11,
+        "proposed": 87,
+        "accepted": 13
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/30",
+    "accepted": 83,
+    "proposed": 396,
+    "rounds": 173,
+    "generated_tokens": 256,
+    "draft_steps": 144,
+    "cache_rounds": 32,
+    "draft_tokens": 144,
+    "replay_seconds": 2.2561293889993976,
+    "cache_by_match": {
+      "2": {
+        "rounds": 25,
+        "proposed": 196,
+        "accepted": 24
+      },
+      "3": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 20
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 5
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/43",
+    "accepted": 59,
+    "proposed": 257,
+    "rounds": 140,
+    "generated_tokens": 199,
+    "draft_steps": 126,
+    "cache_rounds": 17,
+    "draft_tokens": 126,
+    "replay_seconds": 1.9567098570005328,
+    "cache_by_match": {
+      "2": {
+        "rounds": 10,
+        "proposed": 75,
+        "accepted": 2
+      },
+      "3": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 10
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/61",
+    "accepted": 75,
+    "proposed": 362,
+    "rounds": 182,
+    "generated_tokens": 256,
+    "draft_steps": 158,
+    "cache_rounds": 26,
+    "draft_tokens": 158,
+    "replay_seconds": 2.4645970149995264,
+    "cache_by_match": {
+      "2": {
+        "rounds": 20,
+        "proposed": 158,
+        "accepted": 13
+      },
+      "3": {
+        "rounds": 5,
+        "proposed": 38,
+        "accepted": 12
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/41",
+    "accepted": 81,
+    "proposed": 372,
+    "rounds": 176,
+    "generated_tokens": 256,
+    "draft_steps": 149,
+    "cache_rounds": 30,
+    "draft_tokens": 149,
+    "replay_seconds": 2.326373362000595,
+    "cache_by_match": {
+      "2": {
+        "rounds": 19,
+        "proposed": 141,
+        "accepted": 9
+      },
+      "3": {
+        "rounds": 10,
+        "proposed": 74,
+        "accepted": 22
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/39",
+    "accepted": 83,
+    "proposed": 386,
+    "rounds": 174,
+    "generated_tokens": 256,
+    "draft_steps": 143,
+    "cache_rounds": 31,
+    "draft_tokens": 143,
+    "replay_seconds": 2.2724312339996686,
+    "cache_by_match": {
+      "3": {
+        "rounds": 10,
+        "proposed": 80,
+        "accepted": 15
+      },
+      "2": {
+        "rounds": 21,
+        "proposed": 163,
+        "accepted": 23
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/88",
+    "accepted": 55,
+    "proposed": 273,
+    "rounds": 129,
+    "generated_tokens": 184,
+    "draft_steps": 112,
+    "cache_rounds": 20,
+    "draft_tokens": 112,
+    "replay_seconds": 1.6395986390016333,
+    "cache_by_match": {
+      "2": {
+        "rounds": 13,
+        "proposed": 104,
+        "accepted": 14
+      },
+      "3": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 7
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 8
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/46",
+    "accepted": 72,
+    "proposed": 363,
+    "rounds": 185,
+    "generated_tokens": 256,
+    "draft_steps": 161,
+    "cache_rounds": 26,
+    "draft_tokens": 161,
+    "replay_seconds": 2.3238394140007586,
+    "cache_by_match": {
+      "3": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 8
+      },
+      "2": {
+        "rounds": 17,
+        "proposed": 130,
+        "accepted": 14
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/77",
+    "accepted": 68,
+    "proposed": 317,
+    "rounds": 134,
+    "generated_tokens": 202,
+    "draft_steps": 108,
+    "cache_rounds": 27,
+    "draft_tokens": 108,
+    "replay_seconds": 1.5933018659998197,
+    "cache_by_match": {
+      "3": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 8
+      },
+      "2": {
+        "rounds": 22,
+        "proposed": 169,
+        "accepted": 25
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/12",
+    "accepted": 92,
+    "proposed": 343,
+    "rounds": 164,
+    "generated_tokens": 256,
+    "draft_steps": 139,
+    "cache_rounds": 26,
+    "draft_tokens": 139,
+    "replay_seconds": 2.067555108002125,
+    "cache_by_match": {
+      "2": {
+        "rounds": 11,
+        "proposed": 88,
+        "accepted": 12
+      },
+      "3": {
+        "rounds": 8,
+        "proposed": 60,
+        "accepted": 17
+      },
+      "6": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 4
+      },
+      "7": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "8": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 15
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 7
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/36",
+    "accepted": 67,
+    "proposed": 358,
+    "rounds": 190,
+    "generated_tokens": 256,
+    "draft_steps": 177,
+    "cache_rounds": 23,
+    "draft_tokens": 177,
+    "replay_seconds": 2.5178352570001152,
+    "cache_by_match": {
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 0
+      },
+      "2": {
+        "rounds": 18,
+        "proposed": 144,
+        "accepted": 12
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/23",
+    "accepted": 72,
+    "proposed": 363,
+    "rounds": 184,
+    "generated_tokens": 256,
+    "draft_steps": 160,
+    "cache_rounds": 26,
+    "draft_tokens": 160,
+    "replay_seconds": 2.287349863001509,
+    "cache_by_match": {
+      "2": {
+        "rounds": 21,
+        "proposed": 163,
+        "accepted": 17
+      },
+      "3": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 7
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/18",
+    "accepted": 79,
+    "proposed": 376,
+    "rounds": 168,
+    "generated_tokens": 247,
+    "draft_steps": 150,
+    "cache_rounds": 29,
+    "draft_tokens": 150,
+    "replay_seconds": 2.135536886000409,
+    "cache_by_match": {
+      "2": {
+        "rounds": 21,
+        "proposed": 164,
+        "accepted": 20
+      },
+      "3": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 9
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/65",
+    "accepted": 70,
+    "proposed": 377,
+    "rounds": 187,
+    "generated_tokens": 256,
+    "draft_steps": 161,
+    "cache_rounds": 28,
+    "draft_tokens": 161,
+    "replay_seconds": 2.316888559002109,
+    "cache_by_match": {
+      "2": {
+        "rounds": 20,
+        "proposed": 155,
+        "accepted": 13
+      },
+      "3": {
+        "rounds": 8,
+        "proposed": 61,
+        "accepted": 7
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/68",
+    "accepted": 91,
+    "proposed": 347,
+    "rounds": 156,
+    "generated_tokens": 247,
+    "draft_steps": 128,
+    "cache_rounds": 28,
+    "draft_tokens": 128,
+    "replay_seconds": 1.9097196889979386,
+    "cache_by_match": {
+      "3": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 15
+      },
+      "2": {
+        "rounds": 16,
+        "proposed": 123,
+        "accepted": 13
+      },
+      "8": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 28
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/52",
+    "accepted": 70,
+    "proposed": 282,
+    "rounds": 180,
+    "generated_tokens": 250,
+    "draft_steps": 166,
+    "cache_rounds": 15,
+    "draft_tokens": 166,
+    "replay_seconds": 2.3553061920010805,
+    "cache_by_match": {
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 11
+      },
+      "2": {
+        "rounds": 10,
+        "proposed": 76,
+        "accepted": 18
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/7",
+    "accepted": 63,
+    "proposed": 282,
+    "rounds": 173,
+    "generated_tokens": 236,
+    "draft_steps": 159,
+    "cache_rounds": 16,
+    "draft_tokens": 159,
+    "replay_seconds": 2.2264325639989693,
+    "cache_by_match": {
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 11
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "2": {
+        "rounds": 11,
+        "proposed": 83,
+        "accepted": 13
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/34",
+    "accepted": 90,
+    "proposed": 427,
+    "rounds": 167,
+    "generated_tokens": 256,
+    "draft_steps": 130,
+    "cache_rounds": 38,
+    "draft_tokens": 130,
+    "replay_seconds": 1.8972201649994531,
+    "cache_by_match": {
+      "3": {
+        "rounds": 12,
+        "proposed": 96,
+        "accepted": 31
+      },
+      "2": {
+        "rounds": 25,
+        "proposed": 194,
+        "accepted": 15
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/73",
+    "accepted": 65,
+    "proposed": 304,
+    "rounds": 191,
+    "generated_tokens": 256,
+    "draft_steps": 174,
+    "cache_rounds": 17,
+    "draft_tokens": 174,
+    "replay_seconds": 2.45686948599905,
+    "cache_by_match": {
+      "2": {
+        "rounds": 11,
+        "proposed": 82,
+        "accepted": 10
+      },
+      "8": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 9
+      },
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 11
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/2",
+    "accepted": 95,
+    "proposed": 309,
+    "rounds": 162,
+    "generated_tokens": 256,
+    "draft_steps": 144,
+    "cache_rounds": 21,
+    "draft_tokens": 144,
+    "replay_seconds": 2.096047372000612,
+    "cache_by_match": {
+      "2": {
+        "rounds": 13,
+        "proposed": 103,
+        "accepted": 15
+      },
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 8
+      },
+      "8": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 30
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/16",
+    "accepted": 78,
+    "proposed": 347,
+    "rounds": 178,
+    "generated_tokens": 256,
+    "draft_steps": 156,
+    "cache_rounds": 24,
+    "draft_tokens": 156,
+    "replay_seconds": 2.2292094420008652,
+    "cache_by_match": {
+      "2": {
+        "rounds": 18,
+        "proposed": 144,
+        "accepted": 12
+      },
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 12
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 15
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/38",
+    "accepted": 74,
+    "proposed": 366,
+    "rounds": 183,
+    "generated_tokens": 256,
+    "draft_steps": 159,
+    "cache_rounds": 27,
+    "draft_tokens": 159,
+    "replay_seconds": 2.2823925589982537,
+    "cache_by_match": {
+      "3": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 20
+      },
+      "2": {
+        "rounds": 22,
+        "proposed": 167,
+        "accepted": 17
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/50",
+    "accepted": 111,
+    "proposed": 314,
+    "rounds": 146,
+    "generated_tokens": 256,
+    "draft_steps": 123,
+    "cache_rounds": 25,
+    "draft_tokens": 123,
+    "replay_seconds": 1.8085229650005203,
+    "cache_by_match": {
+      "2": {
+        "rounds": 16,
+        "proposed": 124,
+        "accepted": 29
+      },
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 12
+      },
+      "8": {
+        "rounds": 6,
+        "proposed": 44,
+        "accepted": 32
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/22",
+    "accepted": 85,
+    "proposed": 242,
+    "rounds": 120,
+    "generated_tokens": 205,
+    "draft_steps": 106,
+    "cache_rounds": 17,
+    "draft_tokens": 106,
+    "replay_seconds": 1.5449502550000034,
+    "cache_by_match": {
+      "2": {
+        "rounds": 11,
+        "proposed": 88,
+        "accepted": 19
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 9
+      },
+      "8": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 23
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/78",
+    "accepted": 82,
+    "proposed": 304,
+    "rounds": 174,
+    "generated_tokens": 256,
+    "draft_steps": 160,
+    "cache_rounds": 18,
+    "draft_tokens": 160,
+    "replay_seconds": 2.3833683030024986,
+    "cache_by_match": {
+      "2": {
+        "rounds": 12,
+        "proposed": 96,
+        "accepted": 12
+      },
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 10
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 8
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/24",
+    "accepted": 90,
+    "proposed": 339,
+    "rounds": 156,
+    "generated_tokens": 246,
+    "draft_steps": 131,
+    "cache_rounds": 26,
+    "draft_tokens": 131,
+    "replay_seconds": 1.8977908919987385,
+    "cache_by_match": {
+      "3": {
+        "rounds": 8,
+        "proposed": 64,
+        "accepted": 26
+      },
+      "2": {
+        "rounds": 17,
+        "proposed": 136,
+        "accepted": 20
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/5",
+    "accepted": 65,
+    "proposed": 376,
+    "rounds": 191,
+    "generated_tokens": 256,
+    "draft_steps": 164,
+    "cache_rounds": 28,
+    "draft_tokens": 164,
+    "replay_seconds": 2.3383877630003553,
+    "cache_by_match": {
+      "2": {
+        "rounds": 15,
+        "proposed": 112,
+        "accepted": 11
+      },
+      "3": {
+        "rounds": 12,
+        "proposed": 92,
+        "accepted": 8
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 5
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/6",
+    "accepted": 64,
+    "proposed": 373,
+    "rounds": 192,
+    "generated_tokens": 256,
+    "draft_steps": 169,
+    "cache_rounds": 27,
+    "draft_tokens": 169,
+    "replay_seconds": 2.5437372239994147,
+    "cache_by_match": {
+      "2": {
+        "rounds": 21,
+        "proposed": 157,
+        "accepted": 12
+      },
+      "3": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 3
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/60",
+    "accepted": 79,
+    "proposed": 400,
+    "rounds": 177,
+    "generated_tokens": 256,
+    "draft_steps": 145,
+    "cache_rounds": 33,
+    "draft_tokens": 145,
+    "replay_seconds": 2.1934635489997163,
+    "cache_by_match": {
+      "2": {
+        "rounds": 27,
+        "proposed": 210,
+        "accepted": 14
+      },
+      "3": {
+        "rounds": 5,
+        "proposed": 37,
+        "accepted": 6
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/48",
+    "accepted": 88,
+    "proposed": 408,
+    "rounds": 169,
+    "generated_tokens": 256,
+    "draft_steps": 139,
+    "cache_rounds": 35,
+    "draft_tokens": 139,
+    "replay_seconds": 2.0496350699995673,
+    "cache_by_match": {
+      "3": {
+        "rounds": 6,
+        "proposed": 47,
+        "accepted": 13
+      },
+      "2": {
+        "rounds": 26,
+        "proposed": 202,
+        "accepted": 16
+      },
+      "8": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 21
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/82",
+    "accepted": 92,
+    "proposed": 340,
+    "rounds": 164,
+    "generated_tokens": 256,
+    "draft_steps": 138,
+    "cache_rounds": 26,
+    "draft_tokens": 138,
+    "replay_seconds": 2.042709847999504,
+    "cache_by_match": {
+      "2": {
+        "rounds": 15,
+        "proposed": 120,
+        "accepted": 21
+      },
+      "3": {
+        "rounds": 8,
+        "proposed": 58,
+        "accepted": 13
+      },
+      "5": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 7
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 7
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/9",
+    "accepted": 85,
+    "proposed": 301,
+    "rounds": 171,
+    "generated_tokens": 256,
+    "draft_steps": 158,
+    "cache_rounds": 18,
+    "draft_tokens": 158,
+    "replay_seconds": 2.278818767001212,
+    "cache_by_match": {
+      "2": {
+        "rounds": 13,
+        "proposed": 103,
+        "accepted": 11
+      },
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 9
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 11
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/83",
+    "accepted": 84,
+    "proposed": 472,
+    "rounds": 173,
+    "generated_tokens": 256,
+    "draft_steps": 137,
+    "cache_rounds": 44,
+    "draft_tokens": 137,
+    "replay_seconds": 1.9650433719998546,
+    "cache_by_match": {
+      "2": {
+        "rounds": 27,
+        "proposed": 210,
+        "accepted": 17
+      },
+      "3": {
+        "rounds": 14,
+        "proposed": 104,
+        "accepted": 19
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/21",
+    "accepted": 79,
+    "proposed": 386,
+    "rounds": 157,
+    "generated_tokens": 236,
+    "draft_steps": 126,
+    "cache_rounds": 33,
+    "draft_tokens": 126,
+    "replay_seconds": 1.8837455849989055,
+    "cache_by_match": {
+      "2": {
+        "rounds": 19,
+        "proposed": 149,
+        "accepted": 16
+      },
+      "3": {
+        "rounds": 11,
+        "proposed": 88,
+        "accepted": 16
+      },
+      "7": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/74",
+    "accepted": 99,
+    "proposed": 319,
+    "rounds": 157,
+    "generated_tokens": 256,
+    "draft_steps": 137,
+    "cache_rounds": 23,
+    "draft_tokens": 137,
+    "replay_seconds": 2.0258083890003036,
+    "cache_by_match": {
+      "2": {
+        "rounds": 10,
+        "proposed": 78,
+        "accepted": 20
+      },
+      "3": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 10
+      },
+      "8": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 18
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 8
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 8
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/44",
+    "accepted": 109,
+    "proposed": 374,
+    "rounds": 147,
+    "generated_tokens": 256,
+    "draft_steps": 115,
+    "cache_rounds": 33,
+    "draft_tokens": 115,
+    "replay_seconds": 1.6797016849995998,
+    "cache_by_match": {
+      "2": {
+        "rounds": 13,
+        "proposed": 99,
+        "accepted": 24
+      },
+      "3": {
+        "rounds": 12,
+        "proposed": 96,
+        "accepted": 25
+      },
+      "4": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 13
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 7
+      },
+      "5": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 8
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/20",
+    "accepted": 66,
+    "proposed": 386,
+    "rounds": 190,
+    "generated_tokens": 256,
+    "draft_steps": 161,
+    "cache_rounds": 29,
+    "draft_tokens": 161,
+    "replay_seconds": 2.2893158020015107,
+    "cache_by_match": {
+      "3": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 9
+      },
+      "2": {
+        "rounds": 20,
+        "proposed": 153,
+        "accepted": 13
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 3
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/0",
+    "accepted": 69,
+    "proposed": 331,
+    "rounds": 188,
+    "generated_tokens": 256,
+    "draft_steps": 174,
+    "cache_rounds": 21,
+    "draft_tokens": 174,
+    "replay_seconds": 2.4475512629996956,
+    "cache_by_match": {
+      "3": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 22
+      },
+      "2": {
+        "rounds": 14,
+        "proposed": 106,
+        "accepted": 14
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/86",
+    "accepted": 73,
+    "proposed": 467,
+    "rounds": 183,
+    "generated_tokens": 256,
+    "draft_steps": 142,
+    "cache_rounds": 41,
+    "draft_tokens": 142,
+    "replay_seconds": 2.1170943600009196,
+    "cache_by_match": {
+      "2": {
+        "rounds": 29,
+        "proposed": 230,
+        "accepted": 16
+      },
+      "3": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 12
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 7,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/57",
+    "accepted": 35,
+    "proposed": 244,
+    "rounds": 129,
+    "generated_tokens": 164,
+    "draft_steps": 113,
+    "cache_rounds": 17,
+    "draft_tokens": 113,
+    "replay_seconds": 1.6441466820015194,
+    "cache_by_match": {
+      "2": {
+        "rounds": 11,
+        "proposed": 81,
+        "accepted": 3
+      },
+      "3": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 7
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/84",
+    "accepted": 79,
+    "proposed": 373,
+    "rounds": 177,
+    "generated_tokens": 256,
+    "draft_steps": 150,
+    "cache_rounds": 28,
+    "draft_tokens": 150,
+    "replay_seconds": 2.2080909649994283,
+    "cache_by_match": {
+      "2": {
+        "rounds": 20,
+        "proposed": 160,
+        "accepted": 9
+      },
+      "3": {
+        "rounds": 7,
+        "proposed": 55,
+        "accepted": 22
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/53",
+    "accepted": 66,
+    "proposed": 337,
+    "rounds": 190,
+    "generated_tokens": 256,
+    "draft_steps": 170,
+    "cache_rounds": 22,
+    "draft_tokens": 170,
+    "replay_seconds": 2.4501197429999593,
+    "cache_by_match": {
+      "2": {
+        "rounds": 18,
+        "proposed": 135,
+        "accepted": 13
+      },
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 6
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/89",
+    "accepted": 103,
+    "proposed": 410,
+    "rounds": 153,
+    "generated_tokens": 256,
+    "draft_steps": 118,
+    "cache_rounds": 37,
+    "draft_tokens": 118,
+    "replay_seconds": 1.7057777980007813,
+    "cache_by_match": {
+      "3": {
+        "rounds": 15,
+        "proposed": 119,
+        "accepted": 37
+      },
+      "2": {
+        "rounds": 21,
+        "proposed": 165,
+        "accepted": 28
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/25",
+    "accepted": 81,
+    "proposed": 252,
+    "rounds": 132,
+    "generated_tokens": 213,
+    "draft_steps": 116,
+    "cache_rounds": 17,
+    "draft_tokens": 116,
+    "replay_seconds": 1.7343274659979215,
+    "cache_by_match": {
+      "2": {
+        "rounds": 10,
+        "proposed": 80,
+        "accepted": 20
+      },
+      "8": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 20
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 8
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/76",
+    "accepted": 59,
+    "proposed": 192,
+    "rounds": 103,
+    "generated_tokens": 162,
+    "draft_steps": 90,
+    "cache_rounds": 13,
+    "draft_tokens": 90,
+    "replay_seconds": 1.3407189890003792,
+    "cache_by_match": {
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 3
+      },
+      "2": {
+        "rounds": 7,
+        "proposed": 54,
+        "accepted": 19
+      },
+      "8": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 15
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/64",
+    "accepted": 78,
+    "proposed": 372,
+    "rounds": 178,
+    "generated_tokens": 256,
+    "draft_steps": 150,
+    "cache_rounds": 29,
+    "draft_tokens": 150,
+    "replay_seconds": 2.2339681799985556,
+    "cache_by_match": {
+      "2": {
+        "rounds": 19,
+        "proposed": 146,
+        "accepted": 13
+      },
+      "3": {
+        "rounds": 9,
+        "proposed": 68,
+        "accepted": 14
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/29",
+    "accepted": 87,
+    "proposed": 343,
+    "rounds": 170,
+    "generated_tokens": 256,
+    "draft_steps": 144,
+    "cache_rounds": 26,
+    "draft_tokens": 144,
+    "replay_seconds": 2.116145535001124,
+    "cache_by_match": {
+      "3": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 10
+      },
+      "2": {
+        "rounds": 19,
+        "proposed": 143,
+        "accepted": 24
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 12
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/27",
+    "accepted": 81,
+    "proposed": 287,
+    "rounds": 139,
+    "generated_tokens": 220,
+    "draft_steps": 119,
+    "cache_rounds": 21,
+    "draft_tokens": 119,
+    "replay_seconds": 1.746975846001078,
+    "cache_by_match": {
+      "3": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 9
+      },
+      "2": {
+        "rounds": 14,
+        "proposed": 112,
+        "accepted": 30
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 8
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/80",
+    "accepted": 87,
+    "proposed": 371,
+    "rounds": 162,
+    "generated_tokens": 249,
+    "draft_steps": 134,
+    "cache_rounds": 30,
+    "draft_tokens": 134,
+    "replay_seconds": 2.0163966410000285,
+    "cache_by_match": {
+      "2": {
+        "rounds": 20,
+        "proposed": 157,
+        "accepted": 9
+      },
+      "3": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 9
+      },
+      "8": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 25
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/87",
+    "accepted": 71,
+    "proposed": 384,
+    "rounds": 186,
+    "generated_tokens": 256,
+    "draft_steps": 162,
+    "cache_rounds": 28,
+    "draft_tokens": 162,
+    "replay_seconds": 2.3176379250016907,
+    "cache_by_match": {
+      "2": {
+        "rounds": 19,
+        "proposed": 152,
+        "accepted": 13
+      },
+      "3": {
+        "rounds": 9,
+        "proposed": 71,
+        "accepted": 12
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/4",
+    "accepted": 61,
+    "proposed": 384,
+    "rounds": 195,
+    "generated_tokens": 256,
+    "draft_steps": 171,
+    "cache_rounds": 27,
+    "draft_tokens": 171,
+    "replay_seconds": 2.8164838459997554,
+    "cache_by_match": {
+      "2": {
+        "rounds": 22,
+        "proposed": 175,
+        "accepted": 10
+      },
+      "3": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/54",
+    "accepted": 31,
+    "proposed": 128,
+    "rounds": 86,
+    "generated_tokens": 117,
+    "draft_steps": 80,
+    "cache_rounds": 6,
+    "draft_tokens": 80,
+    "replay_seconds": 1.188734088000274,
+    "cache_by_match": {
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 6
+      },
+      "2": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "code",
+    "prompt_id": "mbpp/validation/75",
+    "accepted": 80,
+    "proposed": 366,
+    "rounds": 152,
+    "generated_tokens": 232,
+    "draft_steps": 125,
+    "cache_rounds": 31,
+    "draft_tokens": 125,
+    "replay_seconds": 1.8385555879995081,
+    "cache_by_match": {
+      "3": {
+        "rounds": 12,
+        "proposed": 94,
+        "accepted": 23
+      },
+      "2": {
+        "rounds": 18,
+        "proposed": 140,
+        "accepted": 14
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/37927",
+    "accepted": 71,
+    "proposed": 289,
+    "rounds": 185,
+    "generated_tokens": 256,
+    "draft_steps": 177,
+    "cache_rounds": 14,
+    "draft_tokens": 177,
+    "replay_seconds": 2.6165360509985476,
+    "cache_by_match": {
+      "2": {
+        "rounds": 13,
+        "proposed": 104,
+        "accepted": 12
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/38323",
+    "accepted": 85,
+    "proposed": 378,
+    "rounds": 171,
+    "generated_tokens": 256,
+    "draft_steps": 156,
+    "cache_rounds": 28,
+    "draft_tokens": 156,
+    "replay_seconds": 2.3403313559992966,
+    "cache_by_match": {
+      "2": {
+        "rounds": 16,
+        "proposed": 128,
+        "accepted": 12
+      },
+      "3": {
+        "rounds": 9,
+        "proposed": 70,
+        "accepted": 9
+      },
+      "4": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/40803",
+    "accepted": 89,
+    "proposed": 323,
+    "rounds": 168,
+    "generated_tokens": 256,
+    "draft_steps": 148,
+    "cache_rounds": 23,
+    "draft_tokens": 148,
+    "replay_seconds": 2.1796314460007125,
+    "cache_by_match": {
+      "2": {
+        "rounds": 16,
+        "proposed": 119,
+        "accepted": 22
+      },
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 4
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 8
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/36800",
+    "accepted": 74,
+    "proposed": 285,
+    "rounds": 182,
+    "generated_tokens": 256,
+    "draft_steps": 174,
+    "cache_rounds": 14,
+    "draft_tokens": 174,
+    "replay_seconds": 2.642456863000916,
+    "cache_by_match": {
+      "2": {
+        "rounds": 12,
+        "proposed": 95,
+        "accepted": 10
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/38695",
+    "accepted": 99,
+    "proposed": 353,
+    "rounds": 157,
+    "generated_tokens": 256,
+    "draft_steps": 146,
+    "cache_rounds": 27,
+    "draft_tokens": 146,
+    "replay_seconds": 2.1528106040004786,
+    "cache_by_match": {
+      "2": {
+        "rounds": 23,
+        "proposed": 175,
+        "accepted": 19
+      },
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 10
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/33790",
+    "accepted": 48,
+    "proposed": 161,
+    "rounds": 113,
+    "generated_tokens": 161,
+    "draft_steps": 108,
+    "cache_rounds": 7,
+    "draft_tokens": 108,
+    "replay_seconds": 1.6077243489999091,
+    "cache_by_match": {
+      "2": {
+        "rounds": 3,
+        "proposed": 22,
+        "accepted": 2
+      },
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/42962",
+    "accepted": 3,
+    "proposed": 6,
+    "rounds": 6,
+    "generated_tokens": 9,
+    "draft_steps": 6,
+    "cache_rounds": 0,
+    "draft_tokens": 6,
+    "replay_seconds": 0.2227777319985762
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/24627",
+    "accepted": 78,
+    "proposed": 346,
+    "rounds": 179,
+    "generated_tokens": 256,
+    "draft_steps": 157,
+    "cache_rounds": 25,
+    "draft_tokens": 157,
+    "replay_seconds": 2.2723421530008636,
+    "cache_by_match": {
+      "2": {
+        "rounds": 23,
+        "proposed": 177,
+        "accepted": 17
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 12,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/50902",
+    "accepted": 74,
+    "proposed": 262,
+    "rounds": 183,
+    "generated_tokens": 256,
+    "draft_steps": 181,
+    "cache_rounds": 11,
+    "draft_tokens": 181,
+    "replay_seconds": 2.617712761002622,
+    "cache_by_match": {
+      "2": {
+        "rounds": 10,
+        "proposed": 73,
+        "accepted": 10
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/11883",
+    "accepted": 67,
+    "proposed": 315,
+    "rounds": 190,
+    "generated_tokens": 256,
+    "draft_steps": 179,
+    "cache_rounds": 17,
+    "draft_tokens": 179,
+    "replay_seconds": 2.657552814000155,
+    "cache_by_match": {
+      "3": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 0
+      },
+      "2": {
+        "rounds": 8,
+        "proposed": 64,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/33687",
+    "accepted": 68,
+    "proposed": 324,
+    "rounds": 188,
+    "generated_tokens": 256,
+    "draft_steps": 172,
+    "cache_rounds": 21,
+    "draft_tokens": 172,
+    "replay_seconds": 2.4534603739994054,
+    "cache_by_match": {
+      "2": {
+        "rounds": 16,
+        "proposed": 112,
+        "accepted": 16
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 0
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/6420",
+    "accepted": 96,
+    "proposed": 445,
+    "rounds": 160,
+    "generated_tokens": 256,
+    "draft_steps": 120,
+    "cache_rounds": 44,
+    "draft_tokens": 120,
+    "replay_seconds": 1.7446561850010767,
+    "cache_by_match": {
+      "3": {
+        "rounds": 15,
+        "proposed": 115,
+        "accepted": 27
+      },
+      "2": {
+        "rounds": 28,
+        "proposed": 202,
+        "accepted": 26
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/5846",
+    "accepted": 77,
+    "proposed": 258,
+    "rounds": 179,
+    "generated_tokens": 256,
+    "draft_steps": 185,
+    "cache_rounds": 10,
+    "draft_tokens": 185,
+    "replay_seconds": 2.6648222690018883,
+    "cache_by_match": {
+      "2": {
+        "rounds": 8,
+        "proposed": 63,
+        "accepted": 3
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 14,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/16391",
+    "accepted": 74,
+    "proposed": 417,
+    "rounds": 182,
+    "generated_tokens": 256,
+    "draft_steps": 150,
+    "cache_rounds": 33,
+    "draft_tokens": 150,
+    "replay_seconds": 2.1513516930008336,
+    "cache_by_match": {
+      "2": {
+        "rounds": 23,
+        "proposed": 183,
+        "accepted": 23
+      },
+      "3": {
+        "rounds": 8,
+        "proposed": 64,
+        "accepted": 2
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 6
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/2830",
+    "accepted": 70,
+    "proposed": 337,
+    "rounds": 186,
+    "generated_tokens": 256,
+    "draft_steps": 165,
+    "cache_rounds": 22,
+    "draft_tokens": 165,
+    "replay_seconds": 2.399412252001639,
+    "cache_by_match": {
+      "2": {
+        "rounds": 20,
+        "proposed": 155,
+        "accepted": 26
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/6879",
+    "accepted": 5,
+    "proposed": 33,
+    "rounds": 29,
+    "generated_tokens": 34,
+    "draft_steps": 29,
+    "cache_rounds": 1,
+    "draft_tokens": 29,
+    "replay_seconds": 0.4951025580012356,
+    "cache_by_match": {
+      "2": {
+        "rounds": 1,
+        "proposed": 4,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/32816",
+    "accepted": 4,
+    "proposed": 29,
+    "rounds": 15,
+    "generated_tokens": 19,
+    "draft_steps": 13,
+    "cache_rounds": 2,
+    "draft_tokens": 13,
+    "replay_seconds": 0.3052568139992218,
+    "cache_by_match": {
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 4
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/28406",
+    "accepted": 85,
+    "proposed": 349,
+    "rounds": 118,
+    "generated_tokens": 203,
+    "draft_steps": 95,
+    "cache_rounds": 32,
+    "draft_tokens": 95,
+    "replay_seconds": 1.3956323629990948,
+    "cache_by_match": {
+      "2": {
+        "rounds": 15,
+        "proposed": 118,
+        "accepted": 18
+      },
+      "3": {
+        "rounds": 14,
+        "proposed": 112,
+        "accepted": 31
+      },
+      "8": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/20772",
+    "accepted": 40,
+    "proposed": 115,
+    "rounds": 94,
+    "generated_tokens": 134,
+    "draft_steps": 92,
+    "cache_rounds": 3,
+    "draft_tokens": 92,
+    "replay_seconds": 1.3616206650003733,
+    "cache_by_match": {
+      "2": {
+        "rounds": 3,
+        "proposed": 23,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/36801",
+    "accepted": 66,
+    "proposed": 265,
+    "rounds": 190,
+    "generated_tokens": 256,
+    "draft_steps": 186,
+    "cache_rounds": 10,
+    "draft_tokens": 186,
+    "replay_seconds": 2.6878367720019014,
+    "cache_by_match": {
+      "2": {
+        "rounds": 10,
+        "proposed": 80,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/15147",
+    "accepted": 71,
+    "proposed": 308,
+    "rounds": 185,
+    "generated_tokens": 256,
+    "draft_steps": 173,
+    "cache_rounds": 17,
+    "draft_tokens": 173,
+    "replay_seconds": 2.589047032999588,
+    "cache_by_match": {
+      "2": {
+        "rounds": 16,
+        "proposed": 128,
+        "accepted": 16
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/40536",
+    "accepted": 71,
+    "proposed": 309,
+    "rounds": 186,
+    "generated_tokens": 256,
+    "draft_steps": 175,
+    "cache_rounds": 17,
+    "draft_tokens": 175,
+    "replay_seconds": 2.5433830700021645,
+    "cache_by_match": {
+      "2": {
+        "rounds": 15,
+        "proposed": 119,
+        "accepted": 15
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/539",
+    "accepted": 54,
+    "proposed": 226,
+    "rounds": 122,
+    "generated_tokens": 176,
+    "draft_steps": 114,
+    "cache_rounds": 14,
+    "draft_tokens": 114,
+    "replay_seconds": 1.665791598998112,
+    "cache_by_match": {
+      "2": {
+        "rounds": 10,
+        "proposed": 80,
+        "accepted": 4
+      },
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/47421",
+    "accepted": 61,
+    "proposed": 325,
+    "rounds": 195,
+    "generated_tokens": 256,
+    "draft_steps": 181,
+    "cache_rounds": 18,
+    "draft_tokens": 181,
+    "replay_seconds": 2.5371864629996708,
+    "cache_by_match": {
+      "2": {
+        "rounds": 17,
+        "proposed": 136,
+        "accepted": 11
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/44347",
+    "accepted": 38,
+    "proposed": 107,
+    "rounds": 83,
+    "generated_tokens": 121,
+    "draft_steps": 85,
+    "cache_rounds": 3,
+    "draft_tokens": 85,
+    "replay_seconds": 1.2851460770016274,
+    "cache_by_match": {
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/12094",
+    "accepted": 5,
+    "proposed": 18,
+    "rounds": 11,
+    "generated_tokens": 16,
+    "draft_steps": 10,
+    "cache_rounds": 1,
+    "draft_tokens": 10,
+    "replay_seconds": 0.27289718099927995,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/40608",
+    "accepted": 64,
+    "proposed": 199,
+    "rounds": 145,
+    "generated_tokens": 209,
+    "draft_steps": 147,
+    "cache_rounds": 7,
+    "draft_tokens": 147,
+    "replay_seconds": 2.1464655399977346,
+    "cache_by_match": {
+      "2": {
+        "rounds": 7,
+        "proposed": 54,
+        "accepted": 5
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/9688",
+    "accepted": 6,
+    "proposed": 39,
+    "rounds": 31,
+    "generated_tokens": 37,
+    "draft_steps": 30,
+    "cache_rounds": 1,
+    "draft_tokens": 30,
+    "replay_seconds": 0.5209285590008221,
+    "cache_by_match": {
+      "2": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/2512",
+    "accepted": 79,
+    "proposed": 227,
+    "rounds": 177,
+    "generated_tokens": 256,
+    "draft_steps": 179,
+    "cache_rounds": 6,
+    "draft_tokens": 179,
+    "replay_seconds": 2.567198988999735,
+    "cache_by_match": {
+      "2": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/34769",
+    "accepted": 80,
+    "proposed": 267,
+    "rounds": 176,
+    "generated_tokens": 256,
+    "draft_steps": 166,
+    "cache_rounds": 13,
+    "draft_tokens": 166,
+    "replay_seconds": 2.3881391089998942,
+    "cache_by_match": {
+      "2": {
+        "rounds": 12,
+        "proposed": 92,
+        "accepted": 19
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/19040",
+    "accepted": 31,
+    "proposed": 65,
+    "rounds": 48,
+    "generated_tokens": 79,
+    "draft_steps": 50,
+    "cache_rounds": 2,
+    "draft_tokens": 50,
+    "replay_seconds": 0.8005097559980641,
+    "cache_by_match": {
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/41628",
+    "accepted": 8,
+    "proposed": 20,
+    "rounds": 6,
+    "generated_tokens": 14,
+    "draft_steps": 4,
+    "cache_rounds": 2,
+    "draft_tokens": 4,
+    "replay_seconds": 0.19468398399840225,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "2": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 5
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/16007",
+    "accepted": 167,
+    "proposed": 315,
+    "rounds": 90,
+    "generated_tokens": 256,
+    "draft_steps": 58,
+    "cache_rounds": 33,
+    "draft_tokens": 58,
+    "replay_seconds": 0.9254076180004631,
+    "cache_by_match": {
+      "2": {
+        "rounds": 10,
+        "proposed": 73,
+        "accepted": 44
+      },
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 5
+      },
+      "8": {
+        "rounds": 18,
+        "proposed": 144,
+        "accepted": 101
+      },
+      "5": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/22068",
+    "accepted": 7,
+    "proposed": 16,
+    "rounds": 9,
+    "generated_tokens": 16,
+    "draft_steps": 8,
+    "cache_rounds": 1,
+    "draft_tokens": 8,
+    "replay_seconds": 0.24387658000159718,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 4
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/34105",
+    "accepted": 28,
+    "proposed": 124,
+    "rounds": 77,
+    "generated_tokens": 105,
+    "draft_steps": 79,
+    "cache_rounds": 6,
+    "draft_tokens": 79,
+    "replay_seconds": 1.1784015119992546,
+    "cache_by_match": {
+      "2": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 0
+      },
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/29360",
+    "accepted": 3,
+    "proposed": 18,
+    "rounds": 11,
+    "generated_tokens": 14,
+    "draft_steps": 10,
+    "cache_rounds": 1,
+    "draft_tokens": 10,
+    "replay_seconds": 0.28072275999875274,
+    "cache_by_match": {
+      "2": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/40559",
+    "accepted": 74,
+    "proposed": 244,
+    "rounds": 103,
+    "generated_tokens": 177,
+    "draft_steps": 84,
+    "cache_rounds": 20,
+    "draft_tokens": 84,
+    "replay_seconds": 1.3015966059992934,
+    "cache_by_match": {
+      "2": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 22
+      },
+      "8": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 24
+      },
+      "3": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 5
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/40189",
+    "accepted": 11,
+    "proposed": 60,
+    "rounds": 39,
+    "generated_tokens": 50,
+    "draft_steps": 36,
+    "cache_rounds": 3,
+    "draft_tokens": 36,
+    "replay_seconds": 0.6170769389991619,
+    "cache_by_match": {
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 1
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/20868",
+    "accepted": 28,
+    "proposed": 65,
+    "rounds": 48,
+    "generated_tokens": 76,
+    "draft_steps": 51,
+    "cache_rounds": 2,
+    "draft_tokens": 51,
+    "replay_seconds": 0.8168154139984836,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 4
+      },
+      "2": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/3632",
+    "accepted": 9,
+    "proposed": 26,
+    "rounds": 12,
+    "generated_tokens": 21,
+    "draft_steps": 10,
+    "cache_rounds": 2,
+    "draft_tokens": 10,
+    "replay_seconds": 0.27558401599890203,
+    "cache_by_match": {
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 4
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/6755",
+    "accepted": 74,
+    "proposed": 345,
+    "rounds": 183,
+    "generated_tokens": 256,
+    "draft_steps": 163,
+    "cache_rounds": 24,
+    "draft_tokens": 163,
+    "replay_seconds": 2.3828626480008097,
+    "cache_by_match": {
+      "2": {
+        "rounds": 17,
+        "proposed": 133,
+        "accepted": 17
+      },
+      "3": {
+        "rounds": 7,
+        "proposed": 49,
+        "accepted": 5
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/18014",
+    "accepted": 61,
+    "proposed": 164,
+    "rounds": 85,
+    "generated_tokens": 146,
+    "draft_steps": 76,
+    "cache_rounds": 11,
+    "draft_tokens": 76,
+    "replay_seconds": 1.1668943960012257,
+    "cache_by_match": {
+      "2": {
+        "rounds": 11,
+        "proposed": 88,
+        "accepted": 25
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/18134",
+    "accepted": 69,
+    "proposed": 199,
+    "rounds": 143,
+    "generated_tokens": 212,
+    "draft_steps": 154,
+    "cache_rounds": 6,
+    "draft_tokens": 154,
+    "replay_seconds": 2.3720648730013636,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "2": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/33991",
+    "accepted": 4,
+    "proposed": 10,
+    "rounds": 4,
+    "generated_tokens": 8,
+    "draft_steps": 3,
+    "cache_rounds": 1,
+    "draft_tokens": 3,
+    "replay_seconds": 0.19386054999995395,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 7,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/9433",
+    "accepted": 63,
+    "proposed": 237,
+    "rounds": 156,
+    "generated_tokens": 219,
+    "draft_steps": 149,
+    "cache_rounds": 11,
+    "draft_tokens": 149,
+    "replay_seconds": 2.3493538500006252,
+    "cache_by_match": {
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      },
+      "2": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 6
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/9915",
+    "accepted": 34,
+    "proposed": 163,
+    "rounds": 107,
+    "generated_tokens": 141,
+    "draft_steps": 98,
+    "cache_rounds": 9,
+    "draft_tokens": 98,
+    "replay_seconds": 1.5119958790019155,
+    "cache_by_match": {
+      "3": {
+        "rounds": 2,
+        "proposed": 9,
+        "accepted": 8
+      },
+      "2": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/2760",
+    "accepted": 38,
+    "proposed": 51,
+    "rounds": 14,
+    "generated_tokens": 52,
+    "draft_steps": 11,
+    "cache_rounds": 5,
+    "draft_tokens": 11,
+    "replay_seconds": 0.2870800929995312,
+    "cache_by_match": {
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 15
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 8
+      },
+      "8": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 10
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/32894",
+    "accepted": 74,
+    "proposed": 247,
+    "rounds": 183,
+    "generated_tokens": 256,
+    "draft_steps": 179,
+    "cache_rounds": 9,
+    "draft_tokens": 179,
+    "replay_seconds": 2.5631600020005862,
+    "cache_by_match": {
+      "2": {
+        "rounds": 8,
+        "proposed": 61,
+        "accepted": 5
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/42919",
+    "accepted": 72,
+    "proposed": 285,
+    "rounds": 184,
+    "generated_tokens": 256,
+    "draft_steps": 173,
+    "cache_rounds": 14,
+    "draft_tokens": 173,
+    "replay_seconds": 2.5082589040011953,
+    "cache_by_match": {
+      "2": {
+        "rounds": 13,
+        "proposed": 104,
+        "accepted": 2
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/39398",
+    "accepted": 71,
+    "proposed": 258,
+    "rounds": 185,
+    "generated_tokens": 256,
+    "draft_steps": 187,
+    "cache_rounds": 9,
+    "draft_tokens": 187,
+    "replay_seconds": 2.7257804990003933,
+    "cache_by_match": {
+      "2": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 3
+      },
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/50926",
+    "accepted": 19,
+    "proposed": 78,
+    "rounds": 46,
+    "generated_tokens": 65,
+    "draft_steps": 45,
+    "cache_rounds": 4,
+    "draft_tokens": 45,
+    "replay_seconds": 0.7400678510002763,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 3
+      },
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/50071",
+    "accepted": 35,
+    "proposed": 98,
+    "rounds": 41,
+    "generated_tokens": 76,
+    "draft_steps": 34,
+    "cache_rounds": 8,
+    "draft_tokens": 34,
+    "replay_seconds": 0.5980658700009371,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "2": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 20
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/25851",
+    "accepted": 79,
+    "proposed": 266,
+    "rounds": 177,
+    "generated_tokens": 256,
+    "draft_steps": 174,
+    "cache_rounds": 12,
+    "draft_tokens": 174,
+    "replay_seconds": 2.5288812069993583,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 6,
+        "accepted": 1
+      },
+      "2": {
+        "rounds": 11,
+        "proposed": 88,
+        "accepted": 6
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/40271",
+    "accepted": 8,
+    "proposed": 36,
+    "rounds": 27,
+    "generated_tokens": 35,
+    "draft_steps": 25,
+    "cache_rounds": 2,
+    "draft_tokens": 25,
+    "replay_seconds": 0.4699799139980314,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 3,
+        "accepted": 0
+      },
+      "2": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/8811",
+    "accepted": 62,
+    "proposed": 275,
+    "rounds": 194,
+    "generated_tokens": 256,
+    "draft_steps": 187,
+    "cache_rounds": 12,
+    "draft_tokens": 187,
+    "replay_seconds": 2.709655056001793,
+    "cache_by_match": {
+      "2": {
+        "rounds": 6,
+        "proposed": 41,
+        "accepted": 5
+      },
+      "3": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/14863",
+    "accepted": 10,
+    "proposed": 22,
+    "rounds": 8,
+    "generated_tokens": 18,
+    "draft_steps": 6,
+    "cache_rounds": 2,
+    "draft_tokens": 6,
+    "replay_seconds": 0.22041912299937394,
+    "cache_by_match": {
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 9
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/19703",
+    "accepted": 24,
+    "proposed": 49,
+    "rounds": 34,
+    "generated_tokens": 58,
+    "draft_steps": 32,
+    "cache_rounds": 2,
+    "draft_tokens": 33,
+    "replay_seconds": 0.574469967999903,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 8
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 8
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/3159",
+    "accepted": 27,
+    "proposed": 66,
+    "rounds": 48,
+    "generated_tokens": 75,
+    "draft_steps": 47,
+    "cache_rounds": 3,
+    "draft_tokens": 47,
+    "replay_seconds": 0.7692829479983629,
+    "cache_by_match": {
+      "2": {
+        "rounds": 3,
+        "proposed": 19,
+        "accepted": 9
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/42630",
+    "accepted": 117,
+    "proposed": 335,
+    "rounds": 140,
+    "generated_tokens": 256,
+    "draft_steps": 121,
+    "cache_rounds": 27,
+    "draft_tokens": 121,
+    "replay_seconds": 1.8533480899986898,
+    "cache_by_match": {
+      "3": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 28
+      },
+      "2": {
+        "rounds": 15,
+        "proposed": 120,
+        "accepted": 24
+      },
+      "8": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 9
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/37716",
+    "accepted": 43,
+    "proposed": 190,
+    "rounds": 112,
+    "generated_tokens": 155,
+    "draft_steps": 102,
+    "cache_rounds": 11,
+    "draft_tokens": 102,
+    "replay_seconds": 1.5073231009992014,
+    "cache_by_match": {
+      "2": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 10
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/885",
+    "accepted": 16,
+    "proposed": 51,
+    "rounds": 23,
+    "generated_tokens": 39,
+    "draft_steps": 19,
+    "cache_rounds": 4,
+    "draft_tokens": 19,
+    "replay_seconds": 0.38937520299987227,
+    "cache_by_match": {
+      "2": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 9
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/27159",
+    "accepted": 74,
+    "proposed": 217,
+    "rounds": 161,
+    "generated_tokens": 235,
+    "draft_steps": 161,
+    "cache_rounds": 7,
+    "draft_tokens": 161,
+    "replay_seconds": 2.3269277330018667,
+    "cache_by_match": {
+      "2": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 5
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/10234",
+    "accepted": 60,
+    "proposed": 226,
+    "rounds": 79,
+    "generated_tokens": 139,
+    "draft_steps": 58,
+    "cache_rounds": 21,
+    "draft_tokens": 58,
+    "replay_seconds": 0.9115881719990284,
+    "cache_by_match": {
+      "3": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 16
+      },
+      "2": {
+        "rounds": 12,
+        "proposed": 96,
+        "accepted": 18
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/20953",
+    "accepted": 2,
+    "proposed": 4,
+    "rounds": 4,
+    "generated_tokens": 6,
+    "draft_steps": 4,
+    "cache_rounds": 0,
+    "draft_tokens": 4,
+    "replay_seconds": 0.191339422000965
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/41539",
+    "accepted": 89,
+    "proposed": 322,
+    "rounds": 167,
+    "generated_tokens": 256,
+    "draft_steps": 157,
+    "cache_rounds": 21,
+    "draft_tokens": 157,
+    "replay_seconds": 2.22762004300057,
+    "cache_by_match": {
+      "2": {
+        "rounds": 12,
+        "proposed": 96,
+        "accepted": 12
+      },
+      "3": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 5
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/19915",
+    "accepted": 5,
+    "proposed": 12,
+    "rounds": 12,
+    "generated_tokens": 17,
+    "draft_steps": 12,
+    "cache_rounds": 0,
+    "draft_tokens": 12,
+    "replay_seconds": 0.30155045700121264
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/16592",
+    "accepted": 73,
+    "proposed": 241,
+    "rounds": 183,
+    "generated_tokens": 256,
+    "draft_steps": 186,
+    "cache_rounds": 7,
+    "draft_tokens": 186,
+    "replay_seconds": 2.662524879000557,
+    "cache_by_match": {
+      "2": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 3
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/12169",
+    "accepted": 4,
+    "proposed": 18,
+    "rounds": 11,
+    "generated_tokens": 15,
+    "draft_steps": 10,
+    "cache_rounds": 1,
+    "draft_tokens": 10,
+    "replay_seconds": 0.2632242669988045,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/8761",
+    "accepted": 1,
+    "proposed": 9,
+    "rounds": 6,
+    "generated_tokens": 7,
+    "draft_steps": 5,
+    "cache_rounds": 1,
+    "draft_tokens": 5,
+    "replay_seconds": 0.20454912499917555,
+    "cache_by_match": {
+      "2": {
+        "rounds": 1,
+        "proposed": 4,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/46976",
+    "accepted": 70,
+    "proposed": 382,
+    "rounds": 187,
+    "generated_tokens": 256,
+    "draft_steps": 158,
+    "cache_rounds": 30,
+    "draft_tokens": 158,
+    "replay_seconds": 2.3108192600011535,
+    "cache_by_match": {
+      "2": {
+        "rounds": 23,
+        "proposed": 168,
+        "accepted": 24
+      },
+      "3": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 6
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/18779",
+    "accepted": 8,
+    "proposed": 24,
+    "rounds": 24,
+    "generated_tokens": 32,
+    "draft_steps": 24,
+    "cache_rounds": 0,
+    "draft_tokens": 24,
+    "replay_seconds": 0.4625145350000821
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/21177",
+    "accepted": 3,
+    "proposed": 28,
+    "rounds": 22,
+    "generated_tokens": 25,
+    "draft_steps": 20,
+    "cache_rounds": 1,
+    "draft_tokens": 21,
+    "replay_seconds": 0.3999848130006285,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/16616",
+    "accepted": 80,
+    "proposed": 369,
+    "rounds": 176,
+    "generated_tokens": 256,
+    "draft_steps": 155,
+    "cache_rounds": 27,
+    "draft_tokens": 156,
+    "replay_seconds": 2.2123292540018156,
+    "cache_by_match": {
+      "2": {
+        "rounds": 12,
+        "proposed": 96,
+        "accepted": 15
+      },
+      "3": {
+        "rounds": 12,
+        "proposed": 95,
+        "accepted": 15
+      },
+      "4": {
+        "rounds": 2,
+        "proposed": 15,
+        "accepted": 1
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/19994",
+    "accepted": 83,
+    "proposed": 287,
+    "rounds": 173,
+    "generated_tokens": 256,
+    "draft_steps": 161,
+    "cache_rounds": 16,
+    "draft_tokens": 161,
+    "replay_seconds": 2.320782272998258,
+    "cache_by_match": {
+      "2": {
+        "rounds": 14,
+        "proposed": 110,
+        "accepted": 27
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/45629",
+    "accepted": 11,
+    "proposed": 26,
+    "rounds": 12,
+    "generated_tokens": 23,
+    "draft_steps": 10,
+    "cache_rounds": 2,
+    "draft_tokens": 10,
+    "replay_seconds": 0.2698946939999587,
+    "cache_by_match": {
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 6
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/6694",
+    "accepted": 54,
+    "proposed": 186,
+    "rounds": 113,
+    "generated_tokens": 167,
+    "draft_steps": 106,
+    "cache_rounds": 10,
+    "draft_tokens": 106,
+    "replay_seconds": 1.561811191999368,
+    "cache_by_match": {
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 5
+      },
+      "2": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 6
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/25621",
+    "accepted": 40,
+    "proposed": 182,
+    "rounds": 117,
+    "generated_tokens": 157,
+    "draft_steps": 111,
+    "cache_rounds": 9,
+    "draft_tokens": 111,
+    "replay_seconds": 1.6087685250004142,
+    "cache_by_match": {
+      "2": {
+        "rounds": 8,
+        "proposed": 64,
+        "accepted": 1
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/428",
+    "accepted": 81,
+    "proposed": 225,
+    "rounds": 176,
+    "generated_tokens": 256,
+    "draft_steps": 201,
+    "cache_rounds": 4,
+    "draft_tokens": 201,
+    "replay_seconds": 2.84194120400025,
+    "cache_by_match": {
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 1
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 4
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/5460",
+    "accepted": 5,
+    "proposed": 13,
+    "rounds": 8,
+    "generated_tokens": 13,
+    "draft_steps": 8,
+    "cache_rounds": 1,
+    "draft_tokens": 8,
+    "replay_seconds": 0.24306875600086641,
+    "cache_by_match": {
+      "4": {
+        "rounds": 1,
+        "proposed": 5,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "instruction",
+    "prompt_id": "alpaca/train/42446",
+    "accepted": 50,
+    "proposed": 167,
+    "rounds": 103,
+    "generated_tokens": 153,
+    "draft_steps": 103,
+    "cache_rounds": 8,
+    "draft_tokens": 103,
+    "replay_seconds": 1.4902378829992813,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 6
+      },
+      "2": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 6
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/92222",
+    "accepted": 18,
+    "proposed": 92,
+    "rounds": 34,
+    "generated_tokens": 52,
+    "draft_steps": 28,
+    "cache_rounds": 8,
+    "draft_tokens": 28,
+    "replay_seconds": 0.558687529000963,
+    "cache_by_match": {
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 2
+      },
+      "2": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 3
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/196896",
+    "accepted": 17,
+    "proposed": 78,
+    "rounds": 28,
+    "generated_tokens": 45,
+    "draft_steps": 22,
+    "cache_rounds": 7,
+    "draft_tokens": 22,
+    "replay_seconds": 0.46071728100105247,
+    "cache_by_match": {
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 4
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "2": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/198121",
+    "accepted": 10,
+    "proposed": 43,
+    "rounds": 36,
+    "generated_tokens": 46,
+    "draft_steps": 35,
+    "cache_rounds": 1,
+    "draft_tokens": 35,
+    "replay_seconds": 0.6651954520002619,
+    "cache_by_match": {
+      "2": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/181617",
+    "accepted": 19,
+    "proposed": 109,
+    "rounds": 38,
+    "generated_tokens": 57,
+    "draft_steps": 28,
+    "cache_rounds": 10,
+    "draft_tokens": 28,
+    "replay_seconds": 0.6103926850009884,
+    "cache_by_match": {
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 4
+      },
+      "2": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 7
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/100585",
+    "accepted": 14,
+    "proposed": 99,
+    "rounds": 35,
+    "generated_tokens": 49,
+    "draft_steps": 27,
+    "cache_rounds": 9,
+    "draft_tokens": 27,
+    "replay_seconds": 0.5601764940001885,
+    "cache_by_match": {
+      "2": {
+        "rounds": 8,
+        "proposed": 64,
+        "accepted": 4
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/81172",
+    "accepted": 27,
+    "proposed": 145,
+    "rounds": 45,
+    "generated_tokens": 72,
+    "draft_steps": 33,
+    "cache_rounds": 14,
+    "draft_tokens": 33,
+    "replay_seconds": 0.6027759410008002,
+    "cache_by_match": {
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 1
+      },
+      "2": {
+        "rounds": 11,
+        "proposed": 88,
+        "accepted": 13
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/141655",
+    "accepted": 27,
+    "proposed": 83,
+    "rounds": 34,
+    "generated_tokens": 61,
+    "draft_steps": 27,
+    "cache_rounds": 7,
+    "draft_tokens": 27,
+    "replay_seconds": 0.513843934999386,
+    "cache_by_match": {
+      "2": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 15
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/109072",
+    "accepted": 23,
+    "proposed": 102,
+    "rounds": 43,
+    "generated_tokens": 66,
+    "draft_steps": 35,
+    "cache_rounds": 8,
+    "draft_tokens": 35,
+    "replay_seconds": 0.6088581789990712,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      },
+      "2": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 10
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/203984",
+    "accepted": 22,
+    "proposed": 73,
+    "rounds": 28,
+    "generated_tokens": 50,
+    "draft_steps": 24,
+    "cache_rounds": 6,
+    "draft_tokens": 24,
+    "replay_seconds": 0.5057032460008486,
+    "cache_by_match": {
+      "2": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 8
+      },
+      "6": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/29188",
+    "accepted": 26,
+    "proposed": 72,
+    "rounds": 27,
+    "generated_tokens": 53,
+    "draft_steps": 24,
+    "cache_rounds": 6,
+    "draft_tokens": 24,
+    "replay_seconds": 0.4857161260006251,
+    "cache_by_match": {
+      "2": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 8
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/48330",
+    "accepted": 11,
+    "proposed": 73,
+    "rounds": 36,
+    "generated_tokens": 47,
+    "draft_steps": 33,
+    "cache_rounds": 5,
+    "draft_tokens": 33,
+    "replay_seconds": 0.6191967949998798,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "2": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 1
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/108148",
+    "accepted": 12,
+    "proposed": 94,
+    "rounds": 45,
+    "generated_tokens": 57,
+    "draft_steps": 38,
+    "cache_rounds": 7,
+    "draft_tokens": 38,
+    "replay_seconds": 0.8443335169995407,
+    "cache_by_match": {
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 3
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "2": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/120668",
+    "accepted": 8,
+    "proposed": 52,
+    "rounds": 38,
+    "generated_tokens": 46,
+    "draft_steps": 36,
+    "cache_rounds": 2,
+    "draft_tokens": 36,
+    "replay_seconds": 0.719987273998413,
+    "cache_by_match": {
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/119791",
+    "accepted": 14,
+    "proposed": 101,
+    "rounds": 45,
+    "generated_tokens": 59,
+    "draft_steps": 37,
+    "cache_rounds": 8,
+    "draft_tokens": 37,
+    "replay_seconds": 0.7483932900013315,
+    "cache_by_match": {
+      "2": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 2
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/125423",
+    "accepted": 14,
+    "proposed": 61,
+    "rounds": 32,
+    "generated_tokens": 46,
+    "draft_steps": 29,
+    "cache_rounds": 4,
+    "draft_tokens": 29,
+    "replay_seconds": 0.5749569699983113,
+    "cache_by_match": {
+      "2": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 3
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/72438",
+    "accepted": 3,
+    "proposed": 36,
+    "rounds": 22,
+    "generated_tokens": 25,
+    "draft_steps": 20,
+    "cache_rounds": 2,
+    "draft_tokens": 20,
+    "replay_seconds": 0.4165112949995091,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "2": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/102557",
+    "accepted": 15,
+    "proposed": 60,
+    "rounds": 35,
+    "generated_tokens": 50,
+    "draft_steps": 37,
+    "cache_rounds": 3,
+    "draft_tokens": 37,
+    "replay_seconds": 0.6542829369991523,
+    "cache_by_match": {
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 1
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/79951",
+    "accepted": 20,
+    "proposed": 90,
+    "rounds": 40,
+    "generated_tokens": 60,
+    "draft_steps": 34,
+    "cache_rounds": 7,
+    "draft_tokens": 34,
+    "replay_seconds": 0.673907293999946,
+    "cache_by_match": {
+      "2": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 2
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/200491",
+    "accepted": 20,
+    "proposed": 62,
+    "rounds": 33,
+    "generated_tokens": 53,
+    "draft_steps": 30,
+    "cache_rounds": 4,
+    "draft_tokens": 30,
+    "replay_seconds": 0.5885671280011593,
+    "cache_by_match": {
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 3
+      },
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 7
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/95618",
+    "accepted": 9,
+    "proposed": 40,
+    "rounds": 24,
+    "generated_tokens": 33,
+    "draft_steps": 24,
+    "cache_rounds": 2,
+    "draft_tokens": 24,
+    "replay_seconds": 0.5875634220010397,
+    "cache_by_match": {
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/107422",
+    "accepted": 23,
+    "proposed": 121,
+    "rounds": 36,
+    "generated_tokens": 59,
+    "draft_steps": 25,
+    "cache_rounds": 12,
+    "draft_tokens": 25,
+    "replay_seconds": 0.5997530590011593,
+    "cache_by_match": {
+      "2": {
+        "rounds": 10,
+        "proposed": 80,
+        "accepted": 12
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 4
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/195186",
+    "accepted": 17,
+    "proposed": 113,
+    "rounds": 35,
+    "generated_tokens": 52,
+    "draft_steps": 25,
+    "cache_rounds": 11,
+    "draft_tokens": 25,
+    "replay_seconds": 0.5025498750001134,
+    "cache_by_match": {
+      "2": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 3
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/106702",
+    "accepted": 10,
+    "proposed": 62,
+    "rounds": 34,
+    "generated_tokens": 44,
+    "draft_steps": 30,
+    "cache_rounds": 4,
+    "draft_tokens": 30,
+    "replay_seconds": 0.578014004002398,
+    "cache_by_match": {
+      "2": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/59804",
+    "accepted": 13,
+    "proposed": 81,
+    "rounds": 36,
+    "generated_tokens": 49,
+    "draft_steps": 34,
+    "cache_rounds": 6,
+    "draft_tokens": 34,
+    "replay_seconds": 0.639033744999324,
+    "cache_by_match": {
+      "2": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 2
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/102279",
+    "accepted": 15,
+    "proposed": 72,
+    "rounds": 26,
+    "generated_tokens": 41,
+    "draft_steps": 24,
+    "cache_rounds": 6,
+    "draft_tokens": 24,
+    "replay_seconds": 0.48159082700112776,
+    "cache_by_match": {
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      },
+      "2": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 6
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/110466",
+    "accepted": 13,
+    "proposed": 67,
+    "rounds": 30,
+    "generated_tokens": 43,
+    "draft_steps": 29,
+    "cache_rounds": 5,
+    "draft_tokens": 29,
+    "replay_seconds": 0.5432497309993778,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 3
+      },
+      "2": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/18544",
+    "accepted": 13,
+    "proposed": 92,
+    "rounds": 36,
+    "generated_tokens": 49,
+    "draft_steps": 29,
+    "cache_rounds": 8,
+    "draft_tokens": 29,
+    "replay_seconds": 0.660879899000065,
+    "cache_by_match": {
+      "2": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 5
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/88243",
+    "accepted": 20,
+    "proposed": 74,
+    "rounds": 23,
+    "generated_tokens": 43,
+    "draft_steps": 18,
+    "cache_rounds": 7,
+    "draft_tokens": 18,
+    "replay_seconds": 0.42626807099986763,
+    "cache_by_match": {
+      "2": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 11
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/91327",
+    "accepted": 17,
+    "proposed": 124,
+    "rounds": 45,
+    "generated_tokens": 62,
+    "draft_steps": 35,
+    "cache_rounds": 11,
+    "draft_tokens": 35,
+    "replay_seconds": 0.7386041289992136,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      },
+      "2": {
+        "rounds": 10,
+        "proposed": 80,
+        "accepted": 5
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/82830",
+    "accepted": 11,
+    "proposed": 82,
+    "rounds": 31,
+    "generated_tokens": 42,
+    "draft_steps": 29,
+    "cache_rounds": 7,
+    "draft_tokens": 29,
+    "replay_seconds": 0.5468271580011788,
+    "cache_by_match": {
+      "2": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 4
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/45131",
+    "accepted": 15,
+    "proposed": 99,
+    "rounds": 41,
+    "generated_tokens": 56,
+    "draft_steps": 36,
+    "cache_rounds": 8,
+    "draft_tokens": 36,
+    "replay_seconds": 0.6769604579985753,
+    "cache_by_match": {
+      "2": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 0
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/152945",
+    "accepted": 11,
+    "proposed": 51,
+    "rounds": 29,
+    "generated_tokens": 40,
+    "draft_steps": 27,
+    "cache_rounds": 3,
+    "draft_tokens": 27,
+    "replay_seconds": 0.5220404640022025,
+    "cache_by_match": {
+      "2": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 4
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/96699",
+    "accepted": 14,
+    "proposed": 61,
+    "rounds": 24,
+    "generated_tokens": 38,
+    "draft_steps": 22,
+    "cache_rounds": 5,
+    "draft_tokens": 22,
+    "replay_seconds": 0.4407467410019308,
+    "cache_by_match": {
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      },
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/29902",
+    "accepted": 11,
+    "proposed": 84,
+    "rounds": 32,
+    "generated_tokens": 43,
+    "draft_steps": 28,
+    "cache_rounds": 7,
+    "draft_tokens": 28,
+    "replay_seconds": 0.5489986680004222,
+    "cache_by_match": {
+      "2": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/46208",
+    "accepted": 20,
+    "proposed": 82,
+    "rounds": 33,
+    "generated_tokens": 53,
+    "draft_steps": 26,
+    "cache_rounds": 7,
+    "draft_tokens": 26,
+    "replay_seconds": 0.5016486870008521,
+    "cache_by_match": {
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 6
+      },
+      "2": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 9
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/158881",
+    "accepted": 11,
+    "proposed": 59,
+    "rounds": 37,
+    "generated_tokens": 48,
+    "draft_steps": 35,
+    "cache_rounds": 3,
+    "draft_tokens": 35,
+    "replay_seconds": 0.7497285129993543,
+    "cache_by_match": {
+      "2": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/117748",
+    "accepted": 14,
+    "proposed": 44,
+    "rounds": 29,
+    "generated_tokens": 43,
+    "draft_steps": 27,
+    "cache_rounds": 2,
+    "draft_tokens": 27,
+    "replay_seconds": 0.5447561979981401,
+    "cache_by_match": {
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 4
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/59013",
+    "accepted": 10,
+    "proposed": 73,
+    "rounds": 38,
+    "generated_tokens": 48,
+    "draft_steps": 33,
+    "cache_rounds": 5,
+    "draft_tokens": 33,
+    "replay_seconds": 0.6086317420013074,
+    "cache_by_match": {
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      },
+      "2": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/79409",
+    "accepted": 16,
+    "proposed": 71,
+    "rounds": 29,
+    "generated_tokens": 45,
+    "draft_steps": 24,
+    "cache_rounds": 6,
+    "draft_tokens": 24,
+    "replay_seconds": 0.5495668860003207,
+    "cache_by_match": {
+      "2": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 8
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/159735",
+    "accepted": 17,
+    "proposed": 38,
+    "rounds": 16,
+    "generated_tokens": 33,
+    "draft_steps": 14,
+    "cache_rounds": 3,
+    "draft_tokens": 14,
+    "replay_seconds": 0.3386150960013765,
+    "cache_by_match": {
+      "2": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 8
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/168795",
+    "accepted": 21,
+    "proposed": 83,
+    "rounds": 37,
+    "generated_tokens": 58,
+    "draft_steps": 34,
+    "cache_rounds": 6,
+    "draft_tokens": 34,
+    "replay_seconds": 0.6346208060003846,
+    "cache_by_match": {
+      "2": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 8
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 4
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/145411",
+    "accepted": 10,
+    "proposed": 84,
+    "rounds": 34,
+    "generated_tokens": 44,
+    "draft_steps": 28,
+    "cache_rounds": 7,
+    "draft_tokens": 28,
+    "replay_seconds": 0.6441058969994629,
+    "cache_by_match": {
+      "2": {
+        "rounds": 7,
+        "proposed": 56,
+        "accepted": 8
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/23330",
+    "accepted": 14,
+    "proposed": 65,
+    "rounds": 25,
+    "generated_tokens": 39,
+    "draft_steps": 26,
+    "cache_rounds": 5,
+    "draft_tokens": 26,
+    "replay_seconds": 0.4854587489990081,
+    "cache_by_match": {
+      "4": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 4
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/38120",
+    "accepted": 10,
+    "proposed": 49,
+    "rounds": 32,
+    "generated_tokens": 42,
+    "draft_steps": 34,
+    "cache_rounds": 2,
+    "draft_tokens": 34,
+    "replay_seconds": 0.6408280070008914,
+    "cache_by_match": {
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/100931",
+    "accepted": 18,
+    "proposed": 74,
+    "rounds": 29,
+    "generated_tokens": 47,
+    "draft_steps": 26,
+    "cache_rounds": 6,
+    "draft_tokens": 26,
+    "replay_seconds": 0.5105900870003097,
+    "cache_by_match": {
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 3
+      },
+      "2": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/178230",
+    "accepted": 10,
+    "proposed": 124,
+    "rounds": 40,
+    "generated_tokens": 50,
+    "draft_steps": 28,
+    "cache_rounds": 12,
+    "draft_tokens": 28,
+    "replay_seconds": 0.648774131999744,
+    "cache_by_match": {
+      "2": {
+        "rounds": 11,
+        "proposed": 88,
+        "accepted": 5
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/186615",
+    "accepted": 12,
+    "proposed": 97,
+    "rounds": 34,
+    "generated_tokens": 46,
+    "draft_steps": 25,
+    "cache_rounds": 9,
+    "draft_tokens": 25,
+    "replay_seconds": 0.5797464159986703,
+    "cache_by_match": {
+      "2": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 4
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/113989",
+    "accepted": 37,
+    "proposed": 110,
+    "rounds": 38,
+    "generated_tokens": 75,
+    "draft_steps": 31,
+    "cache_rounds": 10,
+    "draft_tokens": 31,
+    "replay_seconds": 0.6056769580009131,
+    "cache_by_match": {
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 10
+      },
+      "2": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 9
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/152099",
+    "accepted": 21,
+    "proposed": 82,
+    "rounds": 29,
+    "generated_tokens": 50,
+    "draft_steps": 27,
+    "cache_rounds": 7,
+    "draft_tokens": 27,
+    "replay_seconds": 0.5004362540003058,
+    "cache_by_match": {
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 5
+      },
+      "2": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/37998",
+    "accepted": 12,
+    "proposed": 42,
+    "rounds": 20,
+    "generated_tokens": 32,
+    "draft_steps": 18,
+    "cache_rounds": 3,
+    "draft_tokens": 18,
+    "replay_seconds": 0.3779527699989558,
+    "cache_by_match": {
+      "2": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 6
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/140015",
+    "accepted": 9,
+    "proposed": 36,
+    "rounds": 19,
+    "generated_tokens": 28,
+    "draft_steps": 20,
+    "cache_rounds": 2,
+    "draft_tokens": 20,
+    "replay_seconds": 0.42311469500054955,
+    "cache_by_match": {
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/8592",
+    "accepted": 21,
+    "proposed": 97,
+    "rounds": 38,
+    "generated_tokens": 59,
+    "draft_steps": 33,
+    "cache_rounds": 8,
+    "draft_tokens": 33,
+    "replay_seconds": 0.6573218339999585,
+    "cache_by_match": {
+      "2": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 5
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 5
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/183784",
+    "accepted": 9,
+    "proposed": 69,
+    "rounds": 33,
+    "generated_tokens": 42,
+    "draft_steps": 29,
+    "cache_rounds": 5,
+    "draft_tokens": 29,
+    "replay_seconds": 0.6414396170002874,
+    "cache_by_match": {
+      "2": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/31037",
+    "accepted": 10,
+    "proposed": 41,
+    "rounds": 33,
+    "generated_tokens": 43,
+    "draft_steps": 33,
+    "cache_rounds": 1,
+    "draft_tokens": 33,
+    "replay_seconds": 0.6372183559997211,
+    "cache_by_match": {
+      "2": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/154987",
+    "accepted": 24,
+    "proposed": 111,
+    "rounds": 41,
+    "generated_tokens": 65,
+    "draft_steps": 31,
+    "cache_rounds": 10,
+    "draft_tokens": 31,
+    "replay_seconds": 0.6381166749997647,
+    "cache_by_match": {
+      "2": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 11
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/115706",
+    "accepted": 17,
+    "proposed": 72,
+    "rounds": 29,
+    "generated_tokens": 46,
+    "draft_steps": 24,
+    "cache_rounds": 6,
+    "draft_tokens": 24,
+    "replay_seconds": 0.4687183730002289,
+    "cache_by_match": {
+      "2": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 4
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/104665",
+    "accepted": 14,
+    "proposed": 76,
+    "rounds": 40,
+    "generated_tokens": 54,
+    "draft_steps": 37,
+    "cache_rounds": 5,
+    "draft_tokens": 37,
+    "replay_seconds": 0.7705593460013915,
+    "cache_by_match": {
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 4
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/59000",
+    "accepted": 13,
+    "proposed": 58,
+    "rounds": 28,
+    "generated_tokens": 41,
+    "draft_steps": 26,
+    "cache_rounds": 4,
+    "draft_tokens": 26,
+    "replay_seconds": 0.5100873699993826,
+    "cache_by_match": {
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/84610",
+    "accepted": 22,
+    "proposed": 89,
+    "rounds": 31,
+    "generated_tokens": 53,
+    "draft_steps": 25,
+    "cache_rounds": 8,
+    "draft_tokens": 25,
+    "replay_seconds": 0.5080727959993965,
+    "cache_by_match": {
+      "2": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 2
+      },
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 4
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/4731",
+    "accepted": 24,
+    "proposed": 66,
+    "rounds": 24,
+    "generated_tokens": 48,
+    "draft_steps": 18,
+    "cache_rounds": 6,
+    "draft_tokens": 18,
+    "replay_seconds": 0.3959668889983732,
+    "cache_by_match": {
+      "2": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 19
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/145768",
+    "accepted": 20,
+    "proposed": 60,
+    "rounds": 20,
+    "generated_tokens": 40,
+    "draft_steps": 20,
+    "cache_rounds": 5,
+    "draft_tokens": 20,
+    "replay_seconds": 0.3981005189998541,
+    "cache_by_match": {
+      "2": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 11
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/126061",
+    "accepted": 16,
+    "proposed": 76,
+    "rounds": 41,
+    "generated_tokens": 57,
+    "draft_steps": 36,
+    "cache_rounds": 5,
+    "draft_tokens": 36,
+    "replay_seconds": 0.7509293020011683,
+    "cache_by_match": {
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 6
+      },
+      "2": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/188111",
+    "accepted": 14,
+    "proposed": 73,
+    "rounds": 40,
+    "generated_tokens": 54,
+    "draft_steps": 41,
+    "cache_rounds": 4,
+    "draft_tokens": 41,
+    "replay_seconds": 0.7135491959998035,
+    "cache_by_match": {
+      "2": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 2
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/155643",
+    "accepted": 25,
+    "proposed": 61,
+    "rounds": 19,
+    "generated_tokens": 44,
+    "draft_steps": 13,
+    "cache_rounds": 6,
+    "draft_tokens": 13,
+    "replay_seconds": 0.3138329689991224,
+    "cache_by_match": {
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 7
+      },
+      "2": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 13
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/96133",
+    "accepted": 20,
+    "proposed": 96,
+    "rounds": 26,
+    "generated_tokens": 46,
+    "draft_steps": 16,
+    "cache_rounds": 10,
+    "draft_tokens": 16,
+    "replay_seconds": 0.3820114790014486,
+    "cache_by_match": {
+      "2": {
+        "rounds": 9,
+        "proposed": 72,
+        "accepted": 10
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 3
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/139822",
+    "accepted": 16,
+    "proposed": 68,
+    "rounds": 26,
+    "generated_tokens": 42,
+    "draft_steps": 20,
+    "cache_rounds": 6,
+    "draft_tokens": 20,
+    "replay_seconds": 0.42594646999896213,
+    "cache_by_match": {
+      "2": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 0
+      },
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 7
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/37754",
+    "accepted": 11,
+    "proposed": 82,
+    "rounds": 32,
+    "generated_tokens": 43,
+    "draft_steps": 27,
+    "cache_rounds": 7,
+    "draft_tokens": 27,
+    "replay_seconds": 0.6161648380002589,
+    "cache_by_match": {
+      "2": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 3
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/89846",
+    "accepted": 4,
+    "proposed": 87,
+    "rounds": 38,
+    "generated_tokens": 42,
+    "draft_steps": 31,
+    "cache_rounds": 7,
+    "draft_tokens": 31,
+    "replay_seconds": 0.7065958919993136,
+    "cache_by_match": {
+      "2": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 1
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/90614",
+    "accepted": 22,
+    "proposed": 103,
+    "rounds": 33,
+    "generated_tokens": 55,
+    "draft_steps": 23,
+    "cache_rounds": 10,
+    "draft_tokens": 23,
+    "replay_seconds": 0.4981769139994867,
+    "cache_by_match": {
+      "2": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 5
+      },
+      "3": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 6
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/178774",
+    "accepted": 10,
+    "proposed": 69,
+    "rounds": 27,
+    "generated_tokens": 37,
+    "draft_steps": 21,
+    "cache_rounds": 6,
+    "draft_tokens": 21,
+    "replay_seconds": 0.4278631310007768,
+    "cache_by_match": {
+      "2": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 3
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/164538",
+    "accepted": 10,
+    "proposed": 48,
+    "rounds": 31,
+    "generated_tokens": 41,
+    "draft_steps": 33,
+    "cache_rounds": 2,
+    "draft_tokens": 33,
+    "replay_seconds": 0.5877254599981825,
+    "cache_by_match": {
+      "2": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/137651",
+    "accepted": 19,
+    "proposed": 85,
+    "rounds": 28,
+    "generated_tokens": 47,
+    "draft_steps": 20,
+    "cache_rounds": 8,
+    "draft_tokens": 20,
+    "replay_seconds": 0.4410880939994968,
+    "cache_by_match": {
+      "2": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 4
+      },
+      "3": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 5
+      },
+      "4": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      },
+      "5": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/23826",
+    "accepted": 23,
+    "proposed": 87,
+    "rounds": 31,
+    "generated_tokens": 54,
+    "draft_steps": 23,
+    "cache_rounds": 8,
+    "draft_tokens": 23,
+    "replay_seconds": 0.5218450170013966,
+    "cache_by_match": {
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 3
+      },
+      "2": {
+        "rounds": 3,
+        "proposed": 24,
+        "accepted": 10
+      },
+      "8": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/87449",
+    "accepted": 10,
+    "proposed": 50,
+    "rounds": 34,
+    "generated_tokens": 44,
+    "draft_steps": 34,
+    "cache_rounds": 2,
+    "draft_tokens": 34,
+    "replay_seconds": 0.6210005199991429,
+    "cache_by_match": {
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/141558",
+    "accepted": 6,
+    "proposed": 85,
+    "rounds": 43,
+    "generated_tokens": 49,
+    "draft_steps": 37,
+    "cache_rounds": 6,
+    "draft_tokens": 37,
+    "replay_seconds": 0.8019774699987465,
+    "cache_by_match": {
+      "2": {
+        "rounds": 6,
+        "proposed": 48,
+        "accepted": 5
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/192067",
+    "accepted": 12,
+    "proposed": 40,
+    "rounds": 25,
+    "generated_tokens": 37,
+    "draft_steps": 24,
+    "cache_rounds": 2,
+    "draft_tokens": 24,
+    "replay_seconds": 0.45916005999970366,
+    "cache_by_match": {
+      "2": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 2
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/202884",
+    "accepted": 12,
+    "proposed": 41,
+    "rounds": 20,
+    "generated_tokens": 32,
+    "draft_steps": 17,
+    "cache_rounds": 3,
+    "draft_tokens": 17,
+    "replay_seconds": 0.3751230560010299,
+    "cache_by_match": {
+      "3": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 5
+      },
+      "2": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 0
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/166876",
+    "accepted": 12,
+    "proposed": 85,
+    "rounds": 40,
+    "generated_tokens": 52,
+    "draft_steps": 38,
+    "cache_rounds": 6,
+    "draft_tokens": 38,
+    "replay_seconds": 0.7817567199999758,
+    "cache_by_match": {
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      },
+      "3": {
+        "rounds": 4,
+        "proposed": 32,
+        "accepted": 1
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/148982",
+    "accepted": 14,
+    "proposed": 62,
+    "rounds": 26,
+    "generated_tokens": 40,
+    "draft_steps": 22,
+    "cache_rounds": 5,
+    "draft_tokens": 22,
+    "replay_seconds": 0.45101451100163104,
+    "cache_by_match": {
+      "2": {
+        "rounds": 5,
+        "proposed": 40,
+        "accepted": 4
+      }
+    }
+  },
+  {
+    "task": "summarization",
+    "prompt_id": "xsum/train/4150",
+    "accepted": 4,
+    "proposed": 58,
+    "rounds": 37,
+    "generated_tokens": 41,
+    "draft_steps": 34,
+    "cache_rounds": 3,
+    "draft_tokens": 34,
+    "replay_seconds": 0.7400039159983862,
+    "cache_by_match": {
+      "2": {
+        "rounds": 2,
+        "proposed": 16,
+        "accepted": 0
+      },
+      "3": {
+        "rounds": 1,
+        "proposed": 8,
+        "accepted": 1
+      }
+    }
+  }
+]

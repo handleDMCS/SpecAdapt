@@ -1,0 +1,1448 @@
+{
+  "schema_version": 2,
+  "timestamp": "20261127T021809418137Z",
+  "scripts": [
+    "training/kaggle/k_policy.py"
+  ],
+  "script_sha256": {
+    "training/kaggle/k_policy.py": "d078cc32c6ae8fc2876b7dbfc284bcc0aae9560eaba84dea92e4e5c65e0177c0"
+  },
+  "cache_owner": "dungg1810",
+  "git_sha": "4bb505ec65b5d580a8890e0e3895e415578418a0",
+  "git_dirty": false,
+  "job": "training/jobs/p1-k.toml",
+  "status": "complete",
+  "error": null,
+  "elapsed_seconds": 4030.576,
+  "artifacts": {
+    "artifacts/arm-B1-k3.json": {
+      "bytes": 86879,
+      "sha256": "a55496eee5eccb758f956a587dcd098de465ed0374b6849351857fe502c7d761"
+    },
+    "artifacts/arm-T0-b1-m1-entropy.json": {
+      "bytes": 189764,
+      "sha256": "b32fbfa7b1f7885bf4f9d998583727bea1ed5518dbd47bb6c86fba5cc8ef1f78"
+    },
+    "artifacts/arm-T2-entropy.json": {
+      "bytes": 86854,
+      "sha256": "17a1b979f5e127d01c030eb8d107d715209b8d90068bbc9ed61aabe818ffad7f"
+    },
+    "artifacts/arm-T2-k3-m1.json": {
+      "bytes": 226566,
+      "sha256": "96e423124c6e65accffdee52c163769ad01ef385da5de1d5c8a5f0f73963f995"
+    },
+    "artifacts/arm-T2-k3.json": {
+      "bytes": 86888,
+      "sha256": "4446dddb003c756d2a51fb5f0563c26dd6889e44403548e1e6f40859762cccfc"
+    },
+    "artifacts/arm-T2-logistic-m1.json": {
+      "bytes": 189255,
+      "sha256": "410e994f9001eaf8df01b36c52c98abbeadc84eb5538afa04113cbc535fde814"
+    },
+    "artifacts/arm-T2-logistic.json": {
+      "bytes": 86871,
+      "sha256": "1c99be3bf2e5f7a9391e954f60c4af2deb11241be3bffc5623f0cdeb21df39b3"
+    },
+    "artifacts/labels-b1-fit.json.gz": {
+      "bytes": 159072,
+      "sha256": "a71d37ac663fa03e6fc1f1654b882ab7c4975be542ab9bbc1e1f822d27e0b850"
+    },
+    "artifacts/labels-fit.json.gz": {
+      "bytes": 1254963,
+      "sha256": "6d9ff630044e53f38255b1b67aedddf65f1e93af2ba0890dc29abb43c407966e"
+    },
+    "artifacts/labels-val.json.gz": {
+      "bytes": 541312,
+      "sha256": "431a352417a640a8584932f9a86407969c3eaa2514ed474cab53beb4557b6c23"
+    },
+    "artifacts/logistic-weights.json": {
+      "bytes": 452,
+      "sha256": "7026cdb500c88f4626a33cf1c7470e6e9a4d1a47e365413a51edd5d384855c1f"
+    },
+    "artifacts/policy-entropy-b1-m1.json": {
+      "bytes": 73,
+      "sha256": "f39cb5328dd31364906cc7f449ce1210adcb33f31f44a11fb2107eed077321e9"
+    },
+    "artifacts/policy-entropy-t2.json": {
+      "bytes": 72,
+      "sha256": "fb16b6d9379d37626db1eeec3d9c839e32edcf33930375f956ae188d61fe83ad"
+    },
+    "artifacts/policy-logistic-t2.json": {
+      "bytes": 591,
+      "sha256": "d8f967c3ceb1616bd204c04069fb4dfdaa8322570a2759132e014280be81b8f4"
+    }
+  },
+  "outputs": {
+    "summary.json": {
+      "verdict": "pass",
+      "pair": "P1",
+      "k": 3,
+      "k_max": 8,
+      "cost_ratio": 0.0575,
+      "max_new_tokens": 256,
+      "seed_cache": false,
+      "provenance": {
+        "git_sha": "4bb505ec65b5d580a8890e0e3895e415578418a0",
+        "git_dirty": false,
+        "timestamp": "20261127T021809418137Z",
+        "replay_gpu": "Tesla T4",
+        "torch": "2.10.0+cu128",
+        "draft_revision": "9de84537b6aa98de634ad0fbb1608e9d6a019355",
+        "target_revision": "3321f76e3f527bd14065daf69dad9344000a201d",
+        "t2_sha256": "67959a571603d9be20842b019109b684b7a91e7caf8cf34ba0d1413be9a26787",
+        "inputs_sha256": "133e54e7fda48d97788a4af6bf82c389fc8ee709cacce06733366fd4c91fac68"
+      },
+      "job": {
+        "pair": "P1",
+        "t2_sha256": "67959a571603d9be20842b019109b684b7a91e7caf8cf34ba0d1413be9a26787",
+        "cost_ratio": 0.0575,
+        "same_tokenizer": true,
+        "k": 3,
+        "k_max": 8,
+        "cache_k": 8,
+        "fit_prompts_per_task": 180,
+        "b1_fit_prompts_per_task": 20,
+        "sweep_prompts_per_task": 20,
+        "percentiles": [
+          10,
+          30,
+          50,
+          70,
+          90
+        ],
+        "l2": 1.0,
+        "seed": 42,
+        "max_minutes": 180,
+        "preflight_minutes": 5,
+        "gate": {
+          "b1_accepted": 19817,
+          "b1_proposed": 79588,
+          "t2_acceptance": 0.38732714202934865,
+          "t2_tolerance_pp": 0.1
+        }
+      },
+      "arms": {
+        "B1-k3": {
+          "accepted": 19817,
+          "proposed": 79588,
+          "rounds": 26563,
+          "generated_tokens": 46349,
+          "draft_steps": 79689,
+          "cache_rounds": 0,
+          "draft_tokens": 79689,
+          "acceptance": 0.24899482334020204,
+          "tokens_per_round": 1.7448706847871098,
+          "modeled_cost_per_token": 0.6719695678439664,
+          "cache_round_share": 0.0,
+          "draft_steps_per_token": 1.7193251202830697,
+          "mean_k": 3.0,
+          "per_task": {
+            "math": {
+              "accepted": 5155,
+              "proposed": 18152,
+              "rounds": 6058,
+              "generated_tokens": 11203,
+              "draft_steps": 18174,
+              "cache_rounds": 0,
+              "draft_tokens": 18174,
+              "acceptance": 0.28399074482150727,
+              "tokens_per_round": 1.849290194783757,
+              "modeled_cost_per_token": 0.6340270463268768,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.6222440417745247,
+              "mean_k": 3.0,
+              "cost_vs_b1_k3": 1.0
+            },
+            "code": {
+              "accepted": 6454,
+              "proposed": 33313,
+              "rounds": 11123,
+              "generated_tokens": 17563,
+              "draft_steps": 33369,
+              "cache_rounds": 0,
+              "draft_tokens": 33369,
+              "acceptance": 0.19373818028997689,
+              "tokens_per_round": 1.578980490874764,
+              "modeled_cost_per_token": 0.7425677560781188,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.8999601434834597,
+              "mean_k": 3.0,
+              "cost_vs_b1_k3": 1.0
+            },
+            "instruction": {
+              "accepted": 4667,
+              "proposed": 15174,
+              "rounds": 5065,
+              "generated_tokens": 9725,
+              "draft_steps": 15195,
+              "cache_rounds": 0,
+              "draft_tokens": 15195,
+              "acceptance": 0.30756557269012785,
+              "tokens_per_round": 1.9200394866732478,
+              "modeled_cost_per_token": 0.6106645244215938,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.5624678663239076,
+              "mean_k": 3.0,
+              "cost_vs_b1_k3": 1.0
+            },
+            "summarization": {
+              "accepted": 3541,
+              "proposed": 12949,
+              "rounds": 4317,
+              "generated_tokens": 7858,
+              "draft_steps": 12951,
+              "cache_rounds": 0,
+              "draft_tokens": 12951,
+              "acceptance": 0.27345740983859756,
+              "tokens_per_round": 1.8202455408848737,
+              "modeled_cost_per_token": 0.6441438661236956,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.6481292949860016,
+              "mean_k": 3.0,
+              "cost_vs_b1_k3": 1.0
+            }
+          },
+          "prompts": 320,
+          "cost_vs_b1_k3": 1.0
+        },
+        "T0-b1-m1-entropy": {
+          "accepted": 19777,
+          "proposed": 87891,
+          "rounds": 26604,
+          "generated_tokens": 46349,
+          "draft_steps": 37609,
+          "cache_rounds": 6259,
+          "draft_tokens": 37882,
+          "acceptance": 0.22501735103708,
+          "tokens_per_round": 1.7421816268230341,
+          "modeled_cost_per_token": 0.6206502297784203,
+          "cache_round_share": 0.23526537362802585,
+          "draft_steps_per_token": 0.8114306673283135,
+          "mean_k": 1.8619808306709265,
+          "per_task": {
+            "math": {
+              "accepted": 5170,
+              "proposed": 24478,
+              "rounds": 6043,
+              "generated_tokens": 11203,
+              "draft_steps": 9758,
+              "cache_rounds": 1843,
+              "draft_tokens": 9800,
+              "acceptance": 0.2112100661818776,
+              "tokens_per_round": 1.85388052291908,
+              "modeled_cost_per_token": 0.5894925466392931,
+              "cache_round_share": 0.304980969717028,
+              "draft_steps_per_token": 0.8710166919575114,
+              "mean_k": 2.3333333333333335,
+              "cost_vs_b1_k3": 0.9297593060965041
+            },
+            "code": {
+              "accepted": 5985,
+              "proposed": 33388,
+              "rounds": 11589,
+              "generated_tokens": 17563,
+              "draft_steps": 14060,
+              "cache_rounds": 2418,
+              "draft_tokens": 14148,
+              "acceptance": 0.17925602012699174,
+              "tokens_per_round": 1.5154888256104928,
+              "modeled_cost_per_token": 0.7058845299777943,
+              "cache_round_share": 0.20864612995081544,
+              "draft_steps_per_token": 0.800546603655412,
+              "mean_k": 1.5426889106967616,
+              "cost_vs_b1_k3": 0.9505994896761106
+            },
+            "instruction": {
+              "accepted": 4293,
+              "proposed": 16133,
+              "rounds": 5442,
+              "generated_tokens": 9725,
+              "draft_steps": 9576,
+              "cache_rounds": 801,
+              "draft_tokens": 9697,
+              "acceptance": 0.26610053926734023,
+              "tokens_per_round": 1.7870268283719222,
+              "modeled_cost_per_token": 0.6162077120822622,
+              "cache_round_share": 0.14718853362734288,
+              "draft_steps_per_token": 0.9846786632390746,
+              "mean_k": 2.0894203835380307,
+              "cost_vs_b1_k3": 1.0090773042136658
+            },
+            "summarization": {
+              "accepted": 4329,
+              "proposed": 13892,
+              "rounds": 3530,
+              "generated_tokens": 7858,
+              "draft_steps": 4215,
+              "cache_rounds": 1197,
+              "draft_tokens": 4237,
+              "acceptance": 0.3116181975237547,
+              "tokens_per_round": 2.226062322946176,
+              "modeled_cost_per_token": 0.4800664927462459,
+              "cache_round_share": 0.33909348441926346,
+              "draft_steps_per_token": 0.536396029524052,
+              "mean_k": 1.816116588084012,
+              "cost_vs_b1_k3": 0.7452783733472024
+            }
+          },
+          "prompts": 320,
+          "policy": {
+            "kind": "entropy",
+            "threshold": 3.0709381103515625,
+            "k_max": 8
+          },
+          "cache": {
+            "by_match_length": {
+              "2": {
+                "rounds": 4202,
+                "proposed": 32833,
+                "accepted": 5621,
+                "acceptance": 0.17119970761124478
+              },
+              "3": {
+                "rounds": 1148,
+                "proposed": 9052,
+                "accepted": 2033,
+                "acceptance": 0.22459125055236412
+              },
+              "4": {
+                "rounds": 304,
+                "proposed": 2384,
+                "accepted": 552,
+                "acceptance": 0.23154362416107382
+              },
+              "5": {
+                "rounds": 137,
+                "proposed": 1086,
+                "accepted": 338,
+                "acceptance": 0.31123388581952116
+              },
+              "6": {
+                "rounds": 40,
+                "proposed": 308,
+                "accepted": 130,
+                "acceptance": 0.42207792207792205
+              },
+              "7": {
+                "rounds": 30,
+                "proposed": 233,
+                "accepted": 58,
+                "acceptance": 0.24892703862660945
+              },
+              "8": {
+                "rounds": 398,
+                "proposed": 3140,
+                "accepted": 1598,
+                "acceptance": 0.5089171974522293
+              }
+            },
+            "draft_round_acceptance": 0.24313473169476257
+          },
+          "cost_vs_b1_k3": 0.9236284788458416
+        },
+        "T2-k3": {
+          "accepted": 24732,
+          "proposed": 63853,
+          "rounds": 21656,
+          "generated_tokens": 46349,
+          "draft_steps": 64487,
+          "cache_rounds": 0,
+          "draft_tokens": 63948,
+          "acceptance": 0.38732714202934865,
+          "tokens_per_round": 2.140238271148873,
+          "modeled_cost_per_token": 0.5472394765798615,
+          "cache_round_share": 0.0,
+          "draft_steps_per_token": 1.3913353038900516,
+          "mean_k": 2.95289988917621,
+          "per_task": {
+            "math": {
+              "accepted": 6296,
+              "proposed": 14530,
+              "rounds": 4918,
+              "generated_tokens": 11203,
+              "draft_steps": 14653,
+              "cache_rounds": 0,
+              "draft_tokens": 14550,
+              "acceptance": 0.43331039229181006,
+              "tokens_per_round": 2.2779585197234646,
+              "modeled_cost_per_token": 0.5141968669106489,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.3079532268142462,
+              "mean_k": 2.958519723464823,
+              "cost_vs_b1_k3": 0.811001470504385
+            },
+            "code": {
+              "accepted": 9509,
+              "proposed": 24003,
+              "rounds": 8072,
+              "generated_tokens": 17563,
+              "draft_steps": 24151,
+              "cache_rounds": 0,
+              "draft_tokens": 24055,
+              "acceptance": 0.3961588134816481,
+              "tokens_per_round": 2.175792864222002,
+              "modeled_cost_per_token": 0.5386712122074817,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.3751067585264476,
+              "mean_k": 2.980054509415263,
+              "cost_vs_b1_k3": 0.7254169169053081
+            },
+            "instruction": {
+              "accepted": 4827,
+              "proposed": 14338,
+              "rounds": 4907,
+              "generated_tokens": 9725,
+              "draft_steps": 14554,
+              "cache_rounds": 0,
+              "draft_tokens": 14361,
+              "acceptance": 0.3366578323336588,
+              "tokens_per_round": 1.9818626452007337,
+              "modeled_cost_per_token": 0.5906277634961439,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.4965552699228792,
+              "mean_k": 2.9266354187894845,
+              "cost_vs_b1_k3": 0.9671885951710912
+            },
+            "summarization": {
+              "accepted": 4100,
+              "proposed": 10982,
+              "rounds": 3759,
+              "generated_tokens": 7858,
+              "draft_steps": 11129,
+              "cache_rounds": 0,
+              "draft_tokens": 10982,
+              "acceptance": 0.3733381897650701,
+              "tokens_per_round": 2.0904495876562916,
+              "modeled_cost_per_token": 0.5598011580554848,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.4162636803257826,
+              "mean_k": 2.9215216812982177,
+              "cost_vs_b1_k3": 0.8690623127784092
+            }
+          },
+          "prompts": 320,
+          "cost_vs_b1_k3": 0.8143813392259638
+        },
+        "T2-k3-m1": {
+          "accepted": 22480,
+          "proposed": 70701,
+          "rounds": 23900,
+          "generated_tokens": 46349,
+          "draft_steps": 51110,
+          "cache_rounds": 6669,
+          "draft_tokens": 50834,
+          "acceptance": 0.31795872759932675,
+          "tokens_per_round": 1.9392887029288703,
+          "modeled_cost_per_token": 0.5790594187576863,
+          "cache_round_share": 0.2790376569037657,
+          "draft_steps_per_token": 1.1027206627974713,
+          "mean_k": 2.950147989089432,
+          "per_task": {
+            "math": {
+              "accepted": 5749,
+              "proposed": 16190,
+              "rounds": 5463,
+              "generated_tokens": 11203,
+              "draft_steps": 10345,
+              "cache_rounds": 1978,
+              "draft_tokens": 10284,
+              "acceptance": 0.35509573810994444,
+              "tokens_per_round": 2.050704740984807,
+              "modeled_cost_per_token": 0.5407335088815496,
+              "cache_round_share": 0.3620721215449387,
+              "draft_steps_per_token": 0.9234133714183701,
+              "mean_k": 2.950932568149211,
+              "cost_vs_b1_k3": 0.8528555871775396
+            },
+            "code": {
+              "accepted": 8218,
+              "proposed": 27867,
+              "rounds": 9358,
+              "generated_tokens": 17563,
+              "draft_steps": 21010,
+              "cache_rounds": 2301,
+              "draft_tokens": 21038,
+              "acceptance": 0.29490077869881937,
+              "tokens_per_round": 1.876789912374439,
+              "modeled_cost_per_token": 0.6016099185788305,
+              "cache_round_share": 0.24588587304979698,
+              "draft_steps_per_token": 1.1962648750213518,
+              "mean_k": 2.9811534646450335,
+              "cost_vs_b1_k3": 0.8101751168893208
+            },
+            "instruction": {
+              "accepted": 4400,
+              "proposed": 15605,
+              "rounds": 5333,
+              "generated_tokens": 9725,
+              "draft_steps": 13122,
+              "cache_rounds": 894,
+              "draft_tokens": 12955,
+              "acceptance": 0.28196090996475487,
+              "tokens_per_round": 1.8235514719669979,
+              "modeled_cost_per_token": 0.6259655526992288,
+              "cache_round_share": 0.16763547721732608,
+              "draft_steps_per_token": 1.349305912596401,
+              "mean_k": 2.9184501013741833,
+              "cost_vs_b1_k3": 1.025056356912378
+            },
+            "summarization": {
+              "accepted": 4113,
+              "proposed": 11039,
+              "rounds": 3746,
+              "generated_tokens": 7858,
+              "draft_steps": 6633,
+              "cache_rounds": 1496,
+              "draft_tokens": 6557,
+              "acceptance": 0.37258809674789384,
+              "tokens_per_round": 2.0977042178323546,
+              "modeled_cost_per_token": 0.5252478365996437,
+              "cache_round_share": 0.399359316604378,
+              "draft_steps_per_token": 0.8441079155001272,
+              "mean_k": 2.914222222222222,
+              "cost_vs_b1_k3": 0.8154200703027107
+            }
+          },
+          "prompts": 320,
+          "cache": {
+            "by_match_length": {
+              "2": {
+                "rounds": 3331,
+                "proposed": 9949,
+                "accepted": 3162,
+                "acceptance": 0.3178208865212584
+              },
+              "3": {
+                "rounds": 873,
+                "proposed": 2614,
+                "accepted": 1046,
+                "acceptance": 0.4001530221882173
+              },
+              "4": {
+                "rounds": 504,
+                "proposed": 1509,
+                "accepted": 707,
+                "acceptance": 0.4685222001325381
+              },
+              "5": {
+                "rounds": 427,
+                "proposed": 1280,
+                "accepted": 675,
+                "acceptance": 0.52734375
+              },
+              "6": {
+                "rounds": 447,
+                "proposed": 1337,
+                "accepted": 769,
+                "acceptance": 0.575168287210172
+              },
+              "7": {
+                "rounds": 161,
+                "proposed": 482,
+                "accepted": 273,
+                "acceptance": 0.5663900414937759
+              },
+              "8": {
+                "rounds": 926,
+                "proposed": 2773,
+                "accepted": 1894,
+                "acceptance": 0.6830147854309412
+              }
+            },
+            "draft_round_acceptance": 0.27491774533561875
+          },
+          "cost_vs_b1_k3": 0.8617345880939444
+        },
+        "T2-entropy": {
+          "accepted": 25845,
+          "proposed": 62550,
+          "rounds": 20543,
+          "generated_tokens": 46349,
+          "draft_steps": 63318,
+          "cache_rounds": 0,
+          "draft_tokens": 62776,
+          "acceptance": 0.413189448441247,
+          "tokens_per_round": 2.256194324100667,
+          "modeled_cost_per_token": 0.5217757664674535,
+          "cache_round_share": 0.0,
+          "draft_steps_per_token": 1.3661136162592504,
+          "mean_k": 3.0558341040743806,
+          "per_task": {
+            "math": {
+              "accepted": 6752,
+              "proposed": 18460,
+              "rounds": 4461,
+              "generated_tokens": 11203,
+              "draft_steps": 18666,
+              "cache_rounds": 0,
+              "draft_tokens": 18541,
+              "acceptance": 0.3657638136511376,
+              "tokens_per_round": 2.5113203317641783,
+              "modeled_cost_per_token": 0.49400116040346337,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.6661608497723823,
+              "mean_k": 4.156242994844205,
+              "cost_vs_b1_k3": 0.7791484026830897
+            },
+            "code": {
+              "accepted": 9846,
+              "proposed": 22299,
+              "rounds": 7735,
+              "generated_tokens": 17563,
+              "draft_steps": 22483,
+              "cache_rounds": 0,
+              "draft_tokens": 22406,
+              "acceptance": 0.4415444638773039,
+              "tokens_per_round": 2.2705882352941176,
+              "modeled_cost_per_token": 0.5140222342424414,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.2801343733986221,
+              "mean_k": 2.8967032967032966,
+              "cost_vs_b1_k3": 0.6922226692918321
+            },
+            "instruction": {
+              "accepted": 4855,
+              "proposed": 11954,
+              "rounds": 4880,
+              "generated_tokens": 9725,
+              "draft_steps": 12167,
+              "cache_rounds": 0,
+              "draft_tokens": 11991,
+              "acceptance": 0.40614020411577717,
+              "tokens_per_round": 1.992827868852459,
+              "modeled_cost_per_token": 0.5737380462724936,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.2511053984575835,
+              "mean_k": 2.457172131147541,
+              "cost_vs_b1_k3": 0.9395306642643503
+            },
+            "summarization": {
+              "accepted": 4392,
+              "proposed": 9837,
+              "rounds": 3467,
+              "generated_tokens": 7858,
+              "draft_steps": 10002,
+              "cache_rounds": 0,
+              "draft_tokens": 9838,
+              "acceptance": 0.4464775846294602,
+              "tokens_per_round": 2.266512835304298,
+              "modeled_cost_per_token": 0.5143948841944515,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.2728429625858997,
+              "mean_k": 2.8376117680992214,
+              "cost_vs_b1_k3": 0.7985714236323593
+            }
+          },
+          "prompts": 320,
+          "policy": {
+            "kind": "entropy",
+            "threshold": 2.224290370941162,
+            "k_max": 8
+          },
+          "cost_vs_b1_k3": 0.7764871973913728
+        },
+        "T2-logistic": {
+          "accepted": 25967,
+          "proposed": 61586,
+          "rounds": 20421,
+          "generated_tokens": 46349,
+          "draft_steps": 62268,
+          "cache_rounds": 0,
+          "draft_tokens": 61763,
+          "acceptance": 0.4216380346182574,
+          "tokens_per_round": 2.269673375446844,
+          "modeled_cost_per_token": 0.5178409458672247,
+          "cache_round_share": 0.0,
+          "draft_steps_per_token": 1.3434594058124232,
+          "mean_k": 3.024484599187111,
+          "per_task": {
+            "math": {
+              "accepted": 6709,
+              "proposed": 16597,
+              "rounds": 4504,
+              "generated_tokens": 11203,
+              "draft_steps": 16774,
+              "cache_rounds": 0,
+              "draft_tokens": 16657,
+              "acceptance": 0.4042296800626619,
+              "tokens_per_round": 2.4873445825932503,
+              "modeled_cost_per_token": 0.488128626260823,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.4972775149513524,
+              "mean_k": 3.6982682060390766,
+              "cost_vs_b1_k3": 0.7698861256608998
+            },
+            "code": {
+              "accepted": 9936,
+              "proposed": 22599,
+              "rounds": 7645,
+              "generated_tokens": 17563,
+              "draft_steps": 22759,
+              "cache_rounds": 0,
+              "draft_tokens": 22689,
+              "acceptance": 0.43966547192353644,
+              "tokens_per_round": 2.2973185088293,
+              "modeled_cost_per_token": 0.5098014291408074,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.2958492284917156,
+              "mean_k": 2.9678221059516026,
+              "cost_vs_b1_k3": 0.6865386019901136
+            },
+            "instruction": {
+              "accepted": 4895,
+              "proposed": 12142,
+              "rounds": 4840,
+              "generated_tokens": 9725,
+              "draft_steps": 12329,
+              "cache_rounds": 0,
+              "draft_tokens": 12168,
+              "acceptance": 0.403146104430901,
+              "tokens_per_round": 2.009297520661157,
+              "modeled_cost_per_token": 0.5705827763496143,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.2677634961439588,
+              "mean_k": 2.5140495867768595,
+              "cost_vs_b1_k3": 0.9343637194088785
+            },
+            "summarization": {
+              "accepted": 4427,
+              "proposed": 10248,
+              "rounds": 3432,
+              "generated_tokens": 7858,
+              "draft_steps": 10406,
+              "cache_rounds": 0,
+              "draft_tokens": 10249,
+              "acceptance": 0.43198672911787667,
+              "tokens_per_round": 2.2896270396270397,
+              "modeled_cost_per_token": 0.5128970475948079,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.3242555357597352,
+              "mean_k": 2.9863053613053614,
+              "cost_vs_b1_k3": 0.7962461098656427
+            }
+          },
+          "prompts": 320,
+          "policy": {
+            "kind": "logistic",
+            "threshold": 0.43549372366049455,
+            "k_max": 8
+          },
+          "cost_vs_b1_k3": 0.7706315444146261
+        },
+        "T2-logistic-m1": {
+          "accepted": 24116,
+          "proposed": 89970,
+          "rounds": 22266,
+          "generated_tokens": 46349,
+          "draft_steps": 48356,
+          "cache_rounds": 5159,
+          "draft_tokens": 48278,
+          "acceptance": 0.26804490385684115,
+          "tokens_per_round": 2.0816042396478935,
+          "modeled_cost_per_token": 0.5403885736477594,
+          "cache_round_share": 0.23169855384891763,
+          "draft_steps_per_token": 1.0433019051112213,
+          "mean_k": 2.8221196001636755,
+          "per_task": {
+            "math": {
+              "accepted": 6248,
+              "proposed": 24342,
+              "rounds": 4963,
+              "generated_tokens": 11203,
+              "draft_steps": 12088,
+              "cache_rounds": 1529,
+              "draft_tokens": 12051,
+              "acceptance": 0.25667570454358724,
+              "tokens_per_round": 2.2573040499697763,
+              "modeled_cost_per_token": 0.5050486476836562,
+              "cache_round_share": 0.308079790449325,
+              "draft_steps_per_token": 1.0789966973132197,
+              "mean_k": 3.5093185789167154,
+              "cost_vs_b1_k3": 0.7965727181664661
+            },
+            "code": {
+              "accepted": 8806,
+              "proposed": 34764,
+              "rounds": 8772,
+              "generated_tokens": 17563,
+              "draft_steps": 19634,
+              "cache_rounds": 1849,
+              "draft_tokens": 19726,
+              "acceptance": 0.253308019790588,
+              "tokens_per_round": 2.0021659826721385,
+              "modeled_cost_per_token": 0.5637393953197062,
+              "cache_round_share": 0.2107843137254902,
+              "draft_steps_per_token": 1.1179183510789727,
+              "mean_k": 2.8493427704752277,
+              "cost_vs_b1_k3": 0.7591756990595755
+            },
+            "instruction": {
+              "accepted": 4505,
+              "proposed": 16447,
+              "rounds": 5229,
+              "generated_tokens": 9725,
+              "draft_steps": 10572,
+              "cache_rounds": 734,
+              "draft_tokens": 10515,
+              "acceptance": 0.27391013558703714,
+              "tokens_per_round": 1.8598202333142093,
+              "modeled_cost_per_token": 0.6001943444730078,
+              "cache_round_share": 0.14037100784088735,
+              "draft_steps_per_token": 1.0870951156812338,
+              "mean_k": 2.339265850945495,
+              "cost_vs_b1_k3": 0.9828544486704822
+            },
+            "summarization": {
+              "accepted": 4557,
+              "proposed": 14417,
+              "rounds": 3302,
+              "generated_tokens": 7858,
+              "draft_steps": 6062,
+              "cache_rounds": 1047,
+              "draft_tokens": 5986,
+              "acceptance": 0.31608517722133594,
+              "tokens_per_round": 2.3797698364627498,
+              "modeled_cost_per_token": 0.4645666836345126,
+              "cache_round_share": 0.3170805572380376,
+              "draft_steps_per_token": 0.7714431152965131,
+              "mean_k": 2.6545454545454548,
+              "cost_vs_b1_k3": 0.7212157222425547
+            }
+          },
+          "prompts": 320,
+          "policy": {
+            "kind": "logistic",
+            "threshold": 0.43549372366049455,
+            "k_max": 8
+          },
+          "cache": {
+            "by_match_length": {
+              "2": {
+                "rounds": 3344,
+                "proposed": 26248,
+                "accepted": 4523,
+                "acceptance": 0.17231789088692473
+              },
+              "3": {
+                "rounds": 868,
+                "proposed": 6830,
+                "accepted": 1526,
+                "acceptance": 0.22342606149341143
+              },
+              "4": {
+                "rounds": 292,
+                "proposed": 2297,
+                "accepted": 586,
+                "acceptance": 0.25511536787113626
+              },
+              "5": {
+                "rounds": 126,
+                "proposed": 998,
+                "accepted": 286,
+                "acceptance": 0.2865731462925852
+              },
+              "6": {
+                "rounds": 59,
+                "proposed": 460,
+                "accepted": 161,
+                "acceptance": 0.35
+              },
+              "7": {
+                "rounds": 41,
+                "proposed": 327,
+                "accepted": 95,
+                "acceptance": 0.290519877675841
+              },
+              "8": {
+                "rounds": 429,
+                "proposed": 3390,
+                "accepted": 1651,
+                "acceptance": 0.4870206489675516
+              }
+            },
+            "draft_round_acceptance": 0.3093484419263456
+          },
+          "cost_vs_b1_k3": 0.8041860814941539
+        }
+      },
+      "sweeps": {
+        "entropy-b1-m1": {
+          "drafter": "B1",
+          "mode": "m1",
+          "kind": "entropy",
+          "thresholds_from": "b1-fit",
+          "points": [
+            {
+              "percentile": 10,
+              "threshold": 0.463972532749176,
+              "acceptance": 0.23744169357732328,
+              "mean_k": 1.0779176004137219,
+              "tokens_per_round": 1.6770433000256213,
+              "modeled_cost_per_token": 0.6234760522496372
+            },
+            {
+              "percentile": 30,
+              "threshold": 1.902842950820923,
+              "acceptance": 0.240726954236917,
+              "mean_k": 1.3261327713382507,
+              "tokens_per_round": 1.7215938979484482,
+              "modeled_cost_per_token": 0.6136062944007333
+            },
+            {
+              "percentile": 50,
+              "threshold": 3.0709381103515625,
+              "acceptance": 0.22836500079833946,
+              "mean_k": 1.9192768927868267,
+              "tokens_per_round": 1.7738482384823848,
+              "modeled_cost_per_token": 0.6105156214192957
+            },
+            {
+              "percentile": 70,
+              "threshold": 4.222563457489014,
+              "acceptance": 0.19360963792313232,
+              "mean_k": 3.1042197162604586,
+              "tokens_per_round": 1.8214832336162516,
+              "modeled_cost_per_token": 0.6237254602398595
+            },
+            {
+              "percentile": 90,
+              "threshold": 5.629660034179688,
+              "acceptance": 0.13687578871462053,
+              "mean_k": 5.829453067257945,
+              "tokens_per_round": 1.8629571652198662,
+              "modeled_cost_per_token": 0.6752623940111527
+            }
+          ],
+          "chosen": {
+            "percentile": 50,
+            "threshold": 3.0709381103515625,
+            "acceptance": 0.22836500079833946,
+            "mean_k": 1.9192768927868267,
+            "tokens_per_round": 1.7738482384823848,
+            "modeled_cost_per_token": 0.6105156214192957
+          }
+        },
+        "entropy-t2": {
+          "drafter": "T2",
+          "mode": "baseline",
+          "kind": "entropy",
+          "thresholds_from": "fit",
+          "points": [
+            {
+              "percentile": 10,
+              "threshold": 0.0546216145157814,
+              "acceptance": 0.6146160102242361,
+              "mean_k": 1.1024721403868323,
+              "tokens_per_round": 1.6768284872550276,
+              "modeled_cost_per_token": 0.6343883202199985
+            },
+            {
+              "percentile": 30,
+              "threshold": 0.5096473097801208,
+              "acceptance": 0.6076748544934398,
+              "mean_k": 1.4615938896094538,
+              "tokens_per_round": 1.8865830811356104,
+              "modeled_cost_per_token": 0.5748298449316324
+            },
+            {
+              "percentile": 50,
+              "threshold": 1.3190646171569824,
+              "acceptance": 0.5475360481698621,
+              "mean_k": 2.0413503472783074,
+              "tokens_per_round": 2.114521078985624,
+              "modeled_cost_per_token": 0.5287644183026508
+            },
+            {
+              "percentile": 70,
+              "threshold": 2.224290370941162,
+              "acceptance": 0.4249290176036343,
+              "mean_k": 3.145425418298327,
+              "tokens_per_round": 2.330188679245283,
+              "modeled_cost_per_token": 0.5074167366893285
+            },
+            {
+              "percentile": 90,
+              "threshold": 3.7029569149017334,
+              "acceptance": 0.28056963380683847,
+              "mean_k": 5.36844113718756,
+              "tokens_per_round": 2.497805762259111,
+              "modeled_cost_per_token": 0.524983767473837
+            }
+          ],
+          "chosen": {
+            "percentile": 70,
+            "threshold": 2.224290370941162,
+            "acceptance": 0.4249290176036343,
+            "mean_k": 3.145425418298327,
+            "tokens_per_round": 2.330188679245283,
+            "modeled_cost_per_token": 0.5074167366893285
+          }
+        },
+        "logistic-t2": {
+          "drafter": "T2",
+          "mode": "baseline",
+          "kind": "logistic",
+          "thresholds_from": "fit",
+          "points": [
+            {
+              "percentile": 10,
+              "threshold": 0.2123811022437825,
+              "acceptance": 0.2824178580386255,
+              "mean_k": 5.368390804597701,
+              "tokens_per_round": 2.507854406130268,
+              "modeled_cost_per_token": 0.5228832785883432
+            },
+            {
+              "percentile": 30,
+              "threshold": 0.43549372366049455,
+              "acceptance": 0.43538203093320976,
+              "mean_k": 3.0986571172784245,
+              "tokens_per_round": 2.3439570277529094,
+              "modeled_cost_per_token": 0.503248796883355
+            },
+            {
+              "percentile": 50,
+              "threshold": 0.7382013023486037,
+              "acceptance": 0.5504681796540232,
+              "mean_k": 2.046066504460665,
+              "tokens_per_round": 2.1234387672343877,
+              "modeled_cost_per_token": 0.5266509433962264
+            },
+            {
+              "percentile": 70,
+              "threshold": 0.9116718241489482,
+              "acceptance": 0.6094122319301033,
+              "mean_k": 1.4476368337882488,
+              "tokens_per_round": 1.8806206004884356,
+              "modeled_cost_per_token": 0.5762204949965625
+            },
+            {
+              "percentile": 90,
+              "threshold": 0.9440828368567925,
+              "acceptance": 0.614660780669145,
+              "mean_k": 1.102741480912119,
+              "tokens_per_round": 1.6770433000256213,
+              "modeled_cost_per_token": 0.6343163241921931
+            }
+          ],
+          "chosen": {
+            "percentile": 30,
+            "threshold": 0.43549372366049455,
+            "acceptance": 0.43538203093320976,
+            "mean_k": 3.0986571172784245,
+            "tokens_per_round": 2.3439570277529094,
+            "modeled_cost_per_token": 0.503248796883355
+          }
+        }
+      },
+      "t2": {
+        "config": {
+          "rank": 16,
+          "lr": 0.001,
+          "epochs": 4,
+          "schedule_epochs": 4
+        },
+        "merge_error": 4.100799560546875e-05
+      },
+      "gpu_config": {
+        "gpu": "Tesla T4",
+        "torch": "2.10.0+cu128",
+        "cuda": "12.8",
+        "device": 0,
+        "attention": "sdpa",
+        "replay_precision": "float16",
+        "feature_precision": "float32",
+        "seed": 42,
+        "batch": 1,
+        "greedy": true,
+        "max_new_tokens": 256,
+        "packages": {
+          "transformers": "4.57.1",
+          "accelerate": "1.11.0",
+          "sentencepiece": "0.2.1",
+          "safetensors": "0.7.0",
+          "tokenizers": "0.22.2",
+          "huggingface-hub": "0.36.2",
+          "numpy": "2.0.2"
+        }
+      },
+      "prompts": {
+        "validation": 320,
+        "sweep": 80,
+        "fit": 720,
+        "b1_fit": 80
+      },
+      "gates": {
+        "b1_exact": true,
+        "t2_gap_pp": 0.0
+      },
+      "labels": {
+        "T2-k8-fit": {
+          "accepted": 68685,
+          "proposed": 312765,
+          "rounds": 40515,
+          "generated_tokens": 109090,
+          "draft_steps": 316650,
+          "cache_rounds": 0,
+          "draft_tokens": 314370,
+          "acceptance": 0.21960577430339073,
+          "tokens_per_round": 2.692582993952857,
+          "modeled_cost_per_token": 0.5382929232743606,
+          "cache_round_share": 0.0,
+          "draft_steps_per_token": 2.9026491887432395,
+          "mean_k": 7.759348389485376,
+          "per_task": {
+            "math": {
+              "accepted": 17828,
+              "proposed": 66297,
+              "rounds": 8587,
+              "generated_tokens": 26396,
+              "draft_steps": 67013,
+              "cache_rounds": 0,
+              "draft_tokens": 66503,
+              "acceptance": 0.26891111211668706,
+              "tokens_per_round": 3.073948992663328,
+              "modeled_cost_per_token": 0.4712929042279133,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 2.5387558721018335,
+              "mean_k": 7.7446139513217656
+            },
+            "code": {
+              "accepted": 24735,
+              "proposed": 117240,
+              "rounds": 14944,
+              "generated_tokens": 39618,
+              "draft_steps": 118397,
+              "cache_rounds": 0,
+              "draft_tokens": 118046,
+              "acceptance": 0.21097748208802455,
+              "tokens_per_round": 2.6510974304068524,
+              "modeled_cost_per_token": 0.5490390100459387,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 2.9884648392144983,
+              "mean_k": 7.899223768736617
+            },
+            "instruction": {
+              "accepted": 14520,
+              "proposed": 83949,
+              "rounds": 11008,
+              "generated_tokens": 25498,
+              "draft_steps": 85389,
+              "cache_rounds": 0,
+              "draft_tokens": 84518,
+              "acceptance": 0.17296215559446806,
+              "tokens_per_round": 2.316315406976744,
+              "modeled_cost_per_token": 0.6242790611028316,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 3.3488508902659033,
+              "mean_k": 7.677870639534884
+            },
+            "summarization": {
+              "accepted": 11602,
+              "proposed": 45279,
+              "rounds": 5976,
+              "generated_tokens": 17578,
+              "draft_steps": 45851,
+              "cache_rounds": 0,
+              "draft_tokens": 45303,
+              "acceptance": 0.25623357406303143,
+              "tokens_per_round": 2.9414323962516735,
+              "modeled_cost_per_token": 0.4899551996814199,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 2.6084309932870635,
+              "mean_k": 7.580823293172691
+            }
+          },
+          "prompts": 720
+        },
+        "T2-k8-val": {
+          "accepted": 27577,
+          "proposed": 144094,
+          "rounds": 18814,
+          "generated_tokens": 46349,
+          "draft_steps": 146176,
+          "cache_rounds": 0,
+          "draft_tokens": 144872,
+          "acceptance": 0.19138201451830056,
+          "tokens_per_round": 2.463537791006697,
+          "modeled_cost_per_token": 0.5872644501499493,
+          "cache_round_share": 0.0,
+          "draft_steps_per_token": 3.1538113012146973,
+          "mean_k": 7.700223238014245,
+          "per_task": {
+            "math": {
+              "accepted": 7076,
+              "proposed": 31937,
+              "rounds": 4137,
+              "generated_tokens": 11203,
+              "draft_steps": 32322,
+              "cache_rounds": 0,
+              "draft_tokens": 32090,
+              "acceptance": 0.22156119860976298,
+              "tokens_per_round": 2.7080009668842155,
+              "modeled_cost_per_token": 0.5351704900473088,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 2.8851200571275553,
+              "mean_k": 7.756828619772782
+            },
+            "code": {
+              "accepted": 10616,
+              "proposed": 54363,
+              "rounds": 6966,
+              "generated_tokens": 17563,
+              "draft_steps": 54972,
+              "cache_rounds": 0,
+              "draft_tokens": 54760,
+              "acceptance": 0.19527987785810202,
+              "tokens_per_round": 2.521246052253804,
+              "modeled_cost_per_token": 0.5766036554119456,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 3.1299891818026535,
+              "mean_k": 7.861039333907551
+            },
+            "instruction": {
+              "accepted": 5270,
+              "proposed": 33355,
+              "rounds": 4467,
+              "generated_tokens": 9725,
+              "draft_steps": 34078,
+              "cache_rounds": 0,
+              "draft_tokens": 33568,
+              "acceptance": 0.15799730175385998,
+              "tokens_per_round": 2.1770763375867475,
+              "modeled_cost_per_token": 0.6608210796915168,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 3.504164524421594,
+              "mean_k": 7.514663084844415
+            },
+            "summarization": {
+              "accepted": 4615,
+              "proposed": 24439,
+              "rounds": 3244,
+              "generated_tokens": 7858,
+              "draft_steps": 24804,
+              "cache_rounds": 0,
+              "draft_tokens": 24454,
+              "acceptance": 0.18883751380989403,
+              "tokens_per_round": 2.4223181257706536,
+              "modeled_cost_per_token": 0.5943280733010944,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 3.1565283787223213,
+              "mean_k": 7.538224414303329
+            }
+          },
+          "prompts": 320
+        },
+        "B1-k8-b1-fit": {
+          "accepted": 6164,
+          "proposed": 54796,
+          "rounds": 6885,
+          "generated_tokens": 13033,
+          "draft_steps": 55080,
+          "cache_rounds": 0,
+          "draft_tokens": 55080,
+          "acceptance": 0.11248996277100519,
+          "tokens_per_round": 1.892955700798838,
+          "modeled_cost_per_token": 0.7712805954116474,
+          "cache_round_share": 0.0,
+          "draft_steps_per_token": 4.226195043351493,
+          "mean_k": 8.0,
+          "per_task": {
+            "math": {
+              "accepted": 1528,
+              "proposed": 12067,
+              "rounds": 1515,
+              "generated_tokens": 3040,
+              "draft_steps": 12120,
+              "cache_rounds": 0,
+              "draft_tokens": 12120,
+              "acceptance": 0.1266263362890528,
+              "tokens_per_round": 2.0066006600660065,
+              "modeled_cost_per_token": 0.7275986842105263,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 3.986842105263158,
+              "mean_k": 8.0
+            },
+            "code": {
+              "accepted": 1949,
+              "proposed": 23395,
+              "rounds": 2940,
+              "generated_tokens": 4880,
+              "draft_steps": 23520,
+              "cache_rounds": 0,
+              "draft_tokens": 23520,
+              "acceptance": 0.08330839923060483,
+              "tokens_per_round": 1.6598639455782314,
+              "modeled_cost_per_token": 0.8795901639344261,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 4.819672131147541,
+              "mean_k": 8.0
+            },
+            "instruction": {
+              "accepted": 1603,
+              "proposed": 11726,
+              "rounds": 1479,
+              "generated_tokens": 3078,
+              "draft_steps": 11832,
+              "cache_rounds": 0,
+              "draft_tokens": 11832,
+              "acceptance": 0.13670475865597817,
+              "tokens_per_round": 2.081135902636917,
+              "modeled_cost_per_token": 0.7015399610136452,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 3.844054580896686,
+              "mean_k": 8.0
+            },
+            "summarization": {
+              "accepted": 1084,
+              "proposed": 7608,
+              "rounds": 951,
+              "generated_tokens": 2035,
+              "draft_steps": 7608,
+              "cache_rounds": 0,
+              "draft_tokens": 7608,
+              "acceptance": 0.14248159831756047,
+              "tokens_per_round": 2.1398527865404837,
+              "modeled_cost_per_token": 0.6822899262899264,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 3.7385749385749385,
+              "mean_k": 8.0
+            }
+          },
+          "prompts": 80
+        }
+      },
+      "policy_fit": {
+        "weights": {
+          "features": [
+            "entropy",
+            "top1_prob",
+            "top1_top2_margin"
+          ],
+          "mean": [
+            1.6091575320441958,
+            0.6494936721598776,
+            0.5466042102660121
+          ],
+          "scale": [
+            1.4135129066581889,
+            0.29358879620667655,
+            0.3613314528700589
+          ],
+          "intercept": 0.9038462185381481,
+          "coef": [
+            -0.40539368425974287,
+            0.5220812800980102,
+            0.7026090766093687
+          ],
+          "l2": 1.0,
+          "samples": 106321,
+          "label_rate": 0.6460247740333518
+        },
+        "fit": {
+          "labels": 106321,
+          "label_acceptance": 0.6460247740333518,
+          "logistic_auc": 0.8548493056440388,
+          "entropy_auc": 0.8431919691407375,
+          "per_task": {
+            "math": {
+              "labels": 25659,
+              "label_acceptance": 0.6948049417358432,
+              "logistic_auc": 0.8458216650846049,
+              "entropy_auc": 0.8347593723729697
+            },
+            "code": {
+              "labels": 38676,
+              "label_acceptance": 0.639569759023684,
+              "logistic_auc": 0.8411566138421733,
+              "entropy_auc": 0.8291009096228338
+            },
+            "instruction": {
+              "labels": 25087,
+              "label_acceptance": 0.578785825327859,
+              "logistic_auc": 0.851909519500519,
+              "entropy_auc": 0.8401829816876231
+            },
+            "summarization": {
+              "labels": 16899,
+              "label_acceptance": 0.6865494999704125,
+              "logistic_auc": 0.8905874033618376,
+              "entropy_auc": 0.8814427163694281
+            }
+          }
+        },
+        "val": {
+          "labels": 45320,
+          "label_acceptance": 0.608495145631068,
+          "logistic_auc": 0.8416521313909613,
+          "entropy_auc": 0.8323977620288479,
+          "per_task": {
+            "math": {
+              "labels": 11002,
+              "label_acceptance": 0.6431557898563898,
+              "logistic_auc": 0.8268552232698362,
+              "entropy_auc": 0.8173113999608933
+            },
+            "code": {
+              "labels": 17170,
+              "label_acceptance": 0.6182877111240536,
+              "logistic_auc": 0.8347342746906519,
+              "entropy_auc": 0.8253003739842372
+            },
+            "instruction": {
+              "labels": 9533,
+              "label_acceptance": 0.5528165320465751,
+              "logistic_auc": 0.8400900738493395,
+              "entropy_auc": 0.8314132327013118
+            },
+            "summarization": {
+              "labels": 7615,
+              "label_acceptance": 0.6060407091267236,
+              "logistic_auc": 0.8744082340195016,
+              "entropy_auc": 0.8677029252437704
+            }
+          }
+        },
+        "gap": {
+          "label_acceptance_pp": 3.75296284022838,
+          "logistic_auc": 0.013197174253077537
+        }
+      },
+      "ceiling": {
+        "fixed_k_max_cost_per_token": 0.5872644501499493,
+        "ceiling_cost_per_token": 0.46282729940236034,
+        "draft_steps_saved": 0.6861933559544658,
+        "per_task": {
+          "math": {
+            "fixed_k_max_cost_per_token": 0.5351704900473088,
+            "ceiling_cost_per_token": 0.42636034990627514,
+            "draft_steps_saved": 0.6559000061877359
+          },
+          "code": {
+            "fixed_k_max_cost_per_token": 0.5766036554119456,
+            "ceiling_cost_per_token": 0.45334353470363836,
+            "draft_steps_saved": 0.6848759368405735
+          },
+          "instruction": {
+            "fixed_k_max_cost_per_token": 0.6608210796915168,
+            "ceiling_cost_per_token": 0.5167192802056556,
+            "draft_steps_saved": 0.7151828158929514
+          },
+          "summarization": {
+            "fixed_k_max_cost_per_token": 0.5943280733010944,
+            "ceiling_cost_per_token": 0.46931789259353524,
+            "draft_steps_saved": 0.6887598774391227
+          }
+        }
+      },
+      "decision": {
+        "logistic_m1_cost_cut_vs_k3_m1": 0.0667821709780515,
+        "logistic_cost_cut_vs_k3": 0.053721509450253446,
+        "entropy_cost_cut_vs_k3": 0.046531201059454186,
+        "ceiling_cost_cut_vs_k3": 0.1542508915933123,
+        "logistic_beats_entropy": true
+      }
+    }
+  },
+  "run_log": "Submission (UTC): 20261127T021809418137Z\nScripts in order: training/kaggle/k_policy.py\n\n===== training/kaggle/k_policy.py =====\n[heartbeat 02:18:06Z] phase=preflight action=check_inputs\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.0/44.0 kB 401.4 kB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 38.3 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 375.8/375.8 kB 20.3 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.1/60.1 MB 25.5 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 27.1 MB/s eta 0:00:00\n[heartbeat 02:18:36Z] phase=preflight action=install_dependencies\n\nFetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]\nFetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  8.71it/s]\nFetching 4 files:  75%|███████▌  | 3/4 [00:00<00:00,  3.57it/s]\nFetching 4 files: 100%|██████████| 4/4 [00:00<00:00,  5.06it/s]\n\nFetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]\nFetching 7 files:  57%|█████▋    | 4/7 [00:02<00:01,  1.76it/s]\nFetching 7 files: 100%|██████████| 7/7 [00:02<00:00,  3.09it/s]\nYou are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message\nYou are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama_fast.LlamaTokenizerFast'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message.\n[heartbeat 02:19:06Z] phase=preflight action=merge_t2\n[heartbeat 02:19:12Z] phase=B1-k3-replay step=0/320\n[heartbeat 02:19:42Z] phase=B1-k3-replay step=44/320 eta=3m08s acceptance=0.2772\n[heartbeat 02:20:13Z] phase=B1-k3-replay step=82/320 eta=2m54s acceptance=0.2788\n[heartbeat 02:20:43Z] phase=B1-k3-replay step=107/320 eta=3m00s acceptance=0.2525\n[heartbeat 02:21:15Z] phase=B1-k3-replay step=132/320 eta=2m54s acceptance=0.2359\n[heartbeat 02:21:46Z] phase=B1-k3-replay step=156/320 eta=2m41s acceptance=0.2275\n[heartbeat 02:22:16Z] phase=B1-k3-replay step=197/320 eta=1m54s acceptance=0.2374\n[heartbeat 02:22:46Z] phase=B1-k3-replay step=253/320 eta=0m56s acceptance=0.2462\n[heartbeat 02:23:18Z] phase=B1-k3-replay step=308/320 eta=0m09s acceptance=0.2489\n[heartbeat 02:23:24Z] phase=B1-k3-replay step=320/320 eta=0m00s acceptance=0.249\n[heartbeat 02:23:24Z] phase=result arm=B1-k3 acceptance=0.249 mean_k=3 tokens_per_round=1.745 cost=0.672 cache_share=0\n[heartbeat 02:23:24Z] phase=T2-k3-replay step=0/320\n[heartbeat 02:23:55Z] phase=T2-k3-replay step=55/320 eta=2m26s acceptance=0.4219\n[heartbeat 02:24:25Z] phase=T2-k3-replay step=97/320 eta=2m20s acceptance=0.4345\n[heartbeat 02:24:56Z] phase=T2-k3-replay step=131/320 eta=2m12s acceptance=0.4188\n[heartbeat 02:25:26Z] phase=T2-k3-replay step=162/320 eta=1m59s acceptance=0.4109\n[heartbeat 02:25:57Z] phase=T2-k3-replay step=213/320 eta=1m16s acceptance=0.3936\n[heartbeat 02:26:27Z] phase=T2-k3-replay step=278/320 eta=0m27s acceptance=0.3905\n[heartbeat 02:26:47Z] phase=T2-k3-replay step=320/320 eta=0m00s acceptance=0.3873\n[heartbeat 02:26:47Z] phase=result arm=T2-k3 acceptance=0.3873 mean_k=2.953 tokens_per_round=2.14 cost=0.5472 cache_share=0\n[heartbeat 02:26:47Z] phase=fit-replay step=0/720\n[heartbeat 02:27:18Z] phase=fit-replay step=23/720 eta=15m14s acceptance=0.2589\n[heartbeat 02:27:49Z] phase=fit-replay step=52/720 eta=13m09s acceptance=0.2674\n[heartbeat 02:28:21Z] phase=fit-replay step=75/720 eta=13m24s acceptance=0.2649\n[heartbeat 02:28:51Z] phase=fit-replay step=103/720 eta=12m20s acceptance=0.2676\n[heartbeat 02:29:21Z] phase=fit-replay step=128/720 eta=11m50s acceptance=0.2664\n[heartbeat 02:29:51Z] phase=fit-replay step=151/720 eta=11m31s acceptance=0.2656\n[heartbeat 02:30:21Z] phase=fit-replay step=177/720 eta=10m55s acceptance=0.2678\n[heartbeat 02:30:51Z] phase=fit-replay step=191/720 eta=11m14s acceptance=0.2613\n[heartbeat 02:31:21Z] phase=fit-replay step=205/720 eta=11m27s acceptance=0.257\n[heartbeat 02:31:51Z] phase=fit-replay step=216/720 eta=11m48s acceptance=0.2493\n[heartbeat 02:32:21Z] phase=fit-replay step=233/720 eta=11m37s acceptance=0.2483\n[heartbeat 02:32:51Z] phase=fit-replay step=250/720 eta=11m23s acceptance=0.2465\n[heartbeat 02:33:21Z] phase=fit-replay step=263/720 eta=11m23s acceptance=0.2427\n[heartbeat 02:33:51Z] phase=fit-replay step=276/720 eta=11m21s acceptance=0.2399\n[heartbeat 02:34:21Z] phase=fit-replay step=289/720 eta=11m16s acceptance=0.2381\n[heartbeat 02:34:51Z] phase=fit-replay step=304/720 eta=11m01s acceptance=0.2363\n[heartbeat 02:35:21Z] phase=fit-replay step=317/720 eta=10m52s acceptance=0.2354\n[heartbeat 02:35:51Z] phase=fit-replay step=332/720 eta=10m35s acceptance=0.2342\n[heartbeat 02:36:21Z] phase=fit-replay step=347/720 eta=10m16s acceptance=0.233\n[heartbeat 02:36:51Z] phase=fit-replay step=361/720 eta=10m00s acceptance=0.2317\n[heartbeat 02:37:21Z] phase=fit-replay step=381/720 eta=9m23s acceptance=0.2292\n[heartbeat 02:37:51Z] phase=fit-replay step=401/720 eta=8m47s acceptance=0.2268\n[heartbeat 02:38:21Z] phase=fit-replay step=424/720 eta=8m04s acceptance=0.2244\n[heartbeat 02:38:51Z] phase=fit-replay step=441/720 eta=7m37s acceptance=0.2224\n[heartbeat 02:39:21Z] phase=fit-replay step=461/720 eta=7m03s acceptance=0.2201\n[heartbeat 02:39:51Z] phase=fit-replay step=480/720 eta=6m31s acceptance=0.2179\n[heartbeat 02:40:21Z] phase=fit-replay step=502/720 eta=5m53s acceptance=0.217\n[heartbeat 02:40:51Z] phase=fit-replay step=523/720 eta=5m17s acceptance=0.215\n[heartbeat 02:41:21Z] phase=fit-replay step=541/720 eta=4m49s acceptance=0.2134\n[heartbeat 02:41:51Z] phase=fit-replay step=574/720 eta=3m49s acceptance=0.2156\n[heartbeat 02:42:21Z] phase=fit-replay step=612/720 eta=2m44s acceptance=0.2172\n[heartbeat 02:42:51Z] phase=fit-replay step=647/720 eta=1m48s acceptance=0.2178\n[heartbeat 02:43:21Z] phase=fit-replay step=681/720 eta=0m56s acceptance=0.2186\n[heartbeat 02:43:51Z] phase=fit-replay step=711/720 eta=0m12s acceptance=0.2194\n[heartbeat 02:43:59Z] phase=fit-replay step=720/720 eta=0m00s acceptance=0.2196\n[heartbeat 02:44:01Z] phase=val-replay step=0/320\n[heartbeat 02:44:33Z] phase=val-replay step=21/320 eta=7m30s acceptance=0.218\n[heartbeat 02:45:03Z] phase=val-replay step=49/320 eta=5m41s acceptance=0.2097\n[heartbeat 02:45:33Z] phase=val-replay step=71/320 eta=5m21s acceptance=0.2233\n[heartbeat 02:46:04Z] phase=val-replay step=89/320 eta=5m17s acceptance=0.2223\n[heartbeat 02:46:36Z] phase=val-replay step=105/320 eta=5m15s acceptance=0.2213\n[heartbeat 02:47:06Z] phase=val-replay step=118/320 eta=5m16s acceptance=0.2158\n[heartbeat 02:47:36Z] phase=val-replay step=131/320 eta=5m09s acceptance=0.211\n[heartbeat 02:48:06Z] phase=val-replay step=142/320 eta=5m06s acceptance=0.2061\n[heartbeat 02:48:36Z] phase=val-replay step=156/320 eta=4m48s acceptance=0.2063\n[heartbeat 02:49:06Z] phase=val-replay step=171/320 eta=4m25s acceptance=0.2019\n[heartbeat 02:49:36Z] phase=val-replay step=190/320 eta=3m48s acceptance=0.1988\n[heartbeat 02:50:06Z] phase=val-replay step=214/320 eta=3m00s acceptance=0.1936\n[heartbeat 02:50:36Z] phase=val-replay step=243/320 eta=2m05s acceptance=0.1924\n[heartbeat 02:51:06Z] phase=val-replay step=270/320 eta=1m18s acceptance=0.1929\n[heartbeat 02:51:36Z] phase=val-replay step=301/320 eta=0m28s acceptance=0.1926\n[heartbeat 02:51:57Z] phase=val-replay step=320/320 eta=0m00s acceptance=0.1914\n[heartbeat 02:51:58Z] phase=b1-fit-replay step=0/80\n[heartbeat 02:52:28Z] phase=b1-fit-replay step=14/80 eta=2m22s acceptance=0.1325\n[heartbeat 02:52:59Z] phase=b1-fit-replay step=26/80 eta=2m06s acceptance=0.1096\n[heartbeat 02:53:31Z] phase=b1-fit-replay step=34/80 eta=2m05s acceptance=0.1003\n[heartbeat 02:54:01Z] phase=b1-fit-replay step=44/80 eta=1m40s acceptance=0.1037\n[heartbeat 02:54:32Z] phase=b1-fit-replay step=62/80 eta=0m44s acceptance=0.108\n[heartbeat 02:54:55Z] phase=b1-fit-replay step=80/80 eta=0m00s acceptance=0.1125\n[heartbeat 02:54:57Z] phase=policy-fit fit_auc=0.8548 val_auc=0.8417 fit_label_acceptance=0.646 val_label_acceptance=0.6085\n[heartbeat 02:54:57Z] phase=ceiling cost=0.4628 fixed_k_max_cost=0.5873\n[heartbeat 02:54:57Z] phase=sweep-entropy-b1-m1-p10-replay step=0/80\n[heartbeat 02:55:27Z] phase=sweep-entropy-b1-m1-p10-replay step=73/80 eta=0m02s acceptance=0.2322\n[heartbeat 02:55:29Z] phase=sweep-entropy-b1-m1-p10-replay step=80/80 eta=0m00s acceptance=0.2374\n[heartbeat 02:55:29Z] phase=sweep policy=entropy-b1-m1 percentile=10 threshold=0.464 cost=0.6235 mean_k=1.078\n[heartbeat 02:55:29Z] phase=sweep-entropy-b1-m1-p30-replay step=0/80\n[heartbeat 02:55:59Z] phase=sweep-entropy-b1-m1-p30-replay step=62/80 eta=0m08s acceptance=0.2239\n[heartbeat 02:56:05Z] phase=sweep-entropy-b1-m1-p30-replay step=80/80 eta=0m00s acceptance=0.2407\n[heartbeat 02:56:05Z] phase=sweep policy=entropy-b1-m1 percentile=30 threshold=1.903 cost=0.6136 mean_k=1.326\n[heartbeat 02:56:05Z] phase=sweep-entropy-b1-m1-p50-replay step=0/80\n[heartbeat 02:56:35Z] phase=sweep-entropy-b1-m1-p50-replay step=46/80 eta=0m22s acceptance=0.2088\n[heartbeat 02:56:50Z] phase=sweep-entropy-b1-m1-p50-replay step=80/80 eta=0m00s acceptance=0.2284\n[heartbeat 02:56:50Z] phase=sweep policy=entropy-b1-m1 percentile=50 threshold=3.071 cost=0.6105 mean_k=1.919\n[heartbeat 02:56:50Z] phase=sweep-entropy-b1-m1-p70-replay step=0/80\n[heartbeat 02:57:20Z] phase=sweep-entropy-b1-m1-p70-replay step=32/80 eta=0m45s acceptance=0.1663\n[heartbeat 02:57:50Z] phase=sweep-entropy-b1-m1-p70-replay step=71/80 eta=0m07s acceptance=0.1891\n[heartbeat 02:57:55Z] phase=sweep-entropy-b1-m1-p70-replay step=80/80 eta=0m00s acceptance=0.1936\n[heartbeat 02:57:55Z] phase=sweep policy=entropy-b1-m1 percentile=70 threshold=4.223 cost=0.6237 mean_k=3.104\n[heartbeat 02:57:55Z] phase=sweep-entropy-b1-m1-p90-replay step=0/80\n[heartbeat 02:58:25Z] phase=sweep-entropy-b1-m1-p90-replay step=22/80 eta=1m20s acceptance=0.1239\n[heartbeat 02:58:56Z] phase=sweep-entropy-b1-m1-p90-replay step=39/80 eta=1m04s acceptance=0.1194\n[heartbeat 02:59:26Z] phase=sweep-entropy-b1-m1-p90-replay step=57/80 eta=0m36s acceptance=0.1262\n[heartbeat 02:59:44Z] phase=sweep-entropy-b1-m1-p90-replay step=80/80 eta=0m00s acceptance=0.1369\n[heartbeat 02:59:44Z] phase=sweep policy=entropy-b1-m1 percentile=90 threshold=5.63 cost=0.6753 mean_k=5.829\n[heartbeat 02:59:44Z] phase=sweep-entropy-t2-p10-replay step=0/80\n[heartbeat 03:00:14Z] phase=sweep-entropy-t2-p10-replay step=64/80 eta=0m07s acceptance=0.6177\n[heartbeat 03:00:20Z] phase=sweep-entropy-t2-p10-replay step=80/80 eta=0m00s acceptance=0.6146\n[heartbeat 03:00:20Z] phase=sweep policy=entropy-t2 percentile=10 threshold=0.05462 cost=0.6344 mean_k=1.102\n[heartbeat 03:00:20Z] phase=sweep-entropy-t2-p30-replay step=0/80\n[heartbeat 03:00:50Z] phase=sweep-entropy-t2-p30-replay step=55/80 eta=0m13s acceptance=0.6108\n[heartbeat 03:00:59Z] phase=sweep-entropy-t2-p30-replay step=80/80 eta=0m00s acceptance=0.6077\n[heartbeat 03:00:59Z] phase=sweep policy=entropy-t2 percentile=30 threshold=0.5096 cost=0.5748 mean_k=1.462\n[heartbeat 03:00:59Z] phase=sweep-entropy-t2-p50-replay step=0/80\n[heartbeat 03:01:30Z] phase=sweep-entropy-t2-p50-replay step=48/80 eta=0m20s acceptance=0.5573\n[heartbeat 03:01:44Z] phase=sweep-entropy-t2-p50-replay step=80/80 eta=0m00s acceptance=0.5475\n[heartbeat 03:01:44Z] phase=sweep policy=entropy-t2 percentile=50 threshold=1.319 cost=0.5288 mean_k=2.041\n[heartbeat 03:01:44Z] phase=sweep-entropy-t2-p70-replay step=0/80\n[heartbeat 03:02:15Z] phase=sweep-entropy-t2-p70-replay step=35/80 eta=0m39s acceptance=0.4197\n[heartbeat 03:02:45Z] phase=sweep-entropy-t2-p70-replay step=80/80 eta=0m00s acceptance=0.4249\n[heartbeat 03:02:45Z] phase=sweep policy=entropy-t2 percentile=70 threshold=2.224 cost=0.5074 mean_k=3.145\n[heartbeat 03:02:45Z] phase=sweep-entropy-t2-p90-replay step=0/80\n[heartbeat 03:03:15Z] phase=sweep-entropy-t2-p90-replay step=23/80 eta=1m14s acceptance=0.2512\n[heartbeat 03:03:45Z] phase=sweep-entropy-t2-p90-replay step=44/80 eta=0m49s acceptance=0.2874\n[heartbeat 03:04:15Z] phase=sweep-entropy-t2-p90-replay step=75/80 eta=0m06s acceptance=0.279\n[heartbeat 03:04:18Z] phase=sweep-entropy-t2-p90-replay step=80/80 eta=0m00s acceptance=0.2806\n[heartbeat 03:04:18Z] phase=sweep policy=entropy-t2 percentile=90 threshold=3.703 cost=0.525 mean_k=5.368\n[heartbeat 03:04:18Z] phase=sweep-logistic-t2-p10-replay step=0/80\n[heartbeat 03:04:49Z] phase=sweep-logistic-t2-p10-replay step=24/80 eta=1m11s acceptance=0.2666\n[heartbeat 03:05:19Z] phase=sweep-logistic-t2-p10-replay step=45/80 eta=0m47s acceptance=0.2902\n[heartbeat 03:05:49Z] phase=sweep-logistic-t2-p10-replay step=78/80 eta=0m02s acceptance=0.2817\n[heartbeat 03:05:51Z] phase=sweep-logistic-t2-p10-replay step=80/80 eta=0m00s acceptance=0.2824\n[heartbeat 03:05:51Z] phase=sweep policy=logistic-t2 percentile=10 threshold=0.2124 cost=0.5229 mean_k=5.368\n[heartbeat 03:05:51Z] phase=sweep-logistic-t2-p30-replay step=0/80\n[heartbeat 03:06:21Z] phase=sweep-logistic-t2-p30-replay step=35/80 eta=0m38s acceptance=0.4383\n[heartbeat 03:06:51Z] phase=sweep-logistic-t2-p30-replay step=80/80 eta=0m00s acceptance=0.4354\n[heartbeat 03:06:51Z] phase=sweep policy=logistic-t2 percentile=30 threshold=0.4355 cost=0.5032 mean_k=3.099\n[heartbeat 03:06:51Z] phase=sweep-logistic-t2-p50-replay step=0/80\n[heartbeat 03:07:21Z] phase=sweep-logistic-t2-p50-replay step=46/80 eta=0m22s acceptance=0.5653\n[heartbeat 03:07:37Z] phase=sweep-logistic-t2-p50-replay step=80/80 eta=0m00s acceptance=0.5505\n[heartbeat 03:07:37Z] phase=sweep policy=logistic-t2 percentile=50 threshold=0.7382 cost=0.5267 mean_k=2.046\n[heartbeat 03:07:37Z] phase=sweep-logistic-t2-p70-replay step=0/80\n[heartbeat 03:08:07Z] phase=sweep-logistic-t2-p70-replay step=55/80 eta=0m13s acceptance=0.6148\n[heartbeat 03:08:16Z] phase=sweep-logistic-t2-p70-replay step=80/80 eta=0m00s acceptance=0.6094\n[heartbeat 03:08:16Z] phase=sweep policy=logistic-t2 percentile=70 threshold=0.9117 cost=0.5762 mean_k=1.448\n[heartbeat 03:08:16Z] phase=sweep-logistic-t2-p90-replay step=0/80\n[heartbeat 03:08:47Z] phase=sweep-logistic-t2-p90-replay step=64/80 eta=0m07s acceptance=0.6176\n[heartbeat 03:08:52Z] phase=sweep-logistic-t2-p90-replay step=80/80 eta=0m00s acceptance=0.6147\n[heartbeat 03:08:52Z] phase=sweep policy=logistic-t2 percentile=90 threshold=0.9441 cost=0.6343 mean_k=1.103\n[heartbeat 03:08:52Z] phase=T2-k3-m1-replay step=0/320\n[heartbeat 03:09:23Z] phase=T2-k3-m1-replay step=66/320 eta=1m55s acceptance=0.3627\n[heartbeat 03:09:53Z] phase=T2-k3-m1-replay step=106/320 eta=2m01s acceptance=0.3448\n[heartbeat 03:10:23Z] phase=T2-k3-m1-replay step=138/320 eta=1m59s acceptance=0.3241\n[heartbeat 03:10:54Z] phase=T2-k3-m1-replay step=170/320 eta=1m47s acceptance=0.3148\n[heartbeat 03:11:24Z] phase=T2-k3-m1-replay step=223/320 eta=1m05s acceptance=0.3098\n[heartbeat 03:11:54Z] phase=T2-k3-m1-replay step=298/320 eta=0m13s acceptance=0.3157\n[heartbeat 03:12:02Z] phase=T2-k3-m1-replay step=320/320 eta=0m00s acceptance=0.318\n[heartbeat 03:12:02Z] phase=result arm=T2-k3-m1 acceptance=0.318 mean_k=2.95 tokens_per_round=1.939 cost=0.5791 cache_share=0.279\n[heartbeat 03:12:02Z] phase=T2-logistic-m1-replay step=0/320\n[heartbeat 03:12:33Z] phase=T2-logistic-m1-replay step=55/320 eta=2m28s acceptance=0.2525\n[heartbeat 03:13:03Z] phase=T2-logistic-m1-replay step=95/320 eta=2m24s acceptance=0.2582\n[heartbeat 03:13:33Z] phase=T2-logistic-m1-replay step=129/320 eta=2m14s acceptance=0.2585\n[heartbeat 03:14:03Z] phase=T2-logistic-m1-replay step=158/320 eta=2m04s acceptance=0.2547\n[heartbeat 03:14:33Z] phase=T2-logistic-m1-replay step=210/320 eta=1m19s acceptance=0.2579\n[heartbeat 03:15:04Z] phase=T2-logistic-m1-replay step=277/320 eta=0m28s acceptance=0.2645\n[heartbeat 03:15:20Z] phase=T2-logistic-m1-replay step=320/320 eta=0m00s acceptance=0.268\n[heartbeat 03:15:20Z] phase=result arm=T2-logistic-m1 acceptance=0.268 mean_k=2.822 tokens_per_round=2.082 cost=0.5404 cache_share=0.2317\n[heartbeat 03:15:20Z] phase=T2-logistic-replay step=0/320\n[heartbeat 03:15:50Z] phase=T2-logistic-replay step=46/320 eta=3m00s acceptance=0.3918\n[heartbeat 03:16:21Z] phase=T2-logistic-replay step=85/320 eta=2m47s acceptance=0.4094\n[heartbeat 03:16:51Z] phase=T2-logistic-replay step=117/320 eta=2m37s acceptance=0.4248\n[heartbeat 03:17:21Z] phase=T2-logistic-replay step=146/320 eta=2m24s acceptance=0.4222\n[heartbeat 03:17:51Z] phase=T2-logistic-replay step=183/320 eta=1m53s acceptance=0.4218\n[heartbeat 03:18:21Z] phase=T2-logistic-replay step=250/320 eta=0m50s acceptance=0.4213\n[heartbeat 03:18:51Z] phase=T2-logistic-replay step=311/320 eta=0m06s acceptance=0.4218\n[heartbeat 03:18:55Z] phase=T2-logistic-replay step=320/320 eta=0m00s acceptance=0.4216\n[heartbeat 03:18:55Z] phase=result arm=T2-logistic acceptance=0.4216 mean_k=3.024 tokens_per_round=2.27 cost=0.5178 cache_share=0\n[heartbeat 03:18:55Z] phase=T2-entropy-replay step=0/320\n[heartbeat 03:19:26Z] phase=T2-entropy-replay step=43/320 eta=3m19s acceptance=0.3549\n[heartbeat 03:19:56Z] phase=T2-entropy-replay step=80/320 eta=3m03s acceptance=0.3658\n[heartbeat 03:20:27Z] phase=T2-entropy-replay step=112/320 eta=2m50s acceptance=0.3933\n[heartbeat 03:20:57Z] phase=T2-entropy-replay step=143/320 eta=2m31s acceptance=0.402\n[heartbeat 03:21:27Z] phase=T2-entropy-replay step=178/320 eta=2m01s acceptance=0.4068\n[heartbeat 03:21:57Z] phase=T2-entropy-replay step=246/320 eta=0m54s acceptance=0.4089\n[heartbeat 03:22:27Z] phase=T2-entropy-replay step=309/320 eta=0m07s acceptance=0.4133\n[heartbeat 03:22:32Z] phase=T2-entropy-replay step=320/320 eta=0m00s acceptance=0.4132\n[heartbeat 03:22:32Z] phase=result arm=T2-entropy acceptance=0.4132 mean_k=3.056 tokens_per_round=2.256 cost=0.5218 cache_share=0\n[heartbeat 03:22:32Z] phase=T0-b1-m1-entropy-replay step=0/320\n[heartbeat 03:23:02Z] phase=T0-b1-m1-entropy-replay step=62/320 eta=2m06s acceptance=0.2136\n[heartbeat 03:23:33Z] phase=T0-b1-m1-entropy-replay step=109/320 eta=1m57s acceptance=0.2026\n[heartbeat 03:24:03Z] phase=T0-b1-m1-entropy-replay step=148/320 eta=1m46s acceptance=0.1932\n[heartbeat 03:24:34Z] phase=T0-b1-m1-entropy-replay step=205/320 eta=1m08s acceptance=0.2031\n[heartbeat 03:25:04Z] phase=T0-b1-m1-entropy-replay step=281/320 eta=0m21s acceptance=0.2203\n[heartbeat 03:25:17Z] phase=T0-b1-m1-entropy-replay step=320/320 eta=0m00s acceptance=0.225\n[heartbeat 03:25:17Z] phase=result arm=T0-b1-m1-entropy acceptance=0.225 mean_k=1.862 tokens_per_round=1.742 cost=0.6207 cache_share=0.2353\n\nSubmission status: complete\n"
+}

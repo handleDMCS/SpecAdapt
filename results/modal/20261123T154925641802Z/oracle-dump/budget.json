@@ -1,0 +1,102 @@
+{
+  "run_id": "20261123T154925641802Z",
+  "reserved_usd": "7.65121600",
+  "startup_reserve_usd": "0.25",
+  "max_usd": "8.00",
+  "job_reserves_usd": {
+    "vicuna_7b/test": "1.69611200",
+    "qwen_7b/test": "1.69611200",
+    "vicuna_7b/train": "2.65981200",
+    "qwen_7b/train": "1.34918000"
+  },
+  "deadline_unix": 1795477756.188603,
+  "splits_sha256": "a3d87079ba47e634920b159a7b56e3113f525857ff1f629f98f9828e73933bd8",
+  "git_sha": "640c25f5ce04a58e2848b71c96f0b5423e986f2f",
+  "recorder_sha256": "3a98e29cfafcc28ae62425006ebe81ea1ca56f0555988f8946452405e1b8edb2",
+  "models": {
+    "vicuna_7b": {
+      "key": "vicuna_7b",
+      "repo": "lmsys/vicuna-7b-v1.5",
+      "revision": "3321f76e3f527bd14065daf69dad9344000a201d",
+      "files": [
+        "README.md",
+        "config.json",
+        "generation_config.json",
+        "pytorch_model-00001-of-00002.bin",
+        "pytorch_model-00002-of-00002.bin",
+        "pytorch_model.bin.index.json",
+        "special_tokens_map.json",
+        "tokenizer.model",
+        "tokenizer_config.json"
+      ]
+    },
+    "qwen_7b": {
+      "key": "qwen_7b",
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "config.json",
+        "generation_config.json",
+        "merges.txt",
+        "model-00001-of-00004.safetensors",
+        "model-00002-of-00004.safetensors",
+        "model-00003-of-00004.safetensors",
+        "model-00004-of-00004.safetensors",
+        "model.safetensors.index.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json"
+      ]
+    }
+  },
+  "datasets": [
+    {
+      "key": "gsm8k",
+      "repo": "openai/gsm8k",
+      "revision": "a05f38c23a0e9ab0b71de8a2b4947e20f74f68f7",
+      "files": [
+        "main/train/0000.parquet",
+        "main/test/0000.parquet"
+      ]
+    },
+    {
+      "key": "humaneval",
+      "repo": "openai/openai_humaneval",
+      "revision": "c4dedfa884e8add4c679789be33fe7147d318ca2",
+      "files": [
+        "openai_humaneval/test/0000.parquet"
+      ]
+    },
+    {
+      "key": "mbpp",
+      "repo": "google-research-datasets/mbpp",
+      "revision": "f7f18be5a72d664e3884261303eb5b7f01dd10c2",
+      "files": [
+        "full/prompt/0000.parquet",
+        "full/test/0000.parquet",
+        "full/train/0000.parquet",
+        "full/validation/0000.parquet"
+      ]
+    },
+    {
+      "key": "alpaca",
+      "repo": "tatsu-lab/alpaca",
+      "revision": "3c2d40e7db7d37f75b9cfd5b2685762a1c3c9ae8",
+      "files": [
+        "default/train/0000.parquet"
+      ]
+    },
+    {
+      "key": "xsum",
+      "repo": "EdinburghNLP/xsum",
+      "revision": "03339c27cd655c3369346bacb533293f222a9d42",
+      "files": [
+        "default/test/0000.parquet",
+        "default/train/0000.parquet",
+        "default/validation/0000.parquet"
+      ]
+    }
+  ]
+}

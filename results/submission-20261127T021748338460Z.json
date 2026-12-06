@@ -1,0 +1,1448 @@
+{
+  "schema_version": 2,
+  "timestamp": "20261127T021748338460Z",
+  "scripts": [
+    "training/kaggle/k_policy.py"
+  ],
+  "script_sha256": {
+    "training/kaggle/k_policy.py": "d078cc32c6ae8fc2876b7dbfc284bcc0aae9560eaba84dea92e4e5c65e0177c0"
+  },
+  "cache_owner": "dungg1810",
+  "git_sha": "4bb505ec65b5d580a8890e0e3895e415578418a0",
+  "git_dirty": false,
+  "job": "training/jobs/p4-k.toml",
+  "status": "complete",
+  "error": null,
+  "elapsed_seconds": 14944.119,
+  "artifacts": {
+    "artifacts/arm-B1-k3.json": {
+      "bytes": 86710,
+      "sha256": "c5e186f18b6a6ac139f445931c2256b0882f2444b26bd8ac1e564d8d729348d1"
+    },
+    "artifacts/arm-T0-b1-m1-entropy.json": {
+      "bytes": 176107,
+      "sha256": "b5ee4b4bf975a0ffd2a8c97454db75581f645931a0cf201c4674fd0e025259fc"
+    },
+    "artifacts/arm-T2-entropy.json": {
+      "bytes": 86768,
+      "sha256": "0becdc1cd1834648d4bc0bc74f3612afa4c16a7fe72264c30fb9bb297e996a34"
+    },
+    "artifacts/arm-T2-k3-m1.json": {
+      "bytes": 212149,
+      "sha256": "5f27187973ceb5d42e073b1f739c8a04721771e683564f7b257f27e62d0c2a67"
+    },
+    "artifacts/arm-T2-k3.json": {
+      "bytes": 86779,
+      "sha256": "a759e2ad40f863d756005ac145489ea9d0e41636bfc08e98e6221dbdbd2758bc"
+    },
+    "artifacts/arm-T2-logistic-m1.json": {
+      "bytes": 185373,
+      "sha256": "0e8c4ad10584209dce8ee0db349b093c72e831fa2ee819cdd8a82dc14c779a2f"
+    },
+    "artifacts/arm-T2-logistic.json": {
+      "bytes": 86759,
+      "sha256": "621c69fbc6c25c12259b55822850b7773b96c58d841bfbdfe29ef4007d6ed35d"
+    },
+    "artifacts/labels-b1-fit.json.gz": {
+      "bytes": 176495,
+      "sha256": "32adc5b3b7ae7460d3ab14d6b9605152644624927fb5125520ab766db8b74643"
+    },
+    "artifacts/labels-fit.json.gz": {
+      "bytes": 1471227,
+      "sha256": "084f78f791cdc59970925572dea8e80deed4ce93bb8adf41f6f89175ef5bc224"
+    },
+    "artifacts/labels-val.json.gz": {
+      "bytes": 666245,
+      "sha256": "f0be3422ae02e3b95e314fdd98e8d029a6866be5d7b397002407c462b9b26f62"
+    },
+    "artifacts/logistic-weights.json": {
+      "bytes": 451,
+      "sha256": "8e56f48c2b97c1af1c84fafa0ae44e0197596b8ccc57cd572fd54cc7faadb53f"
+    },
+    "artifacts/policy-entropy-b1-m1.json": {
+      "bytes": 74,
+      "sha256": "c85896a53ee90f5674e4fb0b402461c04b63bcc770291c89201da5b773369f73"
+    },
+    "artifacts/policy-entropy-t2.json": {
+      "bytes": 73,
+      "sha256": "ffe13ae7bc9c0231083ef300b3e8091acd8469e24b77a6d72216ba57b3640d48"
+    },
+    "artifacts/policy-logistic-t2.json": {
+      "bytes": 589,
+      "sha256": "1a547525efee6564599f26d9f2e8bcdd802a555f3fe5653a03789e4e9f29369c"
+    }
+  },
+  "outputs": {
+    "summary.json": {
+      "verdict": "pass",
+      "pair": "P4",
+      "k": 3,
+      "k_max": 8,
+      "cost_ratio": 0.2315,
+      "max_new_tokens": 256,
+      "seed_cache": false,
+      "provenance": {
+        "git_sha": "4bb505ec65b5d580a8890e0e3895e415578418a0",
+        "git_dirty": false,
+        "timestamp": "20261127T021748338460Z",
+        "replay_gpu": "Tesla T4",
+        "torch": "2.10.0+cu128",
+        "draft_revision": "aca9b687d1425f863dcf5de9a4c96e3fe36266dd",
+        "target_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+        "t2_sha256": "fa56c53f141833ca04eeb4c1a2ac6d2a6a6a03c145791b10625af5fa462b740d",
+        "inputs_sha256": "133e54e7fda48d97788a4af6bf82c389fc8ee709cacce06733366fd4c91fac68"
+      },
+      "job": {
+        "pair": "P4",
+        "t2_sha256": "fa56c53f141833ca04eeb4c1a2ac6d2a6a6a03c145791b10625af5fa462b740d",
+        "cost_ratio": 0.2315,
+        "same_tokenizer": false,
+        "k": 3,
+        "k_max": 8,
+        "cache_k": 8,
+        "fit_prompts_per_task": 180,
+        "b1_fit_prompts_per_task": 20,
+        "sweep_prompts_per_task": 20,
+        "percentiles": [
+          10,
+          30,
+          50,
+          70,
+          90
+        ],
+        "l2": 1.0,
+        "seed": 42,
+        "max_minutes": 480,
+        "preflight_minutes": 5,
+        "gate": {
+          "b1_accepted": 21411,
+          "b1_proposed": 89483,
+          "t2_acceptance": 0.4047564305216267,
+          "t2_tolerance_pp": 0.1
+        }
+      },
+      "arms": {
+        "B1-k3": {
+          "accepted": 21411,
+          "proposed": 89483,
+          "rounds": 32725,
+          "generated_tokens": 54075,
+          "draft_steps": 98032,
+          "cache_rounds": 0,
+          "draft_tokens": 98175,
+          "acceptance": 0.23927449906686185,
+          "tokens_per_round": 1.6524064171122994,
+          "modeled_cost_per_token": 1.0248619140083217,
+          "cache_round_share": 0.0,
+          "draft_steps_per_token": 1.8128895053166898,
+          "mean_k": 3.0,
+          "per_task": {
+            "math": {
+              "accepted": 8001,
+              "proposed": 29205,
+              "rounds": 10463,
+              "generated_tokens": 18446,
+              "draft_steps": 31356,
+              "cache_rounds": 0,
+              "draft_tokens": 31389,
+              "acceptance": 0.273959938366718,
+              "tokens_per_round": 1.7629742903564942,
+              "modeled_cost_per_token": 0.9607456359102244,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.699880732950233,
+              "mean_k": 3.0,
+              "cost_vs_b1_k3": 1.0
+            },
+            "code": {
+              "accepted": 7123,
+              "proposed": 33685,
+              "rounds": 12308,
+              "generated_tokens": 19405,
+              "draft_steps": 36881,
+              "cache_rounds": 0,
+              "draft_tokens": 36924,
+              "acceptance": 0.21145910642719312,
+              "tokens_per_round": 1.5766168345791356,
+              "modeled_cost_per_token": 1.0742567121875806,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.9005926307652667,
+              "mean_k": 3.0,
+              "cost_vs_b1_k3": 1.0
+            },
+            "instruction": {
+              "accepted": 4896,
+              "proposed": 20205,
+              "rounds": 7528,
+              "generated_tokens": 12407,
+              "draft_steps": 22539,
+              "cache_rounds": 0,
+              "draft_tokens": 22584,
+              "acceptance": 0.2423162583518931,
+              "tokens_per_round": 1.6481137088204039,
+              "modeled_cost_per_token": 1.027305432417184,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.8166357701297655,
+              "mean_k": 3.0,
+              "cost_vs_b1_k3": 1.0
+            },
+            "summarization": {
+              "accepted": 1391,
+              "proposed": 6388,
+              "rounds": 2426,
+              "generated_tokens": 3817,
+              "draft_steps": 7256,
+              "cache_rounds": 0,
+              "draft_tokens": 7278,
+              "acceptance": 0.21775203506574828,
+              "tokens_per_round": 1.5733718054410553,
+              "modeled_cost_per_token": 1.0756520827875296,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.9009693476552265,
+              "mean_k": 3.0,
+              "cost_vs_b1_k3": 1.0
+            }
+          },
+          "prompts": 320,
+          "cost_vs_b1_k3": 1.0
+        },
+        "T0-b1-m1-entropy": {
+          "accepted": 19144,
+          "proposed": 81530,
+          "rounds": 34985,
+          "generated_tokens": 54075,
+          "draft_steps": 29283,
+          "cache_rounds": 6666,
+          "draft_tokens": 29286,
+          "acceptance": 0.2348092726603704,
+          "tokens_per_round": 1.5456624267543233,
+          "modeled_cost_per_token": 0.7723349884419787,
+          "cache_round_share": 0.19053880234386167,
+          "draft_steps_per_token": 0.5415256588072122,
+          "mean_k": 1.0341466859705497,
+          "per_task": {
+            "math": {
+              "accepted": 7657,
+              "proposed": 33494,
+              "rounds": 10809,
+              "generated_tokens": 18446,
+              "draft_steps": 7869,
+              "cache_rounds": 3259,
+              "draft_tokens": 7869,
+              "acceptance": 0.22860810891502956,
+              "tokens_per_round": 1.7065408455916367,
+              "modeled_cost_per_token": 0.6847378022335466,
+              "cache_round_share": 0.3015080025904339,
+              "draft_steps_per_token": 0.42659655209801584,
+              "mean_k": 1.042251655629139,
+              "cost_vs_b1_k3": 0.7127149753689134
+            },
+            "code": {
+              "accepted": 6298,
+              "proposed": 27349,
+              "rounds": 13130,
+              "generated_tokens": 19405,
+              "draft_steps": 11256,
+              "cache_rounds": 2063,
+              "draft_tokens": 11256,
+              "acceptance": 0.23028264287542505,
+              "tokens_per_round": 1.477913175932978,
+              "modeled_cost_per_token": 0.8109128575109508,
+              "cache_round_share": 0.1571210967250571,
+              "draft_steps_per_token": 0.5800566864210255,
+              "mean_k": 1.01707779886148,
+              "cost_vs_b1_k3": 0.7548594747522078
+            },
+            "instruction": {
+              "accepted": 3961,
+              "proposed": 14631,
+              "rounds": 8457,
+              "generated_tokens": 12407,
+              "draft_steps": 7924,
+              "cache_rounds": 865,
+              "draft_tokens": 7927,
+              "acceptance": 0.2707265395393343,
+              "tokens_per_round": 1.4670687004848055,
+              "modeled_cost_per_token": 0.8294838397678731,
+              "cache_round_share": 0.10228213314414095,
+              "draft_steps_per_token": 0.6386717175787862,
+              "mean_k": 1.0441253951527925,
+              "cost_vs_b1_k3": 0.8074364386608476
+            },
+            "summarization": {
+              "accepted": 1228,
+              "proposed": 6056,
+              "rounds": 2589,
+              "generated_tokens": 3817,
+              "draft_steps": 2234,
+              "cache_rounds": 479,
+              "draft_tokens": 2234,
+              "acceptance": 0.20277410832232498,
+              "tokens_per_round": 1.4743144071069911,
+              "modeled_cost_per_token": 0.8137728582656537,
+              "cache_round_share": 0.1850135187331016,
+              "draft_steps_per_token": 0.585276395074666,
+              "mean_k": 1.0587677725118483,
+              "cost_vs_b1_k3": 0.7565390996657382
+            }
+          },
+          "prompts": 320,
+          "policy": {
+            "kind": "entropy",
+            "threshold": 0.20917412042617797,
+            "k_max": 8
+          },
+          "cache": {
+            "by_match_length": {
+              "2": {
+                "rounds": 4398,
+                "proposed": 34446,
+                "accepted": 4958,
+                "acceptance": 0.14393543517389537
+              },
+              "3": {
+                "rounds": 1662,
+                "proposed": 13111,
+                "accepted": 2681,
+                "acceptance": 0.20448478376935397
+              },
+              "4": {
+                "rounds": 245,
+                "proposed": 1904,
+                "accepted": 426,
+                "acceptance": 0.22373949579831934
+              },
+              "5": {
+                "rounds": 72,
+                "proposed": 569,
+                "accepted": 120,
+                "acceptance": 0.210896309314587
+              },
+              "6": {
+                "rounds": 40,
+                "proposed": 313,
+                "accepted": 69,
+                "acceptance": 0.22044728434504793
+              },
+              "7": {
+                "rounds": 15,
+                "proposed": 103,
+                "accepted": 13,
+                "acceptance": 0.1262135922330097
+              },
+              "8": {
+                "rounds": 234,
+                "proposed": 1851,
+                "accepted": 947,
+                "acceptance": 0.5116153430578065
+              }
+            },
+            "draft_round_acceptance": 0.33968460301713815
+          },
+          "cost_vs_b1_k3": 0.7535990730900626
+        },
+        "T2-k3": {
+          "accepted": 28167,
+          "proposed": 69590,
+          "rounds": 25981,
+          "generated_tokens": 54075,
+          "draft_steps": 77582,
+          "cache_rounds": 0,
+          "draft_tokens": 77389,
+          "acceptance": 0.4047564305216267,
+          "tokens_per_round": 2.0813286632539163,
+          "modeled_cost_per_token": 0.812597928802589,
+          "cache_round_share": 0.0,
+          "draft_steps_per_token": 1.434711049468331,
+          "mean_k": 2.978676725299257,
+          "per_task": {
+            "math": {
+              "accepted": 10781,
+              "proposed": 21124,
+              "rounds": 7695,
+              "generated_tokens": 18446,
+              "draft_steps": 23001,
+              "cache_rounds": 0,
+              "draft_tokens": 23004,
+              "acceptance": 0.5103673546676766,
+              "tokens_per_round": 2.3971410006497726,
+              "modeled_cost_per_token": 0.7058295294372764,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.246937005312805,
+              "mean_k": 2.9894736842105263,
+              "cost_vs_b1_k3": 0.7346684731683045
+            },
+            "code": {
+              "accepted": 10523,
+              "proposed": 24013,
+              "rounds": 8910,
+              "generated_tokens": 19405,
+              "draft_steps": 26679,
+              "cache_rounds": 0,
+              "draft_tokens": 26669,
+              "acceptance": 0.4382209636446925,
+              "tokens_per_round": 2.1778900112233446,
+              "modeled_cost_per_token": 0.7774382118010822,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.3748518423086833,
+              "mean_k": 2.9931537598204265,
+              "cost_vs_b1_k3": 0.7236987239464698
+            },
+            "instruction": {
+              "accepted": 5300,
+              "proposed": 18598,
+              "rounds": 7122,
+              "generated_tokens": 12407,
+              "draft_steps": 21257,
+              "cache_rounds": 0,
+              "draft_tokens": 21203,
+              "acceptance": 0.2849768792343263,
+              "tokens_per_round": 1.7420668351586632,
+              "modeled_cost_per_token": 0.9706613605222859,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.7133070041105827,
+              "mean_k": 2.9771131704577365,
+              "cost_vs_b1_k3": 0.9448615084594479
+            },
+            "summarization": {
+              "accepted": 1563,
+              "proposed": 5855,
+              "rounds": 2254,
+              "generated_tokens": 3817,
+              "draft_steps": 6645,
+              "cache_rounds": 0,
+              "draft_tokens": 6513,
+              "acceptance": 0.26695132365499574,
+              "tokens_per_round": 1.6934338952972494,
+              "modeled_cost_per_token": 0.9935335341891538,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.7408959916164528,
+              "mean_k": 2.8895297249334515,
+              "cost_vs_b1_k3": 0.9236569612866204
+            }
+          },
+          "prompts": 320,
+          "cost_vs_b1_k3": 0.7928852830762826
+        },
+        "T2-k3-m1": {
+          "accepted": 27561,
+          "proposed": 72843,
+          "rounds": 26585,
+          "generated_tokens": 54075,
+          "draft_steps": 62238,
+          "cache_rounds": 5729,
+          "draft_tokens": 62040,
+          "acceptance": 0.37836168197355957,
+          "tokens_per_round": 2.0340417528681587,
+          "modeled_cost_per_token": 0.7580785390661119,
+          "cache_round_share": 0.21549746097423358,
+          "draft_steps_per_token": 1.1509570041608876,
+          "mean_k": 2.9746835443037973,
+          "per_task": {
+            "math": {
+              "accepted": 10392,
+              "proposed": 22927,
+              "rounds": 8082,
+              "generated_tokens": 18446,
+              "draft_steps": 15725,
+              "cache_rounds": 2817,
+              "draft_tokens": 15715,
+              "acceptance": 0.453264709730885,
+              "tokens_per_round": 2.2823558525117544,
+              "modeled_cost_per_token": 0.6354948227257942,
+              "cache_round_share": 0.34855233853006684,
+              "draft_steps_per_token": 0.8524883443565,
+              "mean_k": 2.9848053181386516,
+              "cost_vs_b1_k3": 0.6614600149848374
+            },
+            "code": {
+              "accepted": 10341,
+              "proposed": 24979,
+              "rounds": 9092,
+              "generated_tokens": 19405,
+              "draft_steps": 21895,
+              "cache_rounds": 1780,
+              "draft_tokens": 21874,
+              "acceptance": 0.4139877497097562,
+              "tokens_per_round": 2.134293884733832,
+              "modeled_cost_per_token": 0.7297445246070601,
+              "cache_round_share": 0.1957765068191817,
+              "draft_steps_per_token": 1.1283174439577428,
+              "mean_k": 2.9915207877461705,
+              "cost_vs_b1_k3": 0.6793018059166069
+            },
+            "instruction": {
+              "accepted": 5289,
+              "proposed": 18907,
+              "rounds": 7133,
+              "generated_tokens": 12407,
+              "draft_steps": 19098,
+              "cache_rounds": 734,
+              "draft_tokens": 19048,
+              "acceptance": 0.27973766329930716,
+              "tokens_per_round": 1.7393803448759289,
+              "modeled_cost_per_token": 0.9312635608930443,
+              "cache_round_share": 0.10290200476657788,
+              "draft_steps_per_token": 1.5392923349721932,
+              "mean_k": 2.9767151117362087,
+              "cost_vs_b1_k3": 0.9065108890759399
+            },
+            "summarization": {
+              "accepted": 1539,
+              "proposed": 6030,
+              "rounds": 2278,
+              "generated_tokens": 3817,
+              "draft_steps": 5520,
+              "cache_rounds": 398,
+              "draft_tokens": 5403,
+              "acceptance": 0.25522388059701495,
+              "tokens_per_round": 1.6755926251097455,
+              "modeled_cost_per_token": 0.9315902541262772,
+              "cache_round_share": 0.17471466198419666,
+              "draft_steps_per_token": 1.4461619072570082,
+              "mean_k": 2.873936170212766,
+              "cost_vs_b1_k3": 0.8660702368669996
+            }
+          },
+          "prompts": 320,
+          "cache": {
+            "by_match_length": {
+              "2": {
+                "rounds": 2575,
+                "proposed": 7691,
+                "accepted": 2290,
+                "acceptance": 0.29775061760499283
+              },
+              "3": {
+                "rounds": 1122,
+                "proposed": 3356,
+                "accepted": 1288,
+                "acceptance": 0.3837902264600715
+              },
+              "4": {
+                "rounds": 714,
+                "proposed": 2136,
+                "accepted": 833,
+                "acceptance": 0.3899812734082397
+              },
+              "5": {
+                "rounds": 268,
+                "proposed": 802,
+                "accepted": 379,
+                "acceptance": 0.47256857855361595
+              },
+              "6": {
+                "rounds": 278,
+                "proposed": 829,
+                "accepted": 376,
+                "acceptance": 0.45355850422195415
+              },
+              "7": {
+                "rounds": 192,
+                "proposed": 574,
+                "accepted": 301,
+                "acceptance": 0.524390243902439
+              },
+              "8": {
+                "rounds": 580,
+                "proposed": 1734,
+                "accepted": 1149,
+                "acceptance": 0.6626297577854672
+              }
+            },
+            "draft_round_acceptance": 0.3758905977997523
+          },
+          "cost_vs_b1_k3": 0.7396884679821915
+        },
+        "T2-entropy": {
+          "accepted": 26735,
+          "proposed": 47728,
+          "rounds": 27404,
+          "generated_tokens": 54075,
+          "draft_steps": 51081,
+          "cache_rounds": 0,
+          "draft_tokens": 51000,
+          "acceptance": 0.5601533690915186,
+          "tokens_per_round": 1.9732520799883229,
+          "modeled_cost_per_token": 0.7254600369856681,
+          "cache_round_share": 0.0,
+          "draft_steps_per_token": 0.9446324549237171,
+          "mean_k": 1.8610421836228288,
+          "per_task": {
+            "math": {
+              "accepted": 10429,
+              "proposed": 16778,
+              "rounds": 8043,
+              "generated_tokens": 18446,
+              "draft_steps": 17907,
+              "cache_rounds": 0,
+              "draft_tokens": 17901,
+              "acceptance": 0.6215877935391584,
+              "tokens_per_round": 2.2934228521695883,
+              "modeled_cost_per_token": 0.6607649625935161,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 0.9707795728071127,
+              "mean_k": 2.225662066393137,
+              "cost_vs_b1_k3": 0.6877626479848621
+            },
+            "code": {
+              "accepted": 10061,
+              "proposed": 16531,
+              "rounds": 9369,
+              "generated_tokens": 19405,
+              "draft_steps": 17882,
+              "cache_rounds": 0,
+              "draft_tokens": 17892,
+              "acceptance": 0.6086141189280745,
+              "tokens_per_round": 2.0711922296936707,
+              "modeled_cost_per_token": 0.696144447307395,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 0.9215150734346818,
+              "mean_k": 1.909702209414025,
+              "cost_vs_b1_k3": 0.6480242938299074
+            },
+            "instruction": {
+              "accepted": 4781,
+              "proposed": 10889,
+              "rounds": 7639,
+              "generated_tokens": 12407,
+              "draft_steps": 11498,
+              "cache_rounds": 0,
+              "draft_tokens": 11485,
+              "acceptance": 0.43906694829644594,
+              "tokens_per_round": 1.624165466684121,
+              "modeled_cost_per_token": 0.8302399451922302,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 0.9267349077133876,
+              "mean_k": 1.5034690404503208,
+              "cost_vs_b1_k3": 0.8081724470576669
+            },
+            "summarization": {
+              "accepted": 1464,
+              "proposed": 3530,
+              "rounds": 2353,
+              "generated_tokens": 3817,
+              "draft_steps": 3794,
+              "cache_rounds": 0,
+              "draft_tokens": 3722,
+              "acceptance": 0.41473087818696885,
+              "tokens_per_round": 1.6221844453888652,
+              "modeled_cost_per_token": 0.8465577678805345,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 0.9939743253864292,
+              "mean_k": 1.5818104547386316,
+              "cost_vs_b1_k3": 0.7870182017281071
+            }
+          },
+          "prompts": 320,
+          "policy": {
+            "kind": "entropy",
+            "threshold": 0.5895915925502777,
+            "k_max": 8
+          },
+          "cost_vs_b1_k3": 0.7078612514229673
+        },
+        "T2-logistic": {
+          "accepted": 26654,
+          "proposed": 47521,
+          "rounds": 27486,
+          "generated_tokens": 54075,
+          "draft_steps": 51000,
+          "cache_rounds": 0,
+          "draft_tokens": 50926,
+          "acceptance": 0.5608888701837083,
+          "tokens_per_round": 1.9673652041039074,
+          "modeled_cost_per_token": 0.726629680998613,
+          "cache_round_share": 0.0,
+          "draft_steps_per_token": 0.9431345353675451,
+          "mean_k": 1.8527977879647821,
+          "per_task": {
+            "math": {
+              "accepted": 10379,
+              "proposed": 16567,
+              "rounds": 8094,
+              "generated_tokens": 18446,
+              "draft_steps": 17784,
+              "cache_rounds": 0,
+              "draft_tokens": 17775,
+              "acceptance": 0.626486388603851,
+              "tokens_per_round": 2.27897207808253,
+              "modeled_cost_per_token": 0.6619861216523907,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 0.9641114604792367,
+              "mean_k": 2.1960711638250556,
+              "cost_vs_b1_k3": 0.6890337014387948
+            },
+            "code": {
+              "accepted": 10071,
+              "proposed": 16584,
+              "rounds": 9359,
+              "generated_tokens": 19405,
+              "draft_steps": 17979,
+              "cache_rounds": 0,
+              "draft_tokens": 17992,
+              "acceptance": 0.6072720694645442,
+              "tokens_per_round": 2.073405278341703,
+              "modeled_cost_per_token": 0.6967863179592889,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 0.9265137851069312,
+              "mean_k": 1.9224276097873705,
+              "cost_vs_b1_k3": 0.6486217959396097
+            },
+            "instruction": {
+              "accepted": 4745,
+              "proposed": 10867,
+              "rounds": 7675,
+              "generated_tokens": 12407,
+              "draft_steps": 11475,
+              "cache_rounds": 0,
+              "draft_tokens": 11467,
+              "acceptance": 0.4366430477592712,
+              "tokens_per_round": 1.6165472312703584,
+              "modeled_cost_per_token": 0.8327123801080035,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 0.924881115499315,
+              "mean_k": 1.4940716612377851,
+              "cost_vs_b1_k3": 0.8105791654860469
+            },
+            "summarization": {
+              "accepted": 1459,
+              "proposed": 3503,
+              "rounds": 2358,
+              "generated_tokens": 3817,
+              "draft_steps": 3762,
+              "cache_rounds": 0,
+              "draft_tokens": 3692,
+              "acceptance": 0.41650014273479874,
+              "tokens_per_round": 1.6187446988973706,
+              "modeled_cost_per_token": 0.845926905947079,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 0.9855907780979827,
+              "mean_k": 1.5657336726039015,
+              "cost_vs_b1_k3": 0.7864317091776343
+            }
+          },
+          "prompts": 320,
+          "policy": {
+            "kind": "logistic",
+            "threshold": 0.9065683885570863,
+            "k_max": 8
+          },
+          "cost_vs_b1_k3": 0.7090025212827968
+        },
+        "T2-logistic-m1": {
+          "accepted": 26702,
+          "proposed": 76715,
+          "rounds": 27441,
+          "generated_tokens": 54075,
+          "draft_steps": 38779,
+          "cache_rounds": 5161,
+          "draft_tokens": 38669,
+          "acceptance": 0.3480675226487649,
+          "tokens_per_round": 1.9705914507488793,
+          "modeled_cost_per_token": 0.6734782894128525,
+          "cache_round_share": 0.188076236288765,
+          "draft_steps_per_token": 0.7171336107258437,
+          "mean_k": 1.735592459605027,
+          "per_task": {
+            "math": {
+              "accepted": 10311,
+              "proposed": 30753,
+              "rounds": 8162,
+              "generated_tokens": 18446,
+              "draft_steps": 11764,
+              "cache_rounds": 2510,
+              "draft_tokens": 11742,
+              "acceptance": 0.3352843625012194,
+              "tokens_per_round": 2.2599852977211468,
+              "modeled_cost_per_token": 0.590120676569446,
+              "cache_round_share": 0.307522666013232,
+              "draft_steps_per_token": 0.6377534424807546,
+              "mean_k": 2.0774946921443735,
+              "cost_vs_b1_k3": 0.6142319616267182
+            },
+            "code": {
+              "accepted": 10086,
+              "proposed": 25389,
+              "rounds": 9347,
+              "generated_tokens": 19405,
+              "draft_steps": 14130,
+              "cache_rounds": 1583,
+              "draft_tokens": 14129,
+              "acceptance": 0.39725865532317145,
+              "tokens_per_round": 2.0760671873328342,
+              "modeled_cost_per_token": 0.6502496779180624,
+              "cache_round_share": 0.16935915266930565,
+              "draft_steps_per_token": 0.7281628446276733,
+              "mean_k": 1.8198093766099948,
+              "cost_vs_b1_k3": 0.6053019455600288
+            },
+            "instruction": {
+              "accepted": 4844,
+              "proposed": 14725,
+              "rounds": 7576,
+              "generated_tokens": 12407,
+              "draft_steps": 9915,
+              "cache_rounds": 683,
+              "draft_tokens": 9893,
+              "acceptance": 0.3289643463497453,
+              "tokens_per_round": 1.6376715945089757,
+              "modeled_cost_per_token": 0.7956252518739422,
+              "cache_round_share": 0.09015311510031679,
+              "draft_steps_per_token": 0.799145643588297,
+              "mean_k": 1.4352241404323227,
+              "cost_vs_b1_k3": 0.7744778006302243
+            },
+            "summarization": {
+              "accepted": 1461,
+              "proposed": 5848,
+              "rounds": 2356,
+              "generated_tokens": 3817,
+              "draft_steps": 2970,
+              "cache_rounds": 385,
+              "draft_tokens": 2905,
+              "acceptance": 0.24982900136798905,
+              "tokens_per_round": 1.6201188455008488,
+              "modeled_cost_per_token": 0.7973683521089862,
+              "cache_round_share": 0.16341256366723259,
+              "draft_steps_per_token": 0.7780979827089337,
+              "mean_k": 1.473871131405378,
+              "cost_vs_b1_k3": 0.7412883448732075
+            }
+          },
+          "prompts": 320,
+          "policy": {
+            "kind": "logistic",
+            "threshold": 0.9065683885570863,
+            "k_max": 8
+          },
+          "cache": {
+            "by_match_length": {
+              "2": {
+                "rounds": 3095,
+                "proposed": 24252,
+                "accepted": 3456,
+                "acceptance": 0.1425037110341415
+              },
+              "3": {
+                "rounds": 1200,
+                "proposed": 9475,
+                "accepted": 1760,
+                "acceptance": 0.18575197889182057
+              },
+              "4": {
+                "rounds": 375,
+                "proposed": 2944,
+                "accepted": 729,
+                "acceptance": 0.24762228260869565
+              },
+              "5": {
+                "rounds": 149,
+                "proposed": 1181,
+                "accepted": 283,
+                "acceptance": 0.23962743437764605
+              },
+              "6": {
+                "rounds": 70,
+                "proposed": 554,
+                "accepted": 157,
+                "acceptance": 0.2833935018050541
+              },
+              "7": {
+                "rounds": 37,
+                "proposed": 274,
+                "accepted": 78,
+                "acceptance": 0.2846715328467153
+              },
+              "8": {
+                "rounds": 235,
+                "proposed": 1857,
+                "accepted": 923,
+                "acceptance": 0.4970382337102854
+              }
+            },
+            "draft_round_acceptance": 0.5339156393388247
+          },
+          "cost_vs_b1_k3": 0.6571405183541477
+        }
+      },
+      "sweeps": {
+        "entropy-b1-m1": {
+          "drafter": "B1",
+          "mode": "m1",
+          "kind": "entropy",
+          "thresholds_from": "b1-fit",
+          "points": [
+            {
+              "percentile": 10,
+              "threshold": 0.20917412042617797,
+              "acceptance": 0.23177938279711097,
+              "mean_k": 1.0357142857142858,
+              "tokens_per_round": 1.544076708939066,
+              "modeled_cost_per_token": 0.7727074318910256
+            },
+            {
+              "percentile": 30,
+              "threshold": 1.3879947662353518,
+              "acceptance": 0.2461947751755419,
+              "mean_k": 1.2918140144073347,
+              "tokens_per_round": 1.6015399422521654,
+              "modeled_cost_per_token": 0.7766300747863247
+            },
+            {
+              "percentile": 50,
+              "threshold": 2.537194848060608,
+              "acceptance": 0.23818375983862675,
+              "mean_k": 1.9398496240601504,
+              "tokens_per_round": 1.6684491978609626,
+              "modeled_cost_per_token": 0.822279747596154
+            },
+            {
+              "percentile": 70,
+              "threshold": 3.7909215450286866,
+              "acceptance": 0.2012624042205753,
+              "mean_k": 3.2700982427009824,
+              "tokens_per_round": 1.743828598043782,
+              "modeled_cost_per_token": 0.9386940438034189
+            },
+            {
+              "percentile": 90,
+              "threshold": 5.3352818965911855,
+              "acceptance": 0.1407943003753101,
+              "mean_k": 5.96917663617171,
+              "tokens_per_round": 1.791601866251944,
+              "modeled_cost_per_token": 1.2137208533653845
+            }
+          ],
+          "chosen": {
+            "percentile": 10,
+            "threshold": 0.20917412042617797,
+            "acceptance": 0.23177938279711097,
+            "mean_k": 1.0357142857142858,
+            "tokens_per_round": 1.544076708939066,
+            "modeled_cost_per_token": 0.7727074318910256
+          }
+        },
+        "entropy-t2": {
+          "drafter": "T2",
+          "mode": "baseline",
+          "kind": "entropy",
+          "thresholds_from": "fit",
+          "points": [
+            {
+              "percentile": 10,
+              "threshold": 0.006400821357965469,
+              "acceptance": 0.5263364394310937,
+              "mean_k": 1.0586034912718205,
+              "tokens_per_round": 1.5561097256857854,
+              "modeled_cost_per_token": 0.8003932291666667
+            },
+            {
+              "percentile": 30,
+              "threshold": 0.1253287598490715,
+              "acceptance": 0.5568292899671199,
+              "mean_k": 1.32974335472044,
+              "tokens_per_round": 1.7158570119156737,
+              "modeled_cost_per_token": 0.7623445846688034
+            },
+            {
+              "percentile": 50,
+              "threshold": 0.5895915925502777,
+              "acceptance": 0.55998779650675,
+              "mean_k": 1.823798328108673,
+              "tokens_per_round": 1.9561128526645768,
+              "modeled_cost_per_token": 0.7271671340811966
+            },
+            {
+              "percentile": 70,
+              "threshold": 1.332269060611725,
+              "acceptance": 0.4737053622689172,
+              "mean_k": 2.848273818343458,
+              "tokens_per_round": 2.2189954067269224,
+              "modeled_cost_per_token": 0.7482530715811966
+            },
+            {
+              "percentile": 90,
+              "threshold": 2.6703451633453374,
+              "acceptance": 0.3202059109399186,
+              "mean_k": 5.170923379174853,
+              "tokens_per_round": 2.4518664047151275,
+              "modeled_cost_per_token": 0.8974558961004274
+            }
+          ],
+          "chosen": {
+            "percentile": 50,
+            "threshold": 0.5895915925502777,
+            "acceptance": 0.55998779650675,
+            "mean_k": 1.823798328108673,
+            "tokens_per_round": 1.9561128526645768,
+            "modeled_cost_per_token": 0.7271671340811966
+          }
+        },
+        "logistic-t2": {
+          "drafter": "T2",
+          "mode": "baseline",
+          "kind": "logistic",
+          "thresholds_from": "fit",
+          "points": [
+            {
+              "percentile": 10,
+              "threshold": 0.2999247867637009,
+              "acceptance": 0.32111812443642923,
+              "mean_k": 5.18672131147541,
+              "tokens_per_round": 2.455081967213115,
+              "modeled_cost_per_token": 0.8977409855769231
+            },
+            {
+              "percentile": 30,
+              "threshold": 0.6705050617687094,
+              "acceptance": 0.4825826882477129,
+              "mean_k": 2.788952887313543,
+              "tokens_per_round": 2.211785556047851,
+              "modeled_cost_per_token": 0.7444199719551281
+            },
+            {
+              "percentile": 50,
+              "threshold": 0.9065683885570863,
+              "acceptance": 0.5638379793623902,
+              "mean_k": 1.8054976550286608,
+              "tokens_per_round": 1.9510161542470037,
+              "modeled_cost_per_token": 0.7268640491452991
+            },
+            {
+              "percentile": 70,
+              "threshold": 0.9523759772726305,
+              "acceptance": 0.5564236881825446,
+              "mean_k": 1.3296665520797526,
+              "tokens_per_round": 1.7160536266758337,
+              "modeled_cost_per_token": 0.7622468950320512
+            },
+            {
+              "percentile": 90,
+              "threshold": 0.9581487534945082,
+              "acceptance": 0.5260989010989011,
+              "mean_k": 1.0577482343165767,
+              "tokens_per_round": 1.555463232239302,
+              "modeled_cost_per_token": 0.8005830328525642
+            }
+          ],
+          "chosen": {
+            "percentile": 50,
+            "threshold": 0.9065683885570863,
+            "acceptance": 0.5638379793623902,
+            "mean_k": 1.8054976550286608,
+            "tokens_per_round": 1.9510161542470037,
+            "modeled_cost_per_token": 0.7268640491452991
+          }
+        }
+      },
+      "t2": {
+        "config": {
+          "rank": 16,
+          "lr": 0.001,
+          "epochs": 4,
+          "schedule_epochs": 4
+        },
+        "merge_error": 0.0001392364501953125
+      },
+      "gpu_config": {
+        "gpu": "Tesla T4",
+        "torch": "2.10.0+cu128",
+        "cuda": "12.8",
+        "device": 0,
+        "attention": "sdpa",
+        "replay_precision": "float16",
+        "feature_precision": "float32",
+        "seed": 42,
+        "batch": 1,
+        "greedy": true,
+        "max_new_tokens": 256,
+        "packages": {
+          "transformers": "4.57.1",
+          "accelerate": "1.11.0",
+          "sentencepiece": "0.2.1",
+          "safetensors": "0.7.0",
+          "tokenizers": "0.22.2",
+          "huggingface-hub": "0.36.2",
+          "numpy": "2.0.2"
+        }
+      },
+      "prompts": {
+        "validation": 320,
+        "sweep": 80,
+        "fit": 720,
+        "b1_fit": 80
+      },
+      "gates": {
+        "b1_exact": true,
+        "t2_gap_pp": 0.0
+      },
+      "labels": {
+        "T2-k8-fit": {
+          "accepted": 85405,
+          "proposed": 256162,
+          "rounds": 37291,
+          "generated_tokens": 122487,
+          "draft_steps": 295605,
+          "cache_rounds": 0,
+          "draft_tokens": 294791,
+          "acceptance": 0.3334023001069636,
+          "tokens_per_round": 3.284626317341986,
+          "modeled_cost_per_token": 0.8631410476213803,
+          "cache_round_share": 0.0,
+          "draft_steps_per_token": 2.413358152293713,
+          "mean_k": 7.905151377007857,
+          "per_task": {
+            "math": {
+              "accepted": 31265,
+              "proposed": 74751,
+              "rounds": 10544,
+              "generated_tokens": 41737,
+              "draft_steps": 83944,
+              "cache_rounds": 0,
+              "draft_tokens": 83837,
+              "acceptance": 0.4182552741769341,
+              "tokens_per_round": 3.958364946889226,
+              "modeled_cost_per_token": 0.7182364808203752,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 2.0112609914464383,
+              "mean_k": 7.951157056145675
+            },
+            "code": {
+              "accepted": 30437,
+              "proposed": 91467,
+              "rounds": 13190,
+              "generated_tokens": 43541,
+              "draft_steps": 104938,
+              "cache_rounds": 0,
+              "draft_tokens": 104753,
+              "acceptance": 0.3327648222856331,
+              "tokens_per_round": 3.3010614101592117,
+              "modeled_cost_per_token": 0.8608701453802163,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 2.4100962311384673,
+              "mean_k": 7.941849886277483
+            },
+            "instruction": {
+              "accepted": 17524,
+              "proposed": 76340,
+              "rounds": 11442,
+              "generated_tokens": 28915,
+              "draft_steps": 90809,
+              "cache_rounds": 0,
+              "draft_tokens": 90604,
+              "acceptance": 0.22955200419177366,
+              "tokens_per_round": 2.5270931655305016,
+              "modeled_cost_per_token": 1.1227488673698773,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 3.140549887601591,
+              "mean_k": 7.918545708792169
+            },
+            "summarization": {
+              "accepted": 6179,
+              "proposed": 13604,
+              "rounds": 2115,
+              "generated_tokens": 8294,
+              "draft_steps": 15914,
+              "cache_rounds": 0,
+              "draft_tokens": 15597,
+              "acceptance": 0.4542046456924434,
+              "tokens_per_round": 3.9215130023640663,
+              "modeled_cost_per_token": 0.6991911020014469,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 1.9187364359778152,
+              "mean_k": 7.374468085106383
+            }
+          },
+          "prompts": 720
+        },
+        "T2-k8-val": {
+          "accepted": 32731,
+          "proposed": 145737,
+          "rounds": 21424,
+          "generated_tokens": 54075,
+          "draft_steps": 168859,
+          "cache_rounds": 0,
+          "draft_tokens": 168108,
+          "acceptance": 0.2245895002641745,
+          "tokens_per_round": 2.5240384615384617,
+          "modeled_cost_per_token": 1.1190912343966712,
+          "cache_round_share": 0.0,
+          "draft_steps_per_token": 3.122681460933888,
+          "mean_k": 7.846713965646004,
+          "per_task": {
+            "math": {
+              "accepted": 12720,
+              "proposed": 40720,
+              "rounds": 5756,
+              "generated_tokens": 18446,
+              "draft_steps": 45771,
+              "cache_rounds": 0,
+              "draft_tokens": 45702,
+              "acceptance": 0.31237721021611004,
+              "tokens_per_round": 3.2046560111188325,
+              "modeled_cost_per_token": 0.8864787216740757,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 2.481350970400087,
+              "mean_k": 7.939888811674774
+            },
+            "code": {
+              "accepted": 12304,
+              "proposed": 49160,
+              "rounds": 7134,
+              "generated_tokens": 19405,
+              "draft_steps": 56761,
+              "cache_rounds": 0,
+              "draft_tokens": 56672,
+              "acceptance": 0.2502847843775427,
+              "tokens_per_round": 2.7200728903840763,
+              "modeled_cost_per_token": 1.044791110538521,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 2.925070858026282,
+              "mean_k": 7.943930473787496
+            },
+            "instruction": {
+              "accepted": 5950,
+              "proposed": 42723,
+              "rounds": 6474,
+              "generated_tokens": 12407,
+              "draft_steps": 50978,
+              "cache_rounds": 0,
+              "draft_tokens": 50734,
+              "acceptance": 0.13926924607354352,
+              "tokens_per_round": 1.9164349706518382,
+              "modeled_cost_per_token": 1.4729916176352058,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 4.10880954299992,
+              "mean_k": 7.836577077540933
+            },
+            "summarization": {
+              "accepted": 1757,
+              "proposed": 13134,
+              "rounds": 2060,
+              "generated_tokens": 3817,
+              "draft_steps": 15349,
+              "cache_rounds": 0,
+              "draft_tokens": 15000,
+              "acceptance": 0.13377493528247297,
+              "tokens_per_round": 1.8529126213592233,
+              "modeled_cost_per_token": 1.4706034844118416,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 4.02122085407388,
+              "mean_k": 7.281553398058253
+            }
+          },
+          "prompts": 320
+        },
+        "B1-k8-b1-fit": {
+          "accepted": 5981,
+          "proposed": 54582,
+          "rounds": 7697,
+          "generated_tokens": 13663,
+          "draft_steps": 61572,
+          "cache_rounds": 0,
+          "draft_tokens": 61576,
+          "acceptance": 0.10957824923967609,
+          "tokens_per_round": 1.7751071846173834,
+          "modeled_cost_per_token": 1.6065957695967212,
+          "cache_round_share": 0.0,
+          "draft_steps_per_token": 4.5064773475810584,
+          "mean_k": 8.0,
+          "per_task": {
+            "math": {
+              "accepted": 2161,
+              "proposed": 17748,
+              "rounds": 2459,
+              "generated_tokens": 4618,
+              "draft_steps": 19669,
+              "cache_rounds": 0,
+              "draft_tokens": 19672,
+              "acceptance": 0.12176019833220644,
+              "tokens_per_round": 1.8779991866612444,
+              "modeled_cost_per_token": 1.518487115634474,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 4.2592031182330015,
+              "mean_k": 8.0
+            },
+            "code": {
+              "accepted": 2013,
+              "proposed": 20530,
+              "rounds": 2865,
+              "generated_tokens": 4871,
+              "draft_steps": 22919,
+              "cache_rounds": 0,
+              "draft_tokens": 22920,
+              "acceptance": 0.09805163175840234,
+              "tokens_per_round": 1.700174520069808,
+              "modeled_cost_per_token": 1.6774273249846028,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 4.705194005337713,
+              "mean_k": 8.0
+            },
+            "instruction": {
+              "accepted": 1481,
+              "proposed": 12850,
+              "rounds": 1871,
+              "generated_tokens": 3346,
+              "draft_steps": 14968,
+              "cache_rounds": 0,
+              "draft_tokens": 14968,
+              "acceptance": 0.11525291828793774,
+              "tokens_per_round": 1.7883484767504008,
+              "modeled_cost_per_token": 1.5947674835624628,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 4.473401075911537,
+              "mean_k": 8.0
+            },
+            "summarization": {
+              "accepted": 326,
+              "proposed": 3454,
+              "rounds": 502,
+              "generated_tokens": 828,
+              "draft_steps": 4016,
+              "cache_rounds": 0,
+              "draft_tokens": 4016,
+              "acceptance": 0.09438332368268675,
+              "tokens_per_round": 1.649402390438247,
+              "modeled_cost_per_token": 1.7291111111111113,
+              "cache_round_share": 0.0,
+              "draft_steps_per_token": 4.85024154589372,
+              "mean_k": 8.0
+            }
+          },
+          "prompts": 80
+        }
+      },
+      "policy_fit": {
+        "weights": {
+          "features": [
+            "entropy",
+            "top1_prob",
+            "top1_top2_margin"
+          ],
+          "mean": [
+            0.9927551141008558,
+            0.7573044394048308,
+            0.6653661345686989
+          ],
+          "scale": [
+            1.1193033036646043,
+            0.2670455544370169,
+            0.34978578759155926
+          ],
+          "intercept": 1.621377014552996,
+          "coef": [
+            -0.5195792307582827,
+            0.17377832673420582,
+            0.9371521935849908
+          ],
+          "l2": 1.0,
+          "samples": 129830,
+          "label_rate": 0.7533774936455365
+        },
+        "fit": {
+          "labels": 129830,
+          "label_acceptance": 0.7533774936455365,
+          "logistic_auc": 0.8740889713927763,
+          "entropy_auc": 0.8648731066913061,
+          "per_task": {
+            "math": {
+              "labels": 43569,
+              "label_acceptance": 0.8043104041864628,
+              "logistic_auc": 0.8701315743523143,
+              "entropy_auc": 0.8620029161719743
+            },
+            "code": {
+              "labels": 46131,
+              "label_acceptance": 0.7563677353623377,
+              "logistic_auc": 0.8627647100230128,
+              "entropy_auc": 0.8540297677231569
+            },
+            "instruction": {
+              "labels": 31409,
+              "label_acceptance": 0.6583463338533542,
+              "logistic_auc": 0.8724208695279417,
+              "entropy_auc": 0.8630394494766453
+            },
+            "summarization": {
+              "labels": 8721,
+              "label_acceptance": 0.8253640637541566,
+              "logistic_auc": 0.9001619513117107,
+              "entropy_auc": 0.8876024692786005
+            }
+          }
+        },
+        "val": {
+          "labels": 57342,
+          "label_acceptance": 0.6534128561961564,
+          "logistic_auc": 0.8490351429764965,
+          "entropy_auc": 0.8466378848107441,
+          "per_task": {
+            "math": {
+              "labels": 19431,
+              "label_acceptance": 0.7352683855694508,
+              "logistic_auc": 0.8409515616378351,
+              "entropy_auc": 0.8376038380495988
+            },
+            "code": {
+              "labels": 20641,
+              "label_acceptance": 0.6870306671188411,
+              "logistic_auc": 0.8441922792521193,
+              "entropy_auc": 0.8402795525255853
+            },
+            "instruction": {
+              "labels": 13302,
+              "label_acceptance": 0.5258607728161179,
+              "logistic_auc": 0.8395938433905937,
+              "entropy_auc": 0.838680044286316
+            },
+            "summarization": {
+              "labels": 3968,
+              "label_acceptance": 0.5052923387096774,
+              "logistic_auc": 0.854189284811405,
+              "entropy_auc": 0.8567450451812395
+            }
+          }
+        },
+        "gap": {
+          "label_acceptance_pp": 9.996463744938012,
+          "logistic_auc": 0.02505382841627979
+        }
+      },
+      "ceiling": {
+        "fixed_k_max_cost_per_token": 1.1190912343966712,
+        "ceiling_cost_per_token": 0.6441384281091077,
+        "draft_steps_saved": 0.6570096944788255,
+        "per_task": {
+          "math": {
+            "fixed_k_max_cost_per_token": 0.8864787216740757,
+            "ceiling_cost_per_token": 0.5581417922584843,
+            "draft_steps_saved": 0.5715846278211094
+          },
+          "code": {
+            "fixed_k_max_cost_per_token": 1.044791110538521,
+            "ceiling_cost_per_token": 0.6160657562483897,
+            "draft_steps_saved": 0.6331283804020367
+          },
+          "instruction": {
+            "fixed_k_max_cost_per_token": 1.4729916176352058,
+            "ceiling_cost_per_token": 0.7725021358910293,
+            "draft_steps_saved": 0.7364353250421751
+          },
+          "summarization": {
+            "fixed_k_max_cost_per_token": 1.4706034844118416,
+            "ceiling_cost_per_token": 0.78520094314907,
+            "draft_steps_saved": 0.7362694638087172
+          }
+        }
+      },
+      "decision": {
+        "logistic_m1_cost_cut_vs_k3_m1": 0.11159826494690073,
+        "logistic_cost_cut_vs_k3": 0.10579432306781189,
+        "entropy_cost_cut_vs_k3": 0.10723371144364557,
+        "ceiling_cost_cut_vs_k3": 0.20730978350106832,
+        "logistic_beats_entropy": false
+      }
+    }
+  },
+  "run_log": "Submission (UTC): 20261127T021748338460Z\nScripts in order: training/kaggle/k_policy.py\n\n===== training/kaggle/k_policy.py =====\n[heartbeat 02:17:46Z] phase=preflight action=check_inputs\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.0/44.0 kB 1.4 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 81.1 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 375.8/375.8 kB 17.0 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.1/60.1 MB 30.4 MB/s eta 0:00:00\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 27.6 MB/s eta 0:00:00\n[heartbeat 02:18:16Z] phase=preflight action=install_dependencies\n\nFetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]\nFetching 5 files:  20%|██        | 1/5 [00:00<00:00,  9.13it/s]\nFetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 25.20it/s]\n\nFetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]\nFetching 8 files:  12%|█▎        | 1/8 [00:00<00:00,  9.05it/s]\nFetching 8 files:  50%|█████     | 4/8 [00:03<00:03,  1.12it/s]\nFetching 8 files: 100%|██████████| 8/8 [00:03<00:00,  2.39it/s]\n[heartbeat 02:18:46Z] phase=preflight action=merge_t2\n[heartbeat 02:18:56Z] phase=B1-k3-replay step=0/320\n[heartbeat 02:19:29Z] phase=B1-k3-replay step=6/320 eta=29m08s acceptance=0.2683\n[heartbeat 02:20:00Z] phase=B1-k3-replay step=12/320 eta=27m37s acceptance=0.2652\n[heartbeat 02:20:31Z] phase=B1-k3-replay step=19/320 eta=25m13s acceptance=0.2769\n[heartbeat 02:21:01Z] phase=B1-k3-replay step=25/320 eta=24m42s acceptance=0.2828\n[heartbeat 02:21:31Z] phase=B1-k3-replay step=31/320 eta=24m11s acceptance=0.2847\n[heartbeat 02:22:01Z] phase=B1-k3-replay step=38/320 eta=22m57s acceptance=0.283\n[heartbeat 02:22:31Z] phase=B1-k3-replay step=45/320 eta=21m57s acceptance=0.2774\n[heartbeat 02:23:01Z] phase=B1-k3-replay step=50/320 eta=22m06s acceptance=0.2778\n[heartbeat 02:23:31Z] phase=B1-k3-replay step=57/320 eta=21m11s acceptance=0.2773\n[heartbeat 02:24:01Z] phase=B1-k3-replay step=63/320 eta=20m46s acceptance=0.276\n[heartbeat 02:24:31Z] phase=B1-k3-replay step=69/320 eta=20m20s acceptance=0.2746\n[heartbeat 02:25:01Z] phase=B1-k3-replay step=76/320 eta=19m33s acceptance=0.2741\n[heartbeat 02:25:31Z] phase=B1-k3-replay step=83/320 eta=18m49s acceptance=0.2725\n[heartbeat 02:26:01Z] phase=B1-k3-replay step=88/320 eta=18m42s acceptance=0.2668\n[heartbeat 02:26:31Z] phase=B1-k3-replay step=94/320 eta=18m15s acceptance=0.266\n[heartbeat 02:27:01Z] phase=B1-k3-replay step=99/320 eta=18m04s acceptance=0.2637\n[heartbeat 02:27:31Z] phase=B1-k3-replay step=105/320 eta=17m35s acceptance=0.2617\n[heartbeat 02:28:01Z] phase=B1-k3-replay step=110/320 eta=17m21s acceptance=0.2582\n[heartbeat 02:28:31Z] phase=B1-k3-replay step=116/320 eta=16m52s acceptance=0.2556\n[heartbeat 02:29:01Z] phase=B1-k3-replay step=121/320 eta=16m36s acceptance=0.2524\n[heartbeat 02:29:31Z] phase=B1-k3-replay step=126/320 eta=16m18s acceptance=0.2494\n[heartbeat 02:30:01Z] phase=B1-k3-replay step=132/320 eta=15m48s acceptance=0.2479\n[heartbeat 02:30:31Z] phase=B1-k3-replay step=137/320 eta=15m29s acceptance=0.246\n[heartbeat 02:31:01Z] phase=B1-k3-replay step=143/320 eta=14m58s acceptance=0.2454\n[heartbeat 02:31:31Z] phase=B1-k3-replay step=148/320 eta=14m38s acceptance=0.2423\n[heartbeat 02:32:01Z] phase=B1-k3-replay step=154/320 eta=14m06s acceptance=0.2418\n[heartbeat 02:32:31Z] phase=B1-k3-replay step=160/320 eta=13m35s acceptance=0.2405\n[heartbeat 02:33:01Z] phase=B1-k3-replay step=167/320 eta=12m54s acceptance=0.2411\n[heartbeat 02:33:31Z] phase=B1-k3-replay step=172/320 eta=12m33s acceptance=0.2406\n[heartbeat 02:34:01Z] phase=B1-k3-replay step=180/320 eta=11m44s acceptance=0.2395\n[heartbeat 02:34:31Z] phase=B1-k3-replay step=188/320 eta=10m56s acceptance=0.2391\n[heartbeat 02:35:01Z] phase=B1-k3-replay step=201/320 eta=9m31s acceptance=0.2401\n[heartbeat 02:35:31Z] phase=B1-k3-replay step=209/320 eta=8m48s acceptance=0.2402\n[heartbeat 02:36:01Z] phase=B1-k3-replay step=221/320 eta=7m39s acceptance=0.2408\n[heartbeat 02:36:31Z] phase=B1-k3-replay step=232/320 eta=6m40s acceptance=0.2404\n[heartbeat 02:37:01Z] phase=B1-k3-replay step=245/320 eta=5m32s acceptance=0.241\n[heartbeat 02:37:31Z] phase=B1-k3-replay step=270/320 eta=3m26s acceptance=0.2405\n[heartbeat 02:38:01Z] phase=B1-k3-replay step=296/320 eta=1m32s acceptance=0.2398\n[heartbeat 02:38:28Z] phase=B1-k3-replay step=320/320 eta=0m00s acceptance=0.2393\n[heartbeat 02:38:28Z] phase=result arm=B1-k3 acceptance=0.2393 mean_k=3 tokens_per_round=1.652 cost=1.025 cache_share=0\n[heartbeat 02:38:28Z] phase=T2-k3-replay step=0/320\n[heartbeat 02:39:01Z] phase=T2-k3-replay step=9/320 eta=19m14s acceptance=0.5341\n[heartbeat 02:39:31Z] phase=T2-k3-replay step=17/320 eta=18m59s acceptance=0.522\n[heartbeat 02:40:01Z] phase=T2-k3-replay step=26/320 eta=17m42s acceptance=0.5231\n[heartbeat 02:40:31Z] phase=T2-k3-replay step=34/320 eta=17m22s acceptance=0.5249\n[heartbeat 02:41:01Z] phase=T2-k3-replay step=44/320 eta=16m05s acceptance=0.5118\n[heartbeat 02:41:31Z] phase=T2-k3-replay step=52/320 eta=15m48s acceptance=0.5122\n[heartbeat 02:42:01Z] phase=T2-k3-replay step=61/320 eta=15m08s acceptance=0.5138\n[heartbeat 02:42:31Z] phase=T2-k3-replay step=69/320 eta=14m47s acceptance=0.514\n[heartbeat 02:43:01Z] phase=T2-k3-replay step=79/320 eta=13m55s acceptance=0.511\n[heartbeat 02:43:31Z] phase=T2-k3-replay step=87/320 eta=13m34s acceptance=0.5018\n[heartbeat 02:44:01Z] phase=T2-k3-replay step=94/320 eta=13m22s acceptance=0.5005\n[heartbeat 02:44:31Z] phase=T2-k3-replay step=102/320 eta=12m57s acceptance=0.4977\n[heartbeat 02:45:01Z] phase=T2-k3-replay step=110/320 eta=12m32s acceptance=0.4944\n[heartbeat 02:45:31Z] phase=T2-k3-replay step=118/320 eta=12m05s acceptance=0.4889\n[heartbeat 02:46:01Z] phase=T2-k3-replay step=125/320 eta=11m48s acceptance=0.4844\n[heartbeat 02:46:31Z] phase=T2-k3-replay step=132/320 eta=11m29s acceptance=0.4827\n[heartbeat 02:47:01Z] phase=T2-k3-replay step=139/320 eta=11m09s acceptance=0.4779\n[heartbeat 02:47:31Z] phase=T2-k3-replay step=146/320 eta=10m48s acceptance=0.4749\n[heartbeat 02:48:01Z] phase=T2-k3-replay step=154/320 eta=10m18s acceptance=0.4733\n[heartbeat 02:48:31Z] phase=T2-k3-replay step=162/320 eta=9m49s acceptance=0.4698\n[heartbeat 02:49:01Z] phase=T2-k3-replay step=169/320 eta=9m26s acceptance=0.4607\n[heartbeat 02:49:31Z] phase=T2-k3-replay step=175/320 eta=9m10s acceptance=0.4525\n[heartbeat 02:50:01Z] phase=T2-k3-replay step=183/320 eta=8m39s acceptance=0.446\n[heartbeat 02:50:31Z] phase=T2-k3-replay step=195/320 eta=7m44s acceptance=0.4392\n[heartbeat 02:51:01Z] phase=T2-k3-replay step=207/320 eta=6m51s acceptance=0.4341\n[heartbeat 02:51:31Z] phase=T2-k3-replay step=217/320 eta=6m12s acceptance=0.4268\n[heartbeat 02:52:01Z] phase=T2-k3-replay step=229/320 eta=5m23s acceptance=0.4223\n[heartbeat 02:52:31Z] phase=T2-k3-replay step=239/320 eta=4m46s acceptance=0.4179\n[heartbeat 02:53:01Z] phase=T2-k3-replay step=266/320 eta=2m57s acceptance=0.4135\n[heartbeat 02:53:31Z] phase=T2-k3-replay step=296/320 eta=1m13s acceptance=0.4084\n[heartbeat 02:53:55Z] phase=T2-k3-replay step=320/320 eta=0m00s acceptance=0.4048\n[heartbeat 02:53:55Z] phase=result arm=T2-k3 acceptance=0.4048 mean_k=2.979 tokens_per_round=2.081 cost=0.8126 cache_share=0\n[heartbeat 02:53:55Z] phase=fit-replay step=0/720\n[heartbeat 02:54:26Z] phase=fit-replay step=5/720 eta=1h14m acceptance=0.3893\n[heartbeat 02:54:58Z] phase=fit-replay step=10/720 eta=1h14m acceptance=0.3871\n[heartbeat 02:55:29Z] phase=fit-replay step=16/720 eta=1h09m acceptance=0.4101\n[heartbeat 02:56:01Z] phase=fit-replay step=22/720 eta=1h07m acceptance=0.4122\n[heartbeat 02:56:31Z] phase=fit-replay step=28/720 eta=1h04m acceptance=0.4109\n[heartbeat 02:57:01Z] phase=fit-replay step=33/720 eta=1h04m acceptance=0.4054\n[heartbeat 02:57:31Z] phase=fit-replay step=39/720 eta=1h03m acceptance=0.4159\n[heartbeat 02:58:01Z] phase=fit-replay step=44/720 eta=1h03m acceptance=0.414\n[heartbeat 02:58:31Z] phase=fit-replay step=50/720 eta=1h01m acceptance=0.4107\n[heartbeat 02:59:01Z] phase=fit-replay step=55/720 eta=1h01m acceptance=0.4137\n[heartbeat 02:59:31Z] phase=fit-replay step=61/720 eta=1h00m acceptance=0.4146\n[heartbeat 03:00:01Z] phase=fit-replay step=66/720 eta=1h00m acceptance=0.414\n[heartbeat 03:00:31Z] phase=fit-replay step=71/720 eta=1h00m acceptance=0.4155\n[heartbeat 03:01:01Z] phase=fit-replay step=76/720 eta=1h00m acceptance=0.4164\n[heartbeat 03:01:31Z] phase=fit-replay step=82/720 eta=59m13s acceptance=0.4172\n[heartbeat 03:02:01Z] phase=fit-replay step=87/720 eta=59m01s acceptance=0.4206\n[heartbeat 03:02:31Z] phase=fit-replay step=92/720 eta=58m47s acceptance=0.4167\n[heartbeat 03:03:01Z] phase=fit-replay step=97/720 eta=58m31s acceptance=0.4157\n[heartbeat 03:03:31Z] phase=fit-replay step=103/720 eta=57m34s acceptance=0.4185\n[heartbeat 03:04:01Z] phase=fit-replay step=110/720 eta=56m04s acceptance=0.421\n[heartbeat 03:04:31Z] phase=fit-replay step=115/720 eta=55m49s acceptance=0.4188\n[heartbeat 03:05:01Z] phase=fit-replay step=120/720 eta=55m33s acceptance=0.4193\n[heartbeat 03:05:31Z] phase=fit-replay step=126/720 eta=54m44s acceptance=0.4197\n[heartbeat 03:06:01Z] phase=fit-replay step=130/720 eta=54m58s acceptance=0.4171\n[heartbeat 03:06:31Z] phase=fit-replay step=135/720 eta=54m39s acceptance=0.4182\n[heartbeat 03:07:01Z] phase=fit-replay step=141/720 eta=53m50s acceptance=0.4194\n[heartbeat 03:07:31Z] phase=fit-replay step=146/720 eta=53m31s acceptance=0.4185\n[heartbeat 03:08:01Z] phase=fit-replay step=151/720 eta=53m10s acceptance=0.4164\n[heartbeat 03:08:31Z] phase=fit-replay step=157/720 eta=52m24s acceptance=0.4185\n[heartbeat 03:09:01Z] phase=fit-replay step=163/720 eta=51m38s acceptance=0.4198\n[heartbeat 03:09:31Z] phase=fit-replay step=168/720 eta=51m17s acceptance=0.4192\n[heartbeat 03:10:01Z] phase=fit-replay step=174/720 eta=50m33s acceptance=0.4193\n[heartbeat 03:10:31Z] phase=fit-replay step=179/720 eta=50m12s acceptance=0.4195\n[heartbeat 03:11:01Z] phase=fit-replay step=184/720 eta=49m51s acceptance=0.416\n[heartbeat 03:11:31Z] phase=fit-replay step=187/720 eta=50m12s acceptance=0.4124\n[heartbeat 03:12:01Z] phase=fit-replay step=191/720 eta=50m09s acceptance=0.4092\n[heartbeat 03:12:32Z] phase=fit-replay step=195/720 eta=50m06s acceptance=0.4064\n[heartbeat 03:13:02Z] phase=fit-replay step=200/720 eta=49m41s acceptance=0.4064\n[heartbeat 03:13:32Z] phase=fit-replay step=204/720 eta=49m36s acceptance=0.4031\n[heartbeat 03:14:02Z] phase=fit-replay step=208/720 eta=49m30s acceptance=0.4015\n[heartbeat 03:14:32Z] phase=fit-replay step=212/720 eta=49m23s acceptance=0.3975\n[heartbeat 03:15:02Z] phase=fit-replay step=215/720 eta=49m35s acceptance=0.395\n[heartbeat 03:15:32Z] phase=fit-replay step=220/720 eta=49m07s acceptance=0.3946\n[heartbeat 03:16:02Z] phase=fit-replay step=224/720 eta=48m57s acceptance=0.3944\n[heartbeat 03:16:32Z] phase=fit-replay step=229/720 eta=48m29s acceptance=0.3933\n[heartbeat 03:17:02Z] phase=fit-replay step=234/720 eta=48m00s acceptance=0.3911\n[heartbeat 03:17:32Z] phase=fit-replay step=239/720 eta=47m31s acceptance=0.3913\n[heartbeat 03:18:02Z] phase=fit-replay step=244/720 eta=47m02s acceptance=0.3902\n[heartbeat 03:18:32Z] phase=fit-replay step=249/720 eta=46m33s acceptance=0.3894\n[heartbeat 03:19:02Z] phase=fit-replay step=253/720 eta=46m21s acceptance=0.3867\n[heartbeat 03:19:32Z] phase=fit-replay step=257/720 eta=46m08s acceptance=0.3867\n[heartbeat 03:20:02Z] phase=fit-replay step=261/720 eta=45m55s acceptance=0.3848\n[heartbeat 03:20:32Z] phase=fit-replay step=266/720 eta=45m25s acceptance=0.3831\n[heartbeat 03:21:02Z] phase=fit-replay step=270/720 eta=45m11s acceptance=0.3822\n[heartbeat 03:21:32Z] phase=fit-replay step=274/720 eta=44m56s acceptance=0.3816\n[heartbeat 03:22:02Z] phase=fit-replay step=279/720 eta=44m26s acceptance=0.3815\n[heartbeat 03:22:32Z] phase=fit-replay step=283/720 eta=44m11s acceptance=0.3809\n[heartbeat 03:23:02Z] phase=fit-replay step=288/720 eta=43m40s acceptance=0.3807\n[heartbeat 03:23:32Z] phase=fit-replay step=293/720 eta=43m09s acceptance=0.3804\n[heartbeat 03:24:02Z] phase=fit-replay step=297/720 eta=42m53s acceptance=0.3801\n[heartbeat 03:24:32Z] phase=fit-replay step=301/720 eta=42m36s acceptance=0.38\n[heartbeat 03:25:02Z] phase=fit-replay step=305/720 eta=42m20s acceptance=0.3797\n[heartbeat 03:25:32Z] phase=fit-replay step=310/720 eta=41m48s acceptance=0.3784\n[heartbeat 03:26:02Z] phase=fit-replay step=313/720 eta=41m45s acceptance=0.3769\n[heartbeat 03:26:32Z] phase=fit-replay step=317/720 eta=41m27s acceptance=0.3767\n[heartbeat 03:27:02Z] phase=fit-replay step=322/720 eta=40m55s acceptance=0.3754\n[heartbeat 03:27:32Z] phase=fit-replay step=326/720 eta=40m37s acceptance=0.3752\n[heartbeat 03:28:02Z] phase=fit-replay step=330/720 eta=40m18s acceptance=0.3743\n[heartbeat 03:28:32Z] phase=fit-replay step=334/720 eta=40m00s acceptance=0.3731\n[heartbeat 03:29:02Z] phase=fit-replay step=338/720 eta=39m41s acceptance=0.3726\n[heartbeat 03:29:32Z] phase=fit-replay step=343/720 eta=39m08s acceptance=0.3717\n[heartbeat 03:30:02Z] phase=fit-replay step=348/720 eta=38m36s acceptance=0.3717\n[heartbeat 03:30:32Z] phase=fit-replay step=353/720 eta=38m03s acceptance=0.3716\n[heartbeat 03:31:02Z] phase=fit-replay step=357/720 eta=37m44s acceptance=0.371\n[heartbeat 03:31:32Z] phase=fit-replay step=361/720 eta=37m24s acceptance=0.3705\n[heartbeat 03:32:02Z] phase=fit-replay step=367/720 eta=36m39s acceptance=0.3687\n[heartbeat 03:32:32Z] phase=fit-replay step=371/720 eta=36m19s acceptance=0.3669\n[heartbeat 03:33:02Z] phase=fit-replay step=377/720 eta=35m35s acceptance=0.3661\n[heartbeat 03:33:32Z] phase=fit-replay step=381/720 eta=35m14s acceptance=0.364\n[heartbeat 03:34:02Z] phase=fit-replay step=388/720 eta=34m19s acceptance=0.3626\n[heartbeat 03:34:32Z] phase=fit-replay step=395/720 eta=33m24s acceptance=0.3615\n[heartbeat 03:35:02Z] phase=fit-replay step=398/720 eta=33m15s acceptance=0.36\n[heartbeat 03:35:32Z] phase=fit-replay step=401/720 eta=33m06s acceptance=0.3583\n[heartbeat 03:36:02Z] phase=fit-replay step=409/720 eta=32m01s acceptance=0.3573\n[heartbeat 03:36:32Z] phase=fit-replay step=414/720 eta=31m29s acceptance=0.3558\n[heartbeat 03:37:02Z] phase=fit-replay step=419/720 eta=30m58s acceptance=0.3546\n[heartbeat 03:37:32Z] phase=fit-replay step=427/720 eta=29m55s acceptance=0.3534\n[heartbeat 03:38:02Z] phase=fit-replay step=431/720 eta=29m34s acceptance=0.3519\n[heartbeat 03:38:32Z] phase=fit-replay step=436/720 eta=29m03s acceptance=0.3504\n[heartbeat 03:39:02Z] phase=fit-replay step=441/720 eta=28m32s acceptance=0.3495\n[heartbeat 03:39:32Z] phase=fit-replay step=445/720 eta=28m11s acceptance=0.3483\n[heartbeat 03:40:02Z] phase=fit-replay step=454/720 eta=27m01s acceptance=0.347\n[heartbeat 03:40:32Z] phase=fit-replay step=458/720 eta=26m39s acceptance=0.3458\n[heartbeat 03:41:02Z] phase=fit-replay step=463/720 eta=26m09s acceptance=0.345\n[heartbeat 03:41:32Z] phase=fit-replay step=468/720 eta=25m38s acceptance=0.3435\n[heartbeat 03:42:02Z] phase=fit-replay step=472/720 eta=25m16s acceptance=0.3418\n[heartbeat 03:42:32Z] phase=fit-replay step=478/720 eta=24m36s acceptance=0.3405\n[heartbeat 03:43:02Z] phase=fit-replay step=480/720 eta=24m33s acceptance=0.3393\n[heartbeat 03:43:32Z] phase=fit-replay step=483/720 eta=24m20s acceptance=0.3375\n[heartbeat 03:44:02Z] phase=fit-replay step=487/720 eta=23m58s acceptance=0.3361\n[heartbeat 03:44:32Z] phase=fit-replay step=494/720 eta=23m09s acceptance=0.3354\n[heartbeat 03:45:02Z] phase=fit-replay step=500/720 eta=22m29s acceptance=0.3344\n[heartbeat 03:45:32Z] phase=fit-replay step=504/720 eta=22m07s acceptance=0.3337\n[heartbeat 03:46:02Z] phase=fit-replay step=510/720 eta=21m27s acceptance=0.3321\n[heartbeat 03:46:32Z] phase=fit-replay step=519/720 eta=20m22s acceptance=0.3316\n[heartbeat 03:47:02Z] phase=fit-replay step=522/720 eta=20m08s acceptance=0.3307\n[heartbeat 03:47:32Z] phase=fit-replay step=526/720 eta=19m46s acceptance=0.3298\n[heartbeat 03:48:02Z] phase=fit-replay step=531/720 eta=19m15s acceptance=0.3289\n[heartbeat 03:48:32Z] phase=fit-replay step=534/720 eta=19m01s acceptance=0.3278\n[heartbeat 03:49:02Z] phase=fit-replay step=538/720 eta=18m38s acceptance=0.3269\n[heartbeat 03:49:32Z] phase=fit-replay step=564/720 eta=15m22s acceptance=0.3275\n[heartbeat 03:50:02Z] phase=fit-replay step=593/720 eta=12m01s acceptance=0.3289\n[heartbeat 03:50:32Z] phase=fit-replay step=619/720 eta=9m14s acceptance=0.3299\n[heartbeat 03:51:02Z] phase=fit-replay step=645/720 eta=6m38s acceptance=0.3309\n[heartbeat 03:51:32Z] phase=fit-replay step=673/720 eta=4m01s acceptance=0.3318\n[heartbeat 03:52:02Z] phase=fit-replay step=700/720 eta=1m39s acceptance=0.3328\n[heartbeat 03:52:25Z] phase=fit-replay step=720/720 eta=0m00s acceptance=0.3334\n[heartbeat 03:52:28Z] phase=val-replay step=0/320\n[heartbeat 03:53:02Z] phase=val-replay step=4/320 eta=44m04s acceptance=0.3268\n[heartbeat 03:53:32Z] phase=val-replay step=9/320 eta=36m33s acceptance=0.3378\n[heartbeat 03:54:02Z] phase=val-replay step=13/320 eta=36m47s acceptance=0.3321\n[heartbeat 03:54:32Z] phase=val-replay step=18/320 eta=34m31s acceptance=0.3271\n[heartbeat 03:55:02Z] phase=val-replay step=21/320 eta=36m25s acceptance=0.3138\n[heartbeat 03:55:32Z] phase=val-replay step=26/320 eta=34m34s acceptance=0.324\n[heartbeat 03:56:02Z] phase=val-replay step=30/320 eta=34m23s acceptance=0.3243\n[heartbeat 03:56:32Z] phase=val-replay step=35/320 eta=33m02s acceptance=0.3265\n[heartbeat 03:57:02Z] phase=val-replay step=39/320 eta=32m50s acceptance=0.3183\n[heartbeat 03:57:32Z] phase=val-replay step=44/320 eta=31m43s acceptance=0.314\n[heartbeat 03:58:02Z] phase=val-replay step=48/320 eta=31m29s acceptance=0.315\n[heartbeat 03:58:32Z] phase=val-replay step=52/320 eta=31m13s acceptance=0.3137\n[heartbeat 03:59:02Z] phase=val-replay step=57/320 eta=30m15s acceptance=0.3145\n[heartbeat 03:59:32Z] phase=val-replay step=62/320 eta=29m22s acceptance=0.3165\n[heartbeat 04:00:02Z] phase=val-replay step=66/320 eta=29m05s acceptance=0.3164\n[heartbeat 04:00:32Z] phase=val-replay step=71/320 eta=28m15s acceptance=0.3159\n[heartbeat 04:01:02Z] phase=val-replay step=76/320 eta=27m28s acceptance=0.3154\n[heartbeat 04:01:32Z] phase=val-replay step=80/320 eta=27m10s acceptance=0.3124\n[heartbeat 04:02:02Z] phase=val-replay step=84/320 eta=26m51s acceptance=0.3096\n[heartbeat 04:02:32Z] phase=val-replay step=87/320 eta=26m56s acceptance=0.3048\n[heartbeat 04:03:02Z] phase=val-replay step=90/320 eta=26m58s acceptance=0.3029\n[heartbeat 04:03:32Z] phase=val-replay step=94/320 eta=26m35s acceptance=0.3035\n[heartbeat 04:04:02Z] phase=val-replay step=98/320 eta=26m10s acceptance=0.3008\n[heartbeat 04:04:32Z] phase=val-replay step=102/320 eta=25m46s acceptance=0.3012\n[heartbeat 04:05:02Z] phase=val-replay step=105/320 eta=25m42s acceptance=0.2997\n[heartbeat 04:05:32Z] phase=val-replay step=109/320 eta=25m16s acceptance=0.2976\n[heartbeat 04:06:02Z] phase=val-replay step=112/320 eta=25m10s acceptance=0.2971\n[heartbeat 04:06:32Z] phase=val-replay step=116/320 eta=24m43s acceptance=0.2966\n[heartbeat 04:07:02Z] phase=val-replay step=119/320 eta=24m35s acceptance=0.2925\n[heartbeat 04:07:32Z] phase=val-replay step=123/320 eta=24m07s acceptance=0.2899\n[heartbeat 04:08:02Z] phase=val-replay step=126/320 eta=23m57s acceptance=0.2875\n[heartbeat 04:08:32Z] phase=val-replay step=129/320 eta=23m46s acceptance=0.2876\n[heartbeat 04:09:02Z] phase=val-replay step=133/320 eta=23m16s acceptance=0.2873\n[heartbeat 04:09:32Z] phase=val-replay step=136/320 eta=23m04s acceptance=0.2839\n[heartbeat 04:10:02Z] phase=val-replay step=140/320 eta=22m34s acceptance=0.2835\n[heartbeat 04:10:32Z] phase=val-replay step=143/320 eta=22m21s acceptance=0.2832\n[heartbeat 04:11:02Z] phase=val-replay step=146/320 eta=22m07s acceptance=0.2805\n[heartbeat 04:11:32Z] phase=val-replay step=150/320 eta=21m35s acceptance=0.2792\n[heartbeat 04:12:02Z] phase=val-replay step=154/320 eta=21m04s acceptance=0.2794\n[heartbeat 04:12:32Z] phase=val-replay step=157/320 eta=20m49s acceptance=0.2791\n[heartbeat 04:13:02Z] phase=val-replay step=161/320 eta=20m18s acceptance=0.2773\n[heartbeat 04:13:32Z] phase=val-replay step=163/320 eta=20m16s acceptance=0.275\n[heartbeat 04:14:02Z] phase=val-replay step=167/320 eta=19m45s acceptance=0.2706\n[heartbeat 04:14:32Z] phase=val-replay step=169/320 eta=19m42s acceptance=0.2684\n[heartbeat 04:15:02Z] phase=val-replay step=172/320 eta=19m24s acceptance=0.2646\n[heartbeat 04:15:32Z] phase=val-replay step=174/320 eta=19m20s acceptance=0.2623\n[heartbeat 04:16:02Z] phase=val-replay step=179/320 eta=18m33s acceptance=0.2603\n[heartbeat 04:16:32Z] phase=val-replay step=182/320 eta=18m14s acceptance=0.2572\n[heartbeat 04:17:02Z] phase=val-replay step=186/320 eta=17m41s acceptance=0.2543\n[heartbeat 04:17:32Z] phase=val-replay step=189/320 eta=17m22s acceptance=0.2521\n[heartbeat 04:18:02Z] phase=val-replay step=196/320 eta=16m10s acceptance=0.2502\n[heartbeat 04:18:32Z] phase=val-replay step=202/320 eta=15m13s acceptance=0.2484\n[heartbeat 04:19:02Z] phase=val-replay step=207/320 eta=14m29s acceptance=0.2462\n[heartbeat 04:19:32Z] phase=val-replay step=209/320 eta=14m22s acceptance=0.2438\n[heartbeat 04:20:02Z] phase=val-replay step=213/320 eta=13m50s acceptance=0.2419\n[heartbeat 04:20:32Z] phase=val-replay step=218/320 eta=13m07s acceptance=0.2403\n[heartbeat 04:21:02Z] phase=val-replay step=222/320 eta=12m36s acceptance=0.2384\n[heartbeat 04:21:32Z] phase=val-replay step=229/320 eta=11m32s acceptance=0.237\n[heartbeat 04:22:02Z] phase=val-replay step=233/320 eta=11m02s acceptance=0.2357\n[heartbeat 04:22:32Z] phase=val-replay step=237/320 eta=10m31s acceptance=0.2342\n[heartbeat 04:23:02Z] phase=val-replay step=247/320 eta=9m01s acceptance=0.2331\n[heartbeat 04:23:32Z] phase=val-replay step=260/320 eta=7m10s acceptance=0.2316\n[heartbeat 04:24:02Z] phase=val-replay step=271/320 eta=5m42s acceptance=0.2299\n[heartbeat 04:24:32Z] phase=val-replay step=285/320 eta=3m56s acceptance=0.2284\n[heartbeat 04:25:02Z] phase=val-replay step=298/320 eta=2m24s acceptance=0.2269\n[heartbeat 04:25:32Z] phase=val-replay step=312/320 eta=0m50s acceptance=0.2258\n[heartbeat 04:25:49Z] phase=val-replay step=320/320 eta=0m00s acceptance=0.2246\n[heartbeat 04:25:50Z] phase=b1-fit-replay step=0/80\n[heartbeat 04:26:26Z] phase=b1-fit-replay step=3/80 eta=15m17s acceptance=0.1313\n[heartbeat 04:27:02Z] phase=b1-fit-replay step=5/80 eta=17m50s acceptance=0.1354\n[heartbeat 04:27:32Z] phase=b1-fit-replay step=8/80 eta=15m12s acceptance=0.1247\n[heartbeat 04:28:02Z] phase=b1-fit-replay step=10/80 eta=15m19s acceptance=0.1225\n[heartbeat 04:28:32Z] phase=b1-fit-replay step=13/80 eta=13m51s acceptance=0.1248\n[heartbeat 04:29:02Z] phase=b1-fit-replay step=15/80 eta=13m49s acceptance=0.1251\n[heartbeat 04:29:32Z] phase=b1-fit-replay step=19/80 eta=11m50s acceptance=0.1249\n[heartbeat 04:30:02Z] phase=b1-fit-replay step=21/80 eta=11m46s acceptance=0.1206\n[heartbeat 04:30:32Z] phase=b1-fit-replay step=23/80 eta=11m37s acceptance=0.1168\n[heartbeat 04:31:02Z] phase=b1-fit-replay step=25/80 eta=11m24s acceptance=0.1151\n[heartbeat 04:31:32Z] phase=b1-fit-replay step=27/80 eta=11m10s acceptance=0.1123\n[heartbeat 04:32:02Z] phase=b1-fit-replay step=29/80 eta=10m53s acceptance=0.1114\n[heartbeat 04:32:32Z] phase=b1-fit-replay step=32/80 eta=10m02s acceptance=0.1097\n[heartbeat 04:33:02Z] phase=b1-fit-replay step=34/80 eta=9m43s acceptance=0.109\n[heartbeat 04:33:32Z] phase=b1-fit-replay step=36/80 eta=9m23s acceptance=0.108\n[heartbeat 04:34:02Z] phase=b1-fit-replay step=38/80 eta=9m03s acceptance=0.1085\n[heartbeat 04:34:32Z] phase=b1-fit-replay step=41/80 eta=8m15s acceptance=0.1096\n[heartbeat 04:35:02Z] phase=b1-fit-replay step=44/80 eta=7m31s acceptance=0.1106\n[heartbeat 04:35:32Z] phase=b1-fit-replay step=48/80 eta=6m27s acceptance=0.1093\n[heartbeat 04:36:02Z] phase=b1-fit-replay step=51/80 eta=5m47s acceptance=0.1102\n[heartbeat 04:36:32Z] phase=b1-fit-replay step=57/80 eta=4m18s acceptance=0.1118\n[heartbeat 04:37:02Z] phase=b1-fit-replay step=59/80 eta=3m58s acceptance=0.111\n[heartbeat 04:37:32Z] phase=b1-fit-replay step=71/80 eta=1m28s acceptance=0.11\n[heartbeat 04:37:53Z] phase=b1-fit-replay step=80/80 eta=0m00s acceptance=0.1096\n[heartbeat 04:37:55Z] phase=policy-fit fit_auc=0.8741 val_auc=0.849 fit_label_acceptance=0.7534 val_label_acceptance=0.6534\n[heartbeat 04:37:55Z] phase=ceiling cost=0.6441 fixed_k_max_cost=1.119\n[heartbeat 04:37:55Z] phase=sweep-entropy-b1-m1-p10-replay step=0/80\n[heartbeat 04:38:26Z] phase=sweep-entropy-b1-m1-p10-replay step=20/80 eta=1m30s acceptance=0.2294\n[heartbeat 04:38:56Z] phase=sweep-entropy-b1-m1-p10-replay step=35/80 eta=1m17s acceptance=0.2362\n[heartbeat 04:39:27Z] phase=sweep-entropy-b1-m1-p10-replay step=50/80 eta=0m55s acceptance=0.2342\n[heartbeat 04:39:56Z] phase=sweep-entropy-b1-m1-p10-replay step=80/80 eta=0m00s acceptance=0.2318\n[heartbeat 04:39:56Z] phase=sweep policy=entropy-b1-m1 percentile=10 threshold=0.2092 cost=0.7727 mean_k=1.036\n[heartbeat 04:39:56Z] phase=sweep-entropy-b1-m1-p30-replay step=0/80\n[heartbeat 04:40:27Z] phase=sweep-entropy-b1-m1-p30-replay step=17/80 eta=1m54s acceptance=0.2381\n[heartbeat 04:40:58Z] phase=sweep-entropy-b1-m1-p30-replay step=31/80 eta=1m37s acceptance=0.2394\n[heartbeat 04:41:30Z] phase=sweep-entropy-b1-m1-p30-replay step=44/80 eta=1m16s acceptance=0.246\n[heartbeat 04:42:02Z] phase=sweep-entropy-b1-m1-p30-replay step=59/80 eta=0m44s acceptance=0.2473\n[heartbeat 04:42:17Z] phase=sweep-entropy-b1-m1-p30-replay step=80/80 eta=0m00s acceptance=0.2462\n[heartbeat 04:42:17Z] phase=sweep policy=entropy-b1-m1 percentile=30 threshold=1.388 cost=0.7766 mean_k=1.292\n[heartbeat 04:42:17Z] phase=sweep-entropy-b1-m1-p50-replay step=0/80\n[heartbeat 04:42:50Z] phase=sweep-entropy-b1-m1-p50-replay step=12/80 eta=3m07s acceptance=0.2333\n[heartbeat 04:43:21Z] phase=sweep-entropy-b1-m1-p50-replay step=24/80 eta=2m30s acceptance=0.2399\n[heartbeat 04:43:54Z] phase=sweep-entropy-b1-m1-p50-replay step=34/80 eta=2m10s acceptance=0.2409\n[heartbeat 04:44:25Z] phase=sweep-entropy-b1-m1-p50-replay step=43/80 eta=1m50s acceptance=0.2378\n[heartbeat 04:44:57Z] phase=sweep-entropy-b1-m1-p50-replay step=53/80 eta=1m21s acceptance=0.2394\n[heartbeat 04:45:28Z] phase=sweep-entropy-b1-m1-p50-replay step=77/80 eta=0m07s acceptance=0.238\n[heartbeat 04:45:31Z] phase=sweep-entropy-b1-m1-p50-replay step=80/80 eta=0m00s acceptance=0.2382\n[heartbeat 04:45:31Z] phase=sweep policy=entropy-b1-m1 percentile=50 threshold=2.537 cost=0.8223 mean_k=1.94\n[heartbeat 04:45:31Z] phase=sweep-entropy-b1-m1-p70-replay step=0/80\n[heartbeat 04:46:02Z] phase=sweep-entropy-b1-m1-p70-replay step=6/80 eta=6m24s acceptance=0.2075\n[heartbeat 04:46:32Z] phase=sweep-entropy-b1-m1-p70-replay step=14/80 eta=4m48s acceptance=0.2039\n[heartbeat 04:47:02Z] phase=sweep-entropy-b1-m1-p70-replay step=21/80 eta=4m16s acceptance=0.2092\n[heartbeat 04:47:32Z] phase=sweep-entropy-b1-m1-p70-replay step=27/80 eta=3m57s acceptance=0.2045\n[heartbeat 04:48:02Z] phase=sweep-entropy-b1-m1-p70-replay step=34/80 eta=3m24s acceptance=0.2074\n[heartbeat 04:48:32Z] phase=sweep-entropy-b1-m1-p70-replay step=40/80 eta=3m01s acceptance=0.2039\n[heartbeat 04:49:02Z] phase=sweep-entropy-b1-m1-p70-replay step=45/80 eta=2m44s acceptance=0.2044\n[heartbeat 04:49:32Z] phase=sweep-entropy-b1-m1-p70-replay step=52/80 eta=2m09s acceptance=0.2036\n[heartbeat 04:50:02Z] phase=sweep-entropy-b1-m1-p70-replay step=60/80 eta=1m30s acceptance=0.2018\n[heartbeat 04:50:28Z] phase=sweep-entropy-b1-m1-p70-replay step=80/80 eta=0m00s acceptance=0.2013\n[heartbeat 04:50:28Z] phase=sweep policy=entropy-b1-m1 percentile=70 threshold=3.791 cost=0.9387 mean_k=3.27\n[heartbeat 04:50:28Z] phase=sweep-entropy-b1-m1-p90-replay step=0/80\n[heartbeat 04:51:02Z] phase=sweep-entropy-b1-m1-p90-replay step=4/80 eta=10m47s acceptance=0.1638\n[heartbeat 04:51:32Z] phase=sweep-entropy-b1-m1-p90-replay step=9/80 eta=8m25s acceptance=0.1645\n[heartbeat 04:52:02Z] phase=sweep-entropy-b1-m1-p90-replay step=13/80 eta=8m04s acceptance=0.1593\n[heartbeat 04:52:32Z] phase=sweep-entropy-b1-m1-p90-replay step=18/80 eta=7m07s acceptance=0.1619\n[heartbeat 04:53:02Z] phase=sweep-entropy-b1-m1-p90-replay step=22/80 eta=6m46s acceptance=0.1606\n[heartbeat 04:53:32Z] phase=sweep-entropy-b1-m1-p90-replay step=25/80 eta=6m45s acceptance=0.1557\n[heartbeat 04:54:02Z] phase=sweep-entropy-b1-m1-p90-replay step=29/80 eta=6m16s acceptance=0.1535\n[heartbeat 04:54:32Z] phase=sweep-entropy-b1-m1-p90-replay step=33/80 eta=5m47s acceptance=0.1527\n[heartbeat 04:55:02Z] phase=sweep-entropy-b1-m1-p90-replay step=36/80 eta=5m35s acceptance=0.1522\n[heartbeat 04:55:32Z] phase=sweep-entropy-b1-m1-p90-replay step=40/80 eta=5m04s acceptance=0.1495\n[heartbeat 04:56:02Z] phase=sweep-entropy-b1-m1-p90-replay step=43/80 eta=4m47s acceptance=0.1494\n[heartbeat 04:56:32Z] phase=sweep-entropy-b1-m1-p90-replay step=47/80 eta=4m15s acceptance=0.1481\n[heartbeat 04:57:02Z] phase=sweep-entropy-b1-m1-p90-replay step=50/80 eta=3m56s acceptance=0.1466\n[heartbeat 04:57:32Z] phase=sweep-entropy-b1-m1-p90-replay step=52/80 eta=3m48s acceptance=0.1443\n[heartbeat 04:58:02Z] phase=sweep-entropy-b1-m1-p90-replay step=58/80 eta=2m52s acceptance=0.1425\n[heartbeat 04:58:32Z] phase=sweep-entropy-b1-m1-p90-replay step=65/80 eta=1m51s acceptance=0.1414\n[heartbeat 04:59:02Z] phase=sweep-entropy-b1-m1-p90-replay step=78/80 eta=0m13s acceptance=0.1408\n[heartbeat 04:59:04Z] phase=sweep-entropy-b1-m1-p90-replay step=80/80 eta=0m00s acceptance=0.1408\n[heartbeat 04:59:04Z] phase=sweep policy=entropy-b1-m1 percentile=90 threshold=5.335 cost=1.214 mean_k=5.969\n[heartbeat 04:59:04Z] phase=sweep-entropy-t2-p10-replay step=0/80\n[heartbeat 04:59:35Z] phase=sweep-entropy-t2-p10-replay step=14/80 eta=2m25s acceptance=0.6231\n[heartbeat 05:00:05Z] phase=sweep-entropy-t2-p10-replay step=28/80 eta=1m53s acceptance=0.5932\n[heartbeat 05:00:36Z] phase=sweep-entropy-t2-p10-replay step=41/80 eta=1m27s acceptance=0.5839\n[heartbeat 05:01:07Z] phase=sweep-entropy-t2-p10-replay step=55/80 eta=0m56s acceptance=0.5393\n[heartbeat 05:01:25Z] phase=sweep-entropy-t2-p10-replay step=80/80 eta=0m00s acceptance=0.5263\n[heartbeat 05:01:25Z] phase=sweep policy=entropy-t2 percentile=10 threshold=0.006401 cost=0.8004 mean_k=1.059\n[heartbeat 05:01:25Z] phase=sweep-entropy-t2-p30-replay step=0/80\n[heartbeat 05:01:57Z] phase=sweep-entropy-t2-p30-replay step=13/80 eta=2m45s acceptance=0.646\n[heartbeat 05:02:27Z] phase=sweep-entropy-t2-p30-replay step=26/80 eta=2m09s acceptance=0.6259\n[heartbeat 05:02:58Z] phase=sweep-entropy-t2-p30-replay step=38/80 eta=1m42s acceptance=0.6265\n[heartbeat 05:03:30Z] phase=sweep-entropy-t2-p30-replay step=51/80 eta=1m11s acceptance=0.5809\n[heartbeat 05:03:59Z] phase=sweep-entropy-t2-p30-replay step=80/80 eta=0m00s acceptance=0.5568\n[heartbeat 05:03:59Z] phase=sweep policy=entropy-t2 percentile=30 threshold=0.1253 cost=0.7623 mean_k=1.33\n[heartbeat 05:03:59Z] phase=sweep-entropy-t2-p50-replay step=0/80\n[heartbeat 05:04:32Z] phase=sweep-entropy-t2-p50-replay step=11/80 eta=3m27s acceptance=0.6396\n[heartbeat 05:05:02Z] phase=sweep-entropy-t2-p50-replay step=21/80 eta=2m57s acceptance=0.6292\n[heartbeat 05:05:32Z] phase=sweep-entropy-t2-p50-replay step=32/80 eta=2m19s acceptance=0.6149\n[heartbeat 05:06:02Z] phase=sweep-entropy-t2-p50-replay step=42/80 eta=1m51s acceptance=0.616\n[heartbeat 05:06:32Z] phase=sweep-entropy-t2-p50-replay step=53/80 eta=1m18s acceptance=0.5804\n[heartbeat 05:06:57Z] phase=sweep-entropy-t2-p50-replay step=80/80 eta=0m00s acceptance=0.56\n[heartbeat 05:06:57Z] phase=sweep policy=entropy-t2 percentile=50 threshold=0.5896 cost=0.7272 mean_k=1.824\n[heartbeat 05:06:57Z] phase=sweep-entropy-t2-p70-replay step=0/80\n[heartbeat 05:07:28Z] phase=sweep-entropy-t2-p70-replay step=7/80 eta=5m20s acceptance=0.509\n[heartbeat 05:08:01Z] phase=sweep-entropy-t2-p70-replay step=15/80 eta=4m38s acceptance=0.5163\n[heartbeat 05:08:32Z] phase=sweep-entropy-t2-p70-replay step=23/80 eta=3m54s acceptance=0.5035\n[heartbeat 05:09:02Z] phase=sweep-entropy-t2-p70-replay step=31/80 eta=3m17s acceptance=0.5054\n[heartbeat 05:09:32Z] phase=sweep-entropy-t2-p70-replay step=39/80 eta=2m42s acceptance=0.5191\n[heartbeat 05:10:02Z] phase=sweep-entropy-t2-p70-replay step=48/80 eta=2m03s acceptance=0.4987\n[heartbeat 05:10:32Z] phase=sweep-entropy-t2-p70-replay step=58/80 eta=1m21s acceptance=0.484\n[heartbeat 05:10:53Z] phase=sweep-entropy-t2-p70-replay step=80/80 eta=0m00s acceptance=0.4737\n[heartbeat 05:10:53Z] phase=sweep policy=entropy-t2 percentile=70 threshold=1.332 cost=0.7483 mean_k=2.848\n[heartbeat 05:10:53Z] phase=sweep-entropy-t2-p90-replay step=0/80\n[heartbeat 05:11:26Z] phase=sweep-entropy-t2-p90-replay step=5/80 eta=8m10s acceptance=0.3542\n[heartbeat 05:12:02Z] phase=sweep-entropy-t2-p90-replay step=11/80 eta=7m09s acceptance=0.3731\n[heartbeat 05:12:32Z] phase=sweep-entropy-t2-p90-replay step=15/80 eta=7m06s acceptance=0.3745\n[heartbeat 05:13:02Z] phase=sweep-entropy-t2-p90-replay step=21/80 eta=6m00s acceptance=0.3615\n[heartbeat 05:13:32Z] phase=sweep-entropy-t2-p90-replay step=26/80 eta=5m29s acceptance=0.3566\n[heartbeat 05:14:02Z] phase=sweep-entropy-t2-p90-replay step=31/80 eta=4m57s acceptance=0.3547\n[heartbeat 05:14:32Z] phase=sweep-entropy-t2-p90-replay step=36/80 eta=4m26s acceptance=0.366\n[heartbeat 05:15:02Z] phase=sweep-entropy-t2-p90-replay step=41/80 eta=3m56s acceptance=0.3629\n[heartbeat 05:15:32Z] phase=sweep-entropy-t2-p90-replay step=47/80 eta=3m15s acceptance=0.349\n[heartbeat 05:16:02Z] phase=sweep-entropy-t2-p90-replay step=51/80 eta=2m55s acceptance=0.3396\n[heartbeat 05:16:32Z] phase=sweep-entropy-t2-p90-replay step=58/80 eta=2m08s acceptance=0.3307\n[heartbeat 05:17:02Z] phase=sweep-entropy-t2-p90-replay step=73/80 eta=0m35s acceptance=0.3223\n[heartbeat 05:17:11Z] phase=sweep-entropy-t2-p90-replay step=80/80 eta=0m00s acceptance=0.3202\n[heartbeat 05:17:11Z] phase=sweep policy=entropy-t2 percentile=90 threshold=2.67 cost=0.8975 mean_k=5.171\n[heartbeat 05:17:11Z] phase=sweep-logistic-t2-p10-replay step=0/80\n[heartbeat 05:17:43Z] phase=sweep-logistic-t2-p10-replay step=5/80 eta=7m58s acceptance=0.3621\n[heartbeat 05:18:17Z] phase=sweep-logistic-t2-p10-replay step=10/80 eta=7m38s acceptance=0.3847\n[heartbeat 05:18:47Z] phase=sweep-logistic-t2-p10-replay step=15/80 eta=6m53s acceptance=0.3819\n[heartbeat 05:19:17Z] phase=sweep-logistic-t2-p10-replay step=21/80 eta=5m52s acceptance=0.3681\n[heartbeat 05:19:47Z] phase=sweep-logistic-t2-p10-replay step=26/80 eta=5m23s acceptance=0.3623\n[heartbeat 05:20:17Z] phase=sweep-logistic-t2-p10-replay step=31/80 eta=4m53s acceptance=0.3583\n[heartbeat 05:20:47Z] phase=sweep-logistic-t2-p10-replay step=36/80 eta=4m23s acceptance=0.3686\n[heartbeat 05:21:17Z] phase=sweep-logistic-t2-p10-replay step=41/80 eta=3m53s acceptance=0.3648\n[heartbeat 05:21:47Z] phase=sweep-logistic-t2-p10-replay step=45/80 eta=3m34s acceptance=0.3505\n[heartbeat 05:22:17Z] phase=sweep-logistic-t2-p10-replay step=51/80 eta=2m53s acceptance=0.3395\n[heartbeat 05:22:47Z] phase=sweep-logistic-t2-p10-replay step=57/80 eta=2m15s acceptance=0.3306\n[heartbeat 05:23:17Z] phase=sweep-logistic-t2-p10-replay step=71/80 eta=0m46s acceptance=0.3242\n[heartbeat 05:23:29Z] phase=sweep-logistic-t2-p10-replay step=80/80 eta=0m00s acceptance=0.3211\n[heartbeat 05:23:29Z] phase=sweep policy=logistic-t2 percentile=10 threshold=0.2999 cost=0.8977 mean_k=5.187\n[heartbeat 05:23:29Z] phase=sweep-logistic-t2-p30-replay step=0/80\n[heartbeat 05:24:01Z] phase=sweep-logistic-t2-p30-replay step=8/80 eta=4m47s acceptance=0.5584\n[heartbeat 05:24:32Z] phase=sweep-logistic-t2-p30-replay step=16/80 eta=4m11s acceptance=0.5412\n[heartbeat 05:25:02Z] phase=sweep-logistic-t2-p30-replay step=24/80 eta=3m37s acceptance=0.5387\n[heartbeat 05:25:32Z] phase=sweep-logistic-t2-p30-replay step=32/80 eta=3m04s acceptance=0.5297\n[heartbeat 05:26:02Z] phase=sweep-logistic-t2-p30-replay step=40/80 eta=2m33s acceptance=0.5371\n[heartbeat 05:26:32Z] phase=sweep-logistic-t2-p30-replay step=49/80 eta=1m55s acceptance=0.5094\n[heartbeat 05:27:02Z] phase=sweep-logistic-t2-p30-replay step=59/80 eta=1m15s acceptance=0.4925\n[heartbeat 05:27:21Z] phase=sweep-logistic-t2-p30-replay step=80/80 eta=0m00s acceptance=0.4826\n[heartbeat 05:27:21Z] phase=sweep policy=logistic-t2 percentile=30 threshold=0.6705 cost=0.7444 mean_k=2.789\n[heartbeat 05:27:21Z] phase=sweep-logistic-t2-p50-replay step=0/80\n[heartbeat 05:27:51Z] phase=sweep-logistic-t2-p50-replay step=10/80 eta=3m30s acceptance=0.648\n[heartbeat 05:28:21Z] phase=sweep-logistic-t2-p50-replay step=21/80 eta=2m49s acceptance=0.6374\n[heartbeat 05:28:52Z] phase=sweep-logistic-t2-p50-replay step=32/80 eta=2m17s acceptance=0.62\n[heartbeat 05:29:25Z] phase=sweep-logistic-t2-p50-replay step=43/80 eta=1m46s acceptance=0.6149\n[heartbeat 05:29:56Z] phase=sweep-logistic-t2-p50-replay step=55/80 eta=1m10s acceptance=0.5779\n[heartbeat 05:30:18Z] phase=sweep-logistic-t2-p50-replay step=80/80 eta=0m00s acceptance=0.5638\n[heartbeat 05:30:18Z] phase=sweep policy=logistic-t2 percentile=50 threshold=0.9066 cost=0.7269 mean_k=1.805\n[heartbeat 05:30:18Z] phase=sweep-logistic-t2-p70-replay step=0/80\n[heartbeat 05:30:48Z] phase=sweep-logistic-t2-p70-replay step=12/80 eta=2m50s acceptance=0.6381\n[heartbeat 05:31:18Z] phase=sweep-logistic-t2-p70-replay step=25/80 eta=2m12s acceptance=0.6251\n[heartbeat 05:31:49Z] phase=sweep-logistic-t2-p70-replay step=37/80 eta=1m45s acceptance=0.6277\n[heartbeat 05:32:20Z] phase=sweep-logistic-t2-p70-replay step=50/80 eta=1m13s acceptance=0.584\n[heartbeat 05:32:51Z] phase=sweep-logistic-t2-p70-replay step=78/80 eta=0m03s acceptance=0.557\n[heartbeat 05:32:52Z] phase=sweep-logistic-t2-p70-replay step=80/80 eta=0m00s acceptance=0.5564\n[heartbeat 05:32:52Z] phase=sweep policy=logistic-t2 percentile=70 threshold=0.9524 cost=0.7622 mean_k=1.33\n[heartbeat 05:32:52Z] phase=sweep-logistic-t2-p90-replay step=0/80\n[heartbeat 05:33:23Z] phase=sweep-logistic-t2-p90-replay step=14/80 eta=2m26s acceptance=0.6235\n[heartbeat 05:33:55Z] phase=sweep-logistic-t2-p90-replay step=29/80 eta=1m50s acceptance=0.5949\n[heartbeat 05:34:26Z] phase=sweep-logistic-t2-p90-replay step=42/80 eta=1m24s acceptance=0.5799\n[heartbeat 05:34:57Z] phase=sweep-logistic-t2-p90-replay step=58/80 eta=0m47s acceptance=0.5385\n[heartbeat 05:35:12Z] phase=sweep-logistic-t2-p90-replay step=80/80 eta=0m00s acceptance=0.5261\n[heartbeat 05:35:12Z] phase=sweep policy=logistic-t2 percentile=90 threshold=0.9581 cost=0.8006 mean_k=1.058\n[heartbeat 05:35:12Z] phase=T2-k3-m1-replay step=0/320\n[heartbeat 05:35:45Z] phase=T2-k3-m1-replay step=12/320 eta=13m46s acceptance=0.4656\n[heartbeat 05:36:16Z] phase=T2-k3-m1-replay step=25/320 eta=12m30s acceptance=0.4627\n[heartbeat 05:36:47Z] phase=T2-k3-m1-replay step=37/320 eta=12m02s acceptance=0.4603\n[heartbeat 05:37:17Z] phase=T2-k3-m1-replay step=49/320 eta=11m28s acceptance=0.458\n[heartbeat 05:37:47Z] phase=T2-k3-m1-replay step=61/320 eta=10m55s acceptance=0.4576\n[heartbeat 05:38:17Z] phase=T2-k3-m1-replay step=73/320 eta=10m23s acceptance=0.456\n[heartbeat 05:38:47Z] phase=T2-k3-m1-replay step=84/320 eta=10m02s acceptance=0.4521\n[heartbeat 05:39:17Z] phase=T2-k3-m1-replay step=92/320 eta=10m05s acceptance=0.4461\n[heartbeat 05:39:47Z] phase=T2-k3-m1-replay step=102/320 eta=9m46s acceptance=0.4467\n[heartbeat 05:40:17Z] phase=T2-k3-m1-replay step=111/320 eta=9m33s acceptance=0.4449\n[heartbeat 05:40:47Z] phase=T2-k3-m1-replay step=119/320 eta=9m24s acceptance=0.4426\n[heartbeat 05:41:17Z] phase=T2-k3-m1-replay step=127/320 eta=9m13s acceptance=0.4393\n[heartbeat 05:41:47Z] phase=T2-k3-m1-replay step=136/320 eta=8m53s acceptance=0.4378\n[heartbeat 05:42:17Z] phase=T2-k3-m1-replay step=145/320 eta=8m32s acceptance=0.4365\n[heartbeat 05:42:47Z] phase=T2-k3-m1-replay step=154/320 eta=8m09s acceptance=0.4341\n[heartbeat 05:43:17Z] phase=T2-k3-m1-replay step=162/320 eta=7m52s acceptance=0.431\n[heartbeat 05:43:47Z] phase=T2-k3-m1-replay step=169/320 eta=7m39s acceptance=0.4236\n[heartbeat 05:44:17Z] phase=T2-k3-m1-replay step=178/320 eta=7m14s acceptance=0.416\n[heartbeat 05:44:47Z] phase=T2-k3-m1-replay step=186/320 eta=6m53s acceptance=0.4091\n[heartbeat 05:45:17Z] phase=T2-k3-m1-replay step=200/320 eta=6m02s acceptance=0.4056\n[heartbeat 05:45:47Z] phase=T2-k3-m1-replay step=209/320 eta=5m36s acceptance=0.4\n[heartbeat 05:46:17Z] phase=T2-k3-m1-replay step=221/320 eta=4m57s acceptance=0.3955\n[heartbeat 05:46:47Z] phase=T2-k3-m1-replay step=233/320 eta=4m19s acceptance=0.3917\n[heartbeat 05:47:17Z] phase=T2-k3-m1-replay step=253/320 eta=3m11s acceptance=0.3876\n[heartbeat 05:47:47Z] phase=T2-k3-m1-replay step=283/320 eta=1m38s acceptance=0.3834\n[heartbeat 05:48:17Z] phase=T2-k3-m1-replay step=313/320 eta=0m17s acceptance=0.3798\n[heartbeat 05:48:24Z] phase=T2-k3-m1-replay step=320/320 eta=0m00s acceptance=0.3784\n[heartbeat 05:48:24Z] phase=result arm=T2-k3-m1 acceptance=0.3784 mean_k=2.975 tokens_per_round=2.034 cost=0.7581 cache_share=0.2155\n[heartbeat 05:48:24Z] phase=T2-logistic-m1-replay step=0/320\n[heartbeat 05:48:54Z] phase=T2-logistic-m1-replay step=14/320 eta=11m06s acceptance=0.3322\n[heartbeat 05:49:27Z] phase=T2-logistic-m1-replay step=30/320 eta=10m08s acceptance=0.3384\n[heartbeat 05:49:58Z] phase=T2-logistic-m1-replay step=46/320 eta=9m19s acceptance=0.3348\n[heartbeat 05:50:30Z] phase=T2-logistic-m1-replay step=61/320 eta=8m55s acceptance=0.3391\n[heartbeat 05:51:01Z] phase=T2-logistic-m1-replay step=77/320 eta=8m16s acceptance=0.3374\n[heartbeat 05:51:32Z] phase=T2-logistic-m1-replay step=90/320 eta=8m00s acceptance=0.3411\n[heartbeat 05:52:02Z] phase=T2-logistic-m1-replay step=103/320 eta=7m39s acceptance=0.3498\n[heartbeat 05:52:32Z] phase=T2-logistic-m1-replay step=114/320 eta=7m28s acceptance=0.3538\n[heartbeat 05:53:02Z] phase=T2-logistic-m1-replay step=126/320 eta=7m08s acceptance=0.3566\n[heartbeat 05:53:32Z] phase=T2-logistic-m1-replay step=138/320 eta=6m46s acceptance=0.361\n[heartbeat 05:54:02Z] phase=T2-logistic-m1-replay step=151/320 eta=6m18s acceptance=0.3618\n[heartbeat 05:54:32Z] phase=T2-logistic-m1-replay step=163/320 eta=5m54s acceptance=0.3626\n[heartbeat 05:55:02Z] phase=T2-logistic-m1-replay step=178/320 eta=5m17s acceptance=0.3582\n[heartbeat 05:55:32Z] phase=T2-logistic-m1-replay step=196/320 eta=4m30s acceptance=0.3576\n[heartbeat 05:56:02Z] phase=T2-logistic-m1-replay step=214/320 eta=3m46s acceptance=0.3569\n[heartbeat 05:56:32Z] phase=T2-logistic-m1-replay step=235/320 eta=2m56s acceptance=0.3561\n[heartbeat 05:57:02Z] phase=T2-logistic-m1-replay step=269/320 eta=1m38s acceptance=0.353\n[heartbeat 05:57:32Z] phase=T2-logistic-m1-replay step=315/320 eta=0m08s acceptance=0.3484\n[heartbeat 05:57:35Z] phase=T2-logistic-m1-replay step=320/320 eta=0m00s acceptance=0.3481\n[heartbeat 05:57:35Z] phase=result arm=T2-logistic-m1 acceptance=0.3481 mean_k=1.736 tokens_per_round=1.971 cost=0.6735 cache_share=0.1881\n[heartbeat 05:57:35Z] phase=T2-logistic-replay step=0/320\n[heartbeat 05:58:05Z] phase=T2-logistic-replay step=10/320 eta=15m31s acceptance=0.648\n[heartbeat 05:58:36Z] phase=T2-logistic-replay step=21/320 eta=14m24s acceptance=0.6302\n[heartbeat 05:59:09Z] phase=T2-logistic-replay step=32/320 eta=14m04s acceptance=0.633\n[heartbeat 05:59:39Z] phase=T2-logistic-replay step=44/320 eta=12m59s acceptance=0.6272\n[heartbeat 06:00:09Z] phase=T2-logistic-replay step=55/320 eta=12m24s acceptance=0.6262\n[heartbeat 06:00:41Z] phase=T2-logistic-replay step=66/320 eta=11m55s acceptance=0.6315\n[heartbeat 06:01:14Z] phase=T2-logistic-replay step=78/320 eta=11m18s acceptance=0.6276\n[heartbeat 06:01:46Z] phase=T2-logistic-replay step=90/320 eta=10m41s acceptance=0.6231\n[heartbeat 06:02:17Z] phase=T2-logistic-replay step=100/320 eta=10m20s acceptance=0.6253\n[heartbeat 06:02:47Z] phase=T2-logistic-replay step=110/320 eta=9m55s acceptance=0.6242\n[heartbeat 06:03:17Z] phase=T2-logistic-replay step=121/320 eta=9m22s acceptance=0.6209\n[heartbeat 06:03:47Z] phase=T2-logistic-replay step=131/320 eta=8m56s acceptance=0.6206\n[heartbeat 06:04:17Z] phase=T2-logistic-replay step=141/320 eta=8m30s acceptance=0.619\n[heartbeat 06:04:47Z] phase=T2-logistic-replay step=152/320 eta=7m57s acceptance=0.6177\n[heartbeat 06:05:17Z] phase=T2-logistic-replay step=163/320 eta=7m24s acceptance=0.6133\n[heartbeat 06:05:47Z] phase=T2-logistic-replay step=174/320 eta=6m52s acceptance=0.6026\n[heartbeat 06:06:17Z] phase=T2-logistic-replay step=189/320 eta=6m01s acceptance=0.5925\n[heartbeat 06:06:47Z] phase=T2-logistic-replay step=209/320 eta=4m53s acceptance=0.5843\n[heartbeat 06:07:17Z] phase=T2-logistic-replay step=229/320 eta=3m51s acceptance=0.5773\n[heartbeat 06:07:47Z] phase=T2-logistic-replay step=257/320 eta=2m30s acceptance=0.5702\n[heartbeat 06:08:17Z] phase=T2-logistic-replay step=303/320 eta=0m36s acceptance=0.5633\n[heartbeat 06:08:27Z] phase=T2-logistic-replay step=320/320 eta=0m00s acceptance=0.5609\n[heartbeat 06:08:27Z] phase=result arm=T2-logistic acceptance=0.5609 mean_k=1.853 tokens_per_round=1.967 cost=0.7266 cache_share=0\n[heartbeat 06:08:27Z] phase=T2-entropy-replay step=0/320\n[heartbeat 06:08:57Z] phase=T2-entropy-replay step=10/320 eta=15m34s acceptance=0.6462\n[heartbeat 06:09:29Z] phase=T2-entropy-replay step=21/320 eta=14m38s acceptance=0.6236\n[heartbeat 06:10:02Z] phase=T2-entropy-replay step=31/320 eta=14m44s acceptance=0.6276\n[heartbeat 06:10:32Z] phase=T2-entropy-replay step=43/320 eta=13m24s acceptance=0.6238\n[heartbeat 06:11:02Z] phase=T2-entropy-replay step=54/320 eta=12m42s acceptance=0.6217\n[heartbeat 06:11:32Z] phase=T2-entropy-replay step=64/320 eta=12m19s acceptance=0.6261\n[heartbeat 06:12:02Z] phase=T2-entropy-replay step=76/320 eta=11m29s acceptance=0.625\n[heartbeat 06:12:32Z] phase=T2-entropy-replay step=87/320 eta=10m55s acceptance=0.6188\n[heartbeat 06:13:02Z] phase=T2-entropy-replay step=97/320 eta=10m31s acceptance=0.6215\n[heartbeat 06:13:32Z] phase=T2-entropy-replay step=107/320 eta=10m06s acceptance=0.6187\n[heartbeat 06:14:02Z] phase=T2-entropy-replay step=118/320 eta=9m33s acceptance=0.6183\n[heartbeat 06:14:32Z] phase=T2-entropy-replay step=128/320 eta=9m07s acceptance=0.6159\n[heartbeat 06:15:02Z] phase=T2-entropy-replay step=139/320 eta=8m34s acceptance=0.6154\n[heartbeat 06:15:32Z] phase=T2-entropy-replay step=149/320 eta=8m07s acceptance=0.6139\n[heartbeat 06:16:02Z] phase=T2-entropy-replay step=161/320 eta=7m29s acceptance=0.6142\n[heartbeat 06:16:32Z] phase=T2-entropy-replay step=172/320 eta=6m57s acceptance=0.6033\n[heartbeat 06:17:02Z] phase=T2-entropy-replay step=186/320 eta=6m10s acceptance=0.5926\n[heartbeat 06:17:32Z] phase=T2-entropy-replay step=207/320 eta=4m57s acceptance=0.5851\n[heartbeat 06:18:02Z] phase=T2-entropy-replay step=224/320 eta=4m06s acceptance=0.5774\n[heartbeat 06:18:32Z] phase=T2-entropy-replay step=247/320 eta=2m58s acceptance=0.5711\n[heartbeat 06:19:02Z] phase=T2-entropy-replay step=293/320 eta=0m58s acceptance=0.5636\n[heartbeat 06:19:19Z] phase=T2-entropy-replay step=320/320 eta=0m00s acceptance=0.5602\n[heartbeat 06:19:19Z] phase=result arm=T2-entropy acceptance=0.5602 mean_k=1.861 tokens_per_round=1.973 cost=0.7255 cache_share=0\n[heartbeat 06:19:19Z] phase=T0-b1-m1-entropy-replay step=0/320\n[heartbeat 06:19:50Z] phase=T0-b1-m1-entropy-replay step=20/320 eta=7m43s acceptance=0.2294\n[heartbeat 06:20:20Z] phase=T0-b1-m1-entropy-replay step=41/320 eta=6m59s acceptance=0.2323\n[heartbeat 06:20:52Z] phase=T0-b1-m1-entropy-replay step=61/320 eta=6m34s acceptance=0.232\n[heartbeat 06:21:23Z] phase=T0-b1-m1-entropy-replay step=82/320 eta=6m00s acceptance=0.2295\n[heartbeat 06:21:54Z] phase=T0-b1-m1-entropy-replay step=97/320 eta=5m57s acceptance=0.2311\n[heartbeat 06:22:25Z] phase=T0-b1-m1-entropy-replay step=112/320 eta=5m46s acceptance=0.2307\n[heartbeat 06:22:55Z] phase=T0-b1-m1-entropy-replay step=126/320 eta=5m33s acceptance=0.2292\n[heartbeat 06:23:27Z] phase=T0-b1-m1-entropy-replay step=141/320 eta=5m15s acceptance=0.23\n[heartbeat 06:23:59Z] phase=T0-b1-m1-entropy-replay step=157/320 eta=4m51s acceptance=0.2299\n[heartbeat 06:24:31Z] phase=T0-b1-m1-entropy-replay step=172/320 eta=4m28s acceptance=0.2302\n[heartbeat 06:25:02Z] phase=T0-b1-m1-entropy-replay step=189/320 eta=3m57s acceptance=0.2309\n[heartbeat 06:25:32Z] phase=T0-b1-m1-entropy-replay step=214/320 eta=3m04s acceptance=0.2351\n[heartbeat 06:26:02Z] phase=T0-b1-m1-entropy-replay step=237/320 eta=2m21s acceptance=0.2368\n[heartbeat 06:26:32Z] phase=T0-b1-m1-entropy-replay step=286/320 eta=0m51s acceptance=0.2355\n[heartbeat 06:26:50Z] phase=T0-b1-m1-entropy-replay step=320/320 eta=0m00s acceptance=0.2348\n[heartbeat 06:26:50Z] phase=result arm=T0-b1-m1-entropy acceptance=0.2348 mean_k=1.034 tokens_per_round=1.546 cost=0.7723 cache_share=0.1905\n\nSubmission status: complete\n"
+}
