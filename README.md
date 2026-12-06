@@ -1,182 +1,122 @@
 # SpecAdapt
 
-Lightweight draft-side adaptation for speculative decoding. Windows PowerShell manages submissions; scripts and tests execute on Kaggle.
+Code and results of the graduation thesis *Improving Speculative Decoding via Draft Adapters*
+(University of Engineering and Technology, VNU Hanoi, 2026). SpecAdapt adapts a small drafter from
+another model family to a 7B target with three drafter-side modules: a vocabulary bridge with
+continuation caches, logit alignment (an output-layer adapter or LoRA) and an adaptive draft length.
+The target is never modified.
+
+The thesis states that every reported number is verifiable with the code and results in this
+repository. This page shows how.
 
 > [!IMPORTANT]
-> **The thesis's P3 is P4 in this repository** (Llama-160M -> Qwen2.5-7B-Instruct).
-> The numbering here is a legacy of OmniDraft's benchmark, which the original list of
-> pairs followed. In that list, P3 is Llama-68M -> Llama-3.1-8B-Instruct, a pair that was
-> never run. The thesis leaves it out and numbers its three pairs P1, P2 and P3. Code, job
-> files and recorded results keep the original names.
+> **The thesis's P3 is P4 in this repository** (Llama-160M -> Qwen2.5-7B-Instruct). Code, job files and
+> result files keep the names of OmniDraft's list of pairs, in which P3 is a Llama-3.1-8B pair that was
+> never run. P1 is Llama-68M -> Vicuna-7B-v1.5 and P2 is Llama-68M -> Qwen2.5-7B-Instruct in both.
 
-`src/specadapt/` is the standalone library (vocabulary bridge and decoder).
-`src/demo/` contains the benchmarks, asset preparation and Kaggle CLI that use
-the library. Only `specadapt` is included in the library wheel; Kaggle is a
-development dependency. Demo commands below run from this repository's uv
-environment, which makes `src/` importable. Configuration stays at the root.
+## Check the numbers (CPU, about a minute)
 
-## Gemini Notebook source
-
-The [repository source page](https://handleDMCS.github.io/SpecAdapt/) contains
-the code, tests, configuration, and design notes in one HTML document. GitHub
-Actions rebuilds it on every push to `main`. A
-[Markdown download](https://handleDMCS.github.io/SpecAdapt/specadapt.md) is also
-available for file imports.
-
-To enable publishing for a new copy of the repository, open **Settings > Pages**
-and set **Build and deployment > Source** to **GitHub Actions**. Then run
-**Actions > Publish notebook source > Run workflow** on `main`, or push a commit.
-Wait for both the build and deploy jobs to finish. Pages publishes the included
-source publicly.
-
-To use it in [Gemini Notebook](https://notebook.google.com/):
-
-1. Open or create your notebook and choose **Add sources > Website** (or **Web URL**).
-2. Paste `https://handleDMCS.github.io/SpecAdapt/` and add the source.
-3. Ask: "Using the SpecAdapt source, compare the vocabulary bridge design
-   alternatives. Cite relevant file paths, explain tradeoffs, and suggest tests."
-4. After code changes, re-import the URL and remove the old source. Check the
-   commit printed in the imported text to confirm you have the intended version.
-
-If the URL import fails, download `specadapt.md` from the page and upload it as a
-file source. Google imports text from the supplied HTML page, without following
-links to other files; the entire bundle is embedded directly for that reason.
-See [Google's source import guide](https://support.google.com/gemininotebook/answer/16215270?hl=en).
-
-`repomix.config.jsonc` controls the included files. It preserves complete code
-and comments while removing blank lines. Credentials, local outputs, dependency
-locks, and the generated seed cache are excluded; Repomix's secret check remains
-enabled. The page shows its source commit and build time. This workflow prepares
-context for a notebook; model selection is controlled separately in Gemini.
-
-To preview the bundle locally with Node.js 22 or newer:
-
-```powershell
-npx.cmd --yes repomix@1.19.0 --config repomix.config.jsonc
-node .github/scripts/render-notebook.mjs
-```
-
-The generated files are in the ignored `build/notebook-site/` directory.
-
-## Pair 2 M1 demo
-
-For repeated adapter development, see [draft-only oracle replay](notes/oracle-replay.md).
-It reuses a recorded greedy target trajectory, loads only draft weights, and
-reports acceptance and draft/bridge timings. Full demos below remain the source
-of actual two-model throughput and numerical agreement checks.
-
-Run these **sequentially** from the project root. Each runs its own target-only
-reference and writes per-prompt results plus a summary into the downloaded JSON result.
-Both use the same pinned Kaggle notebook environment.
-
-```powershell
-uv run --locked python -m demo.kaggle_run src/demo/prepare_data.py src/demo/demo_baseline.py
-uv run --locked python -m demo.kaggle_run src/demo/prepare_data.py src/demo/demo_m1.py
-```
-
-The pair is Llama-68M -> Qwen2.5-7B-Instruct. Both use greedy decoding, fixed K=3,
-one T4, a 4-bit NF4 target, and the 12 GSM8K test IDs in
-[pair2_demo.toml](pair2_demo.toml). The baseline decodes draft text with its left
-context and retokenizes into the target vocabulary. M1 adds an overlap map,
-a contextual draft n-gram mapping trie (including subtoken merges), and longest
-suffix continuation lookup in the current prompt, already verified output, and
-a frozen cache generated by Qwen from 16 disjoint GSM8K **training** questions.
-Cache proposals are always target-verified. Neither run reads reference answers.
-M1 has no M2 training or M3 adaptive K. This is a small demo, not the full research
-evaluation. Mapping-only proposals preserve the baseline's tokenization; the
-acceptance gain comes from the continuation caches. This is a warm-cache M1
-demo: its one-time target-generation cost is recorded separately from decoding.
-The generated `m1_seed_cache.toml` can be bundled for subsequent runs; provenance
-checks bind it to training IDs, model/data revisions and package versions. A
-missing cache is rebuilt from training questions, never from test outputs.
-
-Both local notebook metadata files pin the same Kaggle image digest and T4
-machine shape. For a comparison that also eliminates differences between
-notebook environments, use `src/demo/demo_compare.py` after `src/demo/prepare_data.py`: it loads
-the models once, rotates execution order, and writes both result sets.
-
-The result's `outputs` object contains `demo_results/{baseline,m1}.jsonl`, plus
-metadata and summary objects. They include acceptance, accepted tokens per verification,
-throughput, bridge overhead, and token-level agreement with target-only decoding.
-After both finish, `uv run --locked python -m demo.compare_demo BASELINE.json M1.json` analyzes the two downloaded
-submission JSON files and writes `results/pair2_comparison.json`, including a paired bootstrap
-interval. Models and tests run exclusively on Kaggle.
-
-## Setup
-
-```powershell
-Set-Location -LiteralPath "F:\SpecAdapt"
-$env:PYTHONUTF8 = "1"
+```sh
+git clone https://github.com/handleDMCS/SpecAdapt
+cd SpecAdapt
+git checkout thesis-2026-12-06   # the state of the submitted thesis
 uv sync --locked
+uv run python thesis/verify_thesis.py
 ```
 
-Keep your local Kaggle token in the ignored `.env` file. `kernel-metadata.json` supplies the notebook ID and compute settings.
+The last line should read `112 of 112 checks passed`. No GPU, model or network access is needed after
+`uv sync`. The script runs five groups of checks and exits with code 1 if any fails:
 
-## Run scripts in order
+1. **Tables.** Each of the 20 tables of Chapter 4 that print a measured number or setting is read
+   from the thesis source (`thesis/src/chapters/4-experiments.typ`) and compared, number by number, with
+   the same cells recomputed from the result files: 602 numbers in all.
+2. **Text.** 42 sentences of the abstract and Chapters 1, 4 and 5 that quote a number are rebuilt from
+   the result files and must appear in the thesis word for word. Approximate wording ("about 90%",
+   "within 0.005") is checked against the exact values.
+3. **Provenance.** The adapter weights and the stopping rules hash to the values in
+   `checkpoints_frozen.toml`, the lock committed before the test prompts were replayed. The oracle files
+   hash to the values each run recorded. Every run passed its own gate and names a commit of this
+   repository. Per-prompt counts add up to each run's totals, and every modeled cost equals
+   (rounds + c × drafter steps) / generated tokens.
+4. **Final evaluation.** `training/heldout_report.py` is run again on the three test runs (paired
+   bootstrap, 10,000 draws, seed 42) and must reproduce `results/heldout_test_report.json`.
+5. **Figures.** Each chart of the thesis is drawn again from the result files by its script in
+   `thesis/figures/` and must carry the same labels as the SVG in the thesis.
 
-```powershell
-uv run python -m demo.kaggle_run src/demo/check_cuda.py
-uv run python -m demo.kaggle_run first.py second.py third.py
+[`thesis/EVIDENCE.md`](thesis/EVIDENCE.md) lists every check with the thesis section, the result file
+and the derivation. To browse without running anything, start there.
+
+The tests that read the published runs also run on CPU:
+
+```sh
+uv run python -m unittest tests.test_heldout tests.test_p1_m1_replay
 ```
 
-Paths are relative to the project root, including paths supplied with PowerShell backslashes. Quote paths containing spaces. The scripts share one Python session and namespace, like consecutive notebook cells. Each script's `if __name__ == "__main__"` block runs. A failure stops the remaining scripts.
+The full suite needs PyTorch on Linux and runs on Kaggle
+(`uv run python -m demo.kaggle_run --cpu --no-cache tests/run_tests.py`). Its record before the final
+evaluation, 137 tests with 2 skipped, is `results/submission-20261204T140934502024Z.json`.
 
-Each submission produces one local file: `results\submission-<UTC-submission-timestamp>.json`.
-The CLI saves the indented report directly there, including when resuming an
-older submission. Reports with structured artifacts have `schema_version: 2`.
-Top-level fields contain `timestamp`, `scripts`, `script_sha256`, `cache_owner`,
-`status`, `error`, and `elapsed_seconds`. `run_log` holds captured stdout, stderr,
-subprocess output, and tracebacks. `outputs` maps relative artifact paths to
-structured JSON values for `.json` files and arrays of records for `.jsonl`
-files. Other UTF-8 artifacts, including malformed JSON or JSON Lines, stay as
-text. Files that are not valid UTF-8 use
-`{"encoding": "base64", "data": "<b64>"}`. Explicit writes to `/kaggle/working`
-use the `kaggle_working/` path prefix and are folded into the same JSON file.
-The CLI verifies the submission timestamp, prints `run_log`, and exits nonzero
-on failure. If Kaggle fails without producing the result, the CLI saves a JSON
-report with `status: "platform_error"`, `kaggle_status`, available platform logs,
-and an empty `outputs` object. Relative file access uses the bundled project root.
-The input project bundle embedded in `submission.py` is unchanged.
+## Where each result comes from
 
-Python source files and TOML configuration are bundled automatically. Credentials, virtual environments and previous results are excluded. Attach other input files as Kaggle datasets using `--dataset owner/slug`. Keep datasets and large model weights out of script output folders.
+Run names are UTC timestamps. Kaggle runs are in `results/runs/<run>/` (`summary.json`, and per-prompt
+counts, adapter weights and labels in `artifacts/`) with their submission record in
+`results/submission-<run>.json`: the scripts, their SHA-256 and the run log. The two Modal runs, which
+ran the 7B targets, are in `results/modal/<run>/`. The commit is the code state each run recorded.
 
-## Prepare persistent models and datasets
+| Thesis | What | Run | Commit |
+| --- | --- | --- | --- |
+| 4.1.1, every replay | Oracle: each target's greedy response to every prompt | `modal/20261123T154925641802Z/oracle-dump/` | `640c25f` |
+| 4.1.2 | Replay against a live 4-bit target, 12 prompts | `oracle_runtime_comparison.json` | October pilot |
+| 4.3.1 | Live check of the 3 pairs on an A10 | `modal/20261123T141520817523Z/` | `8c3dea7` |
+| 4.3.1 | Replay of the live check | `submission-20261123T144002663579Z.json` | `8c3dea7` |
+| 4.3.1 (table note) | Output match repeated on two T4s | `runs/20261203T144555190521Z/` | not recorded |
+| 4.3.2, 4.3.3 | Training and selection of the adapters, P1 / P2 / P3 | `runs/20261126T144529500687Z/`, `runs/20261124T052050221490Z/`, `runs/20261126T143216954422Z/` | `28e7f85`, `f5f1767` (one notes file uncommitted), `8f401c9` |
+| 4.3.4 | The bridge with a trained drafter, P2 | `runs/20261124T063633692969Z/` | `1812446` |
+| 4.3.5 | Labels, rule fit, ceiling, thresholds, P1 / P2 / P3 | `runs/20261127T021809418137Z/`, `runs/20261126T142508996346Z/`, `runs/20261127T021748338460Z/` | `4bb505e`, `af62d20`, `4bb505e` |
+| 4.3.6 | The 7 configurations on validation, P1 / P2 / P3 | `runs/20261204T050520390252Z/`, and the P2 and P3 runs of 4.3.5 | `73d4dab`, `af62d20`, `4bb505e` |
+| 4.3.7, 4.4 | Final evaluation on 400 test prompts, P1 / P2 / P3 | `runs/20261204T141206916194Z/`, `runs/20261204T141156340929Z/`, `runs/20261204T141142498639Z/` | `392ced2`, `57c134a`, `57c134a` |
+| 4.3.7, 4.4 | Report with the bootstrap intervals | `heldout_test_report.json` | `ad8cfff` |
 
-```powershell
-uv run python -m demo.kaggle_run --cpu src/demo/prepare_data.py
-```
+Paths are under `results/`. Only the runs above are published; pilots, smoke runs and probes stay out.
+The full run register, with the runs left out of the thesis, is in `thesis/content_tree.md`.
 
-This downloads pinned assets from [asset_plan.toml](asset_plan.toml) on Kaggle and publishes private Kaggle Datasets: one per model and one containing the five dataset sources for the four tasks. Nothing is downloaded onto your laptop except the result JSON.
+## Re-running an experiment (GPU)
 
-The first run needs remote **KAGGLE_API_TOKEN** access to publish the caches. Kaggle CLI pushes do not carry Add-ons secret attachments, so either run initialization once from Kaggle's browser with the secrets enabled, or explicitly authorize a private credential input and attach it using `--dataset owner/specadapt-run-credentials`. The local `.env` is never bundled into code or results.
+Not needed to check the numbers. Every job that produced a run is in `training/jobs/` (settings) and
+`training/kaggle/` (script), and its submission record names both. Replays load only the drafter, on a
+free Kaggle T4, and check every step against the published oracle. The setup (Kaggle token, model and
+dataset caches, the job runner) is in [notes/kaggle-workflow.md](notes/kaggle-workflow.md), and the
+oracle replay in [notes/oracle-replay.md](notes/oracle-replay.md). The prompt sets are rebuilt from the
+public datasets at the revisions pinned in `training/dataset/splits.toml` by `training/build_*.py`, and
+the test inputs must hash to `checkpoints_frozen.toml` or the test job refuses to start. Recording the
+oracle and the live check run the 7B targets on a rented A10 (`modal/`).
 
-**HF_TOKEN** or **HUGGING_FACE_TOKEN** is needed only for the gated Llama 3.1 model and must have approved access to it. A missing token or a 401/403 response leaves that model pending while the other models and all datasets are prepared.
+## What the result files do not cover
 
-Run the same command again to check the cache. The CLI automatically attaches the matching private datasets. Preparation checks manifests and file sizes, logs model paths, and reads each Parquet file's row count. It does not contact Hugging Face on a complete cache hit.
+- **Speed.** No configuration with a trained drafter was timed. The thesis reports acceptance and a
+  modeled cost, not wall-clock speed-up.
+- **Numbers from other papers.** The OmniDraft rows of `tab:rw-omnidraft`, Spec-Bench's 2.28 tokens per
+  step and AdaEDL's 2% to 10% are quoted from those papers, not measured here.
+- **Platform limits.** The 30 GPU-hours a week on Kaggle and the cap of 25 US dollars on Modal come from
+  the project notes (`training_notes/training.md`), not from a result file.
+- **The T4 repeat of the output match.** Its script, `exactness_probe.py`, is not in the repository; its
+  SHA-256 is in `results/submission-20261203T144555190521Z.json`. The mismatches of the A10 live check
+  were not examined, as the thesis states.
+- **Tables of the method and the setup.** The settings of Chapter 3 (`tab:m1-settings`,
+  `tab:m3-settings`) are constants of `src/specadapt/` and of the job files in `training/jobs/`.
+  `tab:formats`, `tab:pairs`, `tab:tiers`, `tab:experiments`, `tab:rw-position` and `tab:rw-setup`
+  describe the setup in words. The script does not check these tables.
 
-To prepare and then use the paths in the same session:
+## Repository
 
-```powershell
-uv run python -m demo.kaggle_run src/demo/prepare_data.py your_experiment.py
-```
-
-Later scripts can use `MODEL_PATHS`, `DATASET_PATHS`, `DATASET_ROWS`, `PENDING_MODELS` and `CACHE_COMPLETE`. Dataset files are local Parquet files below each dataset path, retaining their config/split directories. The Code task has two sources: HumanEval and full MBPP. The script caches all source rows; it does not generate model outputs or select test/calibration subsets.
-
-Changing an asset's pinned revision or file selection gives it a different cache name. A truncated cache fails validation rather than silently triggering a new download.
-
-## Other commands
-
-```powershell
-# Validate and stage without contacting Kaggle or executing the supplied scripts.
-uv run python -m demo.kaggle_run --dry-run --cpu src/demo/prepare_data.py
-
-# Run the workflow checks on Kaggle CPU, with synthetic assets.
-uv run python -m demo.kaggle_run --cpu --no-cache tests/run_tests.py
-
-# Resume waiting/downloading after the laptop disconnects; use the printed timestamp.
-uv run python -m demo.kaggle_run --resume SUBMISSION_TIMESTAMP
-```
-
-Use `--metadata relative/path.json` for another notebook, `--no-cache` to disable cache attachment, and `--poll-interval` / `--wait-timeout` to control waiting. A wait timeout does not cancel the remote job. Avoid concurrent submissions to the same notebook: Kaggle status/output APIs track the current run.
-
-See [guide.md](guide.md) for the PowerShell workflow and [notes/experiment.md](notes/experiment.md) for the experiment plan.
+| Path | Contents |
+| --- | --- |
+| `src/specadapt/` | The library: vocabulary bridge, caches, decoding loop, oracle replay, adapters, stopping rules |
+| `src/demo/` | Kaggle job runner, asset preparation, benchmarks |
+| `training/` | Split builder, input builders, job scripts and settings, the final-evaluation report |
+| `modal/` | Oracle recording and live check on Modal |
+| `tests/` | Unit and workflow tests |
+| `results/` | The published runs (see above) |
+| `thesis/` | Typst source of the thesis (`src/`), figure scripts, `verify_thesis.py`, `EVIDENCE.md` and `content_tree.md` |
+| `checkpoints_frozen.toml` | Lock of the final evaluation: adapters, rules, thresholds, inputs |
+| `asset_plan.toml` | Pinned revisions of the models and datasets |

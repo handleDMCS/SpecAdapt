@@ -54,7 +54,7 @@ This file is the only source of facts for the thesis (author, 2026-12-03). It to
 2. A result file beats a note. Notes say where to look. Where notes disagree, `training_notes/training.md` is the plan that was followed, and `notes/experiment.md` describes the earlier October setup only.
 3. What has no evidence is not written. No estimates, no numbers carried over from another pair or setup. It becomes a limitation or future work if the reader needs to know.
 4. New evidence goes into this file first, then into the thesis.
-5. `results/` and `build/` are git-ignored: the evidence exists only on the author's machine. Back it up.
+5. `build/` is git-ignored. Of `results/`, the runs the thesis reports are published (list in `results/.gitignore`, since 2026-12-06), the rest stays on the author's machine. `thesis/verify_thesis.py` checks every table and quoted number of the thesis against them, and `thesis/EVIDENCE.md` is its manifest.
 
 Where the evidence of each chapter is:
 
@@ -350,7 +350,7 @@ The chapter is linear apart from these: the chapter opening and the Scenarios ro
 
 ### Evidence packs
 
-Extracted by script from the result files on 2026-12-02, for fact-checking Chapter 4. `results/` is git-ignored and exists on the author's machine. Where a pack and the thesis disagree, re-open the file named in the pack. Percentages and costs are rounded here to more digits than the thesis prints.
+Extracted by script from the result files on 2026-12-02, for fact-checking Chapter 4. The files named here are published in `results/` (since 2026-12-06). Where a pack and the thesis disagree, re-open the file named in the pack. Percentages and costs are rounded here to more digits than the thesis prints.
 
 #### Pack E1. The replay saving of 4.1.2
 
@@ -375,7 +375,7 @@ Files: `results/modal/20261123T141520817523Z/smoke-vicuna_7b.json` (P1) and `smo
 | P3 | 2,878 / 10,921 | 26.35% | 0.2315 | 36 / 40 | 28.3 | NVIDIA A10 |
 
 - How `ratio` is computed (`stage1_smoke.py`): drafter step = (drafter seconds + bridge seconds) ÷ drafter steps, over the 40 prompts decoded with B1; target step = target model seconds ÷ target steps, in the target-alone run of the same prompts.
-- Replay against live, same 40 prompts: gaps of 0.00112 (P1), 0.00183 (P2) and 0.00053 (P3) in acceptance, against a limit of 0.005 set in advance. Source: `training_notes/progress.md`, stage 1 row. The result file of that run is not on disk (see Open items), so the thesis says "recorded in the project log" and prints no gap per pair.
+- Replay against live, same 40 prompts: gaps of 0.00112 (P1), 0.00183 (P2) and 0.00053 (P3) in acceptance, against a limit of 0.005 set in advance. Source: `results/submission-20261123T144002663579Z.json`, `outputs.smoke_replay.json` (collected on 2026-12-06; the same values as `training_notes/progress.md`, stage 1 row). The thesis says "recorded in the project log" and prints no gap per pair.
 - Repeat of the output match on two Kaggle T4s, 16-bit, same 40 prompts (`results/runs/20261203T144555190521Z/summary.json`, key `targets`): 38 (P1), 38 (P2) and 36 (P3, `P4` in the file) of 40. At the first difference of each of the 8 mismatches, the two tokens written are the target's two best, and a 32-bit pass puts them 0.004 to 0.024 apart (`mismatches[].fp32.top`). No cache-state errors, no invalid token IDs, and changing the proposed tokens never changed the scores before them (40 of 40 prompts per target). The A10 mismatches themselves were not examined, so the thesis states the cause for the repeat only. The script (`exactness_probe.py`) is not in the repository, its hash is in the submission file.
 
 #### Pack E3 and E4. Untrained baseline and logit alignment (4.3.2, 4.3.3)
@@ -668,7 +668,7 @@ Result files are under `results/`, code states are Git commits of this repositor
 | --- | --- | --- | --- | --- |
 | `20261013T070257913336Z` | October pilot of the bridge on P2, 12 prompts | see the archive it names | `pair2_comparison.json` | not in the thesis (rule 23) |
 | `20261123T141520817523Z` (Modal) | Live check of P1, P2 and P3 | `8c3dea7` | `modal/20261123T141520817523Z/` | 4.3.1 |
-| `20261123T144002663579Z` | Replay of the live check | not on disk | missing, see Open items | 4.3.1 |
+| `20261123T144002663579Z` | Replay of the live check | `8c3dea7` | `submission-20261123T144002663579Z.json` (collected 2026-12-06) | 4.3.1 |
 | `20261123T154925641802Z` (Modal) | Oracle of both targets, test and training | `640c25f` | `modal/20261123T154925641802Z/oracle-dump/` | every replay |
 | `20261124T014249246739Z` | Untrained replay, 40 validation prompts per pair | `640c25f` | `submission-20261124T014249246739Z.json` | superseded by the 320-prompt rows |
 | `20261124T050647634040Z` | P2 training smoke, 64 training and 40 validation prompts | `7004468`, clean | `runs/20261124T050647634040Z/` | none |
@@ -761,11 +761,11 @@ Considered and left out, because the survey covers them or the thesis does not r
 
 **Evidence notes.**
 
-- The replay-vs-live agreement (within half a point on all three pairs) is stated as "recorded in the project log": its result file `results/submission-20261123T144002663579Z.json` is not on disk. Re-collect with `uv run python -m demo.kaggle_run --resume 20261123T144002663579Z` to cite the file.
+- The replay-vs-live agreement (within half a point on all three pairs) is stated as "recorded in the project log". Its result file `results/submission-20261123T144002663579Z.json` was collected on 2026-12-06 (gaps 0.00112, 0.00183, 0.00053, all passed) and is published, so the thesis could cite the result file instead (author's call).
 - `training_notes/training_phases.md` still says 3,254 extra training prompts. The file has 3,248 (pack D1). The thesis prints neither.
-- `results/` and `build/` are git-ignored: back them up.
+- `build/` and the unpublished part of `results/` are git-ignored: back them up.
 - Checked on 2026-12-02 against the result files: every results and settings table of Chapter 4 (the two dataset tables excepted, see the next item), the selection sweeps, the adapter sizes (counted from the saved weights), the shared training recipe, the 105-test run and every derived share and percentage quoted in the chapter. The eight wording points found then are applied in the thesis. The P1 values of 4.3.6 and 4.4 were read from the run of 2026-12-04.
-- Not backed by a result file, only by the project notes: the replay-against-live gaps of the live check, 4.3.1 (first item above), and the quota of 30 GPU-hours a week and the cap of 25 US dollars (`training_notes/training.md`). The set sizes per task in `tab:splits` were counted from the split files on 2026-12-03 (pack D1). `tab:formats` was not re-derived: its source is `training_notes/training.md` §3.
+- Not backed by a result file, only by the project notes: the quota of 30 GPU-hours a week and the cap of 25 US dollars (`training_notes/training.md`). The set sizes per task in `tab:splits` were counted from the split files on 2026-12-03 (pack D1). `tab:formats` was not re-derived: its source is `training_notes/training.md` §3.
 
 **Front matter.** Settled on 2026-11-28 from UET's regulation for standard and high-quality (CLC) programmes and the author:
 - the major reads "K66CB - Information Technology" (given by the author);
